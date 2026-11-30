@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { ProductAnalyticsSankeyResponseData } from "./ProductAnalyticsSankeyResponseData";
+import { ProductAnalyticsSankeyResponseMeta } from "./ProductAnalyticsSankeyResponseMeta";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -16,6 +17,10 @@ export class ProductAnalyticsSankeyResponse {
    * nodes of every column and the links that carry sessions between them.
    */
   "data": ProductAnalyticsSankeyResponseData;
+  /**
+   * Metadata for a Sankey diagram response.
+   */
+  "meta"?: ProductAnalyticsSankeyResponseMeta;
 
   /**
    * A container for additional, undeclared properties.
@@ -37,6 +42,10 @@ export class ProductAnalyticsSankeyResponse {
       baseName: "data",
       type: "ProductAnalyticsSankeyResponseData",
       required: true,
+    },
+    meta: {
+      baseName: "meta",
+      type: "ProductAnalyticsSankeyResponseMeta",
     },
     additionalProperties: {
       baseName: "additionalProperties",

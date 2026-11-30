@@ -9027,6 +9027,7 @@ export { ProductAnalyticsSankeyRequestType } from "./models/ProductAnalyticsSank
 export { ProductAnalyticsSankeyResponse } from "./models/ProductAnalyticsSankeyResponse";
 export { ProductAnalyticsSankeyResponseAttributes } from "./models/ProductAnalyticsSankeyResponseAttributes";
 export { ProductAnalyticsSankeyResponseData } from "./models/ProductAnalyticsSankeyResponseData";
+export { ProductAnalyticsSankeyResponseMeta } from "./models/ProductAnalyticsSankeyResponseMeta";
 export { ProductAnalyticsSankeyResponseType } from "./models/ProductAnalyticsSankeyResponseType";
 export { ProductAnalyticsSankeySearch } from "./models/ProductAnalyticsSankeySearch";
 export { ProductAnalyticsSankeyTime } from "./models/ProductAnalyticsSankeyTime";

@@ -5068,6 +5068,7 @@ import { ProductAnalyticsSankeyRequestData } from "./ProductAnalyticsSankeyReque
 import { ProductAnalyticsSankeyResponse } from "./ProductAnalyticsSankeyResponse";
 import { ProductAnalyticsSankeyResponseAttributes } from "./ProductAnalyticsSankeyResponseAttributes";
 import { ProductAnalyticsSankeyResponseData } from "./ProductAnalyticsSankeyResponseData";
+import { ProductAnalyticsSankeyResponseMeta } from "./ProductAnalyticsSankeyResponseMeta";
 import { ProductAnalyticsSankeySearch } from "./ProductAnalyticsSankeySearch";
 import { ProductAnalyticsSankeyTime } from "./ProductAnalyticsSankeyTime";
 import { ProductAnalyticsScalarColumn } from "./ProductAnalyticsScalarColumn";
@@ -18207,6 +18208,7 @@ const typeMap: { [index: string]: any } = {
   ProductAnalyticsSankeyResponseAttributes:
     ProductAnalyticsSankeyResponseAttributes,
   ProductAnalyticsSankeyResponseData: ProductAnalyticsSankeyResponseData,
+  ProductAnalyticsSankeyResponseMeta: ProductAnalyticsSankeyResponseMeta,
   ProductAnalyticsSankeySearch: ProductAnalyticsSankeySearch,
   ProductAnalyticsSankeyTime: ProductAnalyticsSankeyTime,
   ProductAnalyticsScalarColumn: ProductAnalyticsScalarColumn,

@@ -9,23 +9,25 @@ import { ProductAnalyticsJourneyFunnelStepGroup } from "./ProductAnalyticsJourne
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A single step of the funnel with its conversion counts and timings.
+ * A single step of the funnel with its conversion counts and timings. The last step has no
+ * `elapsed_time_to_next_step`, in the step and in its groups.
  */
 export class ProductAnalyticsJourneyFunnelStep {
   /**
    * Elapsed time statistics (min/max/avg in milliseconds).
    */
-  "elapsedTimeToNextStep": ProductAnalyticsElapsedTime;
+  "elapsedTimeToNextStep"?: ProductAnalyticsElapsedTime;
   /**
-   * Breakdown of this step by the requested group-by facets.
+   * Breakdown of this step by the requested group-by facets. The response omits this field when the query has
+   * no group-by.
    */
-  "groups": Array<ProductAnalyticsJourneyFunnelStepGroup>;
+  "groups"?: Array<ProductAnalyticsJourneyFunnelStepGroup>;
   /**
    * Label of the step, derived from the node alias.
    */
   "label": string;
   /**
-   * Unit of the elapsed time values.
+   * The unit of `value`, such as `session`, `user` or `%`, depending on the compute metric.
    */
   "unit": string;
   /**
@@ -52,12 +54,10 @@ export class ProductAnalyticsJourneyFunnelStep {
     elapsedTimeToNextStep: {
       baseName: "elapsed_time_to_next_step",
       type: "ProductAnalyticsElapsedTime",
-      required: true,
     },
     groups: {
       baseName: "groups",
       type: "Array<ProductAnalyticsJourneyFunnelStepGroup>",
-      required: true,
     },
     label: {
       baseName: "label",
