@@ -22373,6 +22373,30 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListOIDCCloudAuthIntakeMappings": {
+        "operationResponseType": "OIDCCloudAuthIntakeMappingsResponse",
+    },
+    "v2.CreateOIDCCloudAuthIntakeMapping": {
+        "body": {
+            "type": "OIDCCloudAuthIntakeMappingCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "OIDCCloudAuthIntakeMappingResponse",
+    },
+    "v2.GetOIDCCloudAuthIntakeMapping": {
+        "intakeMappingId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "OIDCCloudAuthIntakeMappingResponse",
+    },
+    "v2.DeleteOIDCCloudAuthIntakeMapping": {
+        "intakeMappingId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListOIDCCloudAuthPersonaMappings": {
         "operationResponseType": "OIDCCloudAuthPersonaMappingsResponse",
     },

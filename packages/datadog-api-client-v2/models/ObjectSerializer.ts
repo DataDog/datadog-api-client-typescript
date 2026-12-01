@@ -4308,6 +4308,13 @@ import { OCIConfigAttributes } from "./OCIConfigAttributes";
 import { OCIConfigsResponse } from "./OCIConfigsResponse";
 import { OIDCCloudAuthClaimMatcher } from "./OIDCCloudAuthClaimMatcher";
 import { OIDCCloudAuthClaimMatcherCreate } from "./OIDCCloudAuthClaimMatcherCreate";
+import { OIDCCloudAuthIntakeMappingAttributesResponse } from "./OIDCCloudAuthIntakeMappingAttributesResponse";
+import { OIDCCloudAuthIntakeMappingCreateAttributes } from "./OIDCCloudAuthIntakeMappingCreateAttributes";
+import { OIDCCloudAuthIntakeMappingCreateData } from "./OIDCCloudAuthIntakeMappingCreateData";
+import { OIDCCloudAuthIntakeMappingCreateRequest } from "./OIDCCloudAuthIntakeMappingCreateRequest";
+import { OIDCCloudAuthIntakeMappingDataResponse } from "./OIDCCloudAuthIntakeMappingDataResponse";
+import { OIDCCloudAuthIntakeMappingResponse } from "./OIDCCloudAuthIntakeMappingResponse";
+import { OIDCCloudAuthIntakeMappingsResponse } from "./OIDCCloudAuthIntakeMappingsResponse";
 import { OIDCCloudAuthPersonaMappingAttributesResponse } from "./OIDCCloudAuthPersonaMappingAttributesResponse";
 import { OIDCCloudAuthPersonaMappingCreateAttributes } from "./OIDCCloudAuthPersonaMappingCreateAttributes";
 import { OIDCCloudAuthPersonaMappingCreateData } from "./OIDCCloudAuthPersonaMappingCreateData";
@@ -9672,6 +9679,7 @@ const enumsMap: { [key: string]: any[] } = {
   OCIConfigType: ["oci_config"],
   OIDCCloudAuthClaimMatchMode: ["exact", "glob"],
   OIDCCloudAuthDiscoveryType: ["oidc_discovery", "direct_jwks"],
+  OIDCCloudAuthIntakeMappingType: ["custom_oidc_intake_mapping"],
   OIDCCloudAuthOrgUUIDSource: ["dd_org_uuid", "aud"],
   OIDCCloudAuthPersonaMappingType: ["custom_oidc_identity_mapping"],
   OIDCCloudAuthProviderType: ["custom_oidc_provider_config"],
@@ -17151,6 +17159,17 @@ const typeMap: { [index: string]: any } = {
   OCIConfigsResponse: OCIConfigsResponse,
   OIDCCloudAuthClaimMatcher: OIDCCloudAuthClaimMatcher,
   OIDCCloudAuthClaimMatcherCreate: OIDCCloudAuthClaimMatcherCreate,
+  OIDCCloudAuthIntakeMappingAttributesResponse:
+    OIDCCloudAuthIntakeMappingAttributesResponse,
+  OIDCCloudAuthIntakeMappingCreateAttributes:
+    OIDCCloudAuthIntakeMappingCreateAttributes,
+  OIDCCloudAuthIntakeMappingCreateData: OIDCCloudAuthIntakeMappingCreateData,
+  OIDCCloudAuthIntakeMappingCreateRequest:
+    OIDCCloudAuthIntakeMappingCreateRequest,
+  OIDCCloudAuthIntakeMappingDataResponse:
+    OIDCCloudAuthIntakeMappingDataResponse,
+  OIDCCloudAuthIntakeMappingResponse: OIDCCloudAuthIntakeMappingResponse,
+  OIDCCloudAuthIntakeMappingsResponse: OIDCCloudAuthIntakeMappingsResponse,
   OIDCCloudAuthPersonaMappingAttributesResponse:
     OIDCCloudAuthPersonaMappingAttributesResponse,
   OIDCCloudAuthPersonaMappingCreateAttributes:
