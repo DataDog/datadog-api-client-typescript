@@ -7,11 +7,11 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Team link attributes
+ * Team link attributes. A team can have at most 15 links.
  */
 export class TeamLinkAttributes {
   /**
-   * The link's label
+   * The link's label. Can't be blank.
    */
   "label": string;
   /**
@@ -23,7 +23,7 @@ export class TeamLinkAttributes {
    */
   "teamId"?: string;
   /**
-   * The URL for the link
+   * The URL for the link. Must use the `http`, `https`, `ftp`, or `ftps` scheme.
    */
   "url": string;
 

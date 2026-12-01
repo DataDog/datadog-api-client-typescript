@@ -11,7 +11,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class TeamHierarchyLinkTeamAttributes {
   /**
-   * The team's avatar
+   * The team's avatar, a single grapheme of at most 64 bytes.
    */
   "avatar"?: string;
   /**
@@ -19,7 +19,7 @@ export class TeamHierarchyLinkTeamAttributes {
    */
   "banner"?: Int64;
   /**
-   * The team's handle
+   * The team's handle. Limited to 195 bytes.
    */
   "handle": string;
   /**
@@ -35,7 +35,7 @@ export class TeamHierarchyLinkTeamAttributes {
    */
   "linkCount"?: Int64;
   /**
-   * The team's name
+   * The team's name. Can't be blank.
    */
   "name": string;
   /**
