@@ -30,6 +30,9 @@ import { GitHubCloudAuthPersonaMappingCreateRequest } from "../models/GitHubClou
 import { GitHubCloudAuthPersonaMappingResponse } from "../models/GitHubCloudAuthPersonaMappingResponse";
 import { GitHubCloudAuthPersonaMappingsResponse } from "../models/GitHubCloudAuthPersonaMappingsResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
+import { OIDCCloudAuthIntakeMappingCreateRequest } from "../models/OIDCCloudAuthIntakeMappingCreateRequest";
+import { OIDCCloudAuthIntakeMappingResponse } from "../models/OIDCCloudAuthIntakeMappingResponse";
+import { OIDCCloudAuthIntakeMappingsResponse } from "../models/OIDCCloudAuthIntakeMappingsResponse";
 import { OIDCCloudAuthPersonaMappingCreateRequest } from "../models/OIDCCloudAuthPersonaMappingCreateRequest";
 import { OIDCCloudAuthPersonaMappingResponse } from "../models/OIDCCloudAuthPersonaMappingResponse";
 import { OIDCCloudAuthPersonaMappingsResponse } from "../models/OIDCCloudAuthPersonaMappingsResponse";
@@ -266,6 +269,65 @@ export class CloudAuthenticationApiRequestFactory extends BaseAPIRequestFactory 
       ObjectSerializer.serialize(
         body,
         "GitHubCloudAuthPersonaMappingCreateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createOIDCCloudAuthIntakeMapping(
+    body: OIDCCloudAuthIntakeMappingCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createOIDCCloudAuthIntakeMapping'");
+    if (!_config.unstableOperations["v2.createOIDCCloudAuthIntakeMapping"]) {
+      throw new Error(
+        "Unstable operation 'createOIDCCloudAuthIntakeMapping' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createOIDCCloudAuthIntakeMapping");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.CloudAuthenticationApi.createOIDCCloudAuthIntakeMapping")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "OIDCCloudAuthIntakeMappingCreateRequest",
         ""
       ),
       contentType,
@@ -672,6 +734,56 @@ export class CloudAuthenticationApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async deleteOIDCCloudAuthIntakeMapping(
+    intakeMappingId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteOIDCCloudAuthIntakeMapping'");
+    if (!_config.unstableOperations["v2.deleteOIDCCloudAuthIntakeMapping"]) {
+      throw new Error(
+        "Unstable operation 'deleteOIDCCloudAuthIntakeMapping' is disabled"
+      );
+    }
+
+    // verify required parameter 'intakeMappingId' is not null or undefined
+    if (intakeMappingId === null || intakeMappingId === undefined) {
+      throw new RequiredError(
+        "intakeMappingId",
+        "deleteOIDCCloudAuthIntakeMapping"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}".replace(
+        "{intake_mapping_id}",
+        encodeURIComponent(String(intakeMappingId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.CloudAuthenticationApi.deleteOIDCCloudAuthIntakeMapping")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteOIDCCloudAuthPersonaMapping(
     personaMappingId: string,
     _options?: Configuration
@@ -1024,6 +1136,56 @@ export class CloudAuthenticationApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async getOIDCCloudAuthIntakeMapping(
+    intakeMappingId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getOIDCCloudAuthIntakeMapping'");
+    if (!_config.unstableOperations["v2.getOIDCCloudAuthIntakeMapping"]) {
+      throw new Error(
+        "Unstable operation 'getOIDCCloudAuthIntakeMapping' is disabled"
+      );
+    }
+
+    // verify required parameter 'intakeMappingId' is not null or undefined
+    if (intakeMappingId === null || intakeMappingId === undefined) {
+      throw new RequiredError(
+        "intakeMappingId",
+        "getOIDCCloudAuthIntakeMapping"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/wif/oidc/intake_mapping/{intake_mapping_id}".replace(
+        "{intake_mapping_id}",
+        encodeURIComponent(String(intakeMappingId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.CloudAuthenticationApi.getOIDCCloudAuthIntakeMapping")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getOIDCCloudAuthPersonaMapping(
     personaMappingId: string,
     _options?: Configuration
@@ -1305,6 +1467,43 @@ export class CloudAuthenticationApiRequestFactory extends BaseAPIRequestFactory 
     // Make Request Context
     const requestContext = _config
       .getServer("v2.CloudAuthenticationApi.listGitHubCloudAuthPersonaMappings")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listOIDCCloudAuthIntakeMappings(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listOIDCCloudAuthIntakeMappings'");
+    if (!_config.unstableOperations["v2.listOIDCCloudAuthIntakeMappings"]) {
+      throw new Error(
+        "Unstable operation 'listOIDCCloudAuthIntakeMappings' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/wif/oidc/intake_mapping";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.CloudAuthenticationApi.listOIDCCloudAuthIntakeMappings")
       .makeRequestContext(localVarPath, HttpMethod.GET);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -1855,6 +2054,110 @@ export class CloudAuthenticationApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as GitHubCloudAuthPersonaMappingResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createOIDCCloudAuthIntakeMapping
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createOIDCCloudAuthIntakeMapping(
+    response: ResponseContext
+  ): Promise<OIDCCloudAuthIntakeMappingResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: OIDCCloudAuthIntakeMappingResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: OIDCCloudAuthIntakeMappingResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingResponse;
       return body;
     }
 
@@ -2426,6 +2729,88 @@ export class CloudAuthenticationApiResponseProcessor {
       return;
     }
     if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteOIDCCloudAuthIntakeMapping
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteOIDCCloudAuthIntakeMapping(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -3124,6 +3509,110 @@ export class CloudAuthenticationApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as GitHubCloudAuthPersonaMappingResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getOIDCCloudAuthIntakeMapping
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getOIDCCloudAuthIntakeMapping(
+    response: ResponseContext
+  ): Promise<OIDCCloudAuthIntakeMappingResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: OIDCCloudAuthIntakeMappingResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: OIDCCloudAuthIntakeMappingResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingResponse;
       return body;
     }
 
@@ -3848,6 +4337,106 @@ export class CloudAuthenticationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listOIDCCloudAuthIntakeMappings
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOIDCCloudAuthIntakeMappings(
+    response: ResponseContext
+  ): Promise<OIDCCloudAuthIntakeMappingsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: OIDCCloudAuthIntakeMappingsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingsResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: OIDCCloudAuthIntakeMappingsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "OIDCCloudAuthIntakeMappingsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as OIDCCloudAuthIntakeMappingsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listOIDCCloudAuthPersonaMappings
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4171,6 +4760,13 @@ export interface CloudAuthenticationApiCreateGitHubCloudAuthPersonaMappingReques
   body: GitHubCloudAuthPersonaMappingCreateRequest;
 }
 
+export interface CloudAuthenticationApiCreateOIDCCloudAuthIntakeMappingRequest {
+  /**
+   * @type OIDCCloudAuthIntakeMappingCreateRequest
+   */
+  body: OIDCCloudAuthIntakeMappingCreateRequest;
+}
+
 export interface CloudAuthenticationApiCreateOIDCCloudAuthPersonaMappingRequest {
   /**
    * @type OIDCCloudAuthPersonaMappingCreateRequest
@@ -4222,6 +4818,14 @@ export interface CloudAuthenticationApiDeleteGitHubCloudAuthPersonaMappingReques
    * @type string
    */
   personaMappingId: string;
+}
+
+export interface CloudAuthenticationApiDeleteOIDCCloudAuthIntakeMappingRequest {
+  /**
+   * UUID of the Custom OIDC intake mapping.
+   * @type string
+   */
+  intakeMappingId: string;
 }
 
 export interface CloudAuthenticationApiDeleteOIDCCloudAuthPersonaMappingRequest {
@@ -4278,6 +4882,14 @@ export interface CloudAuthenticationApiGetGitHubCloudAuthPersonaMappingRequest {
    * @type string
    */
   personaMappingId: string;
+}
+
+export interface CloudAuthenticationApiGetOIDCCloudAuthIntakeMappingRequest {
+  /**
+   * UUID of the Custom OIDC intake mapping.
+   * @type string
+   */
+  intakeMappingId: string;
 }
 
 export interface CloudAuthenticationApiGetOIDCCloudAuthPersonaMappingRequest {
@@ -4406,6 +5018,29 @@ export class CloudAuthenticationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.createGitHubCloudAuthPersonaMapping(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
+   * provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
+   * and managed API key rotation must be enabled for the organization.
+   * @param param The request object
+   */
+  public createOIDCCloudAuthIntakeMapping(
+    param: CloudAuthenticationApiCreateOIDCCloudAuthIntakeMappingRequest,
+    options?: Configuration
+  ): Promise<OIDCCloudAuthIntakeMappingResponse> {
+    const requestContextPromise =
+      this.requestFactory.createOIDCCloudAuthIntakeMapping(param.body, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createOIDCCloudAuthIntakeMapping(
             responseContext
           );
         });
@@ -4573,6 +5208,30 @@ export class CloudAuthenticationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteGitHubCloudAuthPersonaMapping(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete a Custom OIDC intake mapping.
+   * @param param The request object
+   */
+  public deleteOIDCCloudAuthIntakeMapping(
+    param: CloudAuthenticationApiDeleteOIDCCloudAuthIntakeMappingRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteOIDCCloudAuthIntakeMapping(
+        param.intakeMappingId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteOIDCCloudAuthIntakeMapping(
             responseContext
           );
         });
@@ -4748,6 +5407,30 @@ export class CloudAuthenticationApi {
   }
 
   /**
+   * Get a Custom OIDC intake mapping by UUID.
+   * @param param The request object
+   */
+  public getOIDCCloudAuthIntakeMapping(
+    param: CloudAuthenticationApiGetOIDCCloudAuthIntakeMappingRequest,
+    options?: Configuration
+  ): Promise<OIDCCloudAuthIntakeMappingResponse> {
+    const requestContextPromise =
+      this.requestFactory.getOIDCCloudAuthIntakeMapping(
+        param.intakeMappingId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getOIDCCloudAuthIntakeMapping(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Get a Custom OIDC persona mapping by UUID.
    * @param param The request object
    */
@@ -4892,6 +5575,26 @@ export class CloudAuthenticationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listGitHubCloudAuthPersonaMappings(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List all Custom OIDC intake mappings in the organization.
+   * @param param The request object
+   */
+  public listOIDCCloudAuthIntakeMappings(
+    options?: Configuration
+  ): Promise<OIDCCloudAuthIntakeMappingsResponse> {
+    const requestContextPromise =
+      this.requestFactory.listOIDCCloudAuthIntakeMappings(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOIDCCloudAuthIntakeMappings(
             responseContext
           );
         });

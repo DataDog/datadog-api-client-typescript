@@ -57,6 +57,14 @@ export class OIDCCloudAuthProviderAttributesResponse {
    * Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
    */
   "requiredClaims"?: Array<OIDCCloudAuthClaimMatcher>;
+  /**
+   * Time the configuration was last updated.
+   */
+  "updatedAt"?: Date;
+  /**
+   * UUID of the user who last updated the configuration.
+   */
+  "updatedBy"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -119,6 +127,16 @@ export class OIDCCloudAuthProviderAttributesResponse {
     requiredClaims: {
       baseName: "required_claims",
       type: "Array<OIDCCloudAuthClaimMatcher>",
+    },
+    updatedAt: {
+      baseName: "updated_at",
+      type: "Date",
+      format: "date-time",
+    },
+    updatedBy: {
+      baseName: "updated_by",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",

@@ -497,6 +497,7 @@ export {
   CloudAuthenticationApiCreateAWSCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiCreateGitHubCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiCreateGitHubCloudAuthPersonaMappingRequest,
+  CloudAuthenticationApiCreateOIDCCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiCreateOIDCCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiCreateOIDCCloudAuthProviderRequest,
   CloudAuthenticationApiCreateTerraformCloudAuthPersonaMappingRequest,
@@ -504,6 +505,7 @@ export {
   CloudAuthenticationApiDeleteAWSCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiDeleteGitHubCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiDeleteGitHubCloudAuthPersonaMappingRequest,
+  CloudAuthenticationApiDeleteOIDCCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiDeleteOIDCCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiDeleteOIDCCloudAuthProviderRequest,
   CloudAuthenticationApiDeleteTerraformCloudAuthPersonaMappingRequest,
@@ -511,6 +513,7 @@ export {
   CloudAuthenticationApiGetAWSCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiGetGitHubCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiGetGitHubCloudAuthPersonaMappingRequest,
+  CloudAuthenticationApiGetOIDCCloudAuthIntakeMappingRequest,
   CloudAuthenticationApiGetOIDCCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiGetOIDCCloudAuthProviderRequest,
   CloudAuthenticationApiGetTerraformCloudAuthPersonaMappingRequest,
@@ -8300,6 +8303,14 @@ export { OIDCCloudAuthClaimMatcher } from "./models/OIDCCloudAuthClaimMatcher";
 export { OIDCCloudAuthClaimMatcherCreate } from "./models/OIDCCloudAuthClaimMatcherCreate";
 export { OIDCCloudAuthClaimMatchMode } from "./models/OIDCCloudAuthClaimMatchMode";
 export { OIDCCloudAuthDiscoveryType } from "./models/OIDCCloudAuthDiscoveryType";
+export { OIDCCloudAuthIntakeMappingAttributesResponse } from "./models/OIDCCloudAuthIntakeMappingAttributesResponse";
+export { OIDCCloudAuthIntakeMappingCreateAttributes } from "./models/OIDCCloudAuthIntakeMappingCreateAttributes";
+export { OIDCCloudAuthIntakeMappingCreateData } from "./models/OIDCCloudAuthIntakeMappingCreateData";
+export { OIDCCloudAuthIntakeMappingCreateRequest } from "./models/OIDCCloudAuthIntakeMappingCreateRequest";
+export { OIDCCloudAuthIntakeMappingDataResponse } from "./models/OIDCCloudAuthIntakeMappingDataResponse";
+export { OIDCCloudAuthIntakeMappingResponse } from "./models/OIDCCloudAuthIntakeMappingResponse";
+export { OIDCCloudAuthIntakeMappingsResponse } from "./models/OIDCCloudAuthIntakeMappingsResponse";
+export { OIDCCloudAuthIntakeMappingType } from "./models/OIDCCloudAuthIntakeMappingType";
 export { OIDCCloudAuthOrgUUIDSource } from "./models/OIDCCloudAuthOrgUUIDSource";
 export { OIDCCloudAuthPersonaMappingAttributesResponse } from "./models/OIDCCloudAuthPersonaMappingAttributesResponse";
 export { OIDCCloudAuthPersonaMappingCreateAttributes } from "./models/OIDCCloudAuthPersonaMappingCreateAttributes";
