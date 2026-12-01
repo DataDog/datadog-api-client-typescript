@@ -29,6 +29,7 @@ import { FeatureFlagDistributionChannel } from "../models/FeatureFlagDistributio
 import { FeatureFlagProductionStatus } from "../models/FeatureFlagProductionStatus";
 import { FeatureFlagResponse } from "../models/FeatureFlagResponse";
 import { FeatureFlagStalenessStatus } from "../models/FeatureFlagStalenessStatus";
+import { FeatureFlagSuggestionResponse } from "../models/FeatureFlagSuggestionResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 import { ListAllocationsResponse } from "../models/ListAllocationsResponse";
 import { ListEnvironmentsResponse } from "../models/ListEnvironmentsResponse";
@@ -3283,7 +3284,7 @@ export class FeatureFlagsApiResponseProcessor {
    */
   public async updateFeatureFlag(
     response: ResponseContext
-  ): Promise<FeatureFlagResponse> {
+  ): Promise<FeatureFlagResponse | FeatureFlagSuggestionResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
@@ -3298,6 +3299,19 @@ export class FeatureFlagsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as FeatureFlagResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 201) {
+      const body: FeatureFlagSuggestionResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FeatureFlagSuggestionResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FeatureFlagSuggestionResponse;
       return body;
     }
     if (
@@ -4691,7 +4705,7 @@ export class FeatureFlagsApi {
   public updateFeatureFlag(
     param: FeatureFlagsApiUpdateFeatureFlagRequest,
     options?: Configuration
-  ): Promise<FeatureFlagResponse> {
+  ): Promise<FeatureFlagResponse | FeatureFlagSuggestionResponse> {
     const requestContextPromise = this.requestFactory.updateFeatureFlag(
       param.featureFlagId,
       param.body,

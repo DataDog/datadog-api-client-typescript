@@ -2538,6 +2538,11 @@ import { FeatureFlagResponse } from "./FeatureFlagResponse";
 import { FeatureFlagStalenessCodeReference } from "./FeatureFlagStalenessCodeReference";
 import { FeatureFlagStalenessDetails } from "./FeatureFlagStalenessDetails";
 import { FeatureFlagStalenessRecommendedAction } from "./FeatureFlagStalenessRecommendedAction";
+import { FeatureFlagSuggestion } from "./FeatureFlagSuggestion";
+import { FeatureFlagSuggestionAttributes } from "./FeatureFlagSuggestionAttributes";
+import { FeatureFlagSuggestionExperimentAction } from "./FeatureFlagSuggestionExperimentAction";
+import { FeatureFlagSuggestionMetadata } from "./FeatureFlagSuggestionMetadata";
+import { FeatureFlagSuggestionResponse } from "./FeatureFlagSuggestionResponse";
 import { FeatureFlagsPaginationLinks } from "./FeatureFlagsPaginationLinks";
 import { FeatureFlagsPaginationMeta } from "./FeatureFlagsPaginationMeta";
 import { FeatureFlagsPaginationMetaPage } from "./FeatureFlagsPaginationMetaPage";
@@ -8926,6 +8931,7 @@ const enumsMap: { [key: string]: any[] } = {
   FeatureFlagStalenessStatus: ["ACTIVE", "STALE", "PERMANENT"],
   FeatureFlagStalenessStatusOverride: ["STALE", "PERMANENT"],
   FeatureFlagStatus: ["ENABLED", "DISABLED"],
+  FeatureFlagSuggestionDataType: ["flag-suggestions"],
   FilesCoverageRequestType: ["ci_app_coverage_files_request"],
   FilesCoverageResponseType: ["ci_app_coverage_files"],
   FindingDataType: ["findings"],
@@ -15017,6 +15023,11 @@ const typeMap: { [index: string]: any } = {
   FeatureFlagStalenessCodeReference: FeatureFlagStalenessCodeReference,
   FeatureFlagStalenessDetails: FeatureFlagStalenessDetails,
   FeatureFlagStalenessRecommendedAction: FeatureFlagStalenessRecommendedAction,
+  FeatureFlagSuggestion: FeatureFlagSuggestion,
+  FeatureFlagSuggestionAttributes: FeatureFlagSuggestionAttributes,
+  FeatureFlagSuggestionExperimentAction: FeatureFlagSuggestionExperimentAction,
+  FeatureFlagSuggestionMetadata: FeatureFlagSuggestionMetadata,
+  FeatureFlagSuggestionResponse: FeatureFlagSuggestionResponse,
   FeatureFlagsPaginationLinks: FeatureFlagsPaginationLinks,
   FeatureFlagsPaginationMeta: FeatureFlagsPaginationMeta,
   FeatureFlagsPaginationMetaPage: FeatureFlagsPaginationMetaPage,
