@@ -27,6 +27,7 @@ export type CaseInsightType =
   | typeof APM_RECOMMENDATION
   | typeof SCM_URL
   | typeof PROFILING_DOWNSIZING_EXPERIMENT
+  | typeof EXTERNAL_URL
   | UnparsedObject;
 export const SECURITY_SIGNAL = "SECURITY_SIGNAL";
 export const MONITOR = "MONITOR";
@@ -45,3 +46,4 @@ export const APM_RECOMMENDATION = "APM_RECOMMENDATION";
 export const SCM_URL = "SCM_URL";
 export const PROFILING_DOWNSIZING_EXPERIMENT =
   "PROFILING_DOWNSIZING_EXPERIMENT";
+export const EXTERNAL_URL = "EXTERNAL_URL";

@@ -8,15 +8,21 @@ import { CaseInsightType } from "./CaseInsightType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A reference to an external Datadog resource that provides investigative context for a work item, such as a security signal, monitor alert, error tracking issue, or incident.
+ * A link from a work item to a related resource, in Datadog or at an external URL, which gives the work item
+ * its context.
+ * The `type` and `resource_id` pair identifies the insight, so a work item holds each resource at most once.
  */
 export class CaseInsight {
   /**
-   * The URL path or deep link to the insight resource within Datadog (for example, `/monitors/12345?q=total`).
+   * The path of the resource in Datadog (for example, `/security/signals?event=<signal_id>`,
+   * `/error-tracking/issue/<issue_id>`, or `/monitors/<monitor_id>`), or an absolute URL
+   * for `EXTERNAL_URL` insights.
    */
   "ref": string;
   /**
-   * The unique identifier of the referenced Datadog resource (for example, a monitor ID, incident ID, or signal ID).
+   * The ID of the resource in its own product, for example a security signal ID, an Error Tracking issue ID,
+   * or a monitor ID.
+   * Products that link their resources back to the work item find it through this ID.
    */
   "resourceId": string;
   /**

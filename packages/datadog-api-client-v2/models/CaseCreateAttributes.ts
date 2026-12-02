@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CaseInsight } from "./CaseInsight";
 import { CasePriority } from "./CasePriority";
 import { CustomAttributeValue } from "./CustomAttributeValue";
 
@@ -20,6 +21,10 @@ export class CaseCreateAttributes {
    * Description
    */
   "description"?: string;
+  /**
+   * Insights attached to the work item when it is created.
+   */
+  "insights"?: Array<CaseInsight>;
   /**
    * Work item priority
    */
@@ -60,6 +65,10 @@ export class CaseCreateAttributes {
     description: {
       baseName: "description",
       type: "string",
+    },
+    insights: {
+      baseName: "insights",
+      type: "Array<CaseInsight>",
     },
     priority: {
       baseName: "priority",
