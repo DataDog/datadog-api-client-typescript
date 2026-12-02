@@ -3669,6 +3669,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       type: "AgentHealthIssuesCountBy",
       format: "",
     },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    pageOffset: {
+      type: "number",
+      format: "int64",
+    },
     filterSeverity: {
       type: "string",
       format: "",
@@ -5192,6 +5200,69 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "AiGatewayProviderResponse",
+  },
+  "AIGatewayApi.V2.DeleteAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelCatalogEntryResponse",
+  },
+  "AIGatewayApi.V2.GetAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelPricingRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.DeleteAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
   },
   "AIGatewayApi.V2.ListAiGatewayModels": {
     providerId: {
@@ -7701,6 +7772,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "SecurityMonitoringIntegrationConfigResponse",
+  },
+  "SecurityMonitoringApi.V2.GetAWSIdentityCenterAWSAccounts": {
+    operationResponseType:
+      "SecurityMonitoringAWSIdentityCenterAWSAccountsResponse",
   },
   "SecurityMonitoringApi.V2.GetEntraIdAzureAppRegistrations": {
     operationResponseType:
@@ -22346,6 +22421,30 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     personaMappingId: {
       type: "string",
       format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "CloudAuthenticationApi.V2.ListOIDCCloudAuthIntakeMappings": {
+    operationResponseType: "OIDCCloudAuthIntakeMappingsResponse",
+  },
+  "CloudAuthenticationApi.V2.CreateOIDCCloudAuthIntakeMapping": {
+    body: {
+      type: "OIDCCloudAuthIntakeMappingCreateRequest",
+      format: "",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.GetOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.DeleteOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },
