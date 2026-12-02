@@ -2215,6 +2215,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "operationId": "DeleteOIDCCloudAuthIntakeMapping",
+      "parameters": [
+        {
+          "name": "intake_mapping_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -3574,6 +3587,18 @@
       "type": "idempotent"
     }
   },
+  "DeleteAIGatewayModelByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteAPIKey": {
     "tag": "Key Management",
     "undo": {
@@ -4422,6 +4447,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -5227,6 +5258,12 @@
       "type": "safe"
     }
   },
+  "GetAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetAPIKey": {
     "tag": "Key Management",
     "undo": {
@@ -5253,6 +5290,12 @@
   },
   "GetAWSCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetAWSIdentityCenterAWSAccounts": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
     }
@@ -6621,6 +6664,12 @@
   },
   "GetOAuth2ClientCredentials": {
     "tag": "Webhooks Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
     "undo": {
       "type": "safe"
     }
@@ -9022,6 +9071,12 @@
       "type": "safe"
     }
   },
+  "ListOIDCCloudAuthIntakeMappings": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListOIDCCloudAuthPersonaMappings": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -10887,6 +10942,18 @@
   },
   "UnwatchCase": {
     "tag": "Case Management",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAIGatewayModelByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
     "undo": {
       "type": "idempotent"
     }
