@@ -964,7 +964,7 @@ export interface LogsPipelinesApiGetLogsPipelineRequest {
 
 export interface LogsPipelinesApiUpdateLogsPipelineRequest {
   /**
-   * ID of the pipeline to delete.
+   * ID of the pipeline to update.
    * @type string
    */
   pipelineId: string;
