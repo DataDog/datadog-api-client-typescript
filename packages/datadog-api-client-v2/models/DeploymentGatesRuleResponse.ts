@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { DeploymentGateRuleFailureEvidence } from "./DeploymentGateRuleFailureEvidence";
 import { DeploymentGatesEvaluationResultResponseAttributesGateStatus } from "./DeploymentGatesEvaluationResultResponseAttributesGateStatus";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -16,6 +17,10 @@ export class DeploymentGatesRuleResponse {
    */
   "dryRun"?: boolean;
   /**
+   * Supporting evidence items for a Bits Deployment Analysis rule failure.
+   */
+  "evidence"?: Array<DeploymentGateRuleFailureEvidence>;
+  /**
    * The name of the rule.
    */
   "name"?: string;
@@ -23,6 +28,10 @@ export class DeploymentGatesRuleResponse {
    * The reason for the rule result, if applicable.
    */
   "reason"?: string;
+  /**
+   * Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+   */
+  "relevantSignals"?: Array<string>;
   /**
    * The recorded result of a gate or rule evaluation.
    * - `in_progress`: The evaluation is still running.
@@ -51,6 +60,10 @@ export class DeploymentGatesRuleResponse {
       baseName: "dry_run",
       type: "boolean",
     },
+    evidence: {
+      baseName: "evidence",
+      type: "Array<DeploymentGateRuleFailureEvidence>",
+    },
     name: {
       baseName: "name",
       type: "string",
@@ -58,6 +71,10 @@ export class DeploymentGatesRuleResponse {
     reason: {
       baseName: "reason",
       type: "string",
+    },
+    relevantSignals: {
+      baseName: "relevant_signals",
+      type: "Array<string>",
     },
     status: {
       baseName: "status",

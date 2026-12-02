@@ -1919,6 +1919,7 @@ import { DeploymentGateRuleEvaluationAttributes } from "./DeploymentGateRuleEval
 import { DeploymentGateRuleEvaluationConfiguration } from "./DeploymentGateRuleEvaluationConfiguration";
 import { DeploymentGateRuleEvaluationData } from "./DeploymentGateRuleEvaluationData";
 import { DeploymentGateRuleEvaluationsResponse } from "./DeploymentGateRuleEvaluationsResponse";
+import { DeploymentGateRuleFailureEvidence } from "./DeploymentGateRuleFailureEvidence";
 import { DeploymentGateRuleFailureMonitor } from "./DeploymentGateRuleFailureMonitor";
 import { DeploymentGateRuleFailureNarrative } from "./DeploymentGateRuleFailureNarrative";
 import { DeploymentGateRuleFailures } from "./DeploymentGateRuleFailures";
@@ -14172,6 +14173,7 @@ const typeMap: { [index: string]: any } = {
     DeploymentGateRuleEvaluationConfiguration,
   DeploymentGateRuleEvaluationData: DeploymentGateRuleEvaluationData,
   DeploymentGateRuleEvaluationsResponse: DeploymentGateRuleEvaluationsResponse,
+  DeploymentGateRuleFailureEvidence: DeploymentGateRuleFailureEvidence,
   DeploymentGateRuleFailureMonitor: DeploymentGateRuleFailureMonitor,
   DeploymentGateRuleFailureNarrative: DeploymentGateRuleFailureNarrative,
   DeploymentGateRuleFailures: DeploymentGateRuleFailures,
