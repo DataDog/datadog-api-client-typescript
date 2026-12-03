@@ -614,6 +614,18 @@ export {
 } from "./apis/CodeCoverageApi";
 
 export {
+  CodeSecurityApiCreateSecurityIaCCustomRuleRequest,
+  CodeSecurityApiDeleteSecurityIaCCustomRuleRequest,
+  CodeSecurityApiGetSecurityIaCCustomRuleRequest,
+  CodeSecurityApiListSecurityIaCCustomRuleRevisionsRequest,
+  CodeSecurityApiListSecurityIaCCustomRulesRequest,
+  CodeSecurityApiPublishSecurityIaCCustomRuleRequest,
+  CodeSecurityApiUpdateSecurityIaCCustomRuleRequest,
+  CodeSecurityApiValidateSecurityIaCCustomRuleRequest,
+  CodeSecurityApi,
+} from "./apis/CodeSecurityApi";
+
+export {
   ComplianceApiGetRuleBasedViewRequest,
   ComplianceApi,
 } from "./apis/ComplianceApi";
@@ -10013,6 +10025,42 @@ export { SecurityFindingsSearchRequestPage } from "./models/SecurityFindingsSear
 export { SecurityFindingsSort } from "./models/SecurityFindingsSort";
 export { SecurityFindingsStatus } from "./models/SecurityFindingsStatus";
 export { SecurityFindingType } from "./models/SecurityFindingType";
+export { SecurityIaCCustomRuleAttributes } from "./models/SecurityIaCCustomRuleAttributes";
+export { SecurityIaCCustomRuleCategory } from "./models/SecurityIaCCustomRuleCategory";
+export { SecurityIaCCustomRuleCreateAttributes } from "./models/SecurityIaCCustomRuleCreateAttributes";
+export { SecurityIaCCustomRuleCreateData } from "./models/SecurityIaCCustomRuleCreateData";
+export { SecurityIaCCustomRuleCreateRequest } from "./models/SecurityIaCCustomRuleCreateRequest";
+export { SecurityIaCCustomRuleData } from "./models/SecurityIaCCustomRuleData";
+export { SecurityIaCCustomRulePlatform } from "./models/SecurityIaCCustomRulePlatform";
+export { SecurityIaCCustomRulePublishAttributes } from "./models/SecurityIaCCustomRulePublishAttributes";
+export { SecurityIaCCustomRulePublishData } from "./models/SecurityIaCCustomRulePublishData";
+export { SecurityIaCCustomRulePublishRequest } from "./models/SecurityIaCCustomRulePublishRequest";
+export { SecurityIaCCustomRuleResponse } from "./models/SecurityIaCCustomRuleResponse";
+export { SecurityIaCCustomRuleRevisionAttributes } from "./models/SecurityIaCCustomRuleRevisionAttributes";
+export { SecurityIaCCustomRuleRevisionData } from "./models/SecurityIaCCustomRuleRevisionData";
+export { SecurityIaCCustomRuleRevisionsResponse } from "./models/SecurityIaCCustomRuleRevisionsResponse";
+export { SecurityIaCCustomRuleRevisionsResponseMeta } from "./models/SecurityIaCCustomRuleRevisionsResponseMeta";
+export { SecurityIaCCustomRuleRevisionsResponseMetaPage } from "./models/SecurityIaCCustomRuleRevisionsResponseMetaPage";
+export { SecurityIaCCustomRuleRevisionType } from "./models/SecurityIaCCustomRuleRevisionType";
+export { SecurityIaCCustomRuleSeverity } from "./models/SecurityIaCCustomRuleSeverity";
+export { SecurityIaCCustomRulesResponse } from "./models/SecurityIaCCustomRulesResponse";
+export { SecurityIaCCustomRulesResponseMeta } from "./models/SecurityIaCCustomRulesResponseMeta";
+export { SecurityIaCCustomRulesResponseMetaPage } from "./models/SecurityIaCCustomRulesResponseMetaPage";
+export { SecurityIaCCustomRuleStoredPlatform } from "./models/SecurityIaCCustomRuleStoredPlatform";
+export { SecurityIaCCustomRuleType } from "./models/SecurityIaCCustomRuleType";
+export { SecurityIaCCustomRuleUpdateAttributes } from "./models/SecurityIaCCustomRuleUpdateAttributes";
+export { SecurityIaCCustomRuleUpdateData } from "./models/SecurityIaCCustomRuleUpdateData";
+export { SecurityIaCCustomRuleUpdateRequest } from "./models/SecurityIaCCustomRuleUpdateRequest";
+export { SecurityIaCCustomRuleValidationError } from "./models/SecurityIaCCustomRuleValidationError";
+export { SecurityIaCCustomRuleValidationFinding } from "./models/SecurityIaCCustomRuleValidationFinding";
+export { SecurityIaCCustomRuleValidationRequest } from "./models/SecurityIaCCustomRuleValidationRequest";
+export { SecurityIaCCustomRuleValidationRequestAttributes } from "./models/SecurityIaCCustomRuleValidationRequestAttributes";
+export { SecurityIaCCustomRuleValidationRequestData } from "./models/SecurityIaCCustomRuleValidationRequestData";
+export { SecurityIaCCustomRuleValidationRequestType } from "./models/SecurityIaCCustomRuleValidationRequestType";
+export { SecurityIaCCustomRuleValidationResponse } from "./models/SecurityIaCCustomRuleValidationResponse";
+export { SecurityIaCCustomRuleValidationResultAttributes } from "./models/SecurityIaCCustomRuleValidationResultAttributes";
+export { SecurityIaCCustomRuleValidationResultData } from "./models/SecurityIaCCustomRuleValidationResultData";
+export { SecurityIaCCustomRuleValidationResultType } from "./models/SecurityIaCCustomRuleValidationResultType";
 export { SecurityMonitoringAWSIdentityCenterAWSAccount } from "./models/SecurityMonitoringAWSIdentityCenterAWSAccount";
 export { SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes } from "./models/SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes";
 export { SecurityMonitoringAWSIdentityCenterAWSAccountsData } from "./models/SecurityMonitoringAWSIdentityCenterAWSAccountsData";
