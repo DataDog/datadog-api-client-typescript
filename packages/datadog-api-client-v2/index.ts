@@ -5664,6 +5664,12 @@ export { FeatureFlagStalenessRecommendedAction } from "./models/FeatureFlagStale
 export { FeatureFlagStalenessStatus } from "./models/FeatureFlagStalenessStatus";
 export { FeatureFlagStalenessStatusOverride } from "./models/FeatureFlagStalenessStatusOverride";
 export { FeatureFlagStatus } from "./models/FeatureFlagStatus";
+export { FeatureFlagSuggestion } from "./models/FeatureFlagSuggestion";
+export { FeatureFlagSuggestionAttributes } from "./models/FeatureFlagSuggestionAttributes";
+export { FeatureFlagSuggestionDataType } from "./models/FeatureFlagSuggestionDataType";
+export { FeatureFlagSuggestionExperimentAction } from "./models/FeatureFlagSuggestionExperimentAction";
+export { FeatureFlagSuggestionMetadata } from "./models/FeatureFlagSuggestionMetadata";
+export { FeatureFlagSuggestionResponse } from "./models/FeatureFlagSuggestionResponse";
 export { FileCoverageLines } from "./models/FileCoverageLines";
 export { FilesCoverageAttributes } from "./models/FilesCoverageAttributes";
 export { FilesCoverageData } from "./models/FilesCoverageData";
