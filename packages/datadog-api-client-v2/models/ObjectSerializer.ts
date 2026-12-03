@@ -5812,6 +5812,7 @@ import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
 import { SecurityEntityConfigRisks } from "./SecurityEntityConfigRisks";
+import { SecurityEntityIdentityAttributes } from "./SecurityEntityIdentityAttributes";
 import { SecurityEntityMetadata } from "./SecurityEntityMetadata";
 import { SecurityEntityRiskScore } from "./SecurityEntityRiskScore";
 import { SecurityEntityRiskScoreAttributes } from "./SecurityEntityRiskScoreAttributes";
@@ -19075,6 +19076,7 @@ const typeMap: { [index: string]: any } = {
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,
   SecurityEntityConfigRisks: SecurityEntityConfigRisks,
+  SecurityEntityIdentityAttributes: SecurityEntityIdentityAttributes,
   SecurityEntityMetadata: SecurityEntityMetadata,
   SecurityEntityRiskScore: SecurityEntityRiskScore,
   SecurityEntityRiskScoreAttributes: SecurityEntityRiskScoreAttributes,
