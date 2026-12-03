@@ -65,6 +65,10 @@ export class DeploymentGateRuleEvaluationAttributes {
    */
   "name": string;
   /**
+   * Primary tag used to scope the rule evaluation. Omitted when unset.
+   */
+  "primaryTag"?: string;
+  /**
    * Reason for the rule result.
    */
   "reason": string;
@@ -176,6 +180,10 @@ export class DeploymentGateRuleEvaluationAttributes {
       baseName: "name",
       type: "string",
       required: true,
+    },
+    primaryTag: {
+      baseName: "primary_tag",
+      type: "string",
     },
     reason: {
       baseName: "reason",

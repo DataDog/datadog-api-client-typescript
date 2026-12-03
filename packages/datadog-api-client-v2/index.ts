@@ -4818,6 +4818,7 @@ export { DeploymentGateRuleEvaluationData } from "./models/DeploymentGateRuleEva
 export { DeploymentGateRuleEvaluationDataType } from "./models/DeploymentGateRuleEvaluationDataType";
 export { DeploymentGateRuleEvaluationsResponse } from "./models/DeploymentGateRuleEvaluationsResponse";
 export { DeploymentGateRuleEvaluationType } from "./models/DeploymentGateRuleEvaluationType";
+export { DeploymentGateRuleFailureEvidence } from "./models/DeploymentGateRuleFailureEvidence";
 export { DeploymentGateRuleFailureMonitor } from "./models/DeploymentGateRuleFailureMonitor";
 export { DeploymentGateRuleFailureNarrative } from "./models/DeploymentGateRuleFailureNarrative";
 export { DeploymentGateRuleFailures } from "./models/DeploymentGateRuleFailures";
