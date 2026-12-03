@@ -8097,6 +8097,7 @@ const enumsMap: { [key: string]: any[] } = {
     "APM_RECOMMENDATION",
     "SCM_URL",
     "PROFILING_DOWNSIZING_EXPERIMENT",
+    "EXTERNAL_URL",
   ],
   CaseInvestigationNotebookResourceType: ["notebook"],
   CaseLinkResourceType: ["link"],
