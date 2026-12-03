@@ -11,7 +11,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class TeamUpdateAttributes {
   /**
-   * Unicode representation of the avatar for the team, limited to a single grapheme
+   * Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
    */
   "avatar"?: string;
   /**
@@ -23,19 +23,19 @@ export class TeamUpdateAttributes {
    */
   "description"?: string;
   /**
-   * The team's identifier
+   * The team's identifier. Limited to 195 bytes.
    */
   "handle": string;
   /**
-   * Collection of hidden modules for the team
+   * Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
    */
   "hiddenModules"?: Array<string>;
   /**
-   * The name of the team
+   * The name of the team. Can't be blank.
    */
   "name": string;
   /**
-   * Collection of visible modules for the team
+   * Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
    */
   "visibleModules"?: Array<string>;
 
