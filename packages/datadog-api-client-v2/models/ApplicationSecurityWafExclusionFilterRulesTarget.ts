@@ -8,13 +8,17 @@ import { ApplicationSecurityWafExclusionFilterRulesTargetTags } from "./Applicat
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Target WAF rules based either on an identifier or tags.
+ * Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
  */
 export class ApplicationSecurityWafExclusionFilterRulesTarget {
   /**
    * Target a single WAF rule based on its identifier.
    */
   "ruleId"?: string;
+  /**
+   * The name of the WAF rule targeted by `rule_id`.
+   */
+  "ruleName"?: string;
   /**
    * Target multiple WAF rules based on their tags.
    */
@@ -38,6 +42,10 @@ export class ApplicationSecurityWafExclusionFilterRulesTarget {
   static readonly attributeTypeMap: AttributeTypeMap = {
     ruleId: {
       baseName: "rule_id",
+      type: "string",
+    },
+    ruleName: {
+      baseName: "rule_name",
       type: "string",
     },
     tags: {
