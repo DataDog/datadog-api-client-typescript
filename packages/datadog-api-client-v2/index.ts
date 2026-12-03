@@ -1737,6 +1737,7 @@ export {
   RumRetentionFiltersApiGetRetentionFilterRequest,
   RumRetentionFiltersApiListExclusionFiltersRequest,
   RumRetentionFiltersApiListPermanentRetentionFiltersRequest,
+  RumRetentionFiltersApiListRUMRetentionFilterRecommendationsRequest,
   RumRetentionFiltersApiListRetentionFiltersRequest,
   RumRetentionFiltersApiOrderRetentionFiltersRequest,
   RumRetentionFiltersApiUpdateExclusionFilterRequest,
@@ -9640,6 +9641,15 @@ export { RumRetentionFilterEditionMode } from "./models/RumRetentionFilterEditio
 export { RumRetentionFilterEventType } from "./models/RumRetentionFilterEventType";
 export { RumRetentionFilterMeta } from "./models/RumRetentionFilterMeta";
 export { RumRetentionFilterMetaSource } from "./models/RumRetentionFilterMetaSource";
+export { RUMRetentionFilterRecommendation } from "./models/RUMRetentionFilterRecommendation";
+export { RUMRetentionFilterRecommendationAttributes } from "./models/RUMRetentionFilterRecommendationAttributes";
+export { RUMRetentionFilterRecommendationCategory } from "./models/RUMRetentionFilterRecommendationCategory";
+export { RUMRetentionFilterRecommendationEventType } from "./models/RUMRetentionFilterRecommendationEventType";
+export { RUMRetentionFilterRecommendationsMeta } from "./models/RUMRetentionFilterRecommendationsMeta";
+export { RUMRetentionFilterRecommendationSource } from "./models/RUMRetentionFilterRecommendationSource";
+export { RUMRetentionFilterRecommendationsResponse } from "./models/RUMRetentionFilterRecommendationsResponse";
+export { RUMRetentionFilterRecommendationsWarning } from "./models/RUMRetentionFilterRecommendationsWarning";
+export { RUMRetentionFilterRecommendationType } from "./models/RUMRetentionFilterRecommendationType";
 export { RumRetentionFilterResponse } from "./models/RumRetentionFilterResponse";
 export { RumRetentionFiltersOrderData } from "./models/RumRetentionFiltersOrderData";
 export { RumRetentionFiltersOrderRequest } from "./models/RumRetentionFiltersOrderRequest";
