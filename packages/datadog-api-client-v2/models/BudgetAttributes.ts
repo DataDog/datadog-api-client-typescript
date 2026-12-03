@@ -46,6 +46,13 @@ export class BudgetAttributes {
    */
   "entries"?: Array<BudgetWithEntriesDataAttributesEntriesItems>;
   /**
+   * The identifier of the budget to update, as an alternative to `data.id`.
+   * Omit both identifiers to create a new budget.
+   * Only used in requests; the response returns the identifier in `data.id`.
+   * If both are provided, `data.attributes.id` takes precedence.
+   */
+  "id"?: string;
+  /**
    * The cost query used to track against the budget.
    */
   "metricsQuery"?: string;
@@ -129,6 +136,10 @@ export class BudgetAttributes {
     entries: {
       baseName: "entries",
       type: "Array<BudgetWithEntriesDataAttributesEntriesItems>",
+    },
+    id: {
+      baseName: "id",
+      type: "string",
     },
     metricsQuery: {
       baseName: "metrics_query",
