@@ -5860,6 +5860,7 @@ export { FullServiceAccessTokenRelationships } from "./models/FullServiceAccessT
 export { GCPCredentials } from "./models/GCPCredentials";
 export { GCPCredentialsUpdate } from "./models/GCPCredentialsUpdate";
 export { GCPCudMetadataConfig } from "./models/GCPCudMetadataConfig";
+export { GCPCudMetadataConfigPatch } from "./models/GCPCudMetadataConfigPatch";
 export { GCPIntegration } from "./models/GCPIntegration";
 export { GCPIntegrationType } from "./models/GCPIntegrationType";
 export { GCPIntegrationUpdate } from "./models/GCPIntegrationUpdate";
