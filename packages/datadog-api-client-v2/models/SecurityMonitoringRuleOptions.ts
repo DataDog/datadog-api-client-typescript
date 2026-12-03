@@ -68,6 +68,10 @@ export class SecurityMonitoringRuleOptions {
    */
   "newValueOptions"?: SecurityMonitoringRuleNewValueOptions;
   /**
+   * Fields that Datadog uses to find signals related to the signals the rule generated.
+   */
+  "relatedSignalsFields"?: Array<string>;
+  /**
    * Options on sequence detection method.
    */
   "sequenceDetectionOptions"?: SecurityMonitoringRuleSequenceDetectionOptions;
@@ -131,6 +135,10 @@ export class SecurityMonitoringRuleOptions {
     newValueOptions: {
       baseName: "newValueOptions",
       type: "SecurityMonitoringRuleNewValueOptions",
+    },
+    relatedSignalsFields: {
+      baseName: "relatedSignalsFields",
+      type: "Array<string>",
     },
     sequenceDetectionOptions: {
       baseName: "sequenceDetectionOptions",
