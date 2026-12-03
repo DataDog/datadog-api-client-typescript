@@ -18124,6 +18124,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "CloudWorkloadSecurityAgentPolicyResponse",
     },
+    "v2.SearchCSMThreatsAgentEvents": {
+        "body": {
+            "type": "CSMThreatsAgentEventsSearchRequest",
+            "format": "",
+            },
+        "operationResponseType": "CSMThreatsAgentEventsResponse",
+    },
     "v2.ListCloudWorkloadSecurityAgentRules": {
         "operationResponseType": "CloudWorkloadSecurityAgentRulesListResponse",
     },
