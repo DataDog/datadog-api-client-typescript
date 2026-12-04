@@ -11,8 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.listSecurityFindingsAutomationMuteRules"] =
-  true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 apiInstance
