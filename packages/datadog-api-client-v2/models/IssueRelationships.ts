@@ -6,6 +6,7 @@
 import { IssueAssigneeRelationship } from "./IssueAssigneeRelationship";
 import { IssueBitsInvestigationRelationship } from "./IssueBitsInvestigationRelationship";
 import { IssueCaseRelationship } from "./IssueCaseRelationship";
+import { IssueLifecycleRelationship } from "./IssueLifecycleRelationship";
 import { IssuePullRequestsRelationship } from "./IssuePullRequestsRelationship";
 import { IssueSamplesRelationship } from "./IssueSamplesRelationship";
 import { IssueTeamOwnersRelationship } from "./IssueTeamOwnersRelationship";
@@ -30,6 +31,13 @@ export class IssueRelationships {
    * Relationship between the issue and case.
    */
   "_case"?: IssueCaseRelationship;
+  /**
+   * Relationship between the issue and the events Error Tracking recorded on it.
+   * Returned when `lifecycle` is included.
+   * Comments and other activity on the issue's case are in the case timeline,
+   * `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
+   */
+  "lifecycle"?: IssueLifecycleRelationship;
   /**
    * Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
    */
@@ -74,6 +82,10 @@ export class IssueRelationships {
     _case: {
       baseName: "case",
       type: "IssueCaseRelationship",
+    },
+    lifecycle: {
+      baseName: "lifecycle",
+      type: "IssueLifecycleRelationship",
     },
     pullRequests: {
       baseName: "pull_requests",
