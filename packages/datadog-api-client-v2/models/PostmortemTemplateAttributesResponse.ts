@@ -24,7 +24,7 @@ export class PostmortemTemplateAttributesResponse {
   /**
    * When the template was created.
    */
-  "createdAt": Date;
+  "created": Date;
   /**
    * Settings for a postmortem template stored in Google Docs. Required when `location` is `google_docs`.
    */
@@ -40,7 +40,7 @@ export class PostmortemTemplateAttributesResponse {
   /**
    * When the template was last modified.
    */
-  "modifiedAt": Date;
+  "modified": Date;
   /**
    * The name of the template.
    */
@@ -71,8 +71,8 @@ export class PostmortemTemplateAttributesResponse {
       type: "string",
       required: true,
     },
-    createdAt: {
-      baseName: "createdAt",
+    created: {
+      baseName: "created",
       type: "Date",
       required: true,
       format: "date-time",
@@ -92,8 +92,8 @@ export class PostmortemTemplateAttributesResponse {
       type: "PostmortemTemplateLocation",
       required: true,
     },
-    modifiedAt: {
-      baseName: "modifiedAt",
+    modified: {
+      baseName: "modified",
       type: "Date",
       required: true,
       format: "date-time",
