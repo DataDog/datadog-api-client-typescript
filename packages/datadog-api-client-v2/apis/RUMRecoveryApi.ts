@@ -388,7 +388,8 @@ export class RUMRecoveryApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 404 ||
-      response.httpStatusCode === 409
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -415,11 +416,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -494,7 +491,11 @@ export class RUMRecoveryApiResponseProcessor {
       ) as RumRecoveryRequestResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -520,11 +521,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -599,7 +596,11 @@ export class RUMRecoveryApiResponseProcessor {
       ) as RumRecoveryCountResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -625,11 +626,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -704,7 +701,11 @@ export class RUMRecoveryApiResponseProcessor {
       ) as RumRecoveryBatchListResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -730,11 +731,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -809,7 +806,7 @@ export class RUMRecoveryApiResponseProcessor {
       ) as RumArchiveSessionsResponse;
       return body;
     }
-    if (response.httpStatusCode === 400) {
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -835,11 +832,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -917,7 +910,8 @@ export class RUMRecoveryApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 404 ||
-      response.httpStatusCode === 409
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -944,11 +938,7 @@ export class RUMRecoveryApiResponseProcessor {
         body
       );
     }
-    if (
-      response.httpStatusCode === 401 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
-    ) {
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -1094,7 +1084,7 @@ export class RUMRecoveryApi {
   }
 
   /**
-   * Start targeted or query-based batch recovery. Use the returned `data.id` to poll the recovery request for progress. Batch creation checks a fresh recoverable-session estimate against the configured maximum (100,000 by default), accepting estimates equal to the maximum. Use the count operation to check the current maximum; creation can still reject a changed estimate. Narrow the query or time range if the maximum is exceeded.
+   * Start targeted or query-based batch recovery. Use the returned `data.id` to poll the recovery request for progress. Batch creation checks a fresh recoverable-session estimate against the configured maximum (100,000 by default), accepting estimates equal to the maximum. Use the count operation to check the current maximum; creation can still reject a changed estimate. Narrow the query or time range if the maximum is exceeded. Returns `429` when rate limited or when the batch recovery queue is full.
    *
    * Creation is not idempotent. After an uncertain response, check session search or batch listing before retrying.
    * @param param The request object
