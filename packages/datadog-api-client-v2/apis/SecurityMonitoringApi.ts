@@ -106,6 +106,7 @@ import { RecentlyUpdatedEntitiesResponse } from "../models/RecentlyUpdatedEntiti
 import { RemediationGroupData } from "../models/RemediationGroupData";
 import { RemediationGroupFindingType } from "../models/RemediationGroupFindingType";
 import { RemediationGroupInclude } from "../models/RemediationGroupInclude";
+import { RemediationGroupStatus } from "../models/RemediationGroupStatus";
 import { RunHistoricalJobRequest } from "../models/RunHistoricalJobRequest";
 import { SampleLogGenerationBulkSubscriptionRequest } from "../models/SampleLogGenerationBulkSubscriptionRequest";
 import { SampleLogGenerationBulkSubscriptionResponse } from "../models/SampleLogGenerationBulkSubscriptionResponse";
@@ -10030,6 +10031,8 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   public async searchRemediationGroups(
     filterFindingType?: Array<RemediationGroupFindingType>,
     filterQuery?: string,
+    filterStatus?: Array<RemediationGroupStatus>,
+    filterAssigneeId?: Array<string>,
     sort?: string,
     pageSize?: Int64Input,
     pageNumber?: Int64Input,
@@ -10077,6 +10080,24 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
         "filter[query]",
         ObjectSerializer.serialize(filterQuery, "string", ""),
         ""
+      );
+    }
+    if (filterStatus !== undefined) {
+      requestContext.setQueryParam(
+        "filter[status]",
+        ObjectSerializer.serialize(
+          filterStatus,
+          "Array<RemediationGroupStatus>",
+          ""
+        ),
+        "multi"
+      );
+    }
+    if (filterAssigneeId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[assignee_id]",
+        ObjectSerializer.serialize(filterAssigneeId, "Array<string>", ""),
+        "multi"
       );
     }
     if (sort !== undefined) {
@@ -29671,10 +29692,25 @@ export interface SecurityMonitoringApiSearchRemediationGroupsRequest {
    */
   filterQuery?: string;
   /**
+   * Returns only groups with this status. To match more than one status, repeat the parameter. Without it,
+   * groups of every status are returned. A closed group with neither open nor auto-closed findings is
+   * returned with zero counts, unless the request has `filter[query]`.
+   * @type Array<RemediationGroupStatus>
+   */
+  filterStatus?: Array<RemediationGroupStatus>;
+  /**
+   * Returns only groups whose case is assigned to this user, given as a user UUID. `unassigned` returns the
+   * groups whose case has no assignee and the groups with no case. To match more than one assignee, repeat
+   * the parameter, with at most 50 distinct values.
+   * @type Array<string>
+   */
+  filterAssigneeId?: Array<string>;
+  /**
    * Comma-separated list of sort fields. Prefix a field with `-` to sort in descending order.
    * `findings.by_severity` sorts by the critical count, then high, medium, low, info, none, and unknown.
    * `findings.total` sorts by the total finding count. By default, groups are sorted by critical count,
-   * then high count, then total finding count, all in descending order.
+   * then high count, then total finding count, all in descending order. Closed groups with no open findings
+   * come after the other groups, the group whose case changed most recently first.
    * @type string
    */
   sort?: string;
@@ -34652,20 +34688,22 @@ export class SecurityMonitoringApi {
 
   /**
    * Search the remediation groups of your organization. A remediation group gathers the open security findings
-   * that one change fixes, such as updating a package in a repository.
+   * that one change fixes, such as updating a package in a repository or upgrading an image.
    *
    * Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
    * group returns:
    *
-   * | Grouping definition  | Finding type            | Kind object      |
-   * | -------------------- | ----------------------- | ---------------- |
-   * | `sca.package_update` | `library_vulnerability` | `package_update` |
+   * | Grouping definition    | Finding type                       | Kind object      |
+   * | ---------------------- | ---------------------------------- | ---------------- |
+   * | `sca.package_update`   | `library_vulnerability`            | `package_update` |
+   * | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`   |
    *
    * Groups are computed from the attributes of security findings, described in the
    * [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
    * each kind object lists the findings its grouping definition reads and the attribute each field comes from.
    *
-   * The search includes all open findings, regardless of when they were first detected.
+   * The search includes all open findings, regardless of when they were first detected. A closed group with no
+   * open findings is listed from its auto-closed findings.
    *
    * This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
    * `appsec_vm_read` permission.
@@ -34678,6 +34716,8 @@ export class SecurityMonitoringApi {
     const requestContextPromise = this.requestFactory.searchRemediationGroups(
       param.filterFindingType,
       param.filterQuery,
+      param.filterStatus,
+      param.filterAssigneeId,
       param.sort,
       param.pageSize,
       param.pageNumber,
@@ -34712,6 +34752,8 @@ export class SecurityMonitoringApi {
       const requestContext = await this.requestFactory.searchRemediationGroups(
         param.filterFindingType,
         param.filterQuery,
+        param.filterStatus,
+        param.filterAssigneeId,
         param.sort,
         param.pageSize,
         param.pageNumber,
