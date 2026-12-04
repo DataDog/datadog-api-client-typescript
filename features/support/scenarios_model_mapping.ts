@@ -19785,6 +19785,98 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityEntityRiskScoreResponse",
     },
+    "v2.ListSecurityIaCCustomRules": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterPlatform": {
+            "type": "SecurityIaCCustomRulePlatform",
+            "format": "",
+            },
+        "filterProvider": {
+            "type": "string",
+            "format": "",
+            },
+        "filterIsPublished": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRulesResponse",
+    },
+    "v2.CreateSecurityIaCCustomRule": {
+        "body": {
+            "type": "SecurityIaCCustomRuleCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleResponse",
+    },
+    "v2.ValidateSecurityIaCCustomRule": {
+        "body": {
+            "type": "SecurityIaCCustomRuleValidationRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleValidationResponse",
+    },
+    "v2.GetSecurityIaCCustomRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleResponse",
+    },
+    "v2.DeleteSecurityIaCCustomRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateSecurityIaCCustomRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityIaCCustomRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleResponse",
+    },
+    "v2.PublishSecurityIaCCustomRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityIaCCustomRulePublishRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleResponse",
+    },
+    "v2.ListSecurityIaCCustomRuleRevisions": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityIaCCustomRuleRevisionsResponse",
+    },
     "v2.AddSTIXThreatIntel": {
         "tiVendor": {
             "type": "string",

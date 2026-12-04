@@ -5844,6 +5844,34 @@ import { SecurityFindingsSearchRequest } from "./SecurityFindingsSearchRequest";
 import { SecurityFindingsSearchRequestData } from "./SecurityFindingsSearchRequestData";
 import { SecurityFindingsSearchRequestDataAttributes } from "./SecurityFindingsSearchRequestDataAttributes";
 import { SecurityFindingsSearchRequestPage } from "./SecurityFindingsSearchRequestPage";
+import { SecurityIaCCustomRuleAttributes } from "./SecurityIaCCustomRuleAttributes";
+import { SecurityIaCCustomRuleCreateAttributes } from "./SecurityIaCCustomRuleCreateAttributes";
+import { SecurityIaCCustomRuleCreateData } from "./SecurityIaCCustomRuleCreateData";
+import { SecurityIaCCustomRuleCreateRequest } from "./SecurityIaCCustomRuleCreateRequest";
+import { SecurityIaCCustomRuleData } from "./SecurityIaCCustomRuleData";
+import { SecurityIaCCustomRulePublishAttributes } from "./SecurityIaCCustomRulePublishAttributes";
+import { SecurityIaCCustomRulePublishData } from "./SecurityIaCCustomRulePublishData";
+import { SecurityIaCCustomRulePublishRequest } from "./SecurityIaCCustomRulePublishRequest";
+import { SecurityIaCCustomRuleResponse } from "./SecurityIaCCustomRuleResponse";
+import { SecurityIaCCustomRuleRevisionAttributes } from "./SecurityIaCCustomRuleRevisionAttributes";
+import { SecurityIaCCustomRuleRevisionData } from "./SecurityIaCCustomRuleRevisionData";
+import { SecurityIaCCustomRuleRevisionsResponse } from "./SecurityIaCCustomRuleRevisionsResponse";
+import { SecurityIaCCustomRuleRevisionsResponseMeta } from "./SecurityIaCCustomRuleRevisionsResponseMeta";
+import { SecurityIaCCustomRuleRevisionsResponseMetaPage } from "./SecurityIaCCustomRuleRevisionsResponseMetaPage";
+import { SecurityIaCCustomRuleUpdateAttributes } from "./SecurityIaCCustomRuleUpdateAttributes";
+import { SecurityIaCCustomRuleUpdateData } from "./SecurityIaCCustomRuleUpdateData";
+import { SecurityIaCCustomRuleUpdateRequest } from "./SecurityIaCCustomRuleUpdateRequest";
+import { SecurityIaCCustomRuleValidationError } from "./SecurityIaCCustomRuleValidationError";
+import { SecurityIaCCustomRuleValidationFinding } from "./SecurityIaCCustomRuleValidationFinding";
+import { SecurityIaCCustomRuleValidationRequest } from "./SecurityIaCCustomRuleValidationRequest";
+import { SecurityIaCCustomRuleValidationRequestAttributes } from "./SecurityIaCCustomRuleValidationRequestAttributes";
+import { SecurityIaCCustomRuleValidationRequestData } from "./SecurityIaCCustomRuleValidationRequestData";
+import { SecurityIaCCustomRuleValidationResponse } from "./SecurityIaCCustomRuleValidationResponse";
+import { SecurityIaCCustomRuleValidationResultAttributes } from "./SecurityIaCCustomRuleValidationResultAttributes";
+import { SecurityIaCCustomRuleValidationResultData } from "./SecurityIaCCustomRuleValidationResultData";
+import { SecurityIaCCustomRulesResponse } from "./SecurityIaCCustomRulesResponse";
+import { SecurityIaCCustomRulesResponseMeta } from "./SecurityIaCCustomRulesResponseMeta";
+import { SecurityIaCCustomRulesResponseMetaPage } from "./SecurityIaCCustomRulesResponseMetaPage";
 import { SecurityMonitoringAWSIdentityCenterAWSAccount } from "./SecurityMonitoringAWSIdentityCenterAWSAccount";
 import { SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes } from "./SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes";
 import { SecurityMonitoringAWSIdentityCenterAWSAccountsData } from "./SecurityMonitoringAWSIdentityCenterAWSAccountsData";
@@ -10894,6 +10922,61 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityFindingsDataType: ["finding"],
   SecurityFindingsSort: ["@detection_changed_at", "-@detection_changed_at"],
   SecurityFindingsStatus: ["done", "timeout"],
+  SecurityIaCCustomRuleCategory: [
+    "access_control",
+    "availability",
+    "backup",
+    "best_practices",
+    "bill_of_materials",
+    "build_process",
+    "encryption",
+    "insecure_configurations",
+    "insecure_defaults",
+    "least_privilege",
+    "networking_and_firewall",
+    "observability",
+    "resource_management",
+    "secret_management",
+    "structure_and_semantics",
+    "supply_chain",
+  ],
+  SecurityIaCCustomRulePlatform: [
+    "ansible",
+    "cicd",
+    "cloudformation",
+    "docker_compose",
+    "dockerfile",
+    "kubernetes",
+    "terraform",
+  ],
+  SecurityIaCCustomRuleRevisionType: ["iac_custom_rule_revisions"],
+  SecurityIaCCustomRuleSeverity: ["critical", "high", "medium", "low", "info"],
+  SecurityIaCCustomRuleStoredPlatform: [
+    "ansible",
+    "azure_resource_manager",
+    "buildah",
+    "cicd",
+    "cloudformation",
+    "common",
+    "crossplane",
+    "docker_compose",
+    "dockerfile",
+    "google_deployment_manager",
+    "grpc",
+    "knative",
+    "kubernetes",
+    "openapi",
+    "pulumi",
+    "serverless_fw",
+    "terraform",
+  ],
+  SecurityIaCCustomRuleType: ["iac_custom_rules"],
+  SecurityIaCCustomRuleValidationRequestType: [
+    "iac_custom_rule_validation_request",
+  ],
+  SecurityIaCCustomRuleValidationResultType: [
+    "iac_custom_rule_validation_result",
+  ],
   SecurityMonitoringAWSIdentityCenterAWSAccountsResourceType: [
     "aws_identity_center_aws_accounts",
   ],
@@ -19108,6 +19191,47 @@ const typeMap: { [index: string]: any } = {
   SecurityFindingsSearchRequestDataAttributes:
     SecurityFindingsSearchRequestDataAttributes,
   SecurityFindingsSearchRequestPage: SecurityFindingsSearchRequestPage,
+  SecurityIaCCustomRuleAttributes: SecurityIaCCustomRuleAttributes,
+  SecurityIaCCustomRuleCreateAttributes: SecurityIaCCustomRuleCreateAttributes,
+  SecurityIaCCustomRuleCreateData: SecurityIaCCustomRuleCreateData,
+  SecurityIaCCustomRuleCreateRequest: SecurityIaCCustomRuleCreateRequest,
+  SecurityIaCCustomRuleData: SecurityIaCCustomRuleData,
+  SecurityIaCCustomRulePublishAttributes:
+    SecurityIaCCustomRulePublishAttributes,
+  SecurityIaCCustomRulePublishData: SecurityIaCCustomRulePublishData,
+  SecurityIaCCustomRulePublishRequest: SecurityIaCCustomRulePublishRequest,
+  SecurityIaCCustomRuleResponse: SecurityIaCCustomRuleResponse,
+  SecurityIaCCustomRuleRevisionAttributes:
+    SecurityIaCCustomRuleRevisionAttributes,
+  SecurityIaCCustomRuleRevisionData: SecurityIaCCustomRuleRevisionData,
+  SecurityIaCCustomRuleRevisionsResponse:
+    SecurityIaCCustomRuleRevisionsResponse,
+  SecurityIaCCustomRuleRevisionsResponseMeta:
+    SecurityIaCCustomRuleRevisionsResponseMeta,
+  SecurityIaCCustomRuleRevisionsResponseMetaPage:
+    SecurityIaCCustomRuleRevisionsResponseMetaPage,
+  SecurityIaCCustomRuleUpdateAttributes: SecurityIaCCustomRuleUpdateAttributes,
+  SecurityIaCCustomRuleUpdateData: SecurityIaCCustomRuleUpdateData,
+  SecurityIaCCustomRuleUpdateRequest: SecurityIaCCustomRuleUpdateRequest,
+  SecurityIaCCustomRuleValidationError: SecurityIaCCustomRuleValidationError,
+  SecurityIaCCustomRuleValidationFinding:
+    SecurityIaCCustomRuleValidationFinding,
+  SecurityIaCCustomRuleValidationRequest:
+    SecurityIaCCustomRuleValidationRequest,
+  SecurityIaCCustomRuleValidationRequestAttributes:
+    SecurityIaCCustomRuleValidationRequestAttributes,
+  SecurityIaCCustomRuleValidationRequestData:
+    SecurityIaCCustomRuleValidationRequestData,
+  SecurityIaCCustomRuleValidationResponse:
+    SecurityIaCCustomRuleValidationResponse,
+  SecurityIaCCustomRuleValidationResultAttributes:
+    SecurityIaCCustomRuleValidationResultAttributes,
+  SecurityIaCCustomRuleValidationResultData:
+    SecurityIaCCustomRuleValidationResultData,
+  SecurityIaCCustomRulesResponse: SecurityIaCCustomRulesResponse,
+  SecurityIaCCustomRulesResponseMeta: SecurityIaCCustomRulesResponseMeta,
+  SecurityIaCCustomRulesResponseMetaPage:
+    SecurityIaCCustomRulesResponseMetaPage,
   SecurityMonitoringAWSIdentityCenterAWSAccount:
     SecurityMonitoringAWSIdentityCenterAWSAccount,
   SecurityMonitoringAWSIdentityCenterAWSAccountsAttributes:
