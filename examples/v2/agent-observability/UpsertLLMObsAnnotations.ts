@@ -12,7 +12,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.upsertLLMObsAnnotations"] = true;
 const apiInstance = new v2.AgentObservabilityApi(configuration);
 
 const params: v2.AgentObservabilityApiUpsertLLMObsAnnotationsRequest = {

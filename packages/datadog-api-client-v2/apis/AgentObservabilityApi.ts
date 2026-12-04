@@ -114,13 +114,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'aggregateLLMObsExperimentation'");
-    if (!_config.unstableOperations["v2.aggregateLLMObsExperimentation"]) {
-      throw new Error(
-        "Unstable operation 'aggregateLLMObsExperimentation' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "aggregateLLMObsExperimentation");
@@ -174,13 +167,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'batchUpdateLLMObsDataset'");
-    if (!_config.unstableOperations["v2.batchUpdateLLMObsDataset"]) {
-      throw new Error(
-        "Unstable operation 'batchUpdateLLMObsDataset' is disabled"
-      );
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -245,11 +231,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'cloneLLMObsDataset'");
-    if (!_config.unstableOperations["v2.cloneLLMObsDataset"]) {
-      throw new Error("Unstable operation 'cloneLLMObsDataset' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "cloneLLMObsDataset");
@@ -311,13 +292,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createLLMObsAnnotationQueue'");
-    if (!_config.unstableOperations["v2.createLLMObsAnnotationQueue"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsAnnotationQueue' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "createLLMObsAnnotationQueue");
@@ -366,17 +340,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'createLLMObsAnnotationQueueInteractions'"
-    );
-    if (
-      !_config.unstableOperations["v2.createLLMObsAnnotationQueueInteractions"]
-    ) {
-      throw new Error(
-        "Unstable operation 'createLLMObsAnnotationQueueInteractions' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -448,11 +411,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createLLMObsDataset'");
-    if (!_config.unstableOperations["v2.createLLMObsDataset"]) {
-      throw new Error("Unstable operation 'createLLMObsDataset' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "createLLMObsDataset");
@@ -510,13 +468,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createLLMObsDatasetRecords'");
-    if (!_config.unstableOperations["v2.createLLMObsDatasetRecords"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsDatasetRecords' is disabled"
-      );
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -579,13 +530,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createLLMObsExperiment'");
-    if (!_config.unstableOperations["v2.createLLMObsExperiment"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsExperiment' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "createLLMObsExperiment");
@@ -634,13 +578,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createLLMObsExperimentEvents'");
-    if (!_config.unstableOperations["v2.createLLMObsExperimentEvents"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsExperimentEvents' is disabled"
-      );
-    }
 
     // verify required parameter 'experimentId' is not null or undefined
     if (experimentId === null || experimentId === undefined) {
@@ -700,13 +637,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createLLMObsIntegrationInference'");
-    if (!_config.unstableOperations["v2.createLLMObsIntegrationInference"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsIntegrationInference' is disabled"
-      );
-    }
 
     // verify required parameter 'integration' is not null or undefined
     if (integration === null || integration === undefined) {
@@ -772,11 +702,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createLLMObsProject'");
-    if (!_config.unstableOperations["v2.createLLMObsProject"]) {
-      throw new Error("Unstable operation 'createLLMObsProject' is disabled");
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "createLLMObsProject");
@@ -824,11 +749,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createLLMObsPrompt'");
-    if (!_config.unstableOperations["v2.createLLMObsPrompt"]) {
-      throw new Error("Unstable operation 'createLLMObsPrompt' is disabled");
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -878,13 +798,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createLLMObsPromptVersion'");
-    if (!_config.unstableOperations["v2.createLLMObsPromptVersion"]) {
-      throw new Error(
-        "Unstable operation 'createLLMObsPromptVersion' is disabled"
-      );
-    }
 
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
@@ -943,13 +856,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsAnnotationQueue'");
-    if (!_config.unstableOperations["v2.deleteLLMObsAnnotationQueue"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsAnnotationQueue' is disabled"
-      );
-    }
-
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
       throw new RequiredError("queueId", "deleteLLMObsAnnotationQueue");
@@ -990,17 +896,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'deleteLLMObsAnnotationQueueInteractions'"
-    );
-    if (
-      !_config.unstableOperations["v2.deleteLLMObsAnnotationQueueInteractions"]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsAnnotationQueueInteractions' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -1071,13 +966,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'deleteLLMObsAnnotations'");
-    if (!_config.unstableOperations["v2.deleteLLMObsAnnotations"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsAnnotations' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -1185,13 +1073,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsDatasetRecords'");
-    if (!_config.unstableOperations["v2.deleteLLMObsDatasetRecords"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsDatasetRecords' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "deleteLLMObsDatasetRecords");
@@ -1254,11 +1135,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsDatasets'");
-    if (!_config.unstableOperations["v2.deleteLLMObsDatasets"]) {
-      throw new Error("Unstable operation 'deleteLLMObsDatasets' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "deleteLLMObsDatasets");
@@ -1316,13 +1192,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsExperiments'");
-    if (!_config.unstableOperations["v2.deleteLLMObsExperiments"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsExperiments' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "deleteLLMObsExperiments");
@@ -1371,13 +1240,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsPatternsConfig'");
-    if (!_config.unstableOperations["v2.deleteLLMObsPatternsConfig"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsPatternsConfig' is disabled"
-      );
-    }
-
     // verify required parameter 'configId' is not null or undefined
     if (configId === null || configId === undefined) {
       throw new RequiredError("configId", "deleteLLMObsPatternsConfig");
@@ -1417,11 +1279,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'deleteLLMObsProjects'");
-    if (!_config.unstableOperations["v2.deleteLLMObsProjects"]) {
-      throw new Error("Unstable operation 'deleteLLMObsProjects' is disabled");
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -1471,11 +1328,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsPrompt'");
-    if (!_config.unstableOperations["v2.deleteLLMObsPrompt"]) {
-      throw new Error("Unstable operation 'deleteLLMObsPrompt' is disabled");
-    }
-
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
       throw new RequiredError("promptId", "deleteLLMObsPrompt");
@@ -1517,11 +1369,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'exportLLMObsDataset'");
-    if (!_config.unstableOperations["v2.exportLLMObsDataset"]) {
-      throw new Error("Unstable operation 'exportLLMObsDataset' is disabled");
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -1586,13 +1433,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsAnnotatedInteraction'");
-    if (!_config.unstableOperations["v2.getLLMObsAnnotatedInteraction"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsAnnotatedInteraction' is disabled"
-      );
-    }
-
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
       throw new RequiredError("queueId", "getLLMObsAnnotatedInteraction");
@@ -1653,13 +1493,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsAnnotatedInteractions'");
-    if (!_config.unstableOperations["v2.getLLMObsAnnotatedInteractions"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsAnnotatedInteractions' is disabled"
-      );
-    }
-
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
       throw new RequiredError("queueId", "getLLMObsAnnotatedInteractions");
@@ -1701,17 +1534,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getLLMObsAnnotatedInteractionsByTraceIDs'"
-    );
-    if (
-      !_config.unstableOperations["v2.getLLMObsAnnotatedInteractionsByTraceIDs"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getLLMObsAnnotatedInteractionsByTraceIDs' is disabled"
-      );
-    }
 
     // verify required parameter 'contentIds' is not null or undefined
     if (contentIds === null || contentIds === undefined) {
@@ -1776,15 +1598,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getLLMObsAnnotationQueueLabelSchema'"
-    );
-    if (!_config.unstableOperations["v2.getLLMObsAnnotationQueueLabelSchema"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsAnnotationQueueLabelSchema' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -1874,13 +1687,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsDatasetDraftState'");
-    if (!_config.unstableOperations["v2.getLLMObsDatasetDraftState"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsDatasetDraftState' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "getLLMObsDatasetDraftState");
@@ -1924,13 +1730,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsPatternsConfig'");
-    if (!_config.unstableOperations["v2.getLLMObsPatternsConfig"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsPatternsConfig' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs/latest";
 
@@ -1961,13 +1760,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'getLLMObsPatternsRunStatus'");
-    if (!_config.unstableOperations["v2.getLLMObsPatternsRunStatus"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsPatternsRunStatus' is disabled"
-      );
-    }
 
     // verify required parameter 'configId' is not null or undefined
     if (configId === null || configId === undefined) {
@@ -2014,11 +1806,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'getLLMObsPrompt'");
-    if (!_config.unstableOperations["v2.getLLMObsPrompt"]) {
-      throw new Error("Unstable operation 'getLLMObsPrompt' is disabled");
-    }
 
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
@@ -2069,13 +1856,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsPromptVersion'");
-    if (!_config.unstableOperations["v2.getLLMObsPromptVersion"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsPromptVersion' is disabled"
-      );
-    }
-
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
       throw new RequiredError("promptId", "getLLMObsPromptVersion");
@@ -2120,13 +1900,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsAnnotationQueues'");
-    if (!_config.unstableOperations["v2.listLLMObsAnnotationQueues"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsAnnotationQueues' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/annotation-queues";
@@ -2216,13 +1989,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsDatasetRecords'");
-    if (!_config.unstableOperations["v2.listLLMObsDatasetRecords"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsDatasetRecords' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "listLLMObsDatasetRecords");
@@ -2294,11 +2060,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsDatasets'");
-    if (!_config.unstableOperations["v2.listLLMObsDatasets"]) {
-      throw new Error("Unstable operation 'listLLMObsDatasets' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "listLLMObsDatasets");
@@ -2369,13 +2130,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsDatasetVersions'");
-    if (!_config.unstableOperations["v2.listLLMObsDatasetVersions"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsDatasetVersions' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "listLLMObsDatasetVersions");
@@ -2421,13 +2175,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsExperimentEvents'");
-    if (!_config.unstableOperations["v2.listLLMObsExperimentEvents"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsExperimentEvents' is disabled"
-      );
-    }
 
     // verify required parameter 'experimentId' is not null or undefined
     if (experimentId === null || experimentId === undefined) {
@@ -2485,13 +2232,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsExperimentEventsV1'");
-    if (!_config.unstableOperations["v2.listLLMObsExperimentEventsV1"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsExperimentEventsV1' is disabled"
-      );
-    }
-
     // verify required parameter 'experimentId' is not null or undefined
     if (experimentId === null || experimentId === undefined) {
       throw new RequiredError("experimentId", "listLLMObsExperimentEventsV1");
@@ -2531,13 +2271,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsExperimentEventsV2'");
-    if (!_config.unstableOperations["v2.listLLMObsExperimentEventsV2"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsExperimentEventsV2' is disabled"
-      );
-    }
 
     // verify required parameter 'experimentId' is not null or undefined
     if (experimentId === null || experimentId === undefined) {
@@ -2589,11 +2322,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsExperiments'");
-    if (!_config.unstableOperations["v2.listLLMObsExperiments"]) {
-      throw new Error("Unstable operation 'listLLMObsExperiments' is disabled");
-    }
 
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/experiments";
@@ -2712,13 +2440,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsIntegrationAccounts'");
-    if (!_config.unstableOperations["v2.listLLMObsIntegrationAccounts"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsIntegrationAccounts' is disabled"
-      );
-    }
-
     // verify required parameter 'integration' is not null or undefined
     if (integration === null || integration === undefined) {
       throw new RequiredError("integration", "listLLMObsIntegrationAccounts");
@@ -2759,13 +2480,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsIntegrationModels'");
-    if (!_config.unstableOperations["v2.listLLMObsIntegrationModels"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsIntegrationModels' is disabled"
-      );
-    }
 
     // verify required parameter 'integration' is not null or undefined
     if (integration === null || integration === undefined) {
@@ -2812,13 +2526,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsPatternsClusteredPoints'");
-    if (!_config.unstableOperations["v2.listLLMObsPatternsClusteredPoints"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsClusteredPoints' is disabled"
-      );
-    }
 
     // verify required parameter 'topicId' is not null or undefined
     if (topicId === null || topicId === undefined) {
@@ -2878,13 +2585,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsPatternsConfigs'");
-    if (!_config.unstableOperations["v2.listLLMObsPatternsConfigs"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsConfigs' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/topic-discovery-configs";
 
@@ -2915,13 +2615,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsPatternsRuns'");
-    if (!_config.unstableOperations["v2.listLLMObsPatternsRuns"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsRuns' is disabled"
-      );
-    }
 
     // verify required parameter 'configId' is not null or undefined
     if (configId === null || configId === undefined) {
@@ -2967,13 +2660,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsPatternsTemplates'");
-    if (!_config.unstableOperations["v2.listLLMObsPatternsTemplates"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsTemplates' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/topic-discovery-templates";
 
@@ -3005,13 +2691,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsPatternsTopics'");
-    if (!_config.unstableOperations["v2.listLLMObsPatternsTopics"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsTopics' is disabled"
-      );
-    }
 
     // verify required parameter 'configId' is not null or undefined
     if (configId === null || configId === undefined) {
@@ -3066,19 +2745,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'listLLMObsPatternsTopicsWithClusteredPoints'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.listLLMObsPatternsTopicsWithClusteredPoints"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPatternsTopicsWithClusteredPoints' is disabled"
-      );
-    }
 
     // verify required parameter 'configId' is not null or undefined
     if (configId === null || configId === undefined) {
@@ -3148,11 +2814,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsProjects'");
-    if (!_config.unstableOperations["v2.listLLMObsProjects"]) {
-      throw new Error("Unstable operation 'listLLMObsProjects' is disabled");
-    }
-
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/projects";
 
@@ -3214,11 +2875,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsPrompts'");
-    if (!_config.unstableOperations["v2.listLLMObsPrompts"]) {
-      throw new Error("Unstable operation 'listLLMObsPrompts' is disabled");
-    }
-
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/prompts";
 
@@ -3258,13 +2914,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsPromptVersions'");
-    if (!_config.unstableOperations["v2.listLLMObsPromptVersions"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsPromptVersions' is disabled"
-      );
-    }
 
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
@@ -3316,11 +2965,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listLLMObsSpans'");
-    if (!_config.unstableOperations["v2.listLLMObsSpans"]) {
-      throw new Error("Unstable operation 'listLLMObsSpans' is disabled");
-    }
 
     // Path Params
     const localVarPath = "/api/v2/llm-obs/v1/spans/events";
@@ -3440,13 +3084,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'lockLLMObsDatasetDraftState'");
-    if (!_config.unstableOperations["v2.lockLLMObsDatasetDraftState"]) {
-      throw new Error(
-        "Unstable operation 'lockLLMObsDatasetDraftState' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "lockLLMObsDatasetDraftState");
@@ -3492,13 +3129,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'restoreLLMObsDatasetVersion'");
-    if (!_config.unstableOperations["v2.restoreLLMObsDatasetVersion"]) {
-      throw new Error(
-        "Unstable operation 'restoreLLMObsDatasetVersion' is disabled"
-      );
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -3565,13 +3195,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'searchLLMObsExperimentation'");
-    if (!_config.unstableOperations["v2.searchLLMObsExperimentation"]) {
-      throw new Error(
-        "Unstable operation 'searchLLMObsExperimentation' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "searchLLMObsExperimentation");
@@ -3624,11 +3247,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'searchLLMObsSpans'");
-    if (!_config.unstableOperations["v2.searchLLMObsSpans"]) {
-      throw new Error("Unstable operation 'searchLLMObsSpans' is disabled");
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "searchLLMObsSpans");
@@ -3676,13 +3294,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'simpleSearchLLMObsExperimentation'");
-    if (!_config.unstableOperations["v2.simpleSearchLLMObsExperimentation"]) {
-      throw new Error(
-        "Unstable operation 'simpleSearchLLMObsExperimentation' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -3736,11 +3347,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'triggerLLMObsPatterns'");
-    if (!_config.unstableOperations["v2.triggerLLMObsPatterns"]) {
-      throw new Error("Unstable operation 'triggerLLMObsPatterns' is disabled");
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "triggerLLMObsPatterns");
@@ -3790,13 +3396,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'unlockLLMObsDatasetDraftState'");
-    if (!_config.unstableOperations["v2.unlockLLMObsDatasetDraftState"]) {
-      throw new Error(
-        "Unstable operation 'unlockLLMObsDatasetDraftState' is disabled"
-      );
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "unlockLLMObsDatasetDraftState");
@@ -3841,13 +3440,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateLLMObsAnnotationQueue'");
-    if (!_config.unstableOperations["v2.updateLLMObsAnnotationQueue"]) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsAnnotationQueue' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -3910,17 +3502,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'updateLLMObsAnnotationQueueLabelSchema'"
-    );
-    if (
-      !_config.unstableOperations["v2.updateLLMObsAnnotationQueueLabelSchema"]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsAnnotationQueueLabelSchema' is disabled"
-      );
-    }
 
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
@@ -4059,11 +3640,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'updateLLMObsDataset'");
-    if (!_config.unstableOperations["v2.updateLLMObsDataset"]) {
-      throw new Error("Unstable operation 'updateLLMObsDataset' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "updateLLMObsDataset");
@@ -4125,13 +3701,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateLLMObsDatasetRecords'");
-    if (!_config.unstableOperations["v2.updateLLMObsDatasetRecords"]) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsDatasetRecords' is disabled"
-      );
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -4195,13 +3764,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'updateLLMObsExperiment'");
-    if (!_config.unstableOperations["v2.updateLLMObsExperiment"]) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsExperiment' is disabled"
-      );
-    }
-
     // verify required parameter 'experimentId' is not null or undefined
     if (experimentId === null || experimentId === undefined) {
       throw new RequiredError("experimentId", "updateLLMObsExperiment");
@@ -4260,11 +3822,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'updateLLMObsProject'");
-    if (!_config.unstableOperations["v2.updateLLMObsProject"]) {
-      throw new Error("Unstable operation 'updateLLMObsProject' is disabled");
-    }
-
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
       throw new RequiredError("projectId", "updateLLMObsProject");
@@ -4321,11 +3878,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateLLMObsPrompt'");
-    if (!_config.unstableOperations["v2.updateLLMObsPrompt"]) {
-      throw new Error("Unstable operation 'updateLLMObsPrompt' is disabled");
-    }
 
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
@@ -4384,13 +3936,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateLLMObsPromptVersion'");
-    if (!_config.unstableOperations["v2.updateLLMObsPromptVersion"]) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsPromptVersion' is disabled"
-      );
-    }
 
     // verify required parameter 'promptId' is not null or undefined
     if (promptId === null || promptId === undefined) {
@@ -4458,13 +4003,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'uploadLLMObsDatasetRecordsFile'");
-    if (!_config.unstableOperations["v2.uploadLLMObsDatasetRecordsFile"]) {
-      throw new Error(
-        "Unstable operation 'uploadLLMObsDatasetRecordsFile' is disabled"
-      );
-    }
 
     // verify required parameter 'projectId' is not null or undefined
     if (projectId === null || projectId === undefined) {
@@ -4549,13 +4087,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'upsertLLMObsAnnotations'");
-    if (!_config.unstableOperations["v2.upsertLLMObsAnnotations"]) {
-      throw new Error(
-        "Unstable operation 'upsertLLMObsAnnotations' is disabled"
-      );
-    }
-
     // verify required parameter 'queueId' is not null or undefined
     if (queueId === null || queueId === undefined) {
       throw new RequiredError("queueId", "upsertLLMObsAnnotations");
@@ -4612,13 +4143,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'upsertLLMObsPatternsConfig'");
-    if (!_config.unstableOperations["v2.upsertLLMObsPatternsConfig"]) {
-      throw new Error(
-        "Unstable operation 'upsertLLMObsPatternsConfig' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {

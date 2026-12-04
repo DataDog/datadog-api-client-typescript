@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.listLLMObsAnnotationQueues"] = true;
 const apiInstance = new v2.AgentObservabilityApi(configuration);
 
 apiInstance
