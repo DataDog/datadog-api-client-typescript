@@ -17,7 +17,7 @@ import { ObjectSerializer } from "../models/ObjectSerializer";
 import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
-import { APIErrorResponse } from "../models/APIErrorResponse";
+import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 import { Playlist } from "../models/Playlist";
 import { PlaylistArray } from "../models/PlaylistArray";
 import { PlaylistsSession } from "../models/PlaylistsSession";
@@ -550,22 +550,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -612,22 +615,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -674,22 +680,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -736,22 +745,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -798,22 +810,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -870,22 +885,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -942,22 +960,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1004,22 +1025,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -1066,22 +1090,25 @@ export class RumReplayPlaylistsApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml

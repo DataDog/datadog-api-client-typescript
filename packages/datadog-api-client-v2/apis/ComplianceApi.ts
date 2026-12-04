@@ -158,7 +158,11 @@ export class ComplianceApiResponseProcessor {
       ) as RuleBasedViewResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 503) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 429 ||
+      response.httpStatusCode === 503
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -184,7 +188,7 @@ export class ComplianceApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,

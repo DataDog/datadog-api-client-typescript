@@ -341,7 +341,8 @@ export class DatabricksIntegrationApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 404 ||
-      response.httpStatusCode === 422
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -368,7 +369,7 @@ export class DatabricksIntegrationApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -431,7 +432,11 @@ export class DatabricksIntegrationApiResponseProcessor {
     if (response.httpStatusCode === 200) {
       return;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -457,7 +462,7 @@ export class DatabricksIntegrationApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -520,7 +525,11 @@ export class DatabricksIntegrationApiResponseProcessor {
         ) as DatabricksIntegrationAccountResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -546,7 +555,7 @@ export class DatabricksIntegrationApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -620,7 +629,11 @@ export class DatabricksIntegrationApiResponseProcessor {
         ) as DatabricksIntegrationAccountsResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -646,7 +659,7 @@ export class DatabricksIntegrationApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -723,7 +736,8 @@ export class DatabricksIntegrationApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 404 ||
-      response.httpStatusCode === 422
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -750,7 +764,7 @@ export class DatabricksIntegrationApiResponseProcessor {
         body
       );
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,

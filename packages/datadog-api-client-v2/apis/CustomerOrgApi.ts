@@ -16,7 +16,6 @@ import { logger } from "../../../logger";
 import { ObjectSerializer } from "../models/ObjectSerializer";
 import { ApiException } from "../../datadog-api-client-common/exception";
 
-import { APIErrorResponse } from "../models/APIErrorResponse";
 import { CustomerOrgDisableRequest } from "../models/CustomerOrgDisableRequest";
 import { CustomerOrgDisableResponse } from "../models/CustomerOrgDisableResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
@@ -114,6 +113,7 @@ export class CustomerOrgApiResponseProcessor {
       response.httpStatusCode === 401 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -140,29 +140,6 @@ export class CustomerOrgApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
