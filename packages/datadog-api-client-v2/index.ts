@@ -9229,6 +9229,7 @@ export { RemediationGroupData } from "./models/RemediationGroupData";
 export { RemediationGroupFindings } from "./models/RemediationGroupFindings";
 export { RemediationGroupFindingsBySeverity } from "./models/RemediationGroupFindingsBySeverity";
 export { RemediationGroupFindingType } from "./models/RemediationGroupFindingType";
+export { RemediationGroupImageUpdate } from "./models/RemediationGroupImageUpdate";
 export { RemediationGroupInclude } from "./models/RemediationGroupInclude";
 export { RemediationGroupOwnerList } from "./models/RemediationGroupOwnerList";
 export { RemediationGroupOwners } from "./models/RemediationGroupOwners";
@@ -9236,6 +9237,7 @@ export { RemediationGroupPackageUpdate } from "./models/RemediationGroupPackageU
 export { RemediationGroupRelationships } from "./models/RemediationGroupRelationships";
 export { RemediationGroupsMeta } from "./models/RemediationGroupsMeta";
 export { RemediationGroupsPageMeta } from "./models/RemediationGroupsPageMeta";
+export { RemediationGroupStatus } from "./models/RemediationGroupStatus";
 export { RemediationGroupType } from "./models/RemediationGroupType";
 export { ReorderRetentionFiltersRequest } from "./models/ReorderRetentionFiltersRequest";
 export { ReorderRuleResourceArray } from "./models/ReorderRuleResourceArray";
