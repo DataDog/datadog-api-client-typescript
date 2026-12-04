@@ -8,7 +8,7 @@ import { IssueUserType } from "./IssueUserType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The user the issue is assigned to.
+ * A reference to a user, such as the user the issue is assigned to.
  */
 export class IssueUserReference {
   /**
