@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations[
-  "v2.updateSecurityFindingsAutomationMuteRule"
-] = true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 // there is a valid "valid_mute_rule" in the system
