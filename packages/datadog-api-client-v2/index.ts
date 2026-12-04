@@ -279,6 +279,7 @@ export {
   ApplicationSecurityApiGetApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiGetApplicationSecurityWafPolicyRequest,
   ApplicationSecurityApiGetAsmServiceByNameRequest,
+  ApplicationSecurityApiListApplicationSecurityWAFPoliciesRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafCustomRuleRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafPolicyRequest,
@@ -2951,6 +2952,7 @@ export { ApplicationSecurityPolicyCreateRequest } from "./models/ApplicationSecu
 export { ApplicationSecurityPolicyData } from "./models/ApplicationSecurityPolicyData";
 export { ApplicationSecurityPolicyListResponse } from "./models/ApplicationSecurityPolicyListResponse";
 export { ApplicationSecurityPolicyMetadata } from "./models/ApplicationSecurityPolicyMetadata";
+export { ApplicationSecurityPolicyProtectionPreset } from "./models/ApplicationSecurityPolicyProtectionPreset";
 export { ApplicationSecurityPolicyResponse } from "./models/ApplicationSecurityPolicyResponse";
 export { ApplicationSecurityPolicyRuleOverride } from "./models/ApplicationSecurityPolicyRuleOverride";
 export { ApplicationSecurityPolicyRulesetOverride } from "./models/ApplicationSecurityPolicyRulesetOverride";
@@ -2981,18 +2983,27 @@ export { ApplicationSecurityWafCustomRuleCreateRequest } from "./models/Applicat
 export { ApplicationSecurityWafCustomRuleData } from "./models/ApplicationSecurityWafCustomRuleData";
 export { ApplicationSecurityWafCustomRuleListResponse } from "./models/ApplicationSecurityWafCustomRuleListResponse";
 export { ApplicationSecurityWafCustomRuleMetadata } from "./models/ApplicationSecurityWafCustomRuleMetadata";
+export { ApplicationSecurityWafCustomRuleOutput } from "./models/ApplicationSecurityWafCustomRuleOutput";
+export { ApplicationSecurityWafCustomRuleOutputAttribute } from "./models/ApplicationSecurityWafCustomRuleOutputAttribute";
+export { ApplicationSecurityWafCustomRuleOutputAttributeValue } from "./models/ApplicationSecurityWafCustomRuleOutputAttributeValue";
+export { ApplicationSecurityWafCustomRulePolicy } from "./models/ApplicationSecurityWafCustomRulePolicy";
 export { ApplicationSecurityWafCustomRuleResponse } from "./models/ApplicationSecurityWafCustomRuleResponse";
 export { ApplicationSecurityWafCustomRuleScope } from "./models/ApplicationSecurityWafCustomRuleScope";
 export { ApplicationSecurityWafCustomRuleTags } from "./models/ApplicationSecurityWafCustomRuleTags";
 export { ApplicationSecurityWafCustomRuleTagsCategory } from "./models/ApplicationSecurityWafCustomRuleTagsCategory";
+export { ApplicationSecurityWafCustomRuleTransformer } from "./models/ApplicationSecurityWafCustomRuleTransformer";
 export { ApplicationSecurityWafCustomRuleType } from "./models/ApplicationSecurityWafCustomRuleType";
 export { ApplicationSecurityWafCustomRuleUpdateAttributes } from "./models/ApplicationSecurityWafCustomRuleUpdateAttributes";
 export { ApplicationSecurityWafCustomRuleUpdateData } from "./models/ApplicationSecurityWafCustomRuleUpdateData";
 export { ApplicationSecurityWafCustomRuleUpdateRequest } from "./models/ApplicationSecurityWafCustomRuleUpdateRequest";
 export { ApplicationSecurityWafExclusionFilterAttributes } from "./models/ApplicationSecurityWafExclusionFilterAttributes";
+export { ApplicationSecurityWafExclusionFilterCondition } from "./models/ApplicationSecurityWafExclusionFilterCondition";
+export { ApplicationSecurityWafExclusionFilterConditionOperator } from "./models/ApplicationSecurityWafExclusionFilterConditionOperator";
+export { ApplicationSecurityWafExclusionFilterConditionParameters } from "./models/ApplicationSecurityWafExclusionFilterConditionParameters";
 export { ApplicationSecurityWafExclusionFilterCreateAttributes } from "./models/ApplicationSecurityWafExclusionFilterCreateAttributes";
 export { ApplicationSecurityWafExclusionFilterCreateData } from "./models/ApplicationSecurityWafExclusionFilterCreateData";
 export { ApplicationSecurityWafExclusionFilterCreateRequest } from "./models/ApplicationSecurityWafExclusionFilterCreateRequest";
+export { ApplicationSecurityWafExclusionFilterInput } from "./models/ApplicationSecurityWafExclusionFilterInput";
 export { ApplicationSecurityWafExclusionFilterMetadata } from "./models/ApplicationSecurityWafExclusionFilterMetadata";
 export { ApplicationSecurityWafExclusionFilterOnMatch } from "./models/ApplicationSecurityWafExclusionFilterOnMatch";
 export { ApplicationSecurityWafExclusionFilterResource } from "./models/ApplicationSecurityWafExclusionFilterResource";

@@ -536,6 +536,9 @@ import { ApplicationSecurityWafCustomRuleCreateRequest } from "./ApplicationSecu
 import { ApplicationSecurityWafCustomRuleData } from "./ApplicationSecurityWafCustomRuleData";
 import { ApplicationSecurityWafCustomRuleListResponse } from "./ApplicationSecurityWafCustomRuleListResponse";
 import { ApplicationSecurityWafCustomRuleMetadata } from "./ApplicationSecurityWafCustomRuleMetadata";
+import { ApplicationSecurityWafCustomRuleOutput } from "./ApplicationSecurityWafCustomRuleOutput";
+import { ApplicationSecurityWafCustomRuleOutputAttribute } from "./ApplicationSecurityWafCustomRuleOutputAttribute";
+import { ApplicationSecurityWafCustomRulePolicy } from "./ApplicationSecurityWafCustomRulePolicy";
 import { ApplicationSecurityWafCustomRuleResponse } from "./ApplicationSecurityWafCustomRuleResponse";
 import { ApplicationSecurityWafCustomRuleScope } from "./ApplicationSecurityWafCustomRuleScope";
 import { ApplicationSecurityWafCustomRuleTags } from "./ApplicationSecurityWafCustomRuleTags";
@@ -543,9 +546,12 @@ import { ApplicationSecurityWafCustomRuleUpdateAttributes } from "./ApplicationS
 import { ApplicationSecurityWafCustomRuleUpdateData } from "./ApplicationSecurityWafCustomRuleUpdateData";
 import { ApplicationSecurityWafCustomRuleUpdateRequest } from "./ApplicationSecurityWafCustomRuleUpdateRequest";
 import { ApplicationSecurityWafExclusionFilterAttributes } from "./ApplicationSecurityWafExclusionFilterAttributes";
+import { ApplicationSecurityWafExclusionFilterCondition } from "./ApplicationSecurityWafExclusionFilterCondition";
+import { ApplicationSecurityWafExclusionFilterConditionParameters } from "./ApplicationSecurityWafExclusionFilterConditionParameters";
 import { ApplicationSecurityWafExclusionFilterCreateAttributes } from "./ApplicationSecurityWafExclusionFilterCreateAttributes";
 import { ApplicationSecurityWafExclusionFilterCreateData } from "./ApplicationSecurityWafExclusionFilterCreateData";
 import { ApplicationSecurityWafExclusionFilterCreateRequest } from "./ApplicationSecurityWafExclusionFilterCreateRequest";
+import { ApplicationSecurityWafExclusionFilterInput } from "./ApplicationSecurityWafExclusionFilterInput";
 import { ApplicationSecurityWafExclusionFilterMetadata } from "./ApplicationSecurityWafExclusionFilterMetadata";
 import { ApplicationSecurityWafExclusionFilterResource } from "./ApplicationSecurityWafExclusionFilterResource";
 import { ApplicationSecurityWafExclusionFilterResponse } from "./ApplicationSecurityWafExclusionFilterResponse";
@@ -7842,11 +7848,17 @@ const enumsMap: { [key: string]: any[] } = {
     "-name",
   ],
   ApplicationKeysType: ["application_keys"],
+  ApplicationSecurityPolicyProtectionPreset: [
+    "attack-tools",
+    "rasp",
+    "all-confidence-one",
+  ],
   ApplicationSecurityPolicyType: ["policy"],
   ApplicationSecurityServiceType: ["service_env"],
   ApplicationSecurityWafCustomRuleActionAction: [
     "redirect_request",
     "block_request",
+    "block_by_auth",
   ],
   ApplicationSecurityWafCustomRuleConditionInputAddress: [
     "server.db.statement",
@@ -7900,6 +7912,8 @@ const enumsMap: { [key: string]: any[] } = {
     "!exists",
     "equals",
     "!equals",
+    "greater_than",
+    "lower_than",
   ],
   ApplicationSecurityWafCustomRuleConditionParametersType: [
     "boolean",
@@ -7912,8 +7926,46 @@ const enumsMap: { [key: string]: any[] } = {
     "attack_attempt",
     "business_logic",
     "security_response",
+    "api_security",
+  ],
+  ApplicationSecurityWafCustomRuleTransformer: [
+    "keys_only",
+    "values_only",
+    "lowercase",
+    "remove_nulls",
+    "compress_whitespace",
+    "normalize_path",
+    "normalize_path_win",
+    "url_decode",
+    "url_decode_iis",
+    "css_decode",
+    "js_decode",
+    "html_entity_decode",
+    "base64_decode",
+    "base64url_decode",
+    "base64_encode",
+    "shell_unescape",
+    "url_basename",
+    "url_path",
+    "url_querystring",
+    "remove_comments",
+    "unicode_normalize",
   ],
   ApplicationSecurityWafCustomRuleType: ["custom_rule"],
+  ApplicationSecurityWafExclusionFilterConditionOperator: [
+    "match_regex",
+    "!match_regex",
+    "phrase_match",
+    "!phrase_match",
+    "exact_match",
+    "!exact_match",
+    "ip_match",
+    "!ip_match",
+    "is_xss",
+    "is_sqli",
+    "exists",
+    "!exists",
+  ],
   ApplicationSecurityWafExclusionFilterOnMatch: ["monitor"],
   ApplicationSecurityWafExclusionFilterType: ["exclusion_filter"],
   AppsSortField: [
@@ -12438,6 +12490,12 @@ const typeMap: { [index: string]: any } = {
     ApplicationSecurityWafCustomRuleListResponse,
   ApplicationSecurityWafCustomRuleMetadata:
     ApplicationSecurityWafCustomRuleMetadata,
+  ApplicationSecurityWafCustomRuleOutput:
+    ApplicationSecurityWafCustomRuleOutput,
+  ApplicationSecurityWafCustomRuleOutputAttribute:
+    ApplicationSecurityWafCustomRuleOutputAttribute,
+  ApplicationSecurityWafCustomRulePolicy:
+    ApplicationSecurityWafCustomRulePolicy,
   ApplicationSecurityWafCustomRuleResponse:
     ApplicationSecurityWafCustomRuleResponse,
   ApplicationSecurityWafCustomRuleScope: ApplicationSecurityWafCustomRuleScope,
@@ -12450,12 +12508,18 @@ const typeMap: { [index: string]: any } = {
     ApplicationSecurityWafCustomRuleUpdateRequest,
   ApplicationSecurityWafExclusionFilterAttributes:
     ApplicationSecurityWafExclusionFilterAttributes,
+  ApplicationSecurityWafExclusionFilterCondition:
+    ApplicationSecurityWafExclusionFilterCondition,
+  ApplicationSecurityWafExclusionFilterConditionParameters:
+    ApplicationSecurityWafExclusionFilterConditionParameters,
   ApplicationSecurityWafExclusionFilterCreateAttributes:
     ApplicationSecurityWafExclusionFilterCreateAttributes,
   ApplicationSecurityWafExclusionFilterCreateData:
     ApplicationSecurityWafExclusionFilterCreateData,
   ApplicationSecurityWafExclusionFilterCreateRequest:
     ApplicationSecurityWafExclusionFilterCreateRequest,
+  ApplicationSecurityWafExclusionFilterInput:
+    ApplicationSecurityWafExclusionFilterInput,
   ApplicationSecurityWafExclusionFilterMetadata:
     ApplicationSecurityWafExclusionFilterMetadata,
   ApplicationSecurityWafExclusionFilterResource:
@@ -21297,6 +21361,7 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   AnyValueItem: ["string", "number", "{ [key: string]: any; }", "boolean"],
   ApplicationKeyResponseIncludedItem: ["User", "Role", "LeakedKey"],
+  ApplicationSecurityWafCustomRuleOutputAttributeValue: ["string", "number"],
   AsanaAccessTokenAccessToken: [
     "string",
     "ActionConnectionAWSSecretsManagerReference",
