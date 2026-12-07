@@ -14,7 +14,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class ProductAnalyticsJourneyFunnelResponseData {
   /**
-   * Attributes of a journey funnel response.
+   * Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+   * example for a one-step funnel or when conversion is 0.
    */
   "attributes": ProductAnalyticsJourneyFunnelResponseAttributes;
   /**

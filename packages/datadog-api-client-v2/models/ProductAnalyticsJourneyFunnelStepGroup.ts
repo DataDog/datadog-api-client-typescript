@@ -18,7 +18,7 @@ export class ProductAnalyticsJourneyFunnelStepGroup {
   /**
    * Elapsed time statistics (min/max/avg in milliseconds).
    */
-  "elapsedTimeToNextStep": ProductAnalyticsElapsedTime;
+  "elapsedTimeToNextStep"?: ProductAnalyticsElapsedTime;
   /**
    * Group-by values identifying this cohort.
    */
@@ -53,7 +53,6 @@ export class ProductAnalyticsJourneyFunnelStepGroup {
     elapsedTimeToNextStep: {
       baseName: "elapsed_time_to_next_step",
       type: "ProductAnalyticsElapsedTime",
-      required: true,
     },
     groupTags: {
       baseName: "group_tags",
