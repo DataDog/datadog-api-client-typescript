@@ -12,7 +12,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class IssueAssigneeRelationship {
   /**
-   * The user the issue is assigned to.
+   * A reference to a user, such as the user the issue is assigned to.
    */
   "data": IssueUserReference;
 

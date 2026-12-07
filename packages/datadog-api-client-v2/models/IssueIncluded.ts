@@ -6,6 +6,7 @@
 import { IssueCase } from "./IssueCase";
 import { IssuePullRequest } from "./IssuePullRequest";
 import { IssueSample } from "./IssueSample";
+import { IssueStateChange } from "./IssueStateChange";
 import { IssueTeam } from "./IssueTeam";
 import { IssueUser } from "./IssueUser";
 import { IssueWatch } from "./IssueWatch";
@@ -23,4 +24,5 @@ export type IssueIncluded =
   | IssuePullRequest
   | IssueWatch
   | IssueSample
+  | IssueStateChange
   | UnparsedObject;
