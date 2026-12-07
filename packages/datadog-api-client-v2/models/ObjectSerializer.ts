@@ -3465,6 +3465,8 @@ import { JVMSourcemapAttributes } from "./JVMSourcemapAttributes";
 import { JVMSourcemapData } from "./JVMSourcemapData";
 import { JiraAccountAttributes } from "./JiraAccountAttributes";
 import { JiraAccountData } from "./JiraAccountData";
+import { JiraAccountExternalUserAccount } from "./JiraAccountExternalUserAccount";
+import { JiraAccountReference } from "./JiraAccountReference";
 import { JiraAccountRelationship } from "./JiraAccountRelationship";
 import { JiraAccountsMeta } from "./JiraAccountsMeta";
 import { JiraAccountsResponse } from "./JiraAccountsResponse";
@@ -9445,6 +9447,7 @@ const enumsMap: { [key: string]: any[] } = {
   IssuesSearchResultType: ["error_tracking_search_result"],
   JSSourcemapMapKind: ["js"],
   JVMSourcemapMapKind: ["jvm"],
+  JiraAccountStatus: ["active", "error", "pending", "unspecified"],
   JiraAccountType: ["jira-account"],
   JiraIssueResourceType: ["issues"],
   JiraIssueTemplateType: ["jira-issue-template"],
@@ -16276,6 +16279,8 @@ const typeMap: { [index: string]: any } = {
   JVMSourcemapData: JVMSourcemapData,
   JiraAccountAttributes: JiraAccountAttributes,
   JiraAccountData: JiraAccountData,
+  JiraAccountExternalUserAccount: JiraAccountExternalUserAccount,
+  JiraAccountReference: JiraAccountReference,
   JiraAccountRelationship: JiraAccountRelationship,
   JiraAccountsMeta: JiraAccountsMeta,
   JiraAccountsResponse: JiraAccountsResponse,
