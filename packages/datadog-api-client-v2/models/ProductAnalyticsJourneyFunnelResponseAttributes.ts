@@ -9,7 +9,8 @@ import { ProductAnalyticsJourneyFunnelStep } from "./ProductAnalyticsJourneyFunn
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes of a journey funnel response.
+ * Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+ * example for a one-step funnel or when conversion is 0.
  */
 export class ProductAnalyticsJourneyFunnelResponseAttributes {
   /**
@@ -19,15 +20,17 @@ export class ProductAnalyticsJourneyFunnelResponseAttributes {
   /**
    * Elapsed time statistics (min/max/avg in milliseconds).
    */
-  "endToEndElapsedTime": ProductAnalyticsElapsedTime;
+  "endToEndElapsedTime"?: ProductAnalyticsElapsedTime;
   /**
    * The funnel steps, in the order given by the search expression.
    */
   "funnelSteps": Array<ProductAnalyticsJourneyFunnelStep>;
   /**
-   * Number of entities that entered the funnel.
+   * Number of entities that entered the funnel. The service does not return this field. Use the `value` of
+   * the first entry in `funnel_steps` only when the query counts the joined entity. For rates or other
+   * aggregates, run a separate entity-count query to get the number of entrants.
    */
-  "initialCount": Int64;
+  "initialCount"?: Int64;
 
   /**
    * A container for additional, undeclared properties.
@@ -54,7 +57,6 @@ export class ProductAnalyticsJourneyFunnelResponseAttributes {
     endToEndElapsedTime: {
       baseName: "end_to_end_elapsed_time",
       type: "ProductAnalyticsElapsedTime",
-      required: true,
     },
     funnelSteps: {
       baseName: "funnel_steps",
@@ -64,7 +66,6 @@ export class ProductAnalyticsJourneyFunnelResponseAttributes {
     initialCount: {
       baseName: "initial_count",
       type: "number",
-      required: true,
       format: "int64",
     },
     additionalProperties: {
