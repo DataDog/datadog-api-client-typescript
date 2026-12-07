@@ -17,7 +17,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RUMAggregateRequest {
   /**
-   * The list of metrics or timeseries to compute for the retrieved buckets.
+   * The list of metrics or timeseries to compute for the retrieved buckets. All compute rules must have the same `type`. The API rejects requests that mix `total` and `timeseries` rules.
    */
   "compute"?: Array<RUMCompute>;
   /**
