@@ -3379,6 +3379,8 @@ import { IssueImpactUsers } from "./IssueImpactUsers";
 import { IssueImpactView } from "./IssueImpactView";
 import { IssueImpactViewCounts } from "./IssueImpactViewCounts";
 import { IssueImpactViews } from "./IssueImpactViews";
+import { IssueLifecycleEventReference } from "./IssueLifecycleEventReference";
+import { IssueLifecycleRelationship } from "./IssueLifecycleRelationship";
 import { IssuePullRequest } from "./IssuePullRequest";
 import { IssuePullRequestAttributes } from "./IssuePullRequestAttributes";
 import { IssuePullRequestReference } from "./IssuePullRequestReference";
@@ -3399,6 +3401,26 @@ import { IssueSamplesRelationship } from "./IssueSamplesRelationship";
 import { IssueSnoozeRequest } from "./IssueSnoozeRequest";
 import { IssueSnoozeRequestData } from "./IssueSnoozeRequestData";
 import { IssueSnoozeRequestDataAttributes } from "./IssueSnoozeRequestDataAttributes";
+import { IssueStateChange } from "./IssueStateChange";
+import { IssueStateChangeAuthorRelationship } from "./IssueStateChangeAuthorRelationship";
+import { IssueStateChangeByAssignmentAttributes } from "./IssueStateChangeByAssignmentAttributes";
+import { IssueStateChangeByAutoResolveNaiveAttributes } from "./IssueStateChangeByAutoResolveNaiveAttributes";
+import { IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes } from "./IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes";
+import { IssueStateChangeByAutoResolveVersionAwareAttributes } from "./IssueStateChangeByAutoResolveVersionAwareAttributes";
+import { IssueStateChangeByBitsErrorTrackingAttributes } from "./IssueStateChangeByBitsErrorTrackingAttributes";
+import { IssueStateChangeByCaseCreationAttributes } from "./IssueStateChangeByCaseCreationAttributes";
+import { IssueStateChangeByCaseSyncAttributes } from "./IssueStateChangeByCaseSyncAttributes";
+import { IssueStateChangeByIssueWatchAttributes } from "./IssueStateChangeByIssueWatchAttributes";
+import { IssueStateChangeByPublicApiAttributes } from "./IssueStateChangeByPublicApiAttributes";
+import { IssueStateChangeByPullRequestLinkAttributes } from "./IssueStateChangeByPullRequestLinkAttributes";
+import { IssueStateChangeByRegressionNaiveAttributes } from "./IssueStateChangeByRegressionNaiveAttributes";
+import { IssueStateChangeByRegressionVersionAwareAttributes } from "./IssueStateChangeByRegressionVersionAwareAttributes";
+import { IssueStateChangeByUnknownAttributes } from "./IssueStateChangeByUnknownAttributes";
+import { IssueStateChangeByUserAttributes } from "./IssueStateChangeByUserAttributes";
+import { IssueStateChangePullRequest } from "./IssueStateChangePullRequest";
+import { IssueStateChangeRegression } from "./IssueStateChangeRegression";
+import { IssueStateChangeRelationships } from "./IssueStateChangeRelationships";
+import { IssueStateChangeWatchCondition } from "./IssueStateChangeWatchCondition";
 import { IssueTeam } from "./IssueTeam";
 import { IssueTeamAttributes } from "./IssueTeamAttributes";
 import { IssueTeamOwnersRelationship } from "./IssueTeamOwnersRelationship";
@@ -9064,6 +9086,7 @@ const enumsMap: { [key: string]: any[] } = {
     "assignee",
     "bits_investigation",
     "case",
+    "lifecycle",
     "pull_requests",
     "samples",
     "team_owners",
@@ -9330,6 +9353,7 @@ const enumsMap: { [key: string]: any[] } = {
     "TYPESCRIPT",
     "UNKNOWN",
   ],
+  IssueLifecycleEventType: ["error_tracking_issue_state_change"],
   IssuePlatform: [
     "ANDROID",
     "BACKEND",
@@ -9354,6 +9378,37 @@ const enumsMap: { [key: string]: any[] } = {
   IssueSampleType: ["error_tracking_issue_sample"],
   IssueSnoozeRequestDataType: ["error_tracking_issue"],
   IssueState: ["OPEN", "ACKNOWLEDGED", "RESOLVED", "IGNORED", "EXCLUDED"],
+  IssueStateChangeByAssignmentReason: ["ASSIGNMENT"],
+  IssueStateChangeByAutoResolveNaiveReason: ["AUTO_RESOLVE_NAIVE"],
+  IssueStateChangeByAutoResolveUndetectedRecommendationsReason: [
+    "AUTO_RESOLVE_UNDETECTED_RECOMMENDATIONS",
+  ],
+  IssueStateChangeByAutoResolveVersionAwareReason: [
+    "AUTO_RESOLVE_VERSION_AWARE",
+  ],
+  IssueStateChangeByBitsErrorTrackingReason: ["BITS_ERROR_TRACKING"],
+  IssueStateChangeByCaseCreationReason: ["CASE_CREATION"],
+  IssueStateChangeByCaseSyncReason: ["CASE_SYNC"],
+  IssueStateChangeByIssueWatchReason: ["ISSUE_WATCH"],
+  IssueStateChangeByPublicApiReason: ["PUBLIC_API"],
+  IssueStateChangeByPullRequestLinkReason: ["PULL_REQUEST_LINK"],
+  IssueStateChangeByRegressionNaiveReason: ["REGRESSION_NAIVE"],
+  IssueStateChangeByRegressionVersionAwareReason: ["REGRESSION_VERSION_AWARE"],
+  IssueStateChangeByUnknownReason: ["UNKNOWN"],
+  IssueStateChangeByUserReason: ["USER"],
+  IssueStateChangePullRequestEvent: [
+    "linked",
+    "unlinked",
+    "merged",
+    "closed",
+    "reopened",
+  ],
+  IssueStateChangeType: ["error_tracking_issue_state_change"],
+  IssueStateChangeWatchConditionKind: [
+    "OCCURRENCES",
+    "CARDINALITY",
+    "ELAPSED_TIME",
+  ],
   IssueTeamType: ["team"],
   IssueType: ["issue"],
   IssueUpdateAssigneeRequestDataType: ["assignee"],
@@ -16123,6 +16178,8 @@ const typeMap: { [index: string]: any } = {
   IssueImpactView: IssueImpactView,
   IssueImpactViewCounts: IssueImpactViewCounts,
   IssueImpactViews: IssueImpactViews,
+  IssueLifecycleEventReference: IssueLifecycleEventReference,
+  IssueLifecycleRelationship: IssueLifecycleRelationship,
   IssuePullRequest: IssuePullRequest,
   IssuePullRequestAttributes: IssuePullRequestAttributes,
   IssuePullRequestReference: IssuePullRequestReference,
@@ -16143,6 +16200,36 @@ const typeMap: { [index: string]: any } = {
   IssueSnoozeRequest: IssueSnoozeRequest,
   IssueSnoozeRequestData: IssueSnoozeRequestData,
   IssueSnoozeRequestDataAttributes: IssueSnoozeRequestDataAttributes,
+  IssueStateChange: IssueStateChange,
+  IssueStateChangeAuthorRelationship: IssueStateChangeAuthorRelationship,
+  IssueStateChangeByAssignmentAttributes:
+    IssueStateChangeByAssignmentAttributes,
+  IssueStateChangeByAutoResolveNaiveAttributes:
+    IssueStateChangeByAutoResolveNaiveAttributes,
+  IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes:
+    IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes,
+  IssueStateChangeByAutoResolveVersionAwareAttributes:
+    IssueStateChangeByAutoResolveVersionAwareAttributes,
+  IssueStateChangeByBitsErrorTrackingAttributes:
+    IssueStateChangeByBitsErrorTrackingAttributes,
+  IssueStateChangeByCaseCreationAttributes:
+    IssueStateChangeByCaseCreationAttributes,
+  IssueStateChangeByCaseSyncAttributes: IssueStateChangeByCaseSyncAttributes,
+  IssueStateChangeByIssueWatchAttributes:
+    IssueStateChangeByIssueWatchAttributes,
+  IssueStateChangeByPublicApiAttributes: IssueStateChangeByPublicApiAttributes,
+  IssueStateChangeByPullRequestLinkAttributes:
+    IssueStateChangeByPullRequestLinkAttributes,
+  IssueStateChangeByRegressionNaiveAttributes:
+    IssueStateChangeByRegressionNaiveAttributes,
+  IssueStateChangeByRegressionVersionAwareAttributes:
+    IssueStateChangeByRegressionVersionAwareAttributes,
+  IssueStateChangeByUnknownAttributes: IssueStateChangeByUnknownAttributes,
+  IssueStateChangeByUserAttributes: IssueStateChangeByUserAttributes,
+  IssueStateChangePullRequest: IssueStateChangePullRequest,
+  IssueStateChangeRegression: IssueStateChangeRegression,
+  IssueStateChangeRelationships: IssueStateChangeRelationships,
+  IssueStateChangeWatchCondition: IssueStateChangeWatchCondition,
   IssueTeam: IssueTeam,
   IssueTeamAttributes: IssueTeamAttributes,
   IssueTeamOwnersRelationship: IssueTeamOwnersRelationship,
@@ -21947,6 +22034,23 @@ const oneOfMap: { [index: string]: string[] } = {
     "IssuePullRequest",
     "IssueWatch",
     "IssueSample",
+    "IssueStateChange",
+  ],
+  IssueStateChangeAttributes: [
+    "IssueStateChangeByUnknownAttributes",
+    "IssueStateChangeByUserAttributes",
+    "IssueStateChangeByPublicApiAttributes",
+    "IssueStateChangeByBitsErrorTrackingAttributes",
+    "IssueStateChangeByAssignmentAttributes",
+    "IssueStateChangeByCaseCreationAttributes",
+    "IssueStateChangeByCaseSyncAttributes",
+    "IssueStateChangeByAutoResolveUndetectedRecommendationsAttributes",
+    "IssueStateChangeByAutoResolveNaiveAttributes",
+    "IssueStateChangeByAutoResolveVersionAwareAttributes",
+    "IssueStateChangeByRegressionNaiveAttributes",
+    "IssueStateChangeByRegressionVersionAwareAttributes",
+    "IssueStateChangeByIssueWatchAttributes",
+    "IssueStateChangeByPullRequestLinkAttributes",
   ],
   IssuesSearchResultIncluded: [
     "Issue",
