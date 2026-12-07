@@ -24,7 +24,7 @@ export class GcpUcConfigResponseDataAttributes {
    */
   "createdAt"?: string;
   /**
-   * The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+   * The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
    */
   "cudMetadataConfig"?: GCPCudMetadataConfig;
   /**

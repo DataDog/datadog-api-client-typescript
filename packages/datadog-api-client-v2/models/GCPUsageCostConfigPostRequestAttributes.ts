@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { GCPCudMetadataConfig } from "./GCPCudMetadataConfig";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -18,6 +19,10 @@ export class GCPUsageCostConfigPostRequestAttributes {
    * The Google Cloud bucket name used to store the Usage Cost export.
    */
   "bucketName": string;
+  /**
+   * The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
+   */
+  "cudMetadataConfig"?: GCPCudMetadataConfig;
   /**
    * The export dataset name used for the Google Cloud Usage Cost report.
    */
@@ -60,6 +65,10 @@ export class GCPUsageCostConfigPostRequestAttributes {
       baseName: "bucket_name",
       type: "string",
       required: true,
+    },
+    cudMetadataConfig: {
+      baseName: "cud_metadata_config",
+      type: "GCPCudMetadataConfig",
     },
     exportDatasetName: {
       baseName: "export_dataset_name",
