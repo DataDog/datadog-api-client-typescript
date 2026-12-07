@@ -2699,6 +2699,7 @@ import { FullServiceAccessToken } from "./FullServiceAccessToken";
 import { FullServiceAccessTokenAttributes } from "./FullServiceAccessTokenAttributes";
 import { FullServiceAccessTokenRelationships } from "./FullServiceAccessTokenRelationships";
 import { GCPCudMetadataConfig } from "./GCPCudMetadataConfig";
+import { GCPCudMetadataConfigPatch } from "./GCPCudMetadataConfigPatch";
 import { GCPIntegration } from "./GCPIntegration";
 import { GCPIntegrationUpdate } from "./GCPIntegrationUpdate";
 import { GCPMetricNamespaceConfig } from "./GCPMetricNamespaceConfig";
@@ -15277,6 +15278,7 @@ const typeMap: { [index: string]: any } = {
   FullServiceAccessTokenAttributes: FullServiceAccessTokenAttributes,
   FullServiceAccessTokenRelationships: FullServiceAccessTokenRelationships,
   GCPCudMetadataConfig: GCPCudMetadataConfig,
+  GCPCudMetadataConfigPatch: GCPCudMetadataConfigPatch,
   GCPIntegration: GCPIntegration,
   GCPIntegrationUpdate: GCPIntegrationUpdate,
   GCPMetricNamespaceConfig: GCPMetricNamespaceConfig,

@@ -7,7 +7,7 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+ * The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
  */
 export class GCPCudMetadataConfig {
   /**
@@ -19,7 +19,7 @@ export class GCPCudMetadataConfig {
    */
   "projectId": string;
   /**
-   * The BigQuery table ID of the CUD metadata export.
+   * The BigQuery table ID of the CUD metadata export. Google names this table, so it is always `cud_subscriptions_export`.
    */
   "tableId": string;
 
