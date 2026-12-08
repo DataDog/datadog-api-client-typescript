@@ -2212,8 +2212,12 @@ import { EventsSearch } from "./EventsSearch";
 import { EventsTimeseriesQuery } from "./EventsTimeseriesQuery";
 import { EventsWarning } from "./EventsWarning";
 import { ExecutionLimit } from "./ExecutionLimit";
+import { ExecutionPolicyAWSScope } from "./ExecutionPolicyAWSScope";
+import { ExecutionPolicyAWSScopeRule } from "./ExecutionPolicyAWSScopeRule";
 import { ExecutionPolicyActionPattern } from "./ExecutionPolicyActionPattern";
 import { ExecutionPolicyAttributes } from "./ExecutionPolicyAttributes";
+import { ExecutionPolicyAzureScope } from "./ExecutionPolicyAzureScope";
+import { ExecutionPolicyAzureScopeRule } from "./ExecutionPolicyAzureScopeRule";
 import { ExecutionPolicyCreateRequest } from "./ExecutionPolicyCreateRequest";
 import { ExecutionPolicyCreateRequestData } from "./ExecutionPolicyCreateRequestData";
 import { ExecutionPolicyKubernetesScope } from "./ExecutionPolicyKubernetesScope";
@@ -8612,6 +8616,8 @@ const enumsMap: { [key: string]: any[] } = {
     "INTEGRATION_SCRIPT",
     "INTEGRATION_REMOTE_ACTION",
     "INTEGRATION_SLACK",
+    "INTEGRATION_AWS",
+    "INTEGRATION_AZURE",
   ],
   ExecutionPolicyRemoteActionRshellAccess: ["read_only", "read_write"],
   ExecutionPolicyType: ["execution_policy"],
@@ -14688,8 +14694,12 @@ const typeMap: { [index: string]: any } = {
   EventsTimeseriesQuery: EventsTimeseriesQuery,
   EventsWarning: EventsWarning,
   ExecutionLimit: ExecutionLimit,
+  ExecutionPolicyAWSScope: ExecutionPolicyAWSScope,
+  ExecutionPolicyAWSScopeRule: ExecutionPolicyAWSScopeRule,
   ExecutionPolicyActionPattern: ExecutionPolicyActionPattern,
   ExecutionPolicyAttributes: ExecutionPolicyAttributes,
+  ExecutionPolicyAzureScope: ExecutionPolicyAzureScope,
+  ExecutionPolicyAzureScopeRule: ExecutionPolicyAzureScopeRule,
   ExecutionPolicyCreateRequest: ExecutionPolicyCreateRequest,
   ExecutionPolicyCreateRequestData: ExecutionPolicyCreateRequestData,
   ExecutionPolicyKubernetesScope: ExecutionPolicyKubernetesScope,
