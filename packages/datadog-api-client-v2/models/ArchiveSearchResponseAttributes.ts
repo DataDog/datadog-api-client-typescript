@@ -59,6 +59,13 @@ export class ArchiveSearchResponseAttributes {
    */
   "rehydration"?: ArchiveSearchRehydration;
   /**
+   * Link to the results of the Archive Search in Datadog. Only returned when the search is
+   * retrieved or listed, and only when `status` is `COMPLETED`, `QUOTA_REACHED` or
+   * `CANCELLED`. It points to the Log Explorer for a search with `rehydration`, and to the
+   * Archive Search results page otherwise.
+   */
+  "resultsUrl"?: string;
+  /**
    * Current state of an Archive Search.
    */
   "status": ArchiveSearchStatus;
@@ -139,6 +146,10 @@ export class ArchiveSearchResponseAttributes {
     rehydration: {
       baseName: "rehydration",
       type: "ArchiveSearchRehydration",
+    },
+    resultsUrl: {
+      baseName: "results_url",
+      type: "string",
     },
     status: {
       baseName: "status",
