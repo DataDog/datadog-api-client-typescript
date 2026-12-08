@@ -8,6 +8,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
  * Changes to apply to a datastore item using set operations.
+ * Top-level keys other than `ops_set` are treated as implicit set operations, so `{"status": "active"}` is equivalent to `{"ops_set": {"status": "active"}}`.
+ * Keys starting with `ops_` other than `ops_set` are rejected.
  */
 export class UpdateAppsDatastoreItemRequestDataAttributesItemChanges {
   /**
