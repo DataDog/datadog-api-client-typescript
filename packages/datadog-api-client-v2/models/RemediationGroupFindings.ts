@@ -8,8 +8,7 @@ import { RemediationGroupFindingsBySeverity } from "./RemediationGroupFindingsBy
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * Counts of the group's open findings. The counts include every finding in the group, including findings that
- * don't match `filter[query]`.
+ * The group's findings details.
  */
 export class RemediationGroupFindings {
   /**
@@ -18,7 +17,18 @@ export class RemediationGroupFindings {
    */
   "bySeverity": RemediationGroupFindingsBySeverity;
   /**
-   * Number of open findings in the group.
+   * Query that selects exactly the findings that the counts cover, to use with the
+   * [search security findings endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings).
+   * It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
+   * field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
+   * `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
+   * findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
+   * `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
+   * against `@container_image.repository` for findings with no file.
+   */
+  "query": string;
+  /**
+   * Number of findings in the group.
    */
   "total": Int64;
 
@@ -41,6 +51,11 @@ export class RemediationGroupFindings {
     bySeverity: {
       baseName: "by_severity",
       type: "RemediationGroupFindingsBySeverity",
+      required: true,
+    },
+    query: {
+      baseName: "query",
+      type: "string",
       required: true,
     },
     total: {
