@@ -5243,6 +5243,13 @@ import { RUMResponseLinks } from "./RUMResponseLinks";
 import { RUMResponseMetadata } from "./RUMResponseMetadata";
 import { RUMResponsePage } from "./RUMResponsePage";
 import { RUMSearchEventsRequest } from "./RUMSearchEventsRequest";
+import { RUMTimeseriesAggregateAttributes } from "./RUMTimeseriesAggregateAttributes";
+import { RUMTimeseriesAggregateResource } from "./RUMTimeseriesAggregateResource";
+import { RUMTimeseriesAggregateResponse } from "./RUMTimeseriesAggregateResponse";
+import { RUMTimeseriesAttributes } from "./RUMTimeseriesAttributes";
+import { RUMTimeseriesColumns } from "./RUMTimeseriesColumns";
+import { RUMTimeseriesResource } from "./RUMTimeseriesResource";
+import { RUMTimeseriesResponse } from "./RUMTimeseriesResponse";
 import { RUMWarning } from "./RUMWarning";
 import { RawErrorBudgetRemaining } from "./RawErrorBudgetRemaining";
 import { ReactNativeSourcemapAttributes } from "./ReactNativeSourcemapAttributes";
@@ -10570,6 +10577,10 @@ const enumsMap: { [key: string]: any[] } = {
   RUMResponseStatus: ["done", "timeout"],
   RUMSort: ["timestamp", "-timestamp"],
   RUMSortOrder: ["asc", "desc"],
+  RUMTimeseriesAggregateType: ["timeseries_aggregate"],
+  RUMTimeseriesAggregation: ["min", "max", "avg", "sum"],
+  RUMTimeseriesName: ["cpu", "memory"],
+  RUMTimeseriesType: ["timeseries"],
   ReactNativeSourcemapMapKind: ["react"],
   ReadinessGateThresholdType: ["ANY", "ALL"],
   RecommendationsFilterRequestDataType: ["recommendations_filter"],
@@ -18577,6 +18588,13 @@ const typeMap: { [index: string]: any } = {
   RUMResponseMetadata: RUMResponseMetadata,
   RUMResponsePage: RUMResponsePage,
   RUMSearchEventsRequest: RUMSearchEventsRequest,
+  RUMTimeseriesAggregateAttributes: RUMTimeseriesAggregateAttributes,
+  RUMTimeseriesAggregateResource: RUMTimeseriesAggregateResource,
+  RUMTimeseriesAggregateResponse: RUMTimeseriesAggregateResponse,
+  RUMTimeseriesAttributes: RUMTimeseriesAttributes,
+  RUMTimeseriesColumns: RUMTimeseriesColumns,
+  RUMTimeseriesResource: RUMTimeseriesResource,
+  RUMTimeseriesResponse: RUMTimeseriesResponse,
   RUMWarning: RUMWarning,
   RawErrorBudgetRemaining: RawErrorBudgetRemaining,
   ReactNativeSourcemapAttributes: ReactNativeSourcemapAttributes,
