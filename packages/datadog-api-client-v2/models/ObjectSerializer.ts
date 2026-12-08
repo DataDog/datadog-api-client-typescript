@@ -2667,6 +2667,35 @@ import { FleetTracersResponseDataAttributes } from "./FleetTracersResponseDataAt
 import { FleetTracersResponseMeta } from "./FleetTracersResponseMeta";
 import { FlutterSourcemapAttributes } from "./FlutterSourcemapAttributes";
 import { FlutterSourcemapData } from "./FlutterSourcemapData";
+import { FolderAttributes } from "./FolderAttributes";
+import { FolderAuthor } from "./FolderAuthor";
+import { FolderBreadcrumb } from "./FolderBreadcrumb";
+import { FolderCreateAttributes } from "./FolderCreateAttributes";
+import { FolderCreateData } from "./FolderCreateData";
+import { FolderCreateRelationships } from "./FolderCreateRelationships";
+import { FolderCreateRequest } from "./FolderCreateRequest";
+import { FolderData } from "./FolderData";
+import { FolderDetailData } from "./FolderDetailData";
+import { FolderDetailResponse } from "./FolderDetailResponse";
+import { FolderItemParentAddRequest } from "./FolderItemParentAddRequest";
+import { FolderItemParentRequest } from "./FolderItemParentRequest";
+import { FolderItemParentResponse } from "./FolderItemParentResponse";
+import { FolderItemRelationship } from "./FolderItemRelationship";
+import { FolderItemsRequest } from "./FolderItemsRequest";
+import { FolderItemsResponse } from "./FolderItemsResponse";
+import { FolderListMeta } from "./FolderListMeta";
+import { FolderListResponse } from "./FolderListResponse";
+import { FolderNotebookAttributes } from "./FolderNotebookAttributes";
+import { FolderNotebookData } from "./FolderNotebookData";
+import { FolderNotebookResourceIdentifier } from "./FolderNotebookResourceIdentifier";
+import { FolderNullableResourceIdentifier } from "./FolderNullableResourceIdentifier";
+import { FolderPage } from "./FolderPage";
+import { FolderRelationships } from "./FolderRelationships";
+import { FolderResourceIdentifier } from "./FolderResourceIdentifier";
+import { FolderResponse } from "./FolderResponse";
+import { FolderUpdateAttributes } from "./FolderUpdateAttributes";
+import { FolderUpdateData } from "./FolderUpdateData";
+import { FolderUpdateRequest } from "./FolderUpdateRequest";
 import { FormData } from "./FormData";
 import { FormDataAttributes } from "./FormDataAttributes";
 import { FormDataDefinition } from "./FormDataDefinition";
@@ -9053,6 +9082,9 @@ const enumsMap: { [key: string]: any[] } = {
   FleetScheduleResourceType: ["schedule"],
   FleetScheduleStatus: ["active", "inactive"],
   FlutterSourcemapMapKind: ["flutter"],
+  FolderInclude: ["items"],
+  FolderNotebookType: ["notebooks"],
+  FolderType: ["folders"],
   FormDataDefinitionType: ["object"],
   FormPublicationType: ["form_publications"],
   FormType: ["forms"],
@@ -15314,6 +15346,35 @@ const typeMap: { [index: string]: any } = {
   FleetTracersResponseMeta: FleetTracersResponseMeta,
   FlutterSourcemapAttributes: FlutterSourcemapAttributes,
   FlutterSourcemapData: FlutterSourcemapData,
+  FolderAttributes: FolderAttributes,
+  FolderAuthor: FolderAuthor,
+  FolderBreadcrumb: FolderBreadcrumb,
+  FolderCreateAttributes: FolderCreateAttributes,
+  FolderCreateData: FolderCreateData,
+  FolderCreateRelationships: FolderCreateRelationships,
+  FolderCreateRequest: FolderCreateRequest,
+  FolderData: FolderData,
+  FolderDetailData: FolderDetailData,
+  FolderDetailResponse: FolderDetailResponse,
+  FolderItemParentAddRequest: FolderItemParentAddRequest,
+  FolderItemParentRequest: FolderItemParentRequest,
+  FolderItemParentResponse: FolderItemParentResponse,
+  FolderItemRelationship: FolderItemRelationship,
+  FolderItemsRequest: FolderItemsRequest,
+  FolderItemsResponse: FolderItemsResponse,
+  FolderListMeta: FolderListMeta,
+  FolderListResponse: FolderListResponse,
+  FolderNotebookAttributes: FolderNotebookAttributes,
+  FolderNotebookData: FolderNotebookData,
+  FolderNotebookResourceIdentifier: FolderNotebookResourceIdentifier,
+  FolderNullableResourceIdentifier: FolderNullableResourceIdentifier,
+  FolderPage: FolderPage,
+  FolderRelationships: FolderRelationships,
+  FolderResourceIdentifier: FolderResourceIdentifier,
+  FolderResponse: FolderResponse,
+  FolderUpdateAttributes: FolderUpdateAttributes,
+  FolderUpdateData: FolderUpdateData,
+  FolderUpdateRequest: FolderUpdateRequest,
   FormData: FormData,
   FormDataAttributes: FormDataAttributes,
   FormDataDefinition: FormDataDefinition,
@@ -21876,6 +21937,11 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   FastlyCredentials: ["FastlyAPIKey"],
   FastlyCredentialsUpdate: ["FastlyAPIKeyUpdate"],
+  FolderItemData: ["FolderNotebookData", "FolderData"],
+  FolderItemResourceIdentifier: [
+    "FolderNotebookResourceIdentifier",
+    "FolderResourceIdentifier",
+  ],
   FreshserviceAPIKeyApiKey: [
     "string",
     "ActionConnectionAWSSecretsManagerReference",

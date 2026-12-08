@@ -1360,6 +1360,21 @@ export {
 } from "./apis/NetworkDeviceMonitoringApi";
 
 export {
+  NotebookFoldersApiAddFolderItemParentRequest,
+  NotebookFoldersApiAddFolderItemsRequest,
+  NotebookFoldersApiCreateFolderRequest,
+  NotebookFoldersApiDeleteFolderRequest,
+  NotebookFoldersApiGetFolderRequest,
+  NotebookFoldersApiListFolderItemsRequest,
+  NotebookFoldersApiListFoldersRequest,
+  NotebookFoldersApiRemoveFolderItemParentRequest,
+  NotebookFoldersApiRemoveFolderItemsRequest,
+  NotebookFoldersApiUpdateFolderRequest,
+  NotebookFoldersApiUpdateFolderItemParentRequest,
+  NotebookFoldersApi,
+} from "./apis/NotebookFoldersApi";
+
+export {
   OAuth2ClientPublicApiDeleteScopesRestrictionRequest,
   OAuth2ClientPublicApiGetScopesRestrictionRequest,
   OAuth2ClientPublicApiRegisterOAuthClientRequest,
@@ -5824,6 +5839,40 @@ export { FleetTracersResponseMeta } from "./models/FleetTracersResponseMeta";
 export { FlutterSourcemapAttributes } from "./models/FlutterSourcemapAttributes";
 export { FlutterSourcemapData } from "./models/FlutterSourcemapData";
 export { FlutterSourcemapMapKind } from "./models/FlutterSourcemapMapKind";
+export { FolderAttributes } from "./models/FolderAttributes";
+export { FolderAuthor } from "./models/FolderAuthor";
+export { FolderBreadcrumb } from "./models/FolderBreadcrumb";
+export { FolderCreateAttributes } from "./models/FolderCreateAttributes";
+export { FolderCreateData } from "./models/FolderCreateData";
+export { FolderCreateRelationships } from "./models/FolderCreateRelationships";
+export { FolderCreateRequest } from "./models/FolderCreateRequest";
+export { FolderData } from "./models/FolderData";
+export { FolderDetailData } from "./models/FolderDetailData";
+export { FolderDetailResponse } from "./models/FolderDetailResponse";
+export { FolderInclude } from "./models/FolderInclude";
+export { FolderItemData } from "./models/FolderItemData";
+export { FolderItemParentAddRequest } from "./models/FolderItemParentAddRequest";
+export { FolderItemParentRequest } from "./models/FolderItemParentRequest";
+export { FolderItemParentResponse } from "./models/FolderItemParentResponse";
+export { FolderItemRelationship } from "./models/FolderItemRelationship";
+export { FolderItemResourceIdentifier } from "./models/FolderItemResourceIdentifier";
+export { FolderItemsRequest } from "./models/FolderItemsRequest";
+export { FolderItemsResponse } from "./models/FolderItemsResponse";
+export { FolderListMeta } from "./models/FolderListMeta";
+export { FolderListResponse } from "./models/FolderListResponse";
+export { FolderNotebookAttributes } from "./models/FolderNotebookAttributes";
+export { FolderNotebookData } from "./models/FolderNotebookData";
+export { FolderNotebookResourceIdentifier } from "./models/FolderNotebookResourceIdentifier";
+export { FolderNotebookType } from "./models/FolderNotebookType";
+export { FolderNullableResourceIdentifier } from "./models/FolderNullableResourceIdentifier";
+export { FolderPage } from "./models/FolderPage";
+export { FolderRelationships } from "./models/FolderRelationships";
+export { FolderResourceIdentifier } from "./models/FolderResourceIdentifier";
+export { FolderResponse } from "./models/FolderResponse";
+export { FolderType } from "./models/FolderType";
+export { FolderUpdateAttributes } from "./models/FolderUpdateAttributes";
+export { FolderUpdateData } from "./models/FolderUpdateData";
+export { FolderUpdateRequest } from "./models/FolderUpdateRequest";
 export { FormData } from "./models/FormData";
 export { FormDataAttributes } from "./models/FormDataAttributes";
 export { FormDataDefinition } from "./models/FormDataDefinition";

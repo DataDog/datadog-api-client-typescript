@@ -12278,6 +12278,143 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListFolders": {
+        "filterFavorited": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterQ": {
+            "type": "string",
+            "format": "",
+            },
+        "filterAuthorId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTeamId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRootOnly": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterResourceId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "FolderListResponse",
+    },
+    "v2.CreateFolder": {
+        "body": {
+            "type": "FolderCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderResponse",
+    },
+    "v2.AddFolderItemParent": {
+        "item": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "FolderItemParentAddRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderItemParentResponse",
+    },
+    "v2.RemoveFolderItemParent": {
+        "item": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "FolderItemParentResponse",
+    },
+    "v2.UpdateFolderItemParent": {
+        "item": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "FolderItemParentRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderItemParentResponse",
+    },
+    "v2.GetFolder": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "include": {
+            "type": "FolderInclude",
+            "format": "",
+            },
+        "operationResponseType": "FolderDetailResponse",
+    },
+    "v2.DeleteFolder": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "recursiveDelete": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateFolder": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "FolderUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderResponse",
+    },
+    "v2.ListFolderItems": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "FolderItemsResponse",
+    },
+    "v2.AddFolderItems": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "FolderItemsRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderDetailResponse",
+    },
+    "v2.RemoveFolderItems": {
+        "folderId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "FolderItemsRequest",
+            "format": "",
+            },
+        "operationResponseType": "FolderDetailResponse",
+    },
     "v2.ListForms": {
         "operationResponseType": "FormsResponse",
     },
