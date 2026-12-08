@@ -9,7 +9,7 @@ import { UsersType } from "./UsersType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A user included in the hierarchy members response.
+ * An included user.
  */
 export class TeamHierarchyMemberUser {
   /**

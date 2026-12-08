@@ -9,7 +9,7 @@ import { TeamHierarchyMemberUser } from "./TeamHierarchyMemberUser";
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * An included user or the requested team, distinguished by resource type.
+ * An included user or team, distinguished by resource type.
  */
 
 export type TeamHierarchyMemberIncluded =

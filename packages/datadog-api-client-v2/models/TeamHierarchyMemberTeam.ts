@@ -9,19 +9,19 @@ import { TeamHierarchyMemberTeamType } from "./TeamHierarchyMemberTeamType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The requested team, included at most once. Descendant teams are not included.
+ * An included team.
  */
 export class TeamHierarchyMemberTeam {
   /**
-   * Available attributes of the requested team.
+   * Available attributes of the team.
    */
   "attributes"?: TeamHierarchyMemberTeamAttributes;
   /**
-   * UUID of the requested team.
+   * UUID of the team.
    */
   "id": string;
   /**
-   * Requested team resource type.
+   * Team resource type.
    */
   "type": TeamHierarchyMemberTeamType;
 

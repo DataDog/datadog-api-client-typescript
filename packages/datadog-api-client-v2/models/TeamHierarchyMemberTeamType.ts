@@ -7,7 +7,7 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * Requested team resource type.
+ * Team resource type.
  */
 
 export type TeamHierarchyMemberTeamType = typeof TEAMS | UnparsedObject;

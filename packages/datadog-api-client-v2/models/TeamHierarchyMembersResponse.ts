@@ -19,7 +19,7 @@ export class TeamHierarchyMembersResponse {
    */
   "data": Array<TeamHierarchyMember>;
   /**
-   * Requested users and the team. May be absent when the result is empty, even if requested.
+   * Requested users and the requested team. The team is included at most once, and descendant teams are not included. May be absent when the result is empty, even if requested.
    */
   "included"?: Array<TeamHierarchyMemberIncluded>;
   /**
