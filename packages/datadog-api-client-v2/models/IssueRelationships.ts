@@ -15,7 +15,9 @@ import { IssueWatchesRelationship } from "./IssueWatchesRelationship";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+ * Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+ * Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+ * empty when the issue has no curated samples.
  */
 export class IssueRelationships {
   /**
@@ -23,8 +25,7 @@ export class IssueRelationships {
    */
   "assignee"?: IssueAssigneeRelationship;
   /**
-   * Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-   * in the `include` query parameter.
+   * Bits AI investigation linked to the issue.
    */
   "bitsInvestigation"?: IssueBitsInvestigationRelationship;
   /**
@@ -39,7 +40,7 @@ export class IssueRelationships {
    */
   "lifecycle"?: IssueLifecycleRelationship;
   /**
-   * Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+   * Relationship between the issue and its linked pull requests.
    */
   "pullRequests"?: IssuePullRequestsRelationship;
   /**
@@ -51,7 +52,7 @@ export class IssueRelationships {
    */
   "teamOwners"?: IssueTeamOwnersRelationship;
   /**
-   * Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+   * Relationship between the issue and its active watches.
    */
   "watches"?: IssueWatchesRelationship;
 

@@ -27,8 +27,9 @@ export class IssuesSearchRequestDataAttributes {
    */
   "orderBy"?: IssuesSearchRequestDataAttributesOrderBy;
   /**
-   * Persona for the search. Either `track` or `persona` must be specified.
-   * Ignored if `track` is specified.
+   * Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+   * or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+   * Specify `track` or `persona`. If you specify both, the search uses `track`.
    */
   "persona"?: IssuesSearchRequestDataAttributesPersona;
   /**
@@ -36,7 +37,8 @@ export class IssuesSearchRequestDataAttributes {
    */
   "query": string;
   /**
-   * Filter issues by state. Multiple values are combined with OR logic.
+   * States to filter issues by. The search returns issues in any of the listed states, and in all states
+   * if you omit this field.
    */
   "states"?: Array<IssueState>;
   /**
