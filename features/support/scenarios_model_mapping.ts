@@ -7083,6 +7083,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "filterStatus": {
+            "type": "Array<RemediationGroupStatus>",
+            "format": "",
+            },
+        "filterAssigneeId": {
+            "type": "Array<string>",
+            "format": "",
+            },
         "sort": {
             "type": "string",
             "format": "",

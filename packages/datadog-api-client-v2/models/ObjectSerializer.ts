@@ -2005,6 +2005,7 @@ import { DowntimeResponse } from "./DowntimeResponse";
 import { DowntimeResponseAttributes } from "./DowntimeResponseAttributes";
 import { DowntimeResponseData } from "./DowntimeResponseData";
 import { DowntimeRunAsItem } from "./DowntimeRunAsItem";
+import { DowntimeRunAsPrincipal } from "./DowntimeRunAsPrincipal";
 import { DowntimeScheduleCurrentDowntimeResponse } from "./DowntimeScheduleCurrentDowntimeResponse";
 import { DowntimeScheduleOneTimeCreateUpdateRequest } from "./DowntimeScheduleOneTimeCreateUpdateRequest";
 import { DowntimeScheduleOneTimeResponse } from "./DowntimeScheduleOneTimeResponse";
@@ -2211,8 +2212,12 @@ import { EventsSearch } from "./EventsSearch";
 import { EventsTimeseriesQuery } from "./EventsTimeseriesQuery";
 import { EventsWarning } from "./EventsWarning";
 import { ExecutionLimit } from "./ExecutionLimit";
+import { ExecutionPolicyAWSScope } from "./ExecutionPolicyAWSScope";
+import { ExecutionPolicyAWSScopeRule } from "./ExecutionPolicyAWSScopeRule";
 import { ExecutionPolicyActionPattern } from "./ExecutionPolicyActionPattern";
 import { ExecutionPolicyAttributes } from "./ExecutionPolicyAttributes";
+import { ExecutionPolicyAzureScope } from "./ExecutionPolicyAzureScope";
+import { ExecutionPolicyAzureScopeRule } from "./ExecutionPolicyAzureScopeRule";
 import { ExecutionPolicyCreateRequest } from "./ExecutionPolicyCreateRequest";
 import { ExecutionPolicyCreateRequestData } from "./ExecutionPolicyCreateRequestData";
 import { ExecutionPolicyKubernetesScope } from "./ExecutionPolicyKubernetesScope";
@@ -5320,6 +5325,7 @@ import { RemediationGroupCaseRelationshipData } from "./RemediationGroupCaseRela
 import { RemediationGroupData } from "./RemediationGroupData";
 import { RemediationGroupFindings } from "./RemediationGroupFindings";
 import { RemediationGroupFindingsBySeverity } from "./RemediationGroupFindingsBySeverity";
+import { RemediationGroupImageUpdate } from "./RemediationGroupImageUpdate";
 import { RemediationGroupOwnerList } from "./RemediationGroupOwnerList";
 import { RemediationGroupOwners } from "./RemediationGroupOwners";
 import { RemediationGroupPackageUpdate } from "./RemediationGroupPackageUpdate";
@@ -8148,6 +8154,7 @@ const enumsMap: { [key: string]: any[] } = {
     "APM_RECOMMENDATION",
     "SCM_URL",
     "PROFILING_DOWNSIZING_EXPERIMENT",
+    "EXTERNAL_URL",
   ],
   CaseInvestigationNotebookResourceType: ["notebook"],
   CaseLinkResourceType: ["link"],
@@ -8504,6 +8511,7 @@ const enumsMap: { [key: string]: any[] } = {
   DowntimeNotifyEndStateActions: ["canceled", "expired"],
   DowntimeNotifyEndStateTypes: ["alert", "no data", "warn"],
   DowntimeResourceType: ["downtime"],
+  DowntimeRunAsPrincipalType: ["user", "role", "team"],
   DowntimeStatus: ["active", "canceled", "ended", "scheduled"],
   DueDateFrom: ["first_seen", "fix_available"],
   DueDateRuleType: ["due_date_rules"],
@@ -8608,6 +8616,8 @@ const enumsMap: { [key: string]: any[] } = {
     "INTEGRATION_SCRIPT",
     "INTEGRATION_REMOTE_ACTION",
     "INTEGRATION_SLACK",
+    "INTEGRATION_AWS",
+    "INTEGRATION_AZURE",
   ],
   ExecutionPolicyRemoteActionRshellAccess: ["read_only", "read_write"],
   ExecutionPolicyType: ["execution_policy"],
@@ -10598,8 +10608,12 @@ const enumsMap: { [key: string]: any[] } = {
     "RelationTypeImplementedBy",
     "RelationTypeImplements",
   ],
-  RemediationGroupFindingType: ["library_vulnerability"],
+  RemediationGroupFindingType: [
+    "library_vulnerability",
+    "host_and_container_vulnerability",
+  ],
   RemediationGroupInclude: ["case"],
+  RemediationGroupStatus: ["triage", "open", "in_progress", "closed"],
   RemediationGroupType: ["remediation_groups"],
   ReorderRuleResourceDataType: ["arbitrary_rule"],
   ReorderRulesetResourceDataType: ["ruleset"],
@@ -14406,6 +14420,7 @@ const typeMap: { [index: string]: any } = {
   DowntimeResponseAttributes: DowntimeResponseAttributes,
   DowntimeResponseData: DowntimeResponseData,
   DowntimeRunAsItem: DowntimeRunAsItem,
+  DowntimeRunAsPrincipal: DowntimeRunAsPrincipal,
   DowntimeScheduleCurrentDowntimeResponse:
     DowntimeScheduleCurrentDowntimeResponse,
   DowntimeScheduleOneTimeCreateUpdateRequest:
@@ -14679,8 +14694,12 @@ const typeMap: { [index: string]: any } = {
   EventsTimeseriesQuery: EventsTimeseriesQuery,
   EventsWarning: EventsWarning,
   ExecutionLimit: ExecutionLimit,
+  ExecutionPolicyAWSScope: ExecutionPolicyAWSScope,
+  ExecutionPolicyAWSScopeRule: ExecutionPolicyAWSScopeRule,
   ExecutionPolicyActionPattern: ExecutionPolicyActionPattern,
   ExecutionPolicyAttributes: ExecutionPolicyAttributes,
+  ExecutionPolicyAzureScope: ExecutionPolicyAzureScope,
+  ExecutionPolicyAzureScopeRule: ExecutionPolicyAzureScopeRule,
   ExecutionPolicyCreateRequest: ExecutionPolicyCreateRequest,
   ExecutionPolicyCreateRequestData: ExecutionPolicyCreateRequestData,
   ExecutionPolicyKubernetesScope: ExecutionPolicyKubernetesScope,
@@ -18648,6 +18667,7 @@ const typeMap: { [index: string]: any } = {
   RemediationGroupData: RemediationGroupData,
   RemediationGroupFindings: RemediationGroupFindings,
   RemediationGroupFindingsBySeverity: RemediationGroupFindingsBySeverity,
+  RemediationGroupImageUpdate: RemediationGroupImageUpdate,
   RemediationGroupOwnerList: RemediationGroupOwnerList,
   RemediationGroupOwners: RemediationGroupOwners,
   RemediationGroupPackageUpdate: RemediationGroupPackageUpdate,

@@ -1058,7 +1058,10 @@ export interface ErrorTrackingApiSearchIssuesRequest {
    */
   body: IssuesSearchRequest;
   /**
-   * Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`, `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+   * Comma-separated list of relationship objects that should be included in the response. Possible values are
+   * `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`,
+   * `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`.
+   * Search results don't include curated samples.
    * @type Array<SearchIssuesIncludeQueryParameterItem>
    */
   include?: Array<SearchIssuesIncludeQueryParameterItem>;

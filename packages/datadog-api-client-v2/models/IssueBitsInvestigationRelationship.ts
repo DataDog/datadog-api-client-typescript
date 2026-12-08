@@ -8,8 +8,7 @@ import { IssueBitsInvestigationReference } from "./IssueBitsInvestigationReferen
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
- * in the `include` query parameter.
+ * Bits AI investigation linked to the issue.
  */
 export class IssueBitsInvestigationRelationship {
   /**

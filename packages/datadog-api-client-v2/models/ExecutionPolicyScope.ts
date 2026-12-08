@@ -3,6 +3,8 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { ExecutionPolicyAWSScope } from "./ExecutionPolicyAWSScope";
+import { ExecutionPolicyAzureScope } from "./ExecutionPolicyAzureScope";
 import { ExecutionPolicyKubernetesScope } from "./ExecutionPolicyKubernetesScope";
 import { ExecutionPolicyRemoteActionRshellScope } from "./ExecutionPolicyRemoteActionRshellScope";
 import { ExecutionPolicyScriptScope } from "./ExecutionPolicyScriptScope";
@@ -16,6 +18,14 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * the policy has no scope restriction.
  */
 export class ExecutionPolicyScope {
+  /**
+   * Restricts the policy to specific AWS regions.
+   */
+  "aws"?: ExecutionPolicyAWSScope;
+  /**
+   * Restricts the policy to specific Azure subscriptions.
+   */
+  "azure"?: ExecutionPolicyAzureScope;
   /**
    * Restricts the policy to specific Kubernetes namespaces.
    */
@@ -49,6 +59,14 @@ export class ExecutionPolicyScope {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    aws: {
+      baseName: "aws",
+      type: "ExecutionPolicyAWSScope",
+    },
+    azure: {
+      baseName: "azure",
+      type: "ExecutionPolicyAzureScope",
+    },
     kubernetes: {
       baseName: "kubernetes",
       type: "ExecutionPolicyKubernetesScope",
