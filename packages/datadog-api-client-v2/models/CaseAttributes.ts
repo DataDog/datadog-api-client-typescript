@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CaseInsight } from "./CaseInsight";
 import { CasePriority } from "./CasePriority";
 import { CaseStatus } from "./CaseStatus";
 import { CaseStatusGroup } from "./CaseStatusGroup";
@@ -41,6 +42,10 @@ export class CaseAttributes {
    * Description
    */
   "description"?: string;
+  /**
+   * Insights attached to the work item.
+   */
+  "insights"?: Array<CaseInsight>;
   /**
    * Jira issue attached to work item
    */
@@ -128,6 +133,10 @@ export class CaseAttributes {
     description: {
       baseName: "description",
       type: "string",
+    },
+    insights: {
+      baseName: "insights",
+      type: "Array<CaseInsight>",
     },
     jiraIssue: {
       baseName: "jira_issue",
