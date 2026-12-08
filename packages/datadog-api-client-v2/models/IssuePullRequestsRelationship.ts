@@ -8,7 +8,7 @@ import { IssuePullRequestReference } from "./IssuePullRequestReference";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+ * Relationship between the issue and its linked pull requests.
  */
 export class IssuePullRequestsRelationship {
   /**

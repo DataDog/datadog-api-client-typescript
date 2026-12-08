@@ -7,7 +7,8 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Regression information for an issue that was previously resolved and then reopened.
+ * Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+ * have this field.
  */
 export class IssueRegression {
   /**
