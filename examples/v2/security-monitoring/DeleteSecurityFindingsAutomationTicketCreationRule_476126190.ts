@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations[
-  "v2.deleteSecurityFindingsAutomationTicketCreationRule"
-] = true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 // there is a valid "valid_ticket_creation_rule" in the system
