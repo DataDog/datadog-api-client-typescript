@@ -19,8 +19,8 @@ const params: v2.CaseManagementApiRemoveCaseInsightsRequest = {
       attributes: {
         insights: [
           {
-            ref: "/monitors/12345?q=total",
-            resourceId: "12345",
+            ref: "/security/signals?event=AQAAAYvzExampleSignalId",
+            resourceId: "AQAAAYvzExampleSignalId",
             type: "SECURITY_SIGNAL",
           },
         ],
