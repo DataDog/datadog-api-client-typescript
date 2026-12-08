@@ -1553,6 +1553,7 @@ export {
 
 export {
   RUMApiAggregateRUMEventsRequest,
+  RUMApiAggregateRUMTimeseriesRequest,
   RUMApiCreateRUMApplicationRequest,
   RUMApiDeleteRUMApplicationRequest,
   RUMApiDeleteSourcemapsRequest,
@@ -1562,6 +1563,7 @@ export {
   RUMApiGetSourcemapsRequest,
   RUMApiListRUMEventsRequest,
   RUMApiListSourcemapsRequest,
+  RUMApiQueryRUMTimeseriesRequest,
   RUMApiRestoreSourcemapsRequest,
   RUMApiSearchRUMEventsRequest,
   RUMApiUpdateRUMApplicationRequest,
@@ -9746,6 +9748,17 @@ export { RumSdkConfigUpdateRequest } from "./models/RumSdkConfigUpdateRequest";
 export { RUMSearchEventsRequest } from "./models/RUMSearchEventsRequest";
 export { RUMSort } from "./models/RUMSort";
 export { RUMSortOrder } from "./models/RUMSortOrder";
+export { RUMTimeseriesAggregateAttributes } from "./models/RUMTimeseriesAggregateAttributes";
+export { RUMTimeseriesAggregateResource } from "./models/RUMTimeseriesAggregateResource";
+export { RUMTimeseriesAggregateResponse } from "./models/RUMTimeseriesAggregateResponse";
+export { RUMTimeseriesAggregateType } from "./models/RUMTimeseriesAggregateType";
+export { RUMTimeseriesAggregation } from "./models/RUMTimeseriesAggregation";
+export { RUMTimeseriesAttributes } from "./models/RUMTimeseriesAttributes";
+export { RUMTimeseriesColumns } from "./models/RUMTimeseriesColumns";
+export { RUMTimeseriesName } from "./models/RUMTimeseriesName";
+export { RUMTimeseriesResource } from "./models/RUMTimeseriesResource";
+export { RUMTimeseriesResponse } from "./models/RUMTimeseriesResponse";
+export { RUMTimeseriesType } from "./models/RUMTimeseriesType";
 export { RUMWarning } from "./models/RUMWarning";
 export { RunDataObservabilityMonitorResponse } from "./models/RunDataObservabilityMonitorResponse";
 export { RunDataObservabilityMonitorResponseData } from "./models/RunDataObservabilityMonitorResponseData";

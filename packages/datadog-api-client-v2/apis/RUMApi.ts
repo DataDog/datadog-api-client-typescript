@@ -33,6 +33,10 @@ import { RUMProductAnalyticsRetentionState } from "../models/RUMProductAnalytics
 import { RUMQueryPageOptions } from "../models/RUMQueryPageOptions";
 import { RUMSearchEventsRequest } from "../models/RUMSearchEventsRequest";
 import { RUMSort } from "../models/RUMSort";
+import { RUMTimeseriesAggregateResponse } from "../models/RUMTimeseriesAggregateResponse";
+import { RUMTimeseriesAggregation } from "../models/RUMTimeseriesAggregation";
+import { RUMTimeseriesName } from "../models/RUMTimeseriesName";
+import { RUMTimeseriesResponse } from "../models/RUMTimeseriesResponse";
 import { ServiceRepositoryInfoRequest } from "../models/ServiceRepositoryInfoRequest";
 import { ServiceRepositoryInfoResponse } from "../models/ServiceRepositoryInfoResponse";
 import { SourcemapFileResponse } from "../models/SourcemapFileResponse";
@@ -79,6 +83,120 @@ export class RUMApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async aggregateRUMTimeseries(
+    sessionId: string,
+    applicationId: string,
+    timeseriesName: RUMTimeseriesName,
+    from: Int64Input,
+    to: Int64Input,
+    aggregations: Array<RUMTimeseriesAggregation>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'sessionId' is not null or undefined
+    if (sessionId === null || sessionId === undefined) {
+      throw new RequiredError("sessionId", "aggregateRUMTimeseries");
+    }
+
+    // verify required parameter 'applicationId' is not null or undefined
+    if (applicationId === null || applicationId === undefined) {
+      throw new RequiredError("applicationId", "aggregateRUMTimeseries");
+    }
+
+    // verify required parameter 'timeseriesName' is not null or undefined
+    if (timeseriesName === null || timeseriesName === undefined) {
+      throw new RequiredError("timeseriesName", "aggregateRUMTimeseries");
+    }
+
+    // verify required parameter 'from' is not null or undefined
+    if (from === null || from === undefined) {
+      throw new RequiredError("from", "aggregateRUMTimeseries");
+    }
+
+    // verify required parameter 'to' is not null or undefined
+    if (to === null || to === undefined) {
+      throw new RequiredError("to", "aggregateRUMTimeseries");
+    }
+
+    // verify required parameter 'aggregations' is not null or undefined
+    if (aggregations === null || aggregations === undefined) {
+      throw new RequiredError("aggregations", "aggregateRUMTimeseries");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/rum/query/timeseries/aggregate";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.RUMApi.aggregateRUMTimeseries")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (sessionId !== undefined) {
+      requestContext.setQueryParam(
+        "session_id",
+        ObjectSerializer.serialize(sessionId, "string", "uuid"),
+        ""
+      );
+    }
+    if (applicationId !== undefined) {
+      requestContext.setQueryParam(
+        "application_id",
+        ObjectSerializer.serialize(applicationId, "string", "uuid"),
+        ""
+      );
+    }
+    if (timeseriesName !== undefined) {
+      requestContext.setQueryParam(
+        "timeseries_name",
+        ObjectSerializer.serialize(timeseriesName, "RUMTimeseriesName", ""),
+        ""
+      );
+    }
+    if (from !== undefined) {
+      requestContext.setQueryParam(
+        "from",
+        ObjectSerializer.serialize(from, "number", "int64"),
+        ""
+      );
+    }
+    if (to !== undefined) {
+      requestContext.setQueryParam(
+        "to",
+        ObjectSerializer.serialize(to, "number", "int64"),
+        ""
+      );
+    }
+    if (aggregations !== undefined) {
+      requestContext.setQueryParam(
+        "aggregations",
+        ObjectSerializer.serialize(
+          aggregations,
+          "Array<RUMTimeseriesAggregation>",
+          ""
+        ),
+        "csv"
+      );
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -960,6 +1078,103 @@ export class RUMApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async queryRUMTimeseries(
+    sessionId: string,
+    applicationId: string,
+    timeseriesName: RUMTimeseriesName,
+    from: Int64Input,
+    to: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'sessionId' is not null or undefined
+    if (sessionId === null || sessionId === undefined) {
+      throw new RequiredError("sessionId", "queryRUMTimeseries");
+    }
+
+    // verify required parameter 'applicationId' is not null or undefined
+    if (applicationId === null || applicationId === undefined) {
+      throw new RequiredError("applicationId", "queryRUMTimeseries");
+    }
+
+    // verify required parameter 'timeseriesName' is not null or undefined
+    if (timeseriesName === null || timeseriesName === undefined) {
+      throw new RequiredError("timeseriesName", "queryRUMTimeseries");
+    }
+
+    // verify required parameter 'from' is not null or undefined
+    if (from === null || from === undefined) {
+      throw new RequiredError("from", "queryRUMTimeseries");
+    }
+
+    // verify required parameter 'to' is not null or undefined
+    if (to === null || to === undefined) {
+      throw new RequiredError("to", "queryRUMTimeseries");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/rum/query/timeseries";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.RUMApi.queryRUMTimeseries")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (sessionId !== undefined) {
+      requestContext.setQueryParam(
+        "session_id",
+        ObjectSerializer.serialize(sessionId, "string", "uuid"),
+        ""
+      );
+    }
+    if (applicationId !== undefined) {
+      requestContext.setQueryParam(
+        "application_id",
+        ObjectSerializer.serialize(applicationId, "string", "uuid"),
+        ""
+      );
+    }
+    if (timeseriesName !== undefined) {
+      requestContext.setQueryParam(
+        "timeseries_name",
+        ObjectSerializer.serialize(timeseriesName, "RUMTimeseriesName", ""),
+        ""
+      );
+    }
+    if (from !== undefined) {
+      requestContext.setQueryParam(
+        "from",
+        ObjectSerializer.serialize(from, "number", "int64"),
+        ""
+      );
+    }
+    if (to !== undefined) {
+      requestContext.setQueryParam(
+        "to",
+        ObjectSerializer.serialize(to, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async restoreSourcemaps(
     mapkind: SourcemapMapKind,
     dryRun: boolean,
@@ -1354,6 +1569,108 @@ export class RUMApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as RUMAnalyticsAggregateResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to aggregateRUMTimeseries
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async aggregateRUMTimeseries(
+    response: ResponseContext
+  ): Promise<RUMTimeseriesAggregateResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RUMTimeseriesAggregateResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMTimeseriesAggregateResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMTimeseriesAggregateResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RUMTimeseriesAggregateResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMTimeseriesAggregateResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMTimeseriesAggregateResponse;
       return body;
     }
 
@@ -2230,6 +2547,108 @@ export class RUMApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to queryRUMTimeseries
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async queryRUMTimeseries(
+    response: ResponseContext
+  ): Promise<RUMTimeseriesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RUMTimeseriesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMTimeseriesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMTimeseriesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RUMTimeseriesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMTimeseriesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMTimeseriesResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to restoreSourcemaps
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2513,6 +2932,39 @@ export interface RUMApiAggregateRUMEventsRequest {
    * @type RUMAggregateRequest
    */
   body: RUMAggregateRequest;
+}
+
+export interface RUMApiAggregateRUMTimeseriesRequest {
+  /**
+   * Identifier of the RUM session.
+   * @type string
+   */
+  sessionId: string;
+  /**
+   * Identifier of the RUM application.
+   * @type string
+   */
+  applicationId: string;
+  /**
+   * Name of the `object-v2` timeseries to query.
+   * @type RUMTimeseriesName
+   */
+  timeseriesName: RUMTimeseriesName;
+  /**
+   * Inclusive window start in Unix milliseconds.
+   * @type Int64Input
+   */
+  from: Int64Input;
+  /**
+   * Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
+   * @type Int64Input
+   */
+  to: Int64Input;
+  /**
+   * Comma-separated operations per value column. Surrounding spaces and empty entries are ignored.
+   * @type Array<RUMTimeseriesAggregation>
+   */
+  aggregations: Array<RUMTimeseriesAggregation>;
 }
 
 export interface RUMApiCreateRUMApplicationRequest {
@@ -2899,6 +3351,34 @@ export interface RUMApiListSourcemapsRequest {
   filterFileHash?: string;
 }
 
+export interface RUMApiQueryRUMTimeseriesRequest {
+  /**
+   * Identifier of the RUM session.
+   * @type string
+   */
+  sessionId: string;
+  /**
+   * Identifier of the RUM application.
+   * @type string
+   */
+  applicationId: string;
+  /**
+   * Name of the `object-v2` timeseries to query.
+   * @type RUMTimeseriesName
+   */
+  timeseriesName: RUMTimeseriesName;
+  /**
+   * Inclusive window start in Unix milliseconds.
+   * @type Int64Input
+   */
+  from: Int64Input;
+  /**
+   * Inclusive window end in Unix milliseconds. Must be greater than or equal to `from`.
+   * @type Int64Input
+   */
+  to: Int64Input;
+}
+
 export interface RUMApiRestoreSourcemapsRequest {
   /**
    * The type of source map. Valid values are `js`, `jvm`, `ios`,
@@ -3076,6 +3556,32 @@ export class RUMApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.aggregateRUMEvents(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+   * @param param The request object
+   */
+  public aggregateRUMTimeseries(
+    param: RUMApiAggregateRUMTimeseriesRequest,
+    options?: Configuration
+  ): Promise<RUMTimeseriesAggregateResponse> {
+    const requestContextPromise = this.requestFactory.aggregateRUMTimeseries(
+      param.sessionId,
+      param.applicationId,
+      param.timeseriesName,
+      param.from,
+      param.to,
+      param.aggregations,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.aggregateRUMTimeseries(responseContext);
         });
     });
   }
@@ -3510,6 +4016,31 @@ export class RUMApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listSourcemaps(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+   * @param param The request object
+   */
+  public queryRUMTimeseries(
+    param: RUMApiQueryRUMTimeseriesRequest,
+    options?: Configuration
+  ): Promise<RUMTimeseriesResponse> {
+    const requestContextPromise = this.requestFactory.queryRUMTimeseries(
+      param.sessionId,
+      param.applicationId,
+      param.timeseriesName,
+      param.from,
+      param.to,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.queryRUMTimeseries(responseContext);
         });
     });
   }

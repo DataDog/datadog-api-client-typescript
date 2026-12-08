@@ -18424,6 +18424,56 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "RUMEventsResponse",
     },
+    "v2.QueryRUMTimeseries": {
+        "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "applicationId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "timeseriesName": {
+            "type": "RUMTimeseriesName",
+            "format": "",
+            },
+        "from": {
+            "type": "number",
+            "format": "int64",
+            },
+        "to": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "RUMTimeseriesResponse",
+    },
+    "v2.AggregateRUMTimeseries": {
+        "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "applicationId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "timeseriesName": {
+            "type": "RUMTimeseriesName",
+            "format": "",
+            },
+        "from": {
+            "type": "number",
+            "format": "int64",
+            },
+        "to": {
+            "type": "number",
+            "format": "int64",
+            },
+        "aggregations": {
+            "type": "Array<RUMTimeseriesAggregation>",
+            "format": "",
+            },
+        "operationResponseType": "RUMTimeseriesAggregateResponse",
+    },
     "v2.GetSourcemaps": {
         "debugId": {
             "type": "string",
