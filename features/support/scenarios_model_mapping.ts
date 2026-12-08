@@ -18877,6 +18877,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "RumRetentionFilterResponse",
     },
+    "v2.ListRUMRetentionFilterRecommendations": {
+        "applicationId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "RUMRetentionFilterRecommendationsResponse",
+    },
     "v2.GetRumConfig": {
         "operationResponseType": "RumConfigResponse",
     },

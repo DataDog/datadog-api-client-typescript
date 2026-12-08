@@ -5238,6 +5238,11 @@ import { RUMQueryPageOptions } from "./RUMQueryPageOptions";
 import { RUMResponseLinks } from "./RUMResponseLinks";
 import { RUMResponseMetadata } from "./RUMResponseMetadata";
 import { RUMResponsePage } from "./RUMResponsePage";
+import { RUMRetentionFilterRecommendation } from "./RUMRetentionFilterRecommendation";
+import { RUMRetentionFilterRecommendationAttributes } from "./RUMRetentionFilterRecommendationAttributes";
+import { RUMRetentionFilterRecommendationsMeta } from "./RUMRetentionFilterRecommendationsMeta";
+import { RUMRetentionFilterRecommendationsResponse } from "./RUMRetentionFilterRecommendationsResponse";
+import { RUMRetentionFilterRecommendationsWarning } from "./RUMRetentionFilterRecommendationsWarning";
 import { RUMSearchEventsRequest } from "./RUMSearchEventsRequest";
 import { RUMWarning } from "./RUMWarning";
 import { RawErrorBudgetRemaining } from "./RawErrorBudgetRemaining";
@@ -10561,6 +10566,26 @@ const enumsMap: { [key: string]: any[] } = {
   RUMProductAnalyticsRetentionState: ["MAX", "NONE"],
   RUMProductAnalyticsRetentionStateRequest: ["MAX", "NONE", "PREVIEW"],
   RUMResponseStatus: ["done", "timeout"],
+  RUMRetentionFilterRecommendationCategory: [
+    "dynamic-session-sampling",
+    "errors",
+    "slow-performance",
+    "user-activity",
+    "added-on-products",
+    "specific-versions",
+  ],
+  RUMRetentionFilterRecommendationEventType: [
+    "session",
+    "view",
+    "action",
+    "error",
+    "resource",
+    "long_task",
+    "vital",
+    "operation",
+  ],
+  RUMRetentionFilterRecommendationSource: ["static", "dynamic"],
+  RUMRetentionFilterRecommendationType: ["rum_retention_filter_recommendation"],
   RUMSort: ["timestamp", "-timestamp"],
   RUMSortOrder: ["asc", "desc"],
   ReactNativeSourcemapMapKind: ["react"],
@@ -18565,6 +18590,14 @@ const typeMap: { [index: string]: any } = {
   RUMResponseLinks: RUMResponseLinks,
   RUMResponseMetadata: RUMResponseMetadata,
   RUMResponsePage: RUMResponsePage,
+  RUMRetentionFilterRecommendation: RUMRetentionFilterRecommendation,
+  RUMRetentionFilterRecommendationAttributes:
+    RUMRetentionFilterRecommendationAttributes,
+  RUMRetentionFilterRecommendationsMeta: RUMRetentionFilterRecommendationsMeta,
+  RUMRetentionFilterRecommendationsResponse:
+    RUMRetentionFilterRecommendationsResponse,
+  RUMRetentionFilterRecommendationsWarning:
+    RUMRetentionFilterRecommendationsWarning,
   RUMSearchEventsRequest: RUMSearchEventsRequest,
   RUMWarning: RUMWarning,
   RawErrorBudgetRemaining: RawErrorBudgetRemaining,
