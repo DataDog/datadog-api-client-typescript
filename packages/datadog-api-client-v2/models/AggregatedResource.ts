@@ -21,7 +21,7 @@ export class AggregatedResource {
    */
   "avgStartTimeMs": number;
   /**
-   * Cache hit rate as a percentage.
+   * Cache hit rate as a ratio between 0 and 1, computed over cached and downloaded requests.
    */
   "cacheHitRatePct": number;
   /**

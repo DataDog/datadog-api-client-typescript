@@ -1906,7 +1906,7 @@ export interface RumRetentionFiltersApiOrderRetentionFiltersRequest {
    */
   appId: string;
   /**
-   * New definition of the RUM retention filter.
+   * The list of RUM retention filter IDs along with their corresponding type to reorder.
    * @type RumRetentionFiltersOrderRequest
    */
   body: RumRetentionFiltersOrderRequest;

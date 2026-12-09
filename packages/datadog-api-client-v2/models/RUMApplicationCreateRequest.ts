@@ -8,7 +8,7 @@ import { RUMApplicationCreate } from "./RUMApplicationCreate";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * RUM application creation request attributes.
+ * RUM application creation request.
  */
 export class RUMApplicationCreateRequest {
   /**

@@ -38,7 +38,7 @@ export class AggregatedWaterfallResponseAttributes {
    */
   "to": Int64;
   /**
-   * Overall cache hit rate across all sampled views.
+   * Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
    */
   "totalCacheHitRatePct": number;
   /**
