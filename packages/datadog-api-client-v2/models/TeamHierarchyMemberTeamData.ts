@@ -16,7 +16,7 @@ export class TeamHierarchyMemberTeamData {
    */
   "id": string;
   /**
-   * Requested team resource type.
+   * Team resource type.
    */
   "type": TeamHierarchyMemberTeamType;
 

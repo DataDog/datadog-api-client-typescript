@@ -7,7 +7,7 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Available attributes of the requested team.
+ * Available attributes of the team.
  */
 export class TeamHierarchyMemberTeamAttributes {
   /**
