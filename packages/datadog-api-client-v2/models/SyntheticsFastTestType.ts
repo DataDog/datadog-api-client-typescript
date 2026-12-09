@@ -13,6 +13,10 @@ import { UnparsedObject } from "../../datadog-api-client-common/util";
 export type SyntheticsFastTestType =
   | typeof FAST_API
   | typeof FAST_BROWSER
+  | typeof API
+  | typeof NETWORK
   | UnparsedObject;
 export const FAST_API = "fast-api";
 export const FAST_BROWSER = "fast-browser";
+export const API = "api";
+export const NETWORK = "network";

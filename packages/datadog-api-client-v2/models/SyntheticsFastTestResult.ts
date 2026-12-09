@@ -8,8 +8,8 @@ import { SyntheticsFastTestResultData } from "./SyntheticsFastTestResultData";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Fast test result response. Returns `null` if the result is not yet available
- * (the test is still running or timed out before completing).
+ * Fast test result response. Returns `null` if no result is available by the
+ * end of the lookup.
  */
 export class SyntheticsFastTestResult {
   /**

@@ -11566,7 +11566,7 @@ const enumsMap: { [key: string]: any[] } = {
     "udp",
     "websocket",
   ],
-  SyntheticsFastTestType: ["fast-api", "fast-browser"],
+  SyntheticsFastTestType: ["fast-api", "fast-browser", "api", "network"],
   SyntheticsGlobalVariableParseTestOptionsType: [
     "http_body",
     "http_header",
