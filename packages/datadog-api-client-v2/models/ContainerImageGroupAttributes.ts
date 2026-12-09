@@ -23,7 +23,7 @@ export class ContainerImageGroupAttributes {
   /**
    * Tags from the group name parsed in key/value format.
    */
-  "tags"?: any;
+  "tags"?: { [key: string]: string };
 
   /**
    * A container for additional, undeclared properties.
@@ -52,7 +52,7 @@ export class ContainerImageGroupAttributes {
     },
     tags: {
       baseName: "tags",
-      type: "any",
+      type: "{ [key: string]: string; }",
     },
     additionalProperties: {
       baseName: "additionalProperties",

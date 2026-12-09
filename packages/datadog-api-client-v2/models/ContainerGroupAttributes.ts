@@ -17,7 +17,7 @@ export class ContainerGroupAttributes {
   /**
    * Tags from the group name parsed in key/value format.
    */
-  "tags"?: any;
+  "tags"?: { [key: string]: string };
 
   /**
    * A container for additional, undeclared properties.
@@ -42,7 +42,7 @@ export class ContainerGroupAttributes {
     },
     tags: {
       baseName: "tags",
-      type: "any",
+      type: "{ [key: string]: string; }",
     },
     additionalProperties: {
       baseName: "additionalProperties",
