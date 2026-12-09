@@ -52,7 +52,7 @@ export class ObservabilityPipelineCrowdStrikeFdrSource {
    */
   "urlKey"?: string;
   /**
-   * Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. Defaults to 300.
+   * Number of seconds a received SQS message is hidden from other consumers. Set it higher than the time needed to download and process the largest FDR file. `0` makes a message visible to other consumers right away, which can cause duplicate logs. Defaults to `600` (10 minutes) for Worker version 2.27.0 and later, and `300` (5 minutes) for earlier supported versions.
    */
   "visibilityTimeoutSecs"?: Int64;
 
