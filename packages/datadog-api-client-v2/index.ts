@@ -310,11 +310,25 @@ export {
 export {
   BitsSecurityAnalystApiAddSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiCountSecurityAgentInvestigationsRequest,
+  BitsSecurityAnalystApiCreateSecurityAgentGuidanceRequest,
+  BitsSecurityAnalystApiCreateSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentGuidanceRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiGetSecurityAgentGuidanceRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
+  BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiListSecurityAgentGlobalKnowledgeVersionsRequest,
+  BitsSecurityAnalystApiListSecurityAgentGuidanceRequest,
+  BitsSecurityAnalystApiListSecurityAgentGuidanceVersionsRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
+  BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeVersionsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentGuidanceRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApi,
 } from "./apis/BitsSecurityAnalystApi";
 
@@ -10001,6 +10015,39 @@ export { SecureEmbedUpdateResponseData } from "./models/SecureEmbedUpdateRespons
 export { SecureEmbedUpdateResponseType } from "./models/SecureEmbedUpdateResponseType";
 export { SecureEmbedViewingPreferences } from "./models/SecureEmbedViewingPreferences";
 export { SecureEmbedViewingPreferencesTheme } from "./models/SecureEmbedViewingPreferencesTheme";
+export { SecurityAgentGlobalKnowledgeAttributes } from "./models/SecurityAgentGlobalKnowledgeAttributes";
+export { SecurityAgentGlobalKnowledgeData } from "./models/SecurityAgentGlobalKnowledgeData";
+export { SecurityAgentGlobalKnowledgeResponse } from "./models/SecurityAgentGlobalKnowledgeResponse";
+export { SecurityAgentGlobalKnowledgeType } from "./models/SecurityAgentGlobalKnowledgeType";
+export { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./models/SecurityAgentGlobalKnowledgeUpdateAttributes";
+export { SecurityAgentGlobalKnowledgeUpdateData } from "./models/SecurityAgentGlobalKnowledgeUpdateData";
+export { SecurityAgentGlobalKnowledgeUpdateRequest } from "./models/SecurityAgentGlobalKnowledgeUpdateRequest";
+export { SecurityAgentGlobalKnowledgeVersionAttributes } from "./models/SecurityAgentGlobalKnowledgeVersionAttributes";
+export { SecurityAgentGlobalKnowledgeVersionData } from "./models/SecurityAgentGlobalKnowledgeVersionData";
+export { SecurityAgentGlobalKnowledgeVersionsMeta } from "./models/SecurityAgentGlobalKnowledgeVersionsMeta";
+export { SecurityAgentGlobalKnowledgeVersionsMetaPage } from "./models/SecurityAgentGlobalKnowledgeVersionsMetaPage";
+export { SecurityAgentGlobalKnowledgeVersionsResponse } from "./models/SecurityAgentGlobalKnowledgeVersionsResponse";
+export { SecurityAgentGlobalKnowledgeVersionType } from "./models/SecurityAgentGlobalKnowledgeVersionType";
+export { SecurityAgentGuidanceAttributes } from "./models/SecurityAgentGuidanceAttributes";
+export { SecurityAgentGuidanceCreateAttributes } from "./models/SecurityAgentGuidanceCreateAttributes";
+export { SecurityAgentGuidanceCreateData } from "./models/SecurityAgentGuidanceCreateData";
+export { SecurityAgentGuidanceCreateRequest } from "./models/SecurityAgentGuidanceCreateRequest";
+export { SecurityAgentGuidanceData } from "./models/SecurityAgentGuidanceData";
+export { SecurityAgentGuidanceListMeta } from "./models/SecurityAgentGuidanceListMeta";
+export { SecurityAgentGuidanceListMetaPage } from "./models/SecurityAgentGuidanceListMetaPage";
+export { SecurityAgentGuidanceListResponse } from "./models/SecurityAgentGuidanceListResponse";
+export { SecurityAgentGuidanceResponse } from "./models/SecurityAgentGuidanceResponse";
+export { SecurityAgentGuidanceStatus } from "./models/SecurityAgentGuidanceStatus";
+export { SecurityAgentGuidanceType } from "./models/SecurityAgentGuidanceType";
+export { SecurityAgentGuidanceUpdateAttributes } from "./models/SecurityAgentGuidanceUpdateAttributes";
+export { SecurityAgentGuidanceUpdateData } from "./models/SecurityAgentGuidanceUpdateData";
+export { SecurityAgentGuidanceUpdateRequest } from "./models/SecurityAgentGuidanceUpdateRequest";
+export { SecurityAgentGuidanceVersionAttributes } from "./models/SecurityAgentGuidanceVersionAttributes";
+export { SecurityAgentGuidanceVersionData } from "./models/SecurityAgentGuidanceVersionData";
+export { SecurityAgentGuidanceVersionsMeta } from "./models/SecurityAgentGuidanceVersionsMeta";
+export { SecurityAgentGuidanceVersionsMetaPage } from "./models/SecurityAgentGuidanceVersionsMetaPage";
+export { SecurityAgentGuidanceVersionsResponse } from "./models/SecurityAgentGuidanceVersionsResponse";
+export { SecurityAgentGuidanceVersionType } from "./models/SecurityAgentGuidanceVersionType";
 export { SecurityAgentInvestigationAttributes } from "./models/SecurityAgentInvestigationAttributes";
 export { SecurityAgentInvestigationCount } from "./models/SecurityAgentInvestigationCount";
 export { SecurityAgentInvestigationCountField } from "./models/SecurityAgentInvestigationCountField";
@@ -10030,6 +10077,7 @@ export { SecurityAgentInvestigationState } from "./models/SecurityAgentInvestiga
 export { SecurityAgentInvestigationStep } from "./models/SecurityAgentInvestigationStep";
 export { SecurityAgentInvestigationType } from "./models/SecurityAgentInvestigationType";
 export { SecurityAgentInvestigationVerdict } from "./models/SecurityAgentInvestigationVerdict";
+export { SecurityAgentKnowledgeProvenance } from "./models/SecurityAgentKnowledgeProvenance";
 export { SecurityAgentOutreachDomainAddRequest } from "./models/SecurityAgentOutreachDomainAddRequest";
 export { SecurityAgentOutreachDomainAddRequestData } from "./models/SecurityAgentOutreachDomainAddRequestData";
 export { SecurityAgentOutreachDomainAddRequestDataAttributes } from "./models/SecurityAgentOutreachDomainAddRequestDataAttributes";
@@ -10050,6 +10098,28 @@ export { SecurityAgentOutreachRulesUpdateRequest } from "./models/SecurityAgentO
 export { SecurityAgentOutreachRulesUpdateRequestData } from "./models/SecurityAgentOutreachRulesUpdateRequestData";
 export { SecurityAgentOutreachRulesUpdateType } from "./models/SecurityAgentOutreachRulesUpdateType";
 export { SecurityAgentOutreachRuleUpdate } from "./models/SecurityAgentOutreachRuleUpdate";
+export { SecurityAgentSituationalKnowledgeAttributes } from "./models/SecurityAgentSituationalKnowledgeAttributes";
+export { SecurityAgentSituationalKnowledgeCountsByStatus } from "./models/SecurityAgentSituationalKnowledgeCountsByStatus";
+export { SecurityAgentSituationalKnowledgeCreateAttributes } from "./models/SecurityAgentSituationalKnowledgeCreateAttributes";
+export { SecurityAgentSituationalKnowledgeCreateData } from "./models/SecurityAgentSituationalKnowledgeCreateData";
+export { SecurityAgentSituationalKnowledgeCreateRequest } from "./models/SecurityAgentSituationalKnowledgeCreateRequest";
+export { SecurityAgentSituationalKnowledgeCreateStatus } from "./models/SecurityAgentSituationalKnowledgeCreateStatus";
+export { SecurityAgentSituationalKnowledgeData } from "./models/SecurityAgentSituationalKnowledgeData";
+export { SecurityAgentSituationalKnowledgeListMeta } from "./models/SecurityAgentSituationalKnowledgeListMeta";
+export { SecurityAgentSituationalKnowledgeListMetaPage } from "./models/SecurityAgentSituationalKnowledgeListMetaPage";
+export { SecurityAgentSituationalKnowledgeListResponse } from "./models/SecurityAgentSituationalKnowledgeListResponse";
+export { SecurityAgentSituationalKnowledgeResponse } from "./models/SecurityAgentSituationalKnowledgeResponse";
+export { SecurityAgentSituationalKnowledgeStatus } from "./models/SecurityAgentSituationalKnowledgeStatus";
+export { SecurityAgentSituationalKnowledgeType } from "./models/SecurityAgentSituationalKnowledgeType";
+export { SecurityAgentSituationalKnowledgeUpdateAttributes } from "./models/SecurityAgentSituationalKnowledgeUpdateAttributes";
+export { SecurityAgentSituationalKnowledgeUpdateData } from "./models/SecurityAgentSituationalKnowledgeUpdateData";
+export { SecurityAgentSituationalKnowledgeUpdateRequest } from "./models/SecurityAgentSituationalKnowledgeUpdateRequest";
+export { SecurityAgentSituationalKnowledgeVersionAttributes } from "./models/SecurityAgentSituationalKnowledgeVersionAttributes";
+export { SecurityAgentSituationalKnowledgeVersionData } from "./models/SecurityAgentSituationalKnowledgeVersionData";
+export { SecurityAgentSituationalKnowledgeVersionsMeta } from "./models/SecurityAgentSituationalKnowledgeVersionsMeta";
+export { SecurityAgentSituationalKnowledgeVersionsMetaPage } from "./models/SecurityAgentSituationalKnowledgeVersionsMetaPage";
+export { SecurityAgentSituationalKnowledgeVersionsResponse } from "./models/SecurityAgentSituationalKnowledgeVersionsResponse";
+export { SecurityAgentSituationalKnowledgeVersionType } from "./models/SecurityAgentSituationalKnowledgeVersionType";
 export { SecurityAutomationRulesLinks } from "./models/SecurityAutomationRulesLinks";
 export { SecurityAutomationRulesMeta } from "./models/SecurityAutomationRulesMeta";
 export { SecurityAutomationRulesPageInfo } from "./models/SecurityAutomationRulesPageInfo";

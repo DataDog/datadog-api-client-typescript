@@ -5811,6 +5811,34 @@ import { SecureEmbedUpdateResponse } from "./SecureEmbedUpdateResponse";
 import { SecureEmbedUpdateResponseAttributes } from "./SecureEmbedUpdateResponseAttributes";
 import { SecureEmbedUpdateResponseData } from "./SecureEmbedUpdateResponseData";
 import { SecureEmbedViewingPreferences } from "./SecureEmbedViewingPreferences";
+import { SecurityAgentGlobalKnowledgeAttributes } from "./SecurityAgentGlobalKnowledgeAttributes";
+import { SecurityAgentGlobalKnowledgeData } from "./SecurityAgentGlobalKnowledgeData";
+import { SecurityAgentGlobalKnowledgeResponse } from "./SecurityAgentGlobalKnowledgeResponse";
+import { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./SecurityAgentGlobalKnowledgeUpdateAttributes";
+import { SecurityAgentGlobalKnowledgeUpdateData } from "./SecurityAgentGlobalKnowledgeUpdateData";
+import { SecurityAgentGlobalKnowledgeUpdateRequest } from "./SecurityAgentGlobalKnowledgeUpdateRequest";
+import { SecurityAgentGlobalKnowledgeVersionAttributes } from "./SecurityAgentGlobalKnowledgeVersionAttributes";
+import { SecurityAgentGlobalKnowledgeVersionData } from "./SecurityAgentGlobalKnowledgeVersionData";
+import { SecurityAgentGlobalKnowledgeVersionsMeta } from "./SecurityAgentGlobalKnowledgeVersionsMeta";
+import { SecurityAgentGlobalKnowledgeVersionsMetaPage } from "./SecurityAgentGlobalKnowledgeVersionsMetaPage";
+import { SecurityAgentGlobalKnowledgeVersionsResponse } from "./SecurityAgentGlobalKnowledgeVersionsResponse";
+import { SecurityAgentGuidanceAttributes } from "./SecurityAgentGuidanceAttributes";
+import { SecurityAgentGuidanceCreateAttributes } from "./SecurityAgentGuidanceCreateAttributes";
+import { SecurityAgentGuidanceCreateData } from "./SecurityAgentGuidanceCreateData";
+import { SecurityAgentGuidanceCreateRequest } from "./SecurityAgentGuidanceCreateRequest";
+import { SecurityAgentGuidanceData } from "./SecurityAgentGuidanceData";
+import { SecurityAgentGuidanceListMeta } from "./SecurityAgentGuidanceListMeta";
+import { SecurityAgentGuidanceListMetaPage } from "./SecurityAgentGuidanceListMetaPage";
+import { SecurityAgentGuidanceListResponse } from "./SecurityAgentGuidanceListResponse";
+import { SecurityAgentGuidanceResponse } from "./SecurityAgentGuidanceResponse";
+import { SecurityAgentGuidanceUpdateAttributes } from "./SecurityAgentGuidanceUpdateAttributes";
+import { SecurityAgentGuidanceUpdateData } from "./SecurityAgentGuidanceUpdateData";
+import { SecurityAgentGuidanceUpdateRequest } from "./SecurityAgentGuidanceUpdateRequest";
+import { SecurityAgentGuidanceVersionAttributes } from "./SecurityAgentGuidanceVersionAttributes";
+import { SecurityAgentGuidanceVersionData } from "./SecurityAgentGuidanceVersionData";
+import { SecurityAgentGuidanceVersionsMeta } from "./SecurityAgentGuidanceVersionsMeta";
+import { SecurityAgentGuidanceVersionsMetaPage } from "./SecurityAgentGuidanceVersionsMetaPage";
+import { SecurityAgentGuidanceVersionsResponse } from "./SecurityAgentGuidanceVersionsResponse";
 import { SecurityAgentInvestigationAttributes } from "./SecurityAgentInvestigationAttributes";
 import { SecurityAgentInvestigationCount } from "./SecurityAgentInvestigationCount";
 import { SecurityAgentInvestigationCountsAttributes } from "./SecurityAgentInvestigationCountsAttributes";
@@ -5833,6 +5861,7 @@ import { SecurityAgentInvestigationSignal } from "./SecurityAgentInvestigationSi
 import { SecurityAgentInvestigationStep } from "./SecurityAgentInvestigationStep";
 import { SecurityAgentInvestigationsListMeta } from "./SecurityAgentInvestigationsListMeta";
 import { SecurityAgentInvestigationsListResponse } from "./SecurityAgentInvestigationsListResponse";
+import { SecurityAgentKnowledgeProvenance } from "./SecurityAgentKnowledgeProvenance";
 import { SecurityAgentOutreachDomainAddRequest } from "./SecurityAgentOutreachDomainAddRequest";
 import { SecurityAgentOutreachDomainAddRequestData } from "./SecurityAgentOutreachDomainAddRequestData";
 import { SecurityAgentOutreachDomainAddRequestDataAttributes } from "./SecurityAgentOutreachDomainAddRequestDataAttributes";
@@ -5849,6 +5878,24 @@ import { SecurityAgentOutreachRuleUpdate } from "./SecurityAgentOutreachRuleUpda
 import { SecurityAgentOutreachRulesUpdateAttributes } from "./SecurityAgentOutreachRulesUpdateAttributes";
 import { SecurityAgentOutreachRulesUpdateRequest } from "./SecurityAgentOutreachRulesUpdateRequest";
 import { SecurityAgentOutreachRulesUpdateRequestData } from "./SecurityAgentOutreachRulesUpdateRequestData";
+import { SecurityAgentSituationalKnowledgeAttributes } from "./SecurityAgentSituationalKnowledgeAttributes";
+import { SecurityAgentSituationalKnowledgeCountsByStatus } from "./SecurityAgentSituationalKnowledgeCountsByStatus";
+import { SecurityAgentSituationalKnowledgeCreateAttributes } from "./SecurityAgentSituationalKnowledgeCreateAttributes";
+import { SecurityAgentSituationalKnowledgeCreateData } from "./SecurityAgentSituationalKnowledgeCreateData";
+import { SecurityAgentSituationalKnowledgeCreateRequest } from "./SecurityAgentSituationalKnowledgeCreateRequest";
+import { SecurityAgentSituationalKnowledgeData } from "./SecurityAgentSituationalKnowledgeData";
+import { SecurityAgentSituationalKnowledgeListMeta } from "./SecurityAgentSituationalKnowledgeListMeta";
+import { SecurityAgentSituationalKnowledgeListMetaPage } from "./SecurityAgentSituationalKnowledgeListMetaPage";
+import { SecurityAgentSituationalKnowledgeListResponse } from "./SecurityAgentSituationalKnowledgeListResponse";
+import { SecurityAgentSituationalKnowledgeResponse } from "./SecurityAgentSituationalKnowledgeResponse";
+import { SecurityAgentSituationalKnowledgeUpdateAttributes } from "./SecurityAgentSituationalKnowledgeUpdateAttributes";
+import { SecurityAgentSituationalKnowledgeUpdateData } from "./SecurityAgentSituationalKnowledgeUpdateData";
+import { SecurityAgentSituationalKnowledgeUpdateRequest } from "./SecurityAgentSituationalKnowledgeUpdateRequest";
+import { SecurityAgentSituationalKnowledgeVersionAttributes } from "./SecurityAgentSituationalKnowledgeVersionAttributes";
+import { SecurityAgentSituationalKnowledgeVersionData } from "./SecurityAgentSituationalKnowledgeVersionData";
+import { SecurityAgentSituationalKnowledgeVersionsMeta } from "./SecurityAgentSituationalKnowledgeVersionsMeta";
+import { SecurityAgentSituationalKnowledgeVersionsMetaPage } from "./SecurityAgentSituationalKnowledgeVersionsMetaPage";
+import { SecurityAgentSituationalKnowledgeVersionsResponse } from "./SecurityAgentSituationalKnowledgeVersionsResponse";
 import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
@@ -10948,6 +10995,11 @@ const enumsMap: { [key: string]: any[] } = {
   SecureEmbedUpdateRequestType: ["secure_embed_update_request"],
   SecureEmbedUpdateResponseType: ["secure_embed_update_response"],
   SecureEmbedViewingPreferencesTheme: ["system", "light", "dark"],
+  SecurityAgentGlobalKnowledgeType: ["global_knowledge"],
+  SecurityAgentGlobalKnowledgeVersionType: ["global_knowledge_version"],
+  SecurityAgentGuidanceStatus: ["enabled", "disabled"],
+  SecurityAgentGuidanceType: ["guidance"],
+  SecurityAgentGuidanceVersionType: ["guidance_version"],
   SecurityAgentInvestigationCountField: [
     "verdict",
     "rule_type",
@@ -10983,6 +11035,16 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentSituationalKnowledgeCreateStatus: ["enabled", "disabled"],
+  SecurityAgentSituationalKnowledgeStatus: [
+    "enabled",
+    "disabled",
+    "pending_approval",
+  ],
+  SecurityAgentSituationalKnowledgeType: ["situational_knowledge"],
+  SecurityAgentSituationalKnowledgeVersionType: [
+    "situational_knowledge_version",
+  ],
   SecurityEntityRiskScoreAttributesSeverity: [
     "critical",
     "high",
@@ -19239,6 +19301,44 @@ const typeMap: { [index: string]: any } = {
   SecureEmbedUpdateResponseAttributes: SecureEmbedUpdateResponseAttributes,
   SecureEmbedUpdateResponseData: SecureEmbedUpdateResponseData,
   SecureEmbedViewingPreferences: SecureEmbedViewingPreferences,
+  SecurityAgentGlobalKnowledgeAttributes:
+    SecurityAgentGlobalKnowledgeAttributes,
+  SecurityAgentGlobalKnowledgeData: SecurityAgentGlobalKnowledgeData,
+  SecurityAgentGlobalKnowledgeResponse: SecurityAgentGlobalKnowledgeResponse,
+  SecurityAgentGlobalKnowledgeUpdateAttributes:
+    SecurityAgentGlobalKnowledgeUpdateAttributes,
+  SecurityAgentGlobalKnowledgeUpdateData:
+    SecurityAgentGlobalKnowledgeUpdateData,
+  SecurityAgentGlobalKnowledgeUpdateRequest:
+    SecurityAgentGlobalKnowledgeUpdateRequest,
+  SecurityAgentGlobalKnowledgeVersionAttributes:
+    SecurityAgentGlobalKnowledgeVersionAttributes,
+  SecurityAgentGlobalKnowledgeVersionData:
+    SecurityAgentGlobalKnowledgeVersionData,
+  SecurityAgentGlobalKnowledgeVersionsMeta:
+    SecurityAgentGlobalKnowledgeVersionsMeta,
+  SecurityAgentGlobalKnowledgeVersionsMetaPage:
+    SecurityAgentGlobalKnowledgeVersionsMetaPage,
+  SecurityAgentGlobalKnowledgeVersionsResponse:
+    SecurityAgentGlobalKnowledgeVersionsResponse,
+  SecurityAgentGuidanceAttributes: SecurityAgentGuidanceAttributes,
+  SecurityAgentGuidanceCreateAttributes: SecurityAgentGuidanceCreateAttributes,
+  SecurityAgentGuidanceCreateData: SecurityAgentGuidanceCreateData,
+  SecurityAgentGuidanceCreateRequest: SecurityAgentGuidanceCreateRequest,
+  SecurityAgentGuidanceData: SecurityAgentGuidanceData,
+  SecurityAgentGuidanceListMeta: SecurityAgentGuidanceListMeta,
+  SecurityAgentGuidanceListMetaPage: SecurityAgentGuidanceListMetaPage,
+  SecurityAgentGuidanceListResponse: SecurityAgentGuidanceListResponse,
+  SecurityAgentGuidanceResponse: SecurityAgentGuidanceResponse,
+  SecurityAgentGuidanceUpdateAttributes: SecurityAgentGuidanceUpdateAttributes,
+  SecurityAgentGuidanceUpdateData: SecurityAgentGuidanceUpdateData,
+  SecurityAgentGuidanceUpdateRequest: SecurityAgentGuidanceUpdateRequest,
+  SecurityAgentGuidanceVersionAttributes:
+    SecurityAgentGuidanceVersionAttributes,
+  SecurityAgentGuidanceVersionData: SecurityAgentGuidanceVersionData,
+  SecurityAgentGuidanceVersionsMeta: SecurityAgentGuidanceVersionsMeta,
+  SecurityAgentGuidanceVersionsMetaPage: SecurityAgentGuidanceVersionsMetaPage,
+  SecurityAgentGuidanceVersionsResponse: SecurityAgentGuidanceVersionsResponse,
   SecurityAgentInvestigationAttributes: SecurityAgentInvestigationAttributes,
   SecurityAgentInvestigationCount: SecurityAgentInvestigationCount,
   SecurityAgentInvestigationCountsAttributes:
@@ -19271,6 +19371,7 @@ const typeMap: { [index: string]: any } = {
   SecurityAgentInvestigationsListMeta: SecurityAgentInvestigationsListMeta,
   SecurityAgentInvestigationsListResponse:
     SecurityAgentInvestigationsListResponse,
+  SecurityAgentKnowledgeProvenance: SecurityAgentKnowledgeProvenance,
   SecurityAgentOutreachDomainAddRequest: SecurityAgentOutreachDomainAddRequest,
   SecurityAgentOutreachDomainAddRequestData:
     SecurityAgentOutreachDomainAddRequestData,
@@ -19293,6 +19394,41 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentOutreachRulesUpdateRequest,
   SecurityAgentOutreachRulesUpdateRequestData:
     SecurityAgentOutreachRulesUpdateRequestData,
+  SecurityAgentSituationalKnowledgeAttributes:
+    SecurityAgentSituationalKnowledgeAttributes,
+  SecurityAgentSituationalKnowledgeCountsByStatus:
+    SecurityAgentSituationalKnowledgeCountsByStatus,
+  SecurityAgentSituationalKnowledgeCreateAttributes:
+    SecurityAgentSituationalKnowledgeCreateAttributes,
+  SecurityAgentSituationalKnowledgeCreateData:
+    SecurityAgentSituationalKnowledgeCreateData,
+  SecurityAgentSituationalKnowledgeCreateRequest:
+    SecurityAgentSituationalKnowledgeCreateRequest,
+  SecurityAgentSituationalKnowledgeData: SecurityAgentSituationalKnowledgeData,
+  SecurityAgentSituationalKnowledgeListMeta:
+    SecurityAgentSituationalKnowledgeListMeta,
+  SecurityAgentSituationalKnowledgeListMetaPage:
+    SecurityAgentSituationalKnowledgeListMetaPage,
+  SecurityAgentSituationalKnowledgeListResponse:
+    SecurityAgentSituationalKnowledgeListResponse,
+  SecurityAgentSituationalKnowledgeResponse:
+    SecurityAgentSituationalKnowledgeResponse,
+  SecurityAgentSituationalKnowledgeUpdateAttributes:
+    SecurityAgentSituationalKnowledgeUpdateAttributes,
+  SecurityAgentSituationalKnowledgeUpdateData:
+    SecurityAgentSituationalKnowledgeUpdateData,
+  SecurityAgentSituationalKnowledgeUpdateRequest:
+    SecurityAgentSituationalKnowledgeUpdateRequest,
+  SecurityAgentSituationalKnowledgeVersionAttributes:
+    SecurityAgentSituationalKnowledgeVersionAttributes,
+  SecurityAgentSituationalKnowledgeVersionData:
+    SecurityAgentSituationalKnowledgeVersionData,
+  SecurityAgentSituationalKnowledgeVersionsMeta:
+    SecurityAgentSituationalKnowledgeVersionsMeta,
+  SecurityAgentSituationalKnowledgeVersionsMetaPage:
+    SecurityAgentSituationalKnowledgeVersionsMetaPage,
+  SecurityAgentSituationalKnowledgeVersionsResponse:
+    SecurityAgentSituationalKnowledgeVersionsResponse,
   SecurityAutomationRulesLinks: SecurityAutomationRulesLinks,
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,

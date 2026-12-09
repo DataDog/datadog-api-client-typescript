@@ -19957,6 +19957,97 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.GetSecurityAgentGlobalKnowledge": {
+        "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentGlobalKnowledge": {
+        "body": {
+            "type": "SecurityAgentGlobalKnowledgeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
+    },
+    "v2.ListSecurityAgentGlobalKnowledgeVersions": {
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentGlobalKnowledgeVersionsResponse",
+    },
+    "v2.ListSecurityAgentGuidance": {
+        "filterStatus": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTag": {
+            "type": "string",
+            "format": "",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentGuidanceListResponse",
+    },
+    "v2.CreateSecurityAgentGuidance": {
+        "body": {
+            "type": "SecurityAgentGuidanceCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentGuidanceResponse",
+    },
+    "v2.GetSecurityAgentGuidance": {
+        "guidanceId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentGuidanceResponse",
+    },
+    "v2.DeleteSecurityAgentGuidance": {
+        "guidanceId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateSecurityAgentGuidance": {
+        "guidanceId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentGuidanceUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentGuidanceResponse",
+    },
+    "v2.ListSecurityAgentGuidanceVersions": {
+        "guidanceId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentGuidanceVersionsResponse",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",
@@ -20108,6 +20199,76 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "SecurityAgentOutreachPolicyResponse",
+    },
+    "v2.ListSecurityAgentSituationalKnowledge": {
+        "filterStatus": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTag": {
+            "type": "string",
+            "format": "",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeListResponse",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge": {
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.ListSecurityAgentSituationalKnowledgeVersions": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeVersionsResponse",
     },
     "v2.ListScanningGroups": {
         "operationResponseType": "SensitiveDataScannerGetConfigResponse",
