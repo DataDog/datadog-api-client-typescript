@@ -16,6 +16,8 @@ export class SpansAttributes {
   "attributes"?: { [key: string]: any };
   /**
    * JSON object of custom spans data.
+   * When the span carries error details, they are under `custom.error`. These may include `message`, `type`,
+   * `stack`, and `handling_stack`, depending on the tracing library and the span.
    */
   "custom"?: { [key: string]: any };
   /**
