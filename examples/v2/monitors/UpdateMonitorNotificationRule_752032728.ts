@@ -27,6 +27,7 @@ const params: v2.MonitorsApiUpdateMonitorNotificationRuleRequest = {
         name: "updated rule",
         recipients: ["slack-test-channel"],
         bundleConfig: {
+          enabled: true,
           duration: 3600,
         },
       },
