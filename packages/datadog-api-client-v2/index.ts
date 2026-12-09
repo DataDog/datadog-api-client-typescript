@@ -310,11 +310,20 @@ export {
 export {
   BitsSecurityAnalystApiAddSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiCountSecurityAgentInvestigationsRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentActionConnectionRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentRuleActivationRequest,
+  BitsSecurityAnalystApiGetSecurityAgentActionConnectionRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
+  BitsSecurityAnalystApiGetSecurityAgentRuleActivationRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
+  BitsSecurityAnalystApiListSecurityAgentRuleActivationsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentActionConnectionRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentRuleActivationRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentRuleActivationsRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentSettingsRequest,
   BitsSecurityAnalystApi,
 } from "./apis/BitsSecurityAnalystApi";
 
@@ -10001,6 +10010,19 @@ export { SecureEmbedUpdateResponseData } from "./models/SecureEmbedUpdateRespons
 export { SecureEmbedUpdateResponseType } from "./models/SecureEmbedUpdateResponseType";
 export { SecureEmbedViewingPreferences } from "./models/SecureEmbedViewingPreferences";
 export { SecureEmbedViewingPreferencesTheme } from "./models/SecureEmbedViewingPreferencesTheme";
+export { SecurityAgentActionConnectionAttributes } from "./models/SecurityAgentActionConnectionAttributes";
+export { SecurityAgentActionConnectionData } from "./models/SecurityAgentActionConnectionData";
+export { SecurityAgentActionConnectionListResponse } from "./models/SecurityAgentActionConnectionListResponse";
+export { SecurityAgentActionConnectionResponse } from "./models/SecurityAgentActionConnectionResponse";
+export { SecurityAgentActionConnectionType } from "./models/SecurityAgentActionConnectionType";
+export { SecurityAgentActionConnectionUpdateAttributes } from "./models/SecurityAgentActionConnectionUpdateAttributes";
+export { SecurityAgentActionConnectionUpdateData } from "./models/SecurityAgentActionConnectionUpdateData";
+export { SecurityAgentActionConnectionUpdateRequest } from "./models/SecurityAgentActionConnectionUpdateRequest";
+export { SecurityAgentGroupingAction } from "./models/SecurityAgentGroupingAction";
+export { SecurityAgentGroupingOnMatch } from "./models/SecurityAgentGroupingOnMatch";
+export { SecurityAgentGroupingSettings } from "./models/SecurityAgentGroupingSettings";
+export { SecurityAgentGroupingSettingsVersion } from "./models/SecurityAgentGroupingSettingsVersion";
+export { SecurityAgentGroupingStrategy } from "./models/SecurityAgentGroupingStrategy";
 export { SecurityAgentInvestigationAttributes } from "./models/SecurityAgentInvestigationAttributes";
 export { SecurityAgentInvestigationCount } from "./models/SecurityAgentInvestigationCount";
 export { SecurityAgentInvestigationCountField } from "./models/SecurityAgentInvestigationCountField";
@@ -10050,6 +10072,29 @@ export { SecurityAgentOutreachRulesUpdateRequest } from "./models/SecurityAgentO
 export { SecurityAgentOutreachRulesUpdateRequestData } from "./models/SecurityAgentOutreachRulesUpdateRequestData";
 export { SecurityAgentOutreachRulesUpdateType } from "./models/SecurityAgentOutreachRulesUpdateType";
 export { SecurityAgentOutreachRuleUpdate } from "./models/SecurityAgentOutreachRuleUpdate";
+export { SecurityAgentRuleActivationAttributes } from "./models/SecurityAgentRuleActivationAttributes";
+export { SecurityAgentRuleActivationBulkItem } from "./models/SecurityAgentRuleActivationBulkItem";
+export { SecurityAgentRuleActivationData } from "./models/SecurityAgentRuleActivationData";
+export { SecurityAgentRuleActivationListMeta } from "./models/SecurityAgentRuleActivationListMeta";
+export { SecurityAgentRuleActivationListPageMeta } from "./models/SecurityAgentRuleActivationListPageMeta";
+export { SecurityAgentRuleActivationListResponse } from "./models/SecurityAgentRuleActivationListResponse";
+export { SecurityAgentRuleActivationResponse } from "./models/SecurityAgentRuleActivationResponse";
+export { SecurityAgentRuleActivationsBulkUpdateAttributes } from "./models/SecurityAgentRuleActivationsBulkUpdateAttributes";
+export { SecurityAgentRuleActivationsBulkUpdateData } from "./models/SecurityAgentRuleActivationsBulkUpdateData";
+export { SecurityAgentRuleActivationsBulkUpdateRequest } from "./models/SecurityAgentRuleActivationsBulkUpdateRequest";
+export { SecurityAgentRuleActivationsBulkUpdateResponse } from "./models/SecurityAgentRuleActivationsBulkUpdateResponse";
+export { SecurityAgentRuleActivationsBulkUpdateType } from "./models/SecurityAgentRuleActivationsBulkUpdateType";
+export { SecurityAgentRuleActivationType } from "./models/SecurityAgentRuleActivationType";
+export { SecurityAgentRuleActivationUpdateAttributes } from "./models/SecurityAgentRuleActivationUpdateAttributes";
+export { SecurityAgentRuleActivationUpdateData } from "./models/SecurityAgentRuleActivationUpdateData";
+export { SecurityAgentRuleActivationUpdateRequest } from "./models/SecurityAgentRuleActivationUpdateRequest";
+export { SecurityAgentSettingsAttributes } from "./models/SecurityAgentSettingsAttributes";
+export { SecurityAgentSettingsData } from "./models/SecurityAgentSettingsData";
+export { SecurityAgentSettingsResponse } from "./models/SecurityAgentSettingsResponse";
+export { SecurityAgentSettingsType } from "./models/SecurityAgentSettingsType";
+export { SecurityAgentSettingsUpdateAttributes } from "./models/SecurityAgentSettingsUpdateAttributes";
+export { SecurityAgentSettingsUpdateData } from "./models/SecurityAgentSettingsUpdateData";
+export { SecurityAgentSettingsUpdateRequest } from "./models/SecurityAgentSettingsUpdateRequest";
 export { SecurityAutomationRulesLinks } from "./models/SecurityAutomationRulesLinks";
 export { SecurityAutomationRulesMeta } from "./models/SecurityAutomationRulesMeta";
 export { SecurityAutomationRulesPageInfo } from "./models/SecurityAutomationRulesPageInfo";
