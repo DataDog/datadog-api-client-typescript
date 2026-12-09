@@ -44,6 +44,10 @@ export class EnvironmentAttributes {
    */
   "subjectAuthorizationState"?: EnvironmentSubjectAuthorizationState;
   /**
+   * Indicates whether this environment is managed by Terraform.
+   */
+  "terraformManaged"?: boolean;
+  /**
    * The timestamp when the environment was last updated.
    */
   "updatedAt"?: Date;
@@ -98,6 +102,10 @@ export class EnvironmentAttributes {
     subjectAuthorizationState: {
       baseName: "subject_authorization_state",
       type: "EnvironmentSubjectAuthorizationState",
+    },
+    terraformManaged: {
+      baseName: "terraform_managed",
+      type: "boolean",
     },
     updatedAt: {
       baseName: "updated_at",
