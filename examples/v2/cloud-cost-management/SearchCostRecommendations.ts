@@ -18,7 +18,7 @@ const params: v2.CloudCostManagementApiSearchCostRecommendationsRequest = {
   body: {
     data: {
       attributes: {
-        extraFields: ["tags.env"],
+        projection: ["@recommender.id", "env"],
         scope: "ccm",
         sort: [
           {

@@ -7,7 +7,10 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Estimated daily savings if the recommendation is applied.
+ * Estimated daily savings if the recommendation is applied, the same amount as the
+ * `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
+ * amount. For the amount in the currency of the cloud bill, add
+ * `@potential_daily_savings_details.bill.*` to the search `projection`.
  */
 export class CostRecommendationDataAttributesPotentialDailySavings {
   /**
@@ -15,7 +18,8 @@ export class CostRecommendationDataAttributesPotentialDailySavings {
    */
   "amount"?: number;
   /**
-   * ISO 4217 currency code for the savings amount.
+   * ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency
+   * (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost`.
    */
   "currency"?: string;
 

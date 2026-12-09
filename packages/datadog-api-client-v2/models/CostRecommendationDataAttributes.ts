@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
 import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
 
@@ -13,15 +14,39 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class CostRecommendationDataAttributes {
   /**
+   * Cloud provider of the resource, the same value as the `@cloud_provider` attribute.
+   */
+  "cloudProvider"?: string;
+  /**
+   * The parts of the recommendation's attributes selected by the request's `@` `projection` paths,
+   * with the event's structure and JSON types: `custom.a.b` holds the attribute `@a.b`. Present only
+   * when the request has `projection` and a path matched.
+   */
+  "custom"?: { [key: string]: any };
+  /**
+   * Current daily cost of the resource, the same amount as the `@daily_cost` attribute. Multiply by 30
+   * for a monthly amount or by 365 for a yearly amount.
+   */
+  "dailyCost"?: CostRecommendationDataAttributesDailyCost;
+  /**
    * Datadog resource key identifying the recommended resource.
    */
   "ddResourceKey"?: string;
   /**
+   * Effort to apply the recommendation (`low`, `medium`, or `high`), the same value as the `@effort`
+   * attribute. Sort by `@effort_ordinal` to order by effort.
+   */
+  "effort"?: string;
+  /**
    * Selected recommendation fields. Omitted when no requested fields match.
+   * Deprecated: use `projection` and the `custom` attribute instead.
    */
   "extraFields"?: Array<CostRecommendationExtraField>;
   /**
-   * Estimated daily savings if the recommendation is applied.
+   * Estimated daily savings if the recommendation is applied, the same amount as the
+   * `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
+   * amount. For the amount in the currency of the cloud bill, add
+   * `@potential_daily_savings_details.bill.*` to the search `projection`.
    */
   "potentialDailySavings"?: CostRecommendationDataAttributesPotentialDailySavings;
   /**
@@ -42,9 +67,32 @@ export class CostRecommendationDataAttributes {
    */
   "resourceType"?: string;
   /**
+   * Risk of applying the recommendation (`low`, `medium`, or `high`), the same value as the `@risk`
+   * attribute. Sort by `@risk_ordinal` to order by risk.
+   */
+  "risk"?: string;
+  /**
+   * Status of the recommendation (for example, `Open`, `In Progress`, `Completed`, or `Dismissed`).
+   * When the time range holds only the latest generation, this is the live status, including
+   * dismissals and work item changes made in the last few minutes; the `@status` attribute can lag
+   * behind it by up to about 3 minutes. Otherwise, for any range that includes an older generation
+   * (even one alone), it is the status stored with the row, the same value as `@status`.
+   */
+  "status"?: string;
+  /**
+   * The tags selected by the request's bare `projection` paths, by tag key: `tag.env` holds the values
+   * of the tag `env`. Present only when the request has `projection` and a tag matched.
+   */
+  "tag"?: { [key: string]: Array<string> };
+  /**
    * Tags attached to the recommended resource.
    */
   "tags"?: Array<string>;
+  /**
+   * Time of the generation this row comes from. Recommendations are generated once a day, so a
+   * request over several days returns one row per recommendation per generation.
+   */
+  "timestamp"?: Date;
 
   /**
    * A container for additional, undeclared properties.
@@ -62,8 +110,24 @@ export class CostRecommendationDataAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    cloudProvider: {
+      baseName: "cloud_provider",
+      type: "string",
+    },
+    custom: {
+      baseName: "custom",
+      type: "{ [key: string]: any; }",
+    },
+    dailyCost: {
+      baseName: "daily_cost",
+      type: "CostRecommendationDataAttributesDailyCost",
+    },
     ddResourceKey: {
       baseName: "dd_resource_key",
+      type: "string",
+    },
+    effort: {
+      baseName: "effort",
       type: "string",
     },
     extraFields: {
@@ -90,9 +154,26 @@ export class CostRecommendationDataAttributes {
       baseName: "resource_type",
       type: "string",
     },
+    risk: {
+      baseName: "risk",
+      type: "string",
+    },
+    status: {
+      baseName: "status",
+      type: "string",
+    },
+    tag: {
+      baseName: "tag",
+      type: "{ [key: string]: Array<string>; }",
+    },
     tags: {
       baseName: "tags",
       type: "Array<string>",
+    },
+    timestamp: {
+      baseName: "timestamp",
+      type: "Date",
+      format: "date-time",
     },
     additionalProperties: {
       baseName: "additionalProperties",

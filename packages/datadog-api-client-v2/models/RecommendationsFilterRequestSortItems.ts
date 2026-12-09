@@ -11,7 +11,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RecommendationsFilterRequestSortItems {
   /**
-   * Field to sort by (for example, `@potential_daily_savings`).
+   * Field to sort by (for example, `@potential_daily_savings`, or `timestamp` to order rows by
+   * generation).
    */
   "expression"?: string;
   /**
