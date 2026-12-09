@@ -11980,6 +11980,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "ListFeatureFlagsResponse",
     },
     "v2.CreateFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "body": {
             "type": "CreateFeatureFlagRequest",
             "format": "",
@@ -12165,6 +12169,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "FeatureFlagResponse",
     },
     "v2.UpdateFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",
@@ -12176,6 +12184,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "FeatureFlagResponse",
     },
     "v2.ArchiveFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",
@@ -12235,6 +12247,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "{}",
     },
     "v2.UnarchiveFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",
@@ -12242,6 +12258,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "FeatureFlagResponse",
     },
     "v2.CreateVariantForFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",
@@ -12253,6 +12273,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "VariantResponse",
     },
     "v2.UpdateVariantForFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",
@@ -12268,6 +12292,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "{}",
     },
     "v2.DeleteVariantFromFeatureFlag": {
+        "creationSource": {
+            "type": "FeatureFlagCreationSource",
+            "format": "",
+            },
         "featureFlagId": {
             "type": "string",
             "format": "uuid",

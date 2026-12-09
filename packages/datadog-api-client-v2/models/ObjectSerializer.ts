@@ -8974,7 +8974,7 @@ const enumsMap: { [key: string]: any[] } = {
     "unpaused",
     "stopped",
   ],
-  FeatureFlagChangeEventCreationSource: ["UI", "MCP"],
+  FeatureFlagChangeEventCreationSource: ["UI", "MCP", "TF"],
   FeatureFlagChangeEventProperty: [
     "FLAG",
     "FLAG_NAME",
@@ -9002,6 +9002,7 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   FeatureFlagChangeEventSuggestionStatus: ["pending", "approved", "rejected"],
   FeatureFlagChangeEventType: ["change-events"],
+  FeatureFlagCreationSource: ["UI", "MCP", "TF"],
   FeatureFlagDistributionChannel: ["ALL", "CLIENT", "SERVER"],
   FeatureFlagProductionStatus: ["ENABLED", "DISABLED", "OVERRIDDEN"],
   FeatureFlagStalenessStatus: ["ACTIVE", "STALE", "PERMANENT"],

@@ -3,6 +3,8 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CreateVariant } from "./CreateVariant";
+import { FeatureFlagDistributionChannel } from "./FeatureFlagDistributionChannel";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -15,6 +17,10 @@ export class UpdateFeatureFlagAttributes {
    */
   "description"?: string;
   /**
+   * The distribution channel for the feature flag.
+   */
+  "distributionChannel"?: FeatureFlagDistributionChannel;
+  /**
    * JSON schema for validation when value_type is JSON.
    */
   "jsonSchema"?: string;
@@ -23,12 +29,26 @@ export class UpdateFeatureFlagAttributes {
    */
   "name"?: string;
   /**
+   * Whether changes to this feature flag require approval. Setting it to `false` requires the
+   * Feature Flag Approvals Override permission.
+   */
+  "requireApproval"?: boolean;
+  /**
    * Tags associated with the feature flag. This field replaces the full set of
    * existing tags; omit it to leave tags unchanged, or pass an empty array to
    * clear all tags. The owning team is set by including a tag of the form
    * `team:<team-handle>` in this array.
    */
   "tags"?: Array<string>;
+  /**
+   * The complete set of variants of the feature flag. Omit it to leave variants unchanged.
+   * Variants are matched by `key`: stored variants missing from the array are deleted, new keys
+   * are created, and existing variants keep their IDs. Moving a name from one surviving variant
+   * to another surviving variant in one request (such as swapping or chaining renames) is not
+   * supported and returns 409; names freed by variants omitted from the array can be reused in
+   * the same request. Must contain at least one variant.
+   */
+  "variants"?: Array<CreateVariant>;
 
   /**
    * A container for additional, undeclared properties.
@@ -50,6 +70,10 @@ export class UpdateFeatureFlagAttributes {
       baseName: "description",
       type: "string",
     },
+    distributionChannel: {
+      baseName: "distribution_channel",
+      type: "FeatureFlagDistributionChannel",
+    },
     jsonSchema: {
       baseName: "json_schema",
       type: "string",
@@ -58,9 +82,17 @@ export class UpdateFeatureFlagAttributes {
       baseName: "name",
       type: "string",
     },
+    requireApproval: {
+      baseName: "require_approval",
+      type: "boolean",
+    },
     tags: {
       baseName: "tags",
       type: "Array<string>",
+    },
+    variants: {
+      baseName: "variants",
+      type: "Array<CreateVariant>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
