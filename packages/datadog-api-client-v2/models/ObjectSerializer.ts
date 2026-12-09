@@ -10782,6 +10782,8 @@ const enumsMap: { [key: string]: any[] } = {
     "resource",
     "long_task",
     "vital",
+    "operation",
+    "execution_context",
   ],
   RumRetentionFilterMetaSource: ["default", "ui", "terraform", "unknown"],
   RumRetentionFilterTrack: ["rum", "product_analytics"],
