@@ -18,6 +18,9 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
+import { ErrorTrackingIngestionSource } from "../models/ErrorTrackingIngestionSource";
+import { ErrorTrackingIngestionSummaryResponse } from "../models/ErrorTrackingIngestionSummaryResponse";
+import { ErrorTrackingSkipReasonsResponse } from "../models/ErrorTrackingSkipReasonsResponse";
 import { GetIssueIncludeQueryParameterItem } from "../models/GetIssueIncludeQueryParameterItem";
 import { IssueImpactResponse } from "../models/IssueImpactResponse";
 import { IssueResponse } from "../models/IssueResponse";
@@ -59,6 +62,91 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getErrorTrackingIngestionSummary(
+    filterFrom: Int64Input,
+    filterTo: Int64Input,
+    filterQuery?: string,
+    filterSource?: Array<ErrorTrackingIngestionSource>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getErrorTrackingIngestionSummary'");
+    if (!_config.unstableOperations["v2.getErrorTrackingIngestionSummary"]) {
+      throw new Error(
+        "Unstable operation 'getErrorTrackingIngestionSummary' is disabled"
+      );
+    }
+
+    // verify required parameter 'filterFrom' is not null or undefined
+    if (filterFrom === null || filterFrom === undefined) {
+      throw new RequiredError("filterFrom", "getErrorTrackingIngestionSummary");
+    }
+
+    // verify required parameter 'filterTo' is not null or undefined
+    if (filterTo === null || filterTo === undefined) {
+      throw new RequiredError("filterTo", "getErrorTrackingIngestionSummary");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/error-tracking/ingestion/summary";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.getErrorTrackingIngestionSummary")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterFrom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[from]",
+        ObjectSerializer.serialize(filterFrom, "number", "int64"),
+        ""
+      );
+    }
+    if (filterTo !== undefined) {
+      requestContext.setQueryParam(
+        "filter[to]",
+        ObjectSerializer.serialize(filterTo, "number", "int64"),
+        ""
+      );
+    }
+    if (filterQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[query]",
+        ObjectSerializer.serialize(filterQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterSource !== undefined) {
+      requestContext.setQueryParam(
+        "filter[source]",
+        ObjectSerializer.serialize(
+          filterSource,
+          "Array<ErrorTrackingIngestionSource>",
+          ""
+        ),
+        "csv"
+      );
     }
 
     // Apply auth methods
@@ -196,6 +284,65 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
         "filter[to]",
         ObjectSerializer.serialize(filterTo, "number", "int64"),
         ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listErrorTrackingSkipReasons(
+    filterId?: Array<string>,
+    filterSource?: Array<ErrorTrackingIngestionSource>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listErrorTrackingSkipReasons'");
+    if (!_config.unstableOperations["v2.listErrorTrackingSkipReasons"]) {
+      throw new Error(
+        "Unstable operation 'listErrorTrackingSkipReasons' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/error-tracking/ingestion/skip_reasons";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.listErrorTrackingSkipReasons")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[id]",
+        ObjectSerializer.serialize(filterId, "Array<string>", ""),
+        "csv"
+      );
+    }
+    if (filterSource !== undefined) {
+      requestContext.setQueryParam(
+        "filter[source]",
+        ObjectSerializer.serialize(
+          filterSource,
+          "Array<ErrorTrackingIngestionSource>",
+          ""
+        ),
+        "csv"
       );
     }
 
@@ -543,6 +690,110 @@ export class ErrorTrackingApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getErrorTrackingIngestionSummary
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getErrorTrackingIngestionSummary(
+    response: ResponseContext
+  ): Promise<ErrorTrackingIngestionSummaryResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ErrorTrackingIngestionSummaryResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ErrorTrackingIngestionSummaryResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ErrorTrackingIngestionSummaryResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ErrorTrackingIngestionSummaryResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ErrorTrackingIngestionSummaryResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ErrorTrackingIngestionSummaryResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getIssue
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -733,6 +984,110 @@ export class ErrorTrackingApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as IssueImpactResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listErrorTrackingSkipReasons
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listErrorTrackingSkipReasons(
+    response: ResponseContext
+  ): Promise<ErrorTrackingSkipReasonsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ErrorTrackingSkipReasonsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ErrorTrackingSkipReasonsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ErrorTrackingSkipReasonsResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ErrorTrackingSkipReasonsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ErrorTrackingSkipReasonsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ErrorTrackingSkipReasonsResponse;
       return body;
     }
 
@@ -1161,6 +1516,29 @@ export interface ErrorTrackingApiDeleteIssueAssigneeRequest {
   issueId: string;
 }
 
+export interface ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest {
+  /**
+   * Start of the time window, in milliseconds since the Unix epoch. Must be before `filter[to]`.
+   * @type Int64Input
+   */
+  filterFrom: Int64Input;
+  /**
+   * End of the time window, in milliseconds since the Unix epoch.
+   * @type Int64Input
+   */
+  filterTo: Int64Input;
+  /**
+   * Event search query to scope the ingestion summary.
+   * @type string
+   */
+  filterQuery?: string;
+  /**
+   * Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+   * @type Array<ErrorTrackingIngestionSource>
+   */
+  filterSource?: Array<ErrorTrackingIngestionSource>;
+}
+
 export interface ErrorTrackingApiGetIssueRequest {
   /**
    * The identifier of the issue.
@@ -1200,6 +1578,19 @@ export interface ErrorTrackingApiGetIssueImpactRequest {
    * @type Int64Input
    */
   filterTo: Int64Input;
+}
+
+export interface ErrorTrackingApiListErrorTrackingSkipReasonsRequest {
+  /**
+   * Comma-separated list of skip reason IDs to return.
+   * @type Array<string>
+   */
+  filterId?: Array<string>;
+  /**
+   * Comma-separated list of sources to include. Allowed values are `apm`, `logs`, `rum`, and `llmobs`.
+   * @type Array<ErrorTrackingIngestionSource>
+   */
+  filterSource?: Array<ErrorTrackingIngestionSource>;
 }
 
 export interface ErrorTrackingApiSearchIssuesRequest {
@@ -1296,6 +1687,35 @@ export class ErrorTrackingApi {
   }
 
   /**
+   * Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+   * search queries for each entry.
+   * The response omits sources that you don't have read access to.
+   * @param param The request object
+   */
+  public getErrorTrackingIngestionSummary(
+    param: ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest,
+    options?: Configuration
+  ): Promise<ErrorTrackingIngestionSummaryResponse> {
+    const requestContextPromise =
+      this.requestFactory.getErrorTrackingIngestionSummary(
+        param.filterFrom,
+        param.filterTo,
+        param.filterQuery,
+        param.filterSource,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getErrorTrackingIngestionSummary(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Retrieve the full details for a specific error tracking issue, including attributes and relationships.
    * Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.
    * @param param The request object
@@ -1341,6 +1761,32 @@ export class ErrorTrackingApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getIssueImpact(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+   * where it's managed, and per-source explanations, resolutions, and links.
+   * @param param The request object
+   */
+  public listErrorTrackingSkipReasons(
+    param: ErrorTrackingApiListErrorTrackingSkipReasonsRequest = {},
+    options?: Configuration
+  ): Promise<ErrorTrackingSkipReasonsResponse> {
+    const requestContextPromise =
+      this.requestFactory.listErrorTrackingSkipReasons(
+        param.filterId,
+        param.filterSource,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listErrorTrackingSkipReasons(
+            responseContext
+          );
         });
     });
   }

@@ -2150,6 +2150,18 @@ import { EnvironmentResponse } from "./EnvironmentResponse";
 import { EnvironmentsPaginationMeta } from "./EnvironmentsPaginationMeta";
 import { EnvironmentsPaginationMetaPage } from "./EnvironmentsPaginationMetaPage";
 import { ErrorHandler } from "./ErrorHandler";
+import { ErrorTrackingIngestionSummary } from "./ErrorTrackingIngestionSummary";
+import { ErrorTrackingIngestionSummaryAttributes } from "./ErrorTrackingIngestionSummaryAttributes";
+import { ErrorTrackingIngestionSummaryResponse } from "./ErrorTrackingIngestionSummaryResponse";
+import { ErrorTrackingIngestionTop } from "./ErrorTrackingIngestionTop";
+import { ErrorTrackingIngestionTopValue } from "./ErrorTrackingIngestionTopValue";
+import { ErrorTrackingSkipReason } from "./ErrorTrackingSkipReason";
+import { ErrorTrackingSkipReasonAttributes } from "./ErrorTrackingSkipReasonAttributes";
+import { ErrorTrackingSkipReasonExplanation } from "./ErrorTrackingSkipReasonExplanation";
+import { ErrorTrackingSkipReasonLink } from "./ErrorTrackingSkipReasonLink";
+import { ErrorTrackingSkipReasonsResponse } from "./ErrorTrackingSkipReasonsResponse";
+import { ErrorTrackingSkippedErrors } from "./ErrorTrackingSkippedErrors";
+import { ErrorTrackingTrackedErrors } from "./ErrorTrackingTrackedErrors";
 import { Escalation } from "./Escalation";
 import { EscalationPolicies } from "./EscalationPolicies";
 import { EscalationPoliciesResponseMeta } from "./EscalationPoliciesResponseMeta";
@@ -8562,6 +8574,11 @@ const enumsMap: { [key: string]: any[] } = {
   EntityV3ServiceKind: ["service"],
   EntityV3SystemKind: ["system"],
   EnvironmentSubjectAuthorizationState: ["disabled", "enabled"],
+  ErrorTrackingIngestionSource: ["apm", "logs", "rum", "llmobs"],
+  ErrorTrackingIngestionSummaryType: ["error_tracking_ingestion_summary"],
+  ErrorTrackingSkipReasonManagedIn: ["rules", "rate_limits"],
+  ErrorTrackingSkipReasonSeverity: ["needs_attention", "by_design"],
+  ErrorTrackingSkipReasonType: ["error_tracking_skip_reason"],
   EscalationPolicyCreateRequestDataType: ["policies"],
   EscalationPolicyDataRelationshipsStepsDataItemsType: ["steps"],
   EscalationPolicyDataType: ["policies"],
@@ -14643,6 +14660,19 @@ const typeMap: { [index: string]: any } = {
   EnvironmentsPaginationMeta: EnvironmentsPaginationMeta,
   EnvironmentsPaginationMetaPage: EnvironmentsPaginationMetaPage,
   ErrorHandler: ErrorHandler,
+  ErrorTrackingIngestionSummary: ErrorTrackingIngestionSummary,
+  ErrorTrackingIngestionSummaryAttributes:
+    ErrorTrackingIngestionSummaryAttributes,
+  ErrorTrackingIngestionSummaryResponse: ErrorTrackingIngestionSummaryResponse,
+  ErrorTrackingIngestionTop: ErrorTrackingIngestionTop,
+  ErrorTrackingIngestionTopValue: ErrorTrackingIngestionTopValue,
+  ErrorTrackingSkipReason: ErrorTrackingSkipReason,
+  ErrorTrackingSkipReasonAttributes: ErrorTrackingSkipReasonAttributes,
+  ErrorTrackingSkipReasonExplanation: ErrorTrackingSkipReasonExplanation,
+  ErrorTrackingSkipReasonLink: ErrorTrackingSkipReasonLink,
+  ErrorTrackingSkipReasonsResponse: ErrorTrackingSkipReasonsResponse,
+  ErrorTrackingSkippedErrors: ErrorTrackingSkippedErrors,
+  ErrorTrackingTrackedErrors: ErrorTrackingTrackedErrors,
   Escalation: Escalation,
   EscalationPolicies: EscalationPolicies,
   EscalationPoliciesResponseMeta: EscalationPoliciesResponseMeta,

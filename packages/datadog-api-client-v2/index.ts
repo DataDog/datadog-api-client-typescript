@@ -824,8 +824,10 @@ export {
 
 export {
   ErrorTrackingApiDeleteIssueAssigneeRequest,
+  ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest,
   ErrorTrackingApiGetIssueRequest,
   ErrorTrackingApiGetIssueImpactRequest,
+  ErrorTrackingApiListErrorTrackingSkipReasonsRequest,
   ErrorTrackingApiSearchIssuesRequest,
   ErrorTrackingApiSnoozeIssueRequest,
   ErrorTrackingApiUpdateIssueAssigneeRequest,
@@ -5164,6 +5166,23 @@ export { EnvironmentsPaginationMetaPage } from "./models/EnvironmentsPaginationM
 export { EnvironmentSubjectAuthorizationState } from "./models/EnvironmentSubjectAuthorizationState";
 export { EPSS } from "./models/EPSS";
 export { ErrorHandler } from "./models/ErrorHandler";
+export { ErrorTrackingIngestionSource } from "./models/ErrorTrackingIngestionSource";
+export { ErrorTrackingIngestionSummary } from "./models/ErrorTrackingIngestionSummary";
+export { ErrorTrackingIngestionSummaryAttributes } from "./models/ErrorTrackingIngestionSummaryAttributes";
+export { ErrorTrackingIngestionSummaryResponse } from "./models/ErrorTrackingIngestionSummaryResponse";
+export { ErrorTrackingIngestionSummaryType } from "./models/ErrorTrackingIngestionSummaryType";
+export { ErrorTrackingIngestionTop } from "./models/ErrorTrackingIngestionTop";
+export { ErrorTrackingIngestionTopValue } from "./models/ErrorTrackingIngestionTopValue";
+export { ErrorTrackingSkippedErrors } from "./models/ErrorTrackingSkippedErrors";
+export { ErrorTrackingSkipReason } from "./models/ErrorTrackingSkipReason";
+export { ErrorTrackingSkipReasonAttributes } from "./models/ErrorTrackingSkipReasonAttributes";
+export { ErrorTrackingSkipReasonExplanation } from "./models/ErrorTrackingSkipReasonExplanation";
+export { ErrorTrackingSkipReasonLink } from "./models/ErrorTrackingSkipReasonLink";
+export { ErrorTrackingSkipReasonManagedIn } from "./models/ErrorTrackingSkipReasonManagedIn";
+export { ErrorTrackingSkipReasonSeverity } from "./models/ErrorTrackingSkipReasonSeverity";
+export { ErrorTrackingSkipReasonsResponse } from "./models/ErrorTrackingSkipReasonsResponse";
+export { ErrorTrackingSkipReasonType } from "./models/ErrorTrackingSkipReasonType";
+export { ErrorTrackingTrackedErrors } from "./models/ErrorTrackingTrackedErrors";
 export { Escalation } from "./models/Escalation";
 export { EscalationPolicies } from "./models/EscalationPolicies";
 export { EscalationPoliciesResponseMeta } from "./models/EscalationPoliciesResponseMeta";

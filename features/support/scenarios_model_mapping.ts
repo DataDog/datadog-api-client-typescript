@@ -10961,6 +10961,36 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "MonitorDowntimeMatchResponse",
     },
+    "v2.ListErrorTrackingSkipReasons": {
+        "filterId": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSource": {
+            "type": "Array<ErrorTrackingIngestionSource>",
+            "format": "",
+            },
+        "operationResponseType": "ErrorTrackingSkipReasonsResponse",
+    },
+    "v2.GetErrorTrackingIngestionSummary": {
+        "filterFrom": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterTo": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSource": {
+            "type": "Array<ErrorTrackingIngestionSource>",
+            "format": "",
+            },
+        "operationResponseType": "ErrorTrackingIngestionSummaryResponse",
+    },
     "v2.SearchIssues": {
         "include": {
             "type": "Array<SearchIssuesIncludeQueryParameterItem>",
