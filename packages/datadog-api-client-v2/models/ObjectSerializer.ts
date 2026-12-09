@@ -9086,7 +9086,9 @@ const enumsMap: { [key: string]: any[] } = {
   GCPIntegrationType: ["GCP"],
   GCPMonitoredResourceConfigType: [
     "cloud_function",
+    "cloud_run_job",
     "cloud_run_revision",
+    "cloud_run_worker_pool",
     "gce_instance",
   ],
   GCPSTSDelegateAccountType: ["gcp_sts_delegate"],

@@ -1084,7 +1084,9 @@ const enumsMap: { [key: string]: any[] } = {
   FunnelWidgetDefinitionType: ["funnel"],
   GCPMonitoredResourceConfigType: [
     "cloud_function",
+    "cloud_run_job",
     "cloud_run_revision",
+    "cloud_run_worker_pool",
     "gce_instance",
   ],
   GeomapWidgetDefinitionType: ["geomap"],
