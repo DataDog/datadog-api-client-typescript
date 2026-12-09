@@ -25,6 +25,7 @@ import { CreateEnvironmentRequest } from "../models/CreateEnvironmentRequest";
 import { CreateFeatureFlagRequest } from "../models/CreateFeatureFlagRequest";
 import { CreateVariantRequest } from "../models/CreateVariantRequest";
 import { EnvironmentResponse } from "../models/EnvironmentResponse";
+import { FeatureFlagCreationSource } from "../models/FeatureFlagCreationSource";
 import { FeatureFlagDistributionChannel } from "../models/FeatureFlagDistributionChannel";
 import { FeatureFlagProductionStatus } from "../models/FeatureFlagProductionStatus";
 import { FeatureFlagResponse } from "../models/FeatureFlagResponse";
@@ -48,6 +49,7 @@ import { VariantResponse } from "../models/VariantResponse";
 export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
   public async archiveFeatureFlag(
     featureFlagId: string,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -74,6 +76,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -162,6 +177,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
 
   public async createFeatureFlag(
     body: CreateFeatureFlagRequest,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -184,6 +200,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Body Params
@@ -259,6 +288,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
   public async createVariantForFeatureFlag(
     featureFlagId: string,
     body: CreateVariantRequest,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -290,6 +320,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Body Params
@@ -357,6 +400,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
   public async deleteVariantFromFeatureFlag(
     featureFlagId: string,
     variantId: string,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -387,6 +431,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -1214,6 +1271,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
 
   public async unarchiveFeatureFlag(
     featureFlagId: string,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1240,6 +1298,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -1329,6 +1400,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
   public async updateFeatureFlag(
     featureFlagId: string,
     body: UpdateFeatureFlagRequest,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1359,6 +1431,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Body Params
@@ -1503,6 +1588,7 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     featureFlagId: string,
     variantId: string,
     body: UpdateVariantRequest,
+    creationSource?: FeatureFlagCreationSource,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1538,6 +1624,19 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (creationSource !== undefined) {
+      requestContext.setQueryParam(
+        "creation_source",
+        ObjectSerializer.serialize(
+          creationSource,
+          "FeatureFlagCreationSource",
+          ""
+        ),
+        ""
+      );
     }
 
     // Body Params
@@ -3729,7 +3828,7 @@ export class FeatureFlagsApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 409 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -4101,6 +4200,15 @@ export interface FeatureFlagsApiArchiveFeatureFlagRequest {
    * @type string
    */
   featureFlagId: string;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiCreateAllocationsForFeatureFlagInEnvironmentRequest {
@@ -4125,6 +4233,15 @@ export interface FeatureFlagsApiCreateFeatureFlagRequest {
    * @type CreateFeatureFlagRequest
    */
   body: CreateFeatureFlagRequest;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiCreateFeatureFlagsEnvironmentRequest {
@@ -4144,6 +4261,15 @@ export interface FeatureFlagsApiCreateVariantForFeatureFlagRequest {
    * @type CreateVariantRequest
    */
   body: CreateVariantRequest;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiDeleteFeatureFlagsEnvironmentRequest {
@@ -4165,6 +4291,15 @@ export interface FeatureFlagsApiDeleteVariantFromFeatureFlagRequest {
    * @type string
    */
   variantId: string;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiDisableFeatureFlagEnvironmentRequest {
@@ -4457,6 +4592,15 @@ export interface FeatureFlagsApiUnarchiveFeatureFlagRequest {
    * @type string
    */
   featureFlagId: string;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiUpdateAllocationsForFeatureFlagInEnvironmentRequest {
@@ -4486,6 +4630,15 @@ export interface FeatureFlagsApiUpdateFeatureFlagRequest {
    * @type UpdateFeatureFlagRequest
    */
   body: UpdateFeatureFlagRequest;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export interface FeatureFlagsApiUpdateFeatureFlagsEnvironmentRequest {
@@ -4527,6 +4680,15 @@ export interface FeatureFlagsApiUpdateVariantForFeatureFlagRequest {
    * @type UpdateVariantRequest
    */
   body: UpdateVariantRequest;
+  /**
+   * Caller-reported history attribution. When omitted, requests whose User-Agent starts with
+   * `terraform-provider-datadog/` are attributed to `TF`. Other requests with no explicit source
+   * have no source recorded. A flag created, updated, or archived with `TF` attribution is marked
+   * as managed by Terraform. Values are case-sensitive.
+   * Empty, unrecognized, or repeated values return a 400 Bad Request response.
+   * @type FeatureFlagCreationSource
+   */
+  creationSource?: FeatureFlagCreationSource;
 }
 
 export class FeatureFlagsApi {
@@ -4549,6 +4711,8 @@ export class FeatureFlagsApi {
   /**
    * Archives a feature flag. Archived flags are
    * hidden from the main list but remain accessible and can be unarchived.
+   * If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+   * has the Feature Flag Approvals Override permission.
    * @param param The request object
    */
   public archiveFeatureFlag(
@@ -4557,6 +4721,7 @@ export class FeatureFlagsApi {
   ): Promise<FeatureFlagResponse> {
     const requestContextPromise = this.requestFactory.archiveFeatureFlag(
       param.featureFlagId,
+      param.creationSource,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -4604,6 +4769,7 @@ export class FeatureFlagsApi {
   ): Promise<FeatureFlagResponse> {
     const requestContextPromise = this.requestFactory.createFeatureFlag(
       param.body,
+      param.creationSource,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -4656,6 +4822,7 @@ export class FeatureFlagsApi {
       this.requestFactory.createVariantForFeatureFlag(
         param.featureFlagId,
         param.body,
+        param.creationSource,
         options
       );
     return requestContextPromise.then((requestContext) => {
@@ -4707,6 +4874,7 @@ export class FeatureFlagsApi {
       this.requestFactory.deleteVariantFromFeatureFlag(
         param.featureFlagId,
         param.variantId,
+        param.creationSource,
         options
       );
     return requestContextPromise.then((requestContext) => {
@@ -5064,6 +5232,8 @@ export class FeatureFlagsApi {
   /**
    * Unarchives a previously archived feature flag,
    * making it visible in the main list again.
+   * If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+   * has the Feature Flag Approvals Override permission.
    * @param param The request object
    */
   public unarchiveFeatureFlag(
@@ -5072,6 +5242,7 @@ export class FeatureFlagsApi {
   ): Promise<FeatureFlagResponse> {
     const requestContextPromise = this.requestFactory.unarchiveFeatureFlag(
       param.featureFlagId,
+      param.creationSource,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -5118,6 +5289,19 @@ export class FeatureFlagsApi {
    * `team:<team-handle>` in the array. `tags` is a full replacement of the
    * existing tag set (including any `team:` tag), so include every tag you
    * want to keep, not just the ones you're adding.
+   *
+   * When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+   * Approvals Override permission, even for a metadata-only edit. Without that permission
+   * the request returns 403.
+   *
+   * Include `variants` to replace the flag's variants in the same transaction as the other changes.
+   * If the flag requires approval and a request with `variants` edits or deletes existing
+   * variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+   * Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+   * returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+   * variant suggestion is pending and the request edits or deletes any existing variant. For
+   * non-Terraform requests, adding variants needs no approval and does not conflict with pending
+   * suggestions, the same as creating a single variant.
    * @param param The request object
    */
   public updateFeatureFlag(
@@ -5127,6 +5311,7 @@ export class FeatureFlagsApi {
     const requestContextPromise = this.requestFactory.updateFeatureFlag(
       param.featureFlagId,
       param.body,
+      param.creationSource,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -5216,6 +5401,7 @@ export class FeatureFlagsApi {
         param.featureFlagId,
         param.variantId,
         param.body,
+        param.creationSource,
         options
       );
     return requestContextPromise.then((requestContext) => {

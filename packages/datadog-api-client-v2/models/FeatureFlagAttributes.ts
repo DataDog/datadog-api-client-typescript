@@ -85,6 +85,10 @@ export class FeatureFlagAttributes {
    */
   "tags"?: Array<string>;
   /**
+   * Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+   */
+  "terraformManaged"?: boolean;
+  /**
    * The timestamp when the feature flag was last updated.
    */
   "updatedAt"?: Date;
@@ -187,6 +191,10 @@ export class FeatureFlagAttributes {
     tags: {
       baseName: "tags",
       type: "Array<string>",
+    },
+    terraformManaged: {
+      baseName: "terraform_managed",
+      type: "boolean",
     },
     updatedAt: {
       baseName: "updated_at",

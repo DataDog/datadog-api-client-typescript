@@ -19,7 +19,8 @@ export class CreateVariant {
    */
   "name": string;
   /**
-   * The value of the variant as a string.
+   * The variant value. For a STRING flag, an explicit empty string is valid.
+   * Omitting the value or sending null returns 400.
    */
   "value": string;
 

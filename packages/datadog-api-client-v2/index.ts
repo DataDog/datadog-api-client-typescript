@@ -5685,6 +5685,7 @@ export { FeatureFlagChangeEventSuggestionLifecycleStatus } from "./models/Featur
 export { FeatureFlagChangeEventSuggestionReview } from "./models/FeatureFlagChangeEventSuggestionReview";
 export { FeatureFlagChangeEventSuggestionStatus } from "./models/FeatureFlagChangeEventSuggestionStatus";
 export { FeatureFlagChangeEventType } from "./models/FeatureFlagChangeEventType";
+export { FeatureFlagCreationSource } from "./models/FeatureFlagCreationSource";
 export { FeatureFlagDistributionChannel } from "./models/FeatureFlagDistributionChannel";
 export { FeatureFlagEnvironment } from "./models/FeatureFlagEnvironment";
 export { FeatureFlagEnvironmentListItem } from "./models/FeatureFlagEnvironmentListItem";
