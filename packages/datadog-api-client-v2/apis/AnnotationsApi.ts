@@ -21,7 +21,6 @@ import { AnnotationCreateRequest } from "../models/AnnotationCreateRequest";
 import { AnnotationResponse } from "../models/AnnotationResponse";
 import { AnnotationsResponse } from "../models/AnnotationsResponse";
 import { AnnotationUpdateRequest } from "../models/AnnotationUpdateRequest";
-import { APIErrorResponse } from "../models/APIErrorResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 import { PageAnnotationsResponse } from "../models/PageAnnotationsResponse";
 
@@ -378,6 +377,7 @@ export class AnnotationsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -404,29 +404,6 @@ export class AnnotationsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -468,6 +445,7 @@ export class AnnotationsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -494,29 +472,6 @@ export class AnnotationsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -560,6 +515,7 @@ export class AnnotationsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -586,29 +542,6 @@ export class AnnotationsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -662,6 +595,7 @@ export class AnnotationsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -688,29 +622,6 @@ export class AnnotationsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -765,6 +676,7 @@ export class AnnotationsApiResponseProcessor {
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429 ||
       response.httpStatusCode === 500
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -791,29 +703,6 @@ export class AnnotationsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
