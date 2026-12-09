@@ -191,6 +191,9 @@ import { IPRanges } from "./IPRanges";
 import { IdpResponse } from "./IdpResponse";
 import { ImageWidgetDefinition } from "./ImageWidgetDefinition";
 import { IntakePayloadAccepted } from "./IntakePayloadAccepted";
+import { JSONAPIErrorItem } from "./JSONAPIErrorItem";
+import { JSONAPIErrorItemSource } from "./JSONAPIErrorItemSource";
+import { JSONAPIErrorResponse } from "./JSONAPIErrorResponse";
 import { JourneyMapExpandedPrefix } from "./JourneyMapExpandedPrefix";
 import { JourneyMapGroupBy } from "./JourneyMapGroupBy";
 import { JourneyMapQuery } from "./JourneyMapQuery";
@@ -2410,6 +2413,9 @@ const typeMap: { [index: string]: any } = {
   IdpResponse: IdpResponse,
   ImageWidgetDefinition: ImageWidgetDefinition,
   IntakePayloadAccepted: IntakePayloadAccepted,
+  JSONAPIErrorItem: JSONAPIErrorItem,
+  JSONAPIErrorItemSource: JSONAPIErrorItemSource,
+  JSONAPIErrorResponse: JSONAPIErrorResponse,
   JourneyMapExpandedPrefix: JourneyMapExpandedPrefix,
   JourneyMapGroupBy: JourneyMapGroupBy,
   JourneyMapQuery: JourneyMapQuery,

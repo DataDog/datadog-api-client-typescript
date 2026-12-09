@@ -16,9 +16,9 @@ import { logger } from "../../../logger";
 import { ObjectSerializer } from "../models/ObjectSerializer";
 import { ApiException } from "../../datadog-api-client-common/exception";
 
-import { APIErrorResponse } from "../models/APIErrorResponse";
 import { DomainAllowlistRequest } from "../models/DomainAllowlistRequest";
 import { DomainAllowlistResponse } from "../models/DomainAllowlistResponse";
+import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 
 export class DomainAllowlistApiRequestFactory extends BaseAPIRequestFactory {
   public async getDomainAllowlist(
@@ -139,22 +139,25 @@ export class DomainAllowlistApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -211,22 +214,25 @@ export class DomainAllowlistApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: APIErrorResponse;
+      let body: JSONAPIErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "APIErrorResponse",
+          "JSONAPIErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
+        ) as JSONAPIErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
+        throw new ApiException<JSONAPIErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
