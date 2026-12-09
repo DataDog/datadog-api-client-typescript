@@ -5938,6 +5938,8 @@ import { SecurityMonitoringBatchMigrationPublishedResourceData } from "./Securit
 import { SecurityMonitoringBatchMigrationResourceAttributes } from "./SecurityMonitoringBatchMigrationResourceAttributes";
 import { SecurityMonitoringBatchMigrationResourceCreateItem } from "./SecurityMonitoringBatchMigrationResourceCreateItem";
 import { SecurityMonitoringBatchMigrationResourceData } from "./SecurityMonitoringBatchMigrationResourceData";
+import { SecurityMonitoringBatchMigrationResourceLogCoverage } from "./SecurityMonitoringBatchMigrationResourceLogCoverage";
+import { SecurityMonitoringBatchMigrationResourceLogCoverageQuery } from "./SecurityMonitoringBatchMigrationResourceLogCoverageQuery";
 import { SecurityMonitoringBatchMigrationResourceResponse } from "./SecurityMonitoringBatchMigrationResourceResponse";
 import { SecurityMonitoringBatchMigrationResourceStatusCounts } from "./SecurityMonitoringBatchMigrationResourceStatusCounts";
 import { SecurityMonitoringBatchMigrationResourceUpdateAttributes } from "./SecurityMonitoringBatchMigrationResourceUpdateAttributes";
@@ -11088,6 +11090,11 @@ const enumsMap: { [key: string]: any[] } = {
     "natural_language",
     "spl",
     "kql",
+  ],
+  SecurityMonitoringBatchMigrationResourceLogCoverageError: ["query_failed"],
+  SecurityMonitoringBatchMigrationResourceLogCoverageScope: [
+    "rule_query",
+    "log_source",
   ],
   SecurityMonitoringBatchMigrationResourceStatus: [
     "pending",
@@ -19423,6 +19430,10 @@ const typeMap: { [index: string]: any } = {
     SecurityMonitoringBatchMigrationResourceCreateItem,
   SecurityMonitoringBatchMigrationResourceData:
     SecurityMonitoringBatchMigrationResourceData,
+  SecurityMonitoringBatchMigrationResourceLogCoverage:
+    SecurityMonitoringBatchMigrationResourceLogCoverage,
+  SecurityMonitoringBatchMigrationResourceLogCoverageQuery:
+    SecurityMonitoringBatchMigrationResourceLogCoverageQuery,
   SecurityMonitoringBatchMigrationResourceResponse:
     SecurityMonitoringBatchMigrationResourceResponse,
   SecurityMonitoringBatchMigrationResourceStatusCounts:
