@@ -19,6 +19,10 @@ export class ValidateV2Attributes {
    */
   "apiKeyScopes": Array<string>;
   /**
+   * The UUID of the organization that owns the API key. Matches `data.id`.
+   */
+  "orgUuid"?: string;
+  /**
    * Whether the API key is valid.
    */
   "valid": boolean;
@@ -48,6 +52,10 @@ export class ValidateV2Attributes {
       baseName: "api_key_scopes",
       type: "Array<string>",
       required: true,
+    },
+    orgUuid: {
+      baseName: "org_uuid",
+      type: "string",
     },
     valid: {
       baseName: "valid",
