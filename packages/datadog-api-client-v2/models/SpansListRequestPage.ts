@@ -15,7 +15,7 @@ export class SpansListRequestPage {
    */
   "cursor"?: string;
   /**
-   * Maximum number of spans in the response.
+   * Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
    */
   "limit"?: number;
 

@@ -506,16 +506,20 @@ export interface SpansApiListSpansGetRequest {
   filterQuery?: string;
   /**
    * Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+   * Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+   * `startDate.toISOString()` to convert the start `Date` to a string before passing it.
    * @type string
    */
   filterFrom?: string;
   /**
    * Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+   * Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+   * `endDate.toISOString()` to convert the end `Date` to a string before passing it.
    * @type string
    */
   filterTo?: string;
   /**
-   * Order of spans in results.
+   * Sort by `timestamp` for oldest first or `-timestamp` for newest first.
    * @type SpansSort
    */
   sort?: SpansSort;
@@ -525,7 +529,7 @@ export interface SpansApiListSpansGetRequest {
    */
   pageCursor?: string;
   /**
-   * Maximum number of spans in the response.
+   * Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
    * @type number
    */
   pageLimit?: number;
@@ -580,6 +584,9 @@ export class SpansApi {
    * [Results are paginated][1].
    *
    * Use this endpoint to build complex spans filtering and search.
+   * Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+   * Omit `page.cursor` for the first page. For subsequent pages, pass the response
+   * `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
    * This endpoint is rate limited to `50` requests per minute per organization.
    *
    * [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -667,6 +674,8 @@ export class SpansApi {
    * [Results are paginated][1].
    *
    * Use this endpoint to see your latest spans.
+   * Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+   * `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
    * This endpoint is rate limited to `50` requests per minute per organization.
    *
    * [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
