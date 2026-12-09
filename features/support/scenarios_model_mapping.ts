@@ -12139,6 +12139,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "string",
     },
+    "v2.CreateSavedFilter": {
+        "body": {
+            "type": "CreateSavedFilterRequest",
+            "format": "",
+            },
+        "operationResponseType": "SavedFilterResponse",
+    },
     "v2.GetSavedFilter": {
         "savedFilterId": {
             "type": "string",
@@ -12156,6 +12163,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "SavedFilterResponse",
+    },
+    "v2.ArchiveSavedFilter": {
+        "savedFilterId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
     },
     "v2.GetFeatureFlag": {
         "featureFlagId": {

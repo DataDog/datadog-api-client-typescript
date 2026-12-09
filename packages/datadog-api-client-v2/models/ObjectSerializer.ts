@@ -1465,6 +1465,9 @@ import { CreateRulesetRequestDataAttributesRulesItemsQuery } from "./CreateRules
 import { CreateRulesetRequestDataAttributesRulesItemsQueryAddition } from "./CreateRulesetRequestDataAttributesRulesItemsQueryAddition";
 import { CreateRulesetRequestDataAttributesRulesItemsReferenceTable } from "./CreateRulesetRequestDataAttributesRulesItemsReferenceTable";
 import { CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems } from "./CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems";
+import { CreateSavedFilterAttributes } from "./CreateSavedFilterAttributes";
+import { CreateSavedFilterData } from "./CreateSavedFilterData";
+import { CreateSavedFilterRequest } from "./CreateSavedFilterRequest";
 import { CreateServiceNowTicketRequestArray } from "./CreateServiceNowTicketRequestArray";
 import { CreateServiceNowTicketRequestData } from "./CreateServiceNowTicketRequestData";
 import { CreateServiceNowTicketRequestDataAttributes } from "./CreateServiceNowTicketRequestDataAttributes";
@@ -8343,6 +8346,7 @@ const enumsMap: { [key: string]: any[] } = {
   CreatePageRequestDataType: ["pages"],
   CreatePageResponseDataType: ["pages"],
   CreateRulesetRequestDataType: ["create_ruleset"],
+  CreateSavedFilterCreationType: ["RULES", "LIST", ""],
   CreateSnapshotTTL: ["30d", "60d", "90d", "1y", "2y", "inf"],
   CreateSnapshotTimeseriesLegendType: ["compact", "expanded", "none"],
   CreateSnapshotType: ["create_snapshot"],
@@ -13778,6 +13782,9 @@ const typeMap: { [index: string]: any } = {
     CreateRulesetRequestDataAttributesRulesItemsReferenceTable,
   CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems:
     CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems,
+  CreateSavedFilterAttributes: CreateSavedFilterAttributes,
+  CreateSavedFilterData: CreateSavedFilterData,
+  CreateSavedFilterRequest: CreateSavedFilterRequest,
   CreateServiceNowTicketRequestArray: CreateServiceNowTicketRequestArray,
   CreateServiceNowTicketRequestData: CreateServiceNowTicketRequestData,
   CreateServiceNowTicketRequestDataAttributes:

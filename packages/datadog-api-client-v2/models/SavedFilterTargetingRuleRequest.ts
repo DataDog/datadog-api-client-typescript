@@ -8,7 +8,7 @@ import { SavedFilterConditionRequest } from "./SavedFilterConditionRequest";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A replacement saved filter targeting rule.
+ * A saved filter targeting rule to create or replace.
  */
 export class SavedFilterTargetingRuleRequest {
   /**

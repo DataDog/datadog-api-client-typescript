@@ -20,6 +20,10 @@ export class SavedFilterConditionRequest {
    */
   "operator": SavedFilterConditionOperator;
   /**
+   * Nested saved-filter references are not supported. Omit this field or send null. All non-null values are rejected.
+   */
+  "savedFilterId"?: string;
+  /**
    * Values used by the condition operator. Values must satisfy the selected operator and the organization targeting limits.
    */
   "value": Array<string>;
@@ -49,6 +53,10 @@ export class SavedFilterConditionRequest {
       baseName: "operator",
       type: "SavedFilterConditionOperator",
       required: true,
+    },
+    savedFilterId: {
+      baseName: "saved_filter_id",
+      type: "string",
     },
     value: {
       baseName: "value",

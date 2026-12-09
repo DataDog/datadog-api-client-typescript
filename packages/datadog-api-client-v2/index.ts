@@ -937,9 +937,11 @@ export {
 
 export {
   FeatureFlagsApiArchiveFeatureFlagRequest,
+  FeatureFlagsApiArchiveSavedFilterRequest,
   FeatureFlagsApiCreateAllocationsForFeatureFlagInEnvironmentRequest,
   FeatureFlagsApiCreateFeatureFlagRequest,
   FeatureFlagsApiCreateFeatureFlagsEnvironmentRequest,
+  FeatureFlagsApiCreateSavedFilterRequest,
   FeatureFlagsApiCreateVariantForFeatureFlagRequest,
   FeatureFlagsApiDeleteFeatureFlagsEnvironmentRequest,
   FeatureFlagsApiDeleteVariantFromFeatureFlagRequest,
@@ -4303,6 +4305,10 @@ export { CreateRulesetRequestDataAttributesRulesItemsQueryAddition } from "./mod
 export { CreateRulesetRequestDataAttributesRulesItemsReferenceTable } from "./models/CreateRulesetRequestDataAttributesRulesItemsReferenceTable";
 export { CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems } from "./models/CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems";
 export { CreateRulesetRequestDataType } from "./models/CreateRulesetRequestDataType";
+export { CreateSavedFilterAttributes } from "./models/CreateSavedFilterAttributes";
+export { CreateSavedFilterCreationType } from "./models/CreateSavedFilterCreationType";
+export { CreateSavedFilterData } from "./models/CreateSavedFilterData";
+export { CreateSavedFilterRequest } from "./models/CreateSavedFilterRequest";
 export { CreateServiceNowTicketRequestArray } from "./models/CreateServiceNowTicketRequestArray";
 export { CreateServiceNowTicketRequestData } from "./models/CreateServiceNowTicketRequestData";
 export { CreateServiceNowTicketRequestDataAttributes } from "./models/CreateServiceNowTicketRequestDataAttributes";
