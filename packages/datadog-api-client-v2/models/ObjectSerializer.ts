@@ -1287,8 +1287,10 @@ import { CostOrchestratorsResponse } from "./CostOrchestratorsResponse";
 import { CostRecommendationArray } from "./CostRecommendationArray";
 import { CostRecommendationData } from "./CostRecommendationData";
 import { CostRecommendationDataAttributes } from "./CostRecommendationDataAttributes";
+import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
 import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
+import { CostRecommendationWindow } from "./CostRecommendationWindow";
 import { CostTag } from "./CostTag";
 import { CostTagAttributes } from "./CostTagAttributes";
 import { CostTagDescription } from "./CostTagDescription";
@@ -13545,9 +13547,12 @@ const typeMap: { [index: string]: any } = {
   CostRecommendationArray: CostRecommendationArray,
   CostRecommendationData: CostRecommendationData,
   CostRecommendationDataAttributes: CostRecommendationDataAttributes,
+  CostRecommendationDataAttributesDailyCost:
+    CostRecommendationDataAttributesDailyCost,
   CostRecommendationDataAttributesPotentialDailySavings:
     CostRecommendationDataAttributesPotentialDailySavings,
   CostRecommendationExtraField: CostRecommendationExtraField,
+  CostRecommendationWindow: CostRecommendationWindow,
   CostTag: CostTag,
   CostTagAttributes: CostTagAttributes,
   CostTagDescription: CostTagDescription,
