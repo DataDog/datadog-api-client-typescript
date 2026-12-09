@@ -26,6 +26,8 @@ export class APMTraceSpan {
   /**
    * String-valued tags attached to the span. Tag keys starting with `_` are
    * filtered out of the response.
+   * When the span carries error details, they are flat keys here. These may include `error.message`,
+   * `error.type`, `error.stack`, and `error.handling_stack`, depending on the tracing library and the span.
    */
   "meta": { [key: string]: string };
   /**
