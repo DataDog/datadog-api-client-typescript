@@ -850,6 +850,7 @@ export function createConfiguration(
       "v2.addSTIXThreatIntel": false,
       "v2.addSecurityAgentOutreachPolicyDomain": false,
       "v2.countSecurityAgentInvestigations": false,
+      "v2.createSecurityAgentInvestigation": false,
       "v2.getSecurityAgentInvestigation": false,
       "v2.getSecurityAgentOutreachPolicy": false,
       "v2.listSecurityAgentInvestigations": false,
