@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { SecurityMonitoringBatchMigrationResourceInputType } from "./SecurityMonitoringBatchMigrationResourceInputType";
+import { SecurityMonitoringBatchMigrationResourceLogCoverage } from "./SecurityMonitoringBatchMigrationResourceLogCoverage";
 import { SecurityMonitoringBatchMigrationResourceStatus } from "./SecurityMonitoringBatchMigrationResourceStatus";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -47,6 +48,10 @@ export class SecurityMonitoringBatchMigrationResourceAttributes {
    * or the name of a system actor.
    */
   "lastUpdatedBy"?: string;
+  /**
+   * How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+   */
+  "logCoverage"?: SecurityMonitoringBatchMigrationResourceLogCoverage;
   /**
    * The name of the resource.
    */
@@ -128,6 +133,10 @@ export class SecurityMonitoringBatchMigrationResourceAttributes {
     lastUpdatedBy: {
       baseName: "lastUpdatedBy",
       type: "string",
+    },
+    logCoverage: {
+      baseName: "logCoverage",
+      type: "SecurityMonitoringBatchMigrationResourceLogCoverage",
     },
     name: {
       baseName: "name",

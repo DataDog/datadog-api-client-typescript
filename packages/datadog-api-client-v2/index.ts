@@ -10162,6 +10162,10 @@ export { SecurityMonitoringBatchMigrationResourceAttributes } from "./models/Sec
 export { SecurityMonitoringBatchMigrationResourceCreateItem } from "./models/SecurityMonitoringBatchMigrationResourceCreateItem";
 export { SecurityMonitoringBatchMigrationResourceData } from "./models/SecurityMonitoringBatchMigrationResourceData";
 export { SecurityMonitoringBatchMigrationResourceInputType } from "./models/SecurityMonitoringBatchMigrationResourceInputType";
+export { SecurityMonitoringBatchMigrationResourceLogCoverage } from "./models/SecurityMonitoringBatchMigrationResourceLogCoverage";
+export { SecurityMonitoringBatchMigrationResourceLogCoverageError } from "./models/SecurityMonitoringBatchMigrationResourceLogCoverageError";
+export { SecurityMonitoringBatchMigrationResourceLogCoverageQuery } from "./models/SecurityMonitoringBatchMigrationResourceLogCoverageQuery";
+export { SecurityMonitoringBatchMigrationResourceLogCoverageScope } from "./models/SecurityMonitoringBatchMigrationResourceLogCoverageScope";
 export { SecurityMonitoringBatchMigrationResourceResponse } from "./models/SecurityMonitoringBatchMigrationResourceResponse";
 export { SecurityMonitoringBatchMigrationResourcesCreateAttributes } from "./models/SecurityMonitoringBatchMigrationResourcesCreateAttributes";
 export { SecurityMonitoringBatchMigrationResourcesCreateData } from "./models/SecurityMonitoringBatchMigrationResourcesCreateData";
