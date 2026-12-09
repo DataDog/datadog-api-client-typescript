@@ -3,17 +3,22 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { PostmortemCellDefinitionType } from "./PostmortemCellDefinitionType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Definition of a postmortem cell
+ * Definition of a postmortem Markdown cell
  */
 export class PostmortemCellDefinition {
   /**
-   * The content of the cell in markdown format
+   * The content of the cell in Markdown format
    */
-  "content"?: string;
+  "text": string;
+  /**
+   * The type of the postmortem cell's content.
+   */
+  "type": PostmortemCellDefinitionType;
 
   /**
    * A container for additional, undeclared properties.
@@ -31,9 +36,15 @@ export class PostmortemCellDefinition {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    content: {
-      baseName: "content",
+    text: {
+      baseName: "text",
       type: "string",
+      required: true,
+    },
+    type: {
+      baseName: "type",
+      type: "PostmortemCellDefinitionType",
+      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

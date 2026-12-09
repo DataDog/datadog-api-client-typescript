@@ -9,21 +9,17 @@ import { PostmortemCellType } from "./PostmortemCellType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A cell in the postmortem
+ * A cell in the postmortem, in the format of a Notebooks API cell
  */
 export class PostmortemCell {
   /**
    * Attributes of a postmortem cell
    */
-  "attributes"?: PostmortemCellAttributes;
-  /**
-   * The unique identifier of the cell
-   */
-  "id"?: string;
+  "attributes": PostmortemCellAttributes;
   /**
    * The postmortem cell resource type.
    */
-  "type"?: PostmortemCellType;
+  "type": PostmortemCellType;
 
   /**
    * A container for additional, undeclared properties.
@@ -44,14 +40,12 @@ export class PostmortemCell {
     attributes: {
       baseName: "attributes",
       type: "PostmortemCellAttributes",
-    },
-    id: {
-      baseName: "id",
-      type: "string",
+      required: true,
     },
     type: {
       baseName: "type",
       type: "PostmortemCellType",
+      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

@@ -10,5 +10,5 @@ import { UnparsedObject } from "../../datadog-api-client-common/util";
  * The postmortem cell resource type.
  */
 
-export type PostmortemCellType = typeof MARKDOWN | UnparsedObject;
-export const MARKDOWN = "markdown";
+export type PostmortemCellType = typeof NOTEBOOK_CELLS | UnparsedObject;
+export const NOTEBOOK_CELLS = "notebook_cells";
