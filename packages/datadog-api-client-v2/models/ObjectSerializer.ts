@@ -5413,6 +5413,12 @@ import { RestrictionQueryWithRelationships } from "./RestrictionQueryWithRelatio
 import { RestrictionQueryWithRelationshipsResponse } from "./RestrictionQueryWithRelationshipsResponse";
 import { RestrictionQueryWithoutRelationships } from "./RestrictionQueryWithoutRelationships";
 import { RestrictionQueryWithoutRelationshipsResponse } from "./RestrictionQueryWithoutRelationshipsResponse";
+import { ResumeInvestigationRequest } from "./ResumeInvestigationRequest";
+import { ResumeInvestigationRequestData } from "./ResumeInvestigationRequestData";
+import { ResumeInvestigationRequestDataAttributes } from "./ResumeInvestigationRequestDataAttributes";
+import { ResumeInvestigationResponse } from "./ResumeInvestigationResponse";
+import { ResumeInvestigationResponseData } from "./ResumeInvestigationResponseData";
+import { ResumeInvestigationResponseDataAttributes } from "./ResumeInvestigationResponseDataAttributes";
 import { RetentionFilter } from "./RetentionFilter";
 import { RetentionFilterAll } from "./RetentionFilterAll";
 import { RetentionFilterAllAttributes } from "./RetentionFilterAllAttributes";
@@ -6593,6 +6599,12 @@ import { StatuspageUrlSettingUpdateAttributes } from "./StatuspageUrlSettingUpda
 import { StatuspageUrlSettingUpdateData } from "./StatuspageUrlSettingUpdateData";
 import { StatuspageUrlSettingUpdateRequest } from "./StatuspageUrlSettingUpdateRequest";
 import { StatuspageUrlSettingsResponse } from "./StatuspageUrlSettingsResponse";
+import { SteerInvestigationRequest } from "./SteerInvestigationRequest";
+import { SteerInvestigationRequestData } from "./SteerInvestigationRequestData";
+import { SteerInvestigationRequestDataAttributes } from "./SteerInvestigationRequestDataAttributes";
+import { SteerInvestigationResponse } from "./SteerInvestigationResponse";
+import { SteerInvestigationResponseData } from "./SteerInvestigationResponseData";
+import { SteerInvestigationResponseDataAttributes } from "./SteerInvestigationResponseDataAttributes";
 import { StegadographyGetWidgetsResponse } from "./StegadographyGetWidgetsResponse";
 import { StegadographyWidget } from "./StegadographyWidget";
 import { StegadographyWidgetAttributes } from "./StegadographyWidgetAttributes";
@@ -10651,6 +10663,8 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   ResourceFilterRequestType: ["csm_resource_filter"],
   RestrictionPolicyType: ["restriction_policy"],
+  ResumeInvestigationRequestType: ["resume_investigation_request"],
+  ResumeInvestigationResponseType: ["resume_investigation"],
   RetentionFilterAllType: [
     "spans-sampling-processor",
     "spans-errors-sampling-processor",
@@ -11544,6 +11558,8 @@ const enumsMap: { [key: string]: any[] } = {
   StatusPagesUserType: ["users"],
   StatuspageAccountType: ["statuspage-account"],
   StatuspageUrlSettingType: ["statuspage-url-setting"],
+  SteerInvestigationRequestType: ["steer_investigation_request"],
+  SteerInvestigationResponseType: ["steer_investigation"],
   StegadographyWidgetType: ["widget"],
   SuiteJsonPatchType: ["suites_json_patch"],
   SuiteSearchResponseType: ["suites_search"],
@@ -18785,6 +18801,14 @@ const typeMap: { [index: string]: any } = {
   RestrictionQueryWithoutRelationships: RestrictionQueryWithoutRelationships,
   RestrictionQueryWithoutRelationshipsResponse:
     RestrictionQueryWithoutRelationshipsResponse,
+  ResumeInvestigationRequest: ResumeInvestigationRequest,
+  ResumeInvestigationRequestData: ResumeInvestigationRequestData,
+  ResumeInvestigationRequestDataAttributes:
+    ResumeInvestigationRequestDataAttributes,
+  ResumeInvestigationResponse: ResumeInvestigationResponse,
+  ResumeInvestigationResponseData: ResumeInvestigationResponseData,
+  ResumeInvestigationResponseDataAttributes:
+    ResumeInvestigationResponseDataAttributes,
   RetentionFilter: RetentionFilter,
   RetentionFilterAll: RetentionFilterAll,
   RetentionFilterAllAttributes: RetentionFilterAllAttributes,
@@ -20379,6 +20403,14 @@ const typeMap: { [index: string]: any } = {
   StatuspageUrlSettingUpdateData: StatuspageUrlSettingUpdateData,
   StatuspageUrlSettingUpdateRequest: StatuspageUrlSettingUpdateRequest,
   StatuspageUrlSettingsResponse: StatuspageUrlSettingsResponse,
+  SteerInvestigationRequest: SteerInvestigationRequest,
+  SteerInvestigationRequestData: SteerInvestigationRequestData,
+  SteerInvestigationRequestDataAttributes:
+    SteerInvestigationRequestDataAttributes,
+  SteerInvestigationResponse: SteerInvestigationResponse,
+  SteerInvestigationResponseData: SteerInvestigationResponseData,
+  SteerInvestigationResponseDataAttributes:
+    SteerInvestigationResponseDataAttributes,
   StegadographyGetWidgetsResponse: StegadographyGetWidgetsResponse,
   StegadographyWidget: StegadographyWidget,
   StegadographyWidgetAttributes: StegadographyWidgetAttributes,

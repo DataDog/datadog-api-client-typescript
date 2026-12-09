@@ -4868,6 +4868,28 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "GetInvestigationResponse",
     },
+    "v2.ResumeInvestigation": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ResumeInvestigationRequest",
+            "format": "",
+            },
+        "operationResponseType": "ResumeInvestigationResponse",
+    },
+    "v2.SteerInvestigation": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SteerInvestigationRequest",
+            "format": "",
+            },
+        "operationResponseType": "SteerInvestigationResponse",
+    },
     "v2.ListAiGatewayBudgets": {
         "operationResponseType": "AiGatewayBudgetListResponse",
     },

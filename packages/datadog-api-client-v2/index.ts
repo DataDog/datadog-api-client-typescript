@@ -303,6 +303,8 @@ export {
 export {
   BitsAIApiGetInvestigationRequest,
   BitsAIApiListInvestigationsRequest,
+  BitsAIApiResumeInvestigationRequest,
+  BitsAIApiSteerInvestigationRequest,
   BitsAIApiTriggerInvestigationRequest,
   BitsAIApi,
 } from "./apis/BitsAIApi";
@@ -9393,6 +9395,14 @@ export { RestrictionQueryWithoutRelationships } from "./models/RestrictionQueryW
 export { RestrictionQueryWithoutRelationshipsResponse } from "./models/RestrictionQueryWithoutRelationshipsResponse";
 export { RestrictionQueryWithRelationships } from "./models/RestrictionQueryWithRelationships";
 export { RestrictionQueryWithRelationshipsResponse } from "./models/RestrictionQueryWithRelationshipsResponse";
+export { ResumeInvestigationRequest } from "./models/ResumeInvestigationRequest";
+export { ResumeInvestigationRequestData } from "./models/ResumeInvestigationRequestData";
+export { ResumeInvestigationRequestDataAttributes } from "./models/ResumeInvestigationRequestDataAttributes";
+export { ResumeInvestigationRequestType } from "./models/ResumeInvestigationRequestType";
+export { ResumeInvestigationResponse } from "./models/ResumeInvestigationResponse";
+export { ResumeInvestigationResponseData } from "./models/ResumeInvestigationResponseData";
+export { ResumeInvestigationResponseDataAttributes } from "./models/ResumeInvestigationResponseDataAttributes";
+export { ResumeInvestigationResponseType } from "./models/ResumeInvestigationResponseType";
 export { RetentionFilter } from "./models/RetentionFilter";
 export { RetentionFilterAll } from "./models/RetentionFilterAll";
 export { RetentionFilterAllAttributes } from "./models/RetentionFilterAllAttributes";
@@ -11047,6 +11057,14 @@ export { StatuspageUrlSettingType } from "./models/StatuspageUrlSettingType";
 export { StatuspageUrlSettingUpdateAttributes } from "./models/StatuspageUrlSettingUpdateAttributes";
 export { StatuspageUrlSettingUpdateData } from "./models/StatuspageUrlSettingUpdateData";
 export { StatuspageUrlSettingUpdateRequest } from "./models/StatuspageUrlSettingUpdateRequest";
+export { SteerInvestigationRequest } from "./models/SteerInvestigationRequest";
+export { SteerInvestigationRequestData } from "./models/SteerInvestigationRequestData";
+export { SteerInvestigationRequestDataAttributes } from "./models/SteerInvestigationRequestDataAttributes";
+export { SteerInvestigationRequestType } from "./models/SteerInvestigationRequestType";
+export { SteerInvestigationResponse } from "./models/SteerInvestigationResponse";
+export { SteerInvestigationResponseData } from "./models/SteerInvestigationResponseData";
+export { SteerInvestigationResponseDataAttributes } from "./models/SteerInvestigationResponseDataAttributes";
+export { SteerInvestigationResponseType } from "./models/SteerInvestigationResponseType";
 export { StegadographyGetWidgetsResponse } from "./models/StegadographyGetWidgetsResponse";
 export { StegadographyWidget } from "./models/StegadographyWidget";
 export { StegadographyWidgetAttributes } from "./models/StegadographyWidgetAttributes";
