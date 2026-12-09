@@ -22,6 +22,7 @@ import { ExecutionPolicyEffect } from "../models/ExecutionPolicyEffect";
 import { ExecutionPolicyIntegration } from "../models/ExecutionPolicyIntegration";
 import { ExecutionPolicyListResponse } from "../models/ExecutionPolicyListResponse";
 import { ExecutionPolicyResponse } from "../models/ExecutionPolicyResponse";
+import { ExecutionPolicyResponseData } from "../models/ExecutionPolicyResponseData";
 import { ExecutionPolicyUpdateRequest } from "../models/ExecutionPolicyUpdateRequest";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 
@@ -31,11 +32,6 @@ export class ExecutionPolicyApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createExecutionPolicy'");
-    if (!_config.unstableOperations["v2.createExecutionPolicy"]) {
-      throw new Error("Unstable operation 'createExecutionPolicy' is disabled");
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -85,11 +81,6 @@ export class ExecutionPolicyApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteExecutionPolicy'");
-    if (!_config.unstableOperations["v2.deleteExecutionPolicy"]) {
-      throw new Error("Unstable operation 'deleteExecutionPolicy' is disabled");
-    }
-
     // verify required parameter 'policyId' is not null or undefined
     if (policyId === null || policyId === undefined) {
       throw new RequiredError("policyId", "deleteExecutionPolicy");
@@ -129,11 +120,6 @@ export class ExecutionPolicyApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'getExecutionPolicy'");
-    if (!_config.unstableOperations["v2.getExecutionPolicy"]) {
-      throw new Error("Unstable operation 'getExecutionPolicy' is disabled");
-    }
 
     // verify required parameter 'policyId' is not null or undefined
     if (policyId === null || policyId === undefined) {
@@ -181,11 +167,6 @@ export class ExecutionPolicyApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listExecutionPolicies'");
-    if (!_config.unstableOperations["v2.listExecutionPolicies"]) {
-      throw new Error("Unstable operation 'listExecutionPolicies' is disabled");
-    }
 
     // Path Params
     const localVarPath = "/api/v2/actions/execution-policies";
@@ -284,11 +265,6 @@ export class ExecutionPolicyApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateExecutionPolicy'");
-    if (!_config.unstableOperations["v2.updateExecutionPolicy"]) {
-      throw new Error("Unstable operation 'updateExecutionPolicy' is disabled");
-    }
 
     // verify required parameter 'policyId' is not null or undefined
     if (policyId === null || policyId === undefined) {
@@ -1011,6 +987,53 @@ export class ExecutionPolicyApi {
           return this.responseProcessor.listExecutionPolicies(responseContext);
         });
     });
+  }
+
+  /**
+   * Provide a paginated version of listExecutionPolicies returning a generator with all the items.
+   */
+  public async *listExecutionPoliciesWithPagination(
+    param: ExecutionPolicyApiListExecutionPoliciesRequest = {},
+    options?: Configuration
+  ): AsyncGenerator<ExecutionPolicyResponseData> {
+    let pageSize = 100;
+    if (param.pageSize !== undefined) {
+      pageSize = Number(param.pageSize);
+    }
+    param.pageSize = pageSize;
+    param.pageNumber = 0;
+    while (true) {
+      const requestContext = await this.requestFactory.listExecutionPolicies(
+        param.pageSize,
+        param.pageNumber,
+        param.filterName,
+        param.filterIds,
+        param.filterIntegration,
+        param.filterEffects,
+        param.filterCreatorIds,
+        param.sort,
+        options
+      );
+      const responseContext = await this.configuration.httpApi.send(
+        requestContext
+      );
+
+      const response = await this.responseProcessor.listExecutionPolicies(
+        responseContext
+      );
+      const responseData = response.data;
+      if (responseData === undefined) {
+        break;
+      }
+      const results = responseData;
+      for (const item of results) {
+        yield item;
+      }
+      if (results.length < pageSize) {
+        break;
+      }
+      param.pageNumber = Number(param.pageNumber) + 1;
+    }
   }
 
   /**

@@ -13,8 +13,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 export class ExecutionPolicyActionPattern {
   /**
    * The fully qualified action names this policy matches. Use `*` to match all actions
-   * of the integration, or a fully qualified name prefixed with the integration's action
-   * namespace (for example `com.datadoghq.script.*` for the Script integration).
+   * of the integration, or a fully qualified name prefixed with the action
+   * namespace of the integration (for example `com.datadoghq.script.*` for the Script integration).
    */
   "actionFqns": Array<string>;
   /**

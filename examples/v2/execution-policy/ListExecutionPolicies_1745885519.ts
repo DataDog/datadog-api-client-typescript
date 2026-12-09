@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.listExecutionPolicies"] = true;
 const apiInstance = new v2.ExecutionPolicyApi(configuration);
 
 // there is a valid "execution_policy" in the system

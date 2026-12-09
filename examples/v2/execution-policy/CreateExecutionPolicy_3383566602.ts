@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.createExecutionPolicy"] = true;
 const apiInstance = new v2.ExecutionPolicyApi(configuration);
 
 const params: v2.ExecutionPolicyApiCreateExecutionPolicyRequest = {

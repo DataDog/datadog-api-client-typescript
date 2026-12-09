@@ -28,7 +28,7 @@ export class ExecutionPolicyWriteAttributes {
   "name": string;
   /**
    * Restricts where the policy applies. At most one scope type can be set,
-   * and it must match the action pattern's integration. An empty object means
+   * and it must match the integration of the action pattern. An empty object means
    * the policy has no scope restriction.
    */
   "scope"?: ExecutionPolicyScope;
