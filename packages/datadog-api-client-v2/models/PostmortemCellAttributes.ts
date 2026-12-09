@@ -12,9 +12,9 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class PostmortemCellAttributes {
   /**
-   * Definition of a postmortem cell
+   * Definition of a postmortem Markdown cell
    */
-  "definition"?: PostmortemCellDefinition;
+  "definition": PostmortemCellDefinition;
 
   /**
    * A container for additional, undeclared properties.
@@ -35,6 +35,7 @@ export class PostmortemCellAttributes {
     definition: {
       baseName: "definition",
       type: "PostmortemCellDefinition",
+      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

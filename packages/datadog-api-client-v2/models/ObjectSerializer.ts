@@ -10415,7 +10415,8 @@ const enumsMap: { [key: string]: any[] } = {
   PersonalAccessTokensType: ["personal_access_tokens"],
   PlaylistDataType: ["rum_replay_playlist"],
   PortablePdbSourcemapMapKind: ["portable_pdb"],
-  PostmortemCellType: ["markdown"],
+  PostmortemCellDefinitionType: ["markdown"],
+  PostmortemCellType: ["notebook_cells"],
   PostmortemTemplateLocation: [
     "datadog_notebooks",
     "confluence",

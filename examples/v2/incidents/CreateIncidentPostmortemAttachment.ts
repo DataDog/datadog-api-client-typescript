@@ -23,11 +23,11 @@ const params: v2.IncidentsApiCreateIncidentPostmortemAttachmentRequest = {
           {
             attributes: {
               definition: {
-                content: "## Incident Summary\nThis incident was caused by...",
+                text: "## Incident Summary\nThis incident was caused by...",
+                type: "markdown",
               },
             },
-            id: "cell-1",
-            type: "markdown",
+            type: "notebook_cells",
           },
         ],
         content: "# Incident Report - IR-123\n[...]",

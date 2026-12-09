@@ -8887,6 +8887,7 @@ export { PostmortemAttachmentRequestData } from "./models/PostmortemAttachmentRe
 export { PostmortemCell } from "./models/PostmortemCell";
 export { PostmortemCellAttributes } from "./models/PostmortemCellAttributes";
 export { PostmortemCellDefinition } from "./models/PostmortemCellDefinition";
+export { PostmortemCellDefinitionType } from "./models/PostmortemCellDefinitionType";
 export { PostmortemCellType } from "./models/PostmortemCellType";
 export { PostmortemTemplateAttributesRequest } from "./models/PostmortemTemplateAttributesRequest";
 export { PostmortemTemplateAttributesResponse } from "./models/PostmortemTemplateAttributesResponse";

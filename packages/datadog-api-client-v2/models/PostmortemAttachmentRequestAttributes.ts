@@ -12,7 +12,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class PostmortemAttachmentRequestAttributes {
   /**
-   * The cells of the postmortem
+   * The cells of a postmortem stored in Datadog Notebooks
    */
   "cells"?: Array<PostmortemCell>;
   /**
@@ -24,7 +24,7 @@ export class PostmortemAttachmentRequestAttributes {
    */
   "postmortemTemplateId"?: string;
   /**
-   * The title of the postmortem
+   * The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named `Postmortem IR-<number>: <incident title>`.
    */
   "title"?: string;
 
