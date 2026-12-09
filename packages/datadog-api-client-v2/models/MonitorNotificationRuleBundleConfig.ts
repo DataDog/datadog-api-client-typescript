@@ -14,7 +14,12 @@ export class MonitorNotificationRuleBundleConfig {
   /**
    * Duration of the bundling period.
    */
-  "duration": number;
+  "duration"?: number;
+  /**
+   * Whether alert bundling is enabled for this rule. **Note**: This field is in preview and is subject to change.
+   * If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
+   */
+  "enabled"?: boolean;
 
   /**
    * A container for additional, undeclared properties.
@@ -35,8 +40,11 @@ export class MonitorNotificationRuleBundleConfig {
     duration: {
       baseName: "duration",
       type: "number",
-      required: true,
       format: "int32",
+    },
+    enabled: {
+      baseName: "enabled",
+      type: "boolean",
     },
     additionalProperties: {
       baseName: "additionalProperties",
