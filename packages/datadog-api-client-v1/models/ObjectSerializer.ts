@@ -1817,7 +1817,7 @@ const enumsMap: { [key: string]: any[] } = {
   SyntheticsBasicAuthOauthTokenApiAuthentication: ["header", "body"],
   SyntheticsBasicAuthSigv4Type: ["sigv4"],
   SyntheticsBasicAuthWebType: ["web"],
-  SyntheticsBatchStatus: ["passed", "skipped", "failed"],
+  SyntheticsBatchStatus: ["passed", "skipped", "failed", "in_progress"],
   SyntheticsBrowserErrorType: ["network", "js"],
   SyntheticsBrowserTestFailureCode: [
     "API_REQUEST_FAILURE",

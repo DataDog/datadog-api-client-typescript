@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class SyntheticsTriggerCITestsResponse {
   /**
-   * The public ID of the batch triggered.
+   * The CI batch ID, or `null` if no CI batch was created.
    */
   "batchId"?: string;
   /**
