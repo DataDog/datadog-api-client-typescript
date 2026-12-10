@@ -7943,6 +7943,7 @@ const enumsMap: { [key: string]: any[] } = {
     "xhigh",
     "max",
   ],
+  AiGatewayRoutingRuleFallbackStatusCode: [400, 404, 409, 413, 422],
   AiGatewayRoutingRuleTargetType: ["model", "routing-rule"],
   AiGatewayRoutingRuleTierOrdering: [
     "configured",

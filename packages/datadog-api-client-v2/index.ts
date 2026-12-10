@@ -2795,6 +2795,7 @@ export { AiGatewayRoutingRuleAttributes } from "./models/AiGatewayRoutingRuleAtt
 export { AiGatewayRoutingRuleCreateAttributes } from "./models/AiGatewayRoutingRuleCreateAttributes";
 export { AiGatewayRoutingRuleCreateData } from "./models/AiGatewayRoutingRuleCreateData";
 export { AiGatewayRoutingRuleCreateRequest } from "./models/AiGatewayRoutingRuleCreateRequest";
+export { AiGatewayRoutingRuleFallbackStatusCode } from "./models/AiGatewayRoutingRuleFallbackStatusCode";
 export { AiGatewayRoutingRuleListResponse } from "./models/AiGatewayRoutingRuleListResponse";
 export { AiGatewayRoutingRuleReplaceAttributes } from "./models/AiGatewayRoutingRuleReplaceAttributes";
 export { AiGatewayRoutingRuleReplaceData } from "./models/AiGatewayRoutingRuleReplaceData";
