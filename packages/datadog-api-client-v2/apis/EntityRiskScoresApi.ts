@@ -383,7 +383,7 @@ export interface EntityRiskScoresApiListEntityRiskScoresRequest {
    */
   filterSort?: string;
   /**
-   * Supports filtering by entity attributes, risk scores, severity, and more.
+   * Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form `field:value` and can be combined with the boolean operators `AND` and `OR`.
    * Example: `severity:critical AND entityType:aws_iam_user`
    * @type string
    */
