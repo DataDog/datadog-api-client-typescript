@@ -33,6 +33,7 @@ import { ConvertJobResultsToSignalsRequest } from "../models/ConvertJobResultsTo
 import { CreateCaseRequestArray } from "../models/CreateCaseRequestArray";
 import { CreateCustomFrameworkRequest } from "../models/CreateCustomFrameworkRequest";
 import { CreateCustomFrameworkResponse } from "../models/CreateCustomFrameworkResponse";
+import { CreateFindingNotificationRuleRequest } from "../models/CreateFindingNotificationRuleRequest";
 import { CreateJiraIssueRequestArray } from "../models/CreateJiraIssueRequestArray";
 import { CreateLinearIssueRequestArray } from "../models/CreateLinearIssueRequestArray";
 import { CreateNotificationRuleParameters } from "../models/CreateNotificationRuleParameters";
@@ -56,6 +57,9 @@ import { Finding } from "../models/Finding";
 import { FindingCaseResponse } from "../models/FindingCaseResponse";
 import { FindingCaseResponseArray } from "../models/FindingCaseResponseArray";
 import { FindingEvaluation } from "../models/FindingEvaluation";
+import { FindingNotificationPreviewResponse } from "../models/FindingNotificationPreviewResponse";
+import { FindingNotificationRuleListResponse } from "../models/FindingNotificationRuleListResponse";
+import { FindingNotificationRuleResponse } from "../models/FindingNotificationRuleResponse";
 import { FindingStatus } from "../models/FindingStatus";
 import { FindingVulnerabilityType } from "../models/FindingVulnerabilityType";
 import { GetAstRequest } from "../models/GetAstRequest";
@@ -102,6 +106,7 @@ import { NotificationRulePreviewResponse } from "../models/NotificationRulePrevi
 import { NotificationRuleResponse } from "../models/NotificationRuleResponse";
 import { NotificationRulesListResponse } from "../models/NotificationRulesListResponse";
 import { PatchNotificationRuleParameters } from "../models/PatchNotificationRuleParameters";
+import { PreviewFindingNotificationRuleRequest } from "../models/PreviewFindingNotificationRuleRequest";
 import { RecentlyUpdatedEntitiesResponse } from "../models/RecentlyUpdatedEntitiesResponse";
 import { RemediationGroupData } from "../models/RemediationGroupData";
 import { RemediationGroupFindingType } from "../models/RemediationGroupFindingType";
@@ -227,6 +232,7 @@ import { TicketCreationRulesResponse } from "../models/TicketCreationRulesRespon
 import { TicketCreationRuleUpdateRequest } from "../models/TicketCreationRuleUpdateRequest";
 import { UpdateCustomFrameworkRequest } from "../models/UpdateCustomFrameworkRequest";
 import { UpdateCustomFrameworkResponse } from "../models/UpdateCustomFrameworkResponse";
+import { UpdateFindingNotificationRuleRequest } from "../models/UpdateFindingNotificationRuleRequest";
 import { UpdateResourceEvaluationFiltersRequest } from "../models/UpdateResourceEvaluationFiltersRequest";
 import { UpdateResourceEvaluationFiltersResponse } from "../models/UpdateResourceEvaluationFiltersResponse";
 import { VulnerabilityEcosystem } from "../models/VulnerabilityEcosystem";
@@ -2133,6 +2139,71 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async createSecurityFindingsNotificationRule(
+    body: CreateFindingNotificationRuleRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'createSecurityFindingsNotificationRule'"
+    );
+    if (
+      !_config.unstableOperations["v2.createSecurityFindingsNotificationRule"]
+    ) {
+      throw new Error(
+        "Unstable operation 'createSecurityFindingsNotificationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createSecurityFindingsNotificationRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/findings/notification_rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.createSecurityFindingsNotificationRule"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "CreateFindingNotificationRuleRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createSecurityMonitoringBatchMigration(
     body: SecurityMonitoringBatchMigrationCreateRequest,
     _options?: Configuration
@@ -3377,6 +3448,62 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     const requestContext = _config
       .getServer(
         "v2.SecurityMonitoringApi.deleteSecurityFindingsAutomationTicketCreationRule"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteSecurityFindingsNotificationRule(
+    notificationRuleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'deleteSecurityFindingsNotificationRule'"
+    );
+    if (
+      !_config.unstableOperations["v2.deleteSecurityFindingsNotificationRule"]
+    ) {
+      throw new Error(
+        "Unstable operation 'deleteSecurityFindingsNotificationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'notificationRuleId' is not null or undefined
+    if (notificationRuleId === null || notificationRuleId === undefined) {
+      throw new RequiredError(
+        "notificationRuleId",
+        "deleteSecurityFindingsNotificationRule"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/findings/notification_rules/{notification_rule_id}".replace(
+        "{notification_rule_id}",
+        encodeURIComponent(String(notificationRuleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.deleteSecurityFindingsNotificationRule"
       )
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
@@ -5584,6 +5711,58 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       .getServer(
         "v2.SecurityMonitoringApi.getSecurityFindingsAutomationTicketCreationRule"
       )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getSecurityFindingsNotificationRule(
+    notificationRuleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getSecurityFindingsNotificationRule'"
+    );
+    if (!_config.unstableOperations["v2.getSecurityFindingsNotificationRule"]) {
+      throw new Error(
+        "Unstable operation 'getSecurityFindingsNotificationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'notificationRuleId' is not null or undefined
+    if (notificationRuleId === null || notificationRuleId === undefined) {
+      throw new RequiredError(
+        "notificationRuleId",
+        "getSecurityFindingsNotificationRule"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/findings/notification_rules/{notification_rule_id}".replace(
+        "{notification_rule_id}",
+        encodeURIComponent(String(notificationRuleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.getSecurityFindingsNotificationRule")
       .makeRequestContext(localVarPath, HttpMethod.GET);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -8080,6 +8259,67 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listSecurityFindingsNotificationRules(
+    pageSize?: Int64Input,
+    pageNumber?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listSecurityFindingsNotificationRules'"
+    );
+    if (
+      !_config.unstableOperations["v2.listSecurityFindingsNotificationRules"]
+    ) {
+      throw new Error(
+        "Unstable operation 'listSecurityFindingsNotificationRules' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/findings/notification_rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.listSecurityFindingsNotificationRules"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page[number]",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listSecurityMonitoringBatchMigrationResources(
     batchId: string,
     pageSize?: Int64Input,
@@ -10291,6 +10531,74 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async sendSecurityFindingsNotificationPreview(
+    body: PreviewFindingNotificationRuleRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'sendSecurityFindingsNotificationPreview'"
+    );
+    if (
+      !_config.unstableOperations["v2.sendSecurityFindingsNotificationPreview"]
+    ) {
+      throw new Error(
+        "Unstable operation 'sendSecurityFindingsNotificationPreview' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "sendSecurityFindingsNotificationPreview"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/findings/notification_rules/preview";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.sendSecurityFindingsNotificationPreview"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "PreviewFindingNotificationRuleRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async sendSecurityMonitoringNotificationPreview(
     body: CreateNotificationRuleParameters,
     _options?: Configuration
@@ -11215,6 +11523,84 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
       ObjectSerializer.serialize(body, "TicketCreationRuleUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateSecurityFindingsNotificationRule(
+    notificationRuleId: string,
+    body: UpdateFindingNotificationRuleRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'updateSecurityFindingsNotificationRule'"
+    );
+    if (
+      !_config.unstableOperations["v2.updateSecurityFindingsNotificationRule"]
+    ) {
+      throw new Error(
+        "Unstable operation 'updateSecurityFindingsNotificationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'notificationRuleId' is not null or undefined
+    if (notificationRuleId === null || notificationRuleId === undefined) {
+      throw new RequiredError(
+        "notificationRuleId",
+        "updateSecurityFindingsNotificationRule"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateSecurityFindingsNotificationRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/findings/notification_rules/{notification_rule_id}".replace(
+        "{notification_rule_id}",
+        encodeURIComponent(String(notificationRuleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.updateSecurityFindingsNotificationRule"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "UpdateFindingNotificationRuleRequest",
+        ""
+      ),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -15070,6 +15456,111 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createSecurityFindingsNotificationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createSecurityFindingsNotificationRule(
+    response: ResponseContext
+  ): Promise<FindingNotificationRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createSecurityMonitoringBatchMigration
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -17005,6 +17496,84 @@ export class SecurityMonitoringApiResponseProcessor {
    * @throws ApiException if the response code was not in [200, 299]
    */
   public async deleteSecurityFindingsAutomationTicketCreationRule(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteSecurityFindingsNotificationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteSecurityFindingsNotificationRule(
     response: ResponseContext
   ): Promise<void> {
     const contentType = ObjectSerializer.normalizeMediaType(
@@ -20687,6 +21256,106 @@ export class SecurityMonitoringApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as TicketCreationRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getSecurityFindingsNotificationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityFindingsNotificationRule(
+    response: ResponseContext
+  ): Promise<FindingNotificationRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
       return body;
     }
 
@@ -24612,6 +25281,106 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listSecurityFindingsNotificationRules
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSecurityFindingsNotificationRules(
+    response: ResponseContext
+  ): Promise<FindingNotificationRuleListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FindingNotificationRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FindingNotificationRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listSecurityMonitoringBatchMigrationResources
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -27213,6 +27982,110 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to sendSecurityFindingsNotificationPreview
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async sendSecurityFindingsNotificationPreview(
+    response: ResponseContext
+  ): Promise<FindingNotificationPreviewResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FindingNotificationPreviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationPreviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationPreviewResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FindingNotificationPreviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationPreviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationPreviewResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to sendSecurityMonitoringNotificationPreview
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -28680,6 +29553,111 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateSecurityFindingsNotificationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateSecurityFindingsNotificationRule(
+    response: ResponseContext
+  ): Promise<FindingNotificationRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FindingNotificationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FindingNotificationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FindingNotificationRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateSecurityMonitoringBatchMigration
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -29903,6 +30881,13 @@ export interface SecurityMonitoringApiCreateSecurityFindingsAutomationTicketCrea
   body: TicketCreationRuleCreateRequest;
 }
 
+export interface SecurityMonitoringApiCreateSecurityFindingsNotificationRuleRequest {
+  /**
+   * @type CreateFindingNotificationRuleRequest
+   */
+  body: CreateFindingNotificationRuleRequest;
+}
+
 export interface SecurityMonitoringApiCreateSecurityMonitoringBatchMigrationRequest {
   /**
    * @type SecurityMonitoringBatchMigrationCreateRequest
@@ -30090,6 +31075,14 @@ export interface SecurityMonitoringApiDeleteSecurityFindingsAutomationTicketCrea
    * @type string
    */
   ruleId: string;
+}
+
+export interface SecurityMonitoringApiDeleteSecurityFindingsNotificationRuleRequest {
+  /**
+   * The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+   * @type string
+   */
+  notificationRuleId: string;
 }
 
 export interface SecurityMonitoringApiDeleteSecurityMonitoringBatchMigrationRequest {
@@ -30558,6 +31551,14 @@ export interface SecurityMonitoringApiGetSecurityFindingsAutomationTicketCreatio
    * @type string
    */
   ruleId: string;
+}
+
+export interface SecurityMonitoringApiGetSecurityFindingsNotificationRuleRequest {
+  /**
+   * The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+   * @type string
+   */
+  notificationRuleId: string;
 }
 
 export interface SecurityMonitoringApiGetSecurityMonitoringCriticalAssetRequest {
@@ -31173,6 +32174,19 @@ export interface SecurityMonitoringApiListSecurityFindingsAutomationSeverityModi
 export interface SecurityMonitoringApiListSecurityFindingsAutomationTicketCreationRulesRequest {
   /**
    * The number of rules per page. Maximum is 1,000.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * The page number to return, starting at 0.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+}
+
+export interface SecurityMonitoringApiListSecurityFindingsNotificationRulesRequest {
+  /**
+   * The number of notification rules per page. Maximum is 1000.
    * @type Int64Input
    */
   pageSize?: Int64Input;
@@ -31853,6 +32867,13 @@ export interface SecurityMonitoringApiSearchSecurityMonitoringSignalsRequest {
   body?: SecurityMonitoringSignalListRequest;
 }
 
+export interface SecurityMonitoringApiSendSecurityFindingsNotificationPreviewRequest {
+  /**
+   * @type PreviewFindingNotificationRuleRequest
+   */
+  body: PreviewFindingNotificationRuleRequest;
+}
+
 export interface SecurityMonitoringApiSendSecurityMonitoringNotificationPreviewRequest {
   /**
    * @type CreateNotificationRuleParameters
@@ -32003,6 +33024,18 @@ export interface SecurityMonitoringApiUpdateSecurityFindingsAutomationTicketCrea
    * @type TicketCreationRuleUpdateRequest
    */
   body: TicketCreationRuleUpdateRequest;
+}
+
+export interface SecurityMonitoringApiUpdateSecurityFindingsNotificationRuleRequest {
+  /**
+   * The ID of the notification rule, as returned in `data[].id` by `ListSecurityFindingsNotificationRules` or `CreateSecurityFindingsNotificationRule`.
+   * @type string
+   */
+  notificationRuleId: string;
+  /**
+   * @type UpdateFindingNotificationRuleRequest
+   */
+  body: UpdateFindingNotificationRuleRequest;
 }
 
 export interface SecurityMonitoringApiUpdateSecurityMonitoringBatchMigrationRequest {
@@ -33003,6 +34036,30 @@ export class SecurityMonitoringApi {
   }
 
   /**
+   * Create a notification rule for security findings and return the created rule. An organization can have at most 1,000 findings notification rules; past that, the request returns 429. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+   * @param param The request object
+   */
+  public createSecurityFindingsNotificationRule(
+    param: SecurityMonitoringApiCreateSecurityFindingsNotificationRuleRequest,
+    options?: Configuration
+  ): Promise<FindingNotificationRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.createSecurityFindingsNotificationRule(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createSecurityFindingsNotificationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Create a batch migration in the `draft` status, together with 1 to 100 initial
    * resources. Each resource holds one source rule to translate into a Cloud SIEM detection
    * rule. To load more rules, add them with the add resources endpoint before starting the
@@ -33592,6 +34649,30 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteSecurityFindingsAutomationTicketCreationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete a notification rule for security findings.
+   * @param param The request object
+   */
+  public deleteSecurityFindingsNotificationRule(
+    param: SecurityMonitoringApiDeleteSecurityFindingsNotificationRuleRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteSecurityFindingsNotificationRule(
+        param.notificationRuleId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteSecurityFindingsNotificationRule(
             responseContext
           );
         });
@@ -34568,6 +35649,30 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getSecurityFindingsAutomationTicketCreationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the details of a notification rule for security findings.
+   * @param param The request object
+   */
+  public getSecurityFindingsNotificationRule(
+    param: SecurityMonitoringApiGetSecurityFindingsNotificationRuleRequest,
+    options?: Configuration
+  ): Promise<FindingNotificationRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityFindingsNotificationRule(
+        param.notificationRuleId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityFindingsNotificationRule(
             responseContext
           );
         });
@@ -35849,7 +36954,8 @@ export class SecurityMonitoringApi {
    * mute, due date, inbox, and ticket creation rules, so those rules see the modified severity.
    * To override the severity of specific findings by ID, use `UpdateFindingsSeverity` instead.
    * The response lists rules in evaluation order: Datadog checks each finding against the severity modifier
-   * rules in this order and applies the first one that would change the finding's severity. To change the order, use
+   * rules in this order and applies the first one that would change the severity of the finding.
+   * To change the order, use
    * `ReorderSecurityFindingsAutomationSeverityModifierRules`.
    * @param param The request object
    */
@@ -35902,6 +37008,31 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listSecurityFindingsAutomationTicketCreationRules(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Returns the list of notification rules for security findings. Invalid `page[number]` or `page[size]` values return a 400.
+   * @param param The request object
+   */
+  public listSecurityFindingsNotificationRules(
+    param: SecurityMonitoringApiListSecurityFindingsNotificationRulesRequest = {},
+    options?: Configuration
+  ): Promise<FindingNotificationRuleListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSecurityFindingsNotificationRules(
+        param.pageSize,
+        param.pageNumber,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSecurityFindingsNotificationRules(
             responseContext
           );
         });
@@ -36681,7 +37812,8 @@ export class SecurityMonitoringApi {
 
   /**
    * Set the order in which severity modifier rules are evaluated for the current organization.
-   * Datadog checks each finding against the severity modifier rules in this order and applies only the first rule that would change the finding's severity.
+   * Datadog checks each finding against the severity modifier rules in this order and applies only
+   * the first rule that would change the severity of the finding.
    * The first item in `data` is evaluated first.
    * `data` must list every severity modifier rule exactly once, using the IDs that
    * `ListSecurityFindingsAutomationSeverityModifierRules` returns. If a rule is missing, unknown, or listed twice, the
@@ -37081,6 +38213,30 @@ export class SecurityMonitoringApi {
 
       param.body.page.cursor = cursorMetaPageAfter;
     }
+  }
+
+  /**
+   * Send a test notification for an unsaved notification rule, to check that its targets are configured correctly. No rule is saved. Trial organizations can't use email address targets: the request returns 400. For dynamic routing, the test notification is sent to the fallback target. The response has one preview result per finding type in the rule. `success` means a matching finding was found and the test notification was queued. `default` means no matching finding was found and a placeholder test notification was queued instead. `error` means the test notification couldn't be built or queued. A queued notification can still fail to reach its target later, for example when the target's integration isn't configured, and the response doesn't report it.
+   * @param param The request object
+   */
+  public sendSecurityFindingsNotificationPreview(
+    param: SecurityMonitoringApiSendSecurityFindingsNotificationPreviewRequest,
+    options?: Configuration
+  ): Promise<FindingNotificationPreviewResponse> {
+    const requestContextPromise =
+      this.requestFactory.sendSecurityFindingsNotificationPreview(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.sendSecurityFindingsNotificationPreview(
+            responseContext
+          );
+        });
+    });
   }
 
   /**
@@ -37513,6 +38669,31 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateSecurityFindingsAutomationTicketCreationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Update a notification rule for security findings by replacing all of its attributes. Rule names must be unique in the organization (case-insensitive); a duplicate name returns 409. Trial organizations can't use email address targets: the request returns 400.
+   * @param param The request object
+   */
+  public updateSecurityFindingsNotificationRule(
+    param: SecurityMonitoringApiUpdateSecurityFindingsNotificationRuleRequest,
+    options?: Configuration
+  ): Promise<FindingNotificationRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateSecurityFindingsNotificationRule(
+        param.notificationRuleId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateSecurityFindingsNotificationRule(
             responseContext
           );
         });

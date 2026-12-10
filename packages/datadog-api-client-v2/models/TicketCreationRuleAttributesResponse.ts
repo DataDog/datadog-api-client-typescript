@@ -19,7 +19,7 @@ export class TicketCreationRuleAttributesResponse {
    */
   "action": TicketCreationRuleActionResponse;
   /**
-   * The Unix timestamp in milliseconds when the rule was created.
+   * The Unix timestamp in milliseconds (UTC) when the rule was created.
    */
   "createdAt": Int64;
   /**
@@ -31,7 +31,7 @@ export class TicketCreationRuleAttributesResponse {
    */
   "enabled": boolean;
   /**
-   * The Unix timestamp in milliseconds when the rule was last modified.
+   * The Unix timestamp in milliseconds (UTC) when the rule was last modified.
    */
   "modifiedAt": Int64;
   /**
