@@ -23,7 +23,7 @@ export class RumSdkConfigRumAttributes {
    */
   "allowedTrackingOrigins"?: Array<RumSdkConfigMatchOption>;
   /**
-   * The ID of the RUM application this configuration belongs to.
+   * RUM application ID.
    */
   "applicationId": string;
   /**

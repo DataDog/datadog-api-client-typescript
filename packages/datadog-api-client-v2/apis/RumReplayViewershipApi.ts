@@ -254,7 +254,7 @@ export class RumReplayViewershipApiRequestFactory extends BaseAPIRequestFactory 
     if (filterApplicationId !== undefined) {
       requestContext.setQueryParam(
         "filter[application_id]",
-        ObjectSerializer.serialize(filterApplicationId, "string", ""),
+        ObjectSerializer.serialize(filterApplicationId, "string", "uuid"),
         ""
       );
     }

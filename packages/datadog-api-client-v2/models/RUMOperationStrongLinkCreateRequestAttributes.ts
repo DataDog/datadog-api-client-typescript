@@ -12,7 +12,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RUMOperationStrongLinkCreateRequestAttributes {
   /**
-   * The RUM application ID used when creating a stub operation from `operation_name`.
+   * RUM application ID.
    */
   "applicationId"?: string;
   /**
@@ -61,7 +61,6 @@ export class RUMOperationStrongLinkCreateRequestAttributes {
     applicationId: {
       baseName: "application_id",
       type: "string",
-      format: "uuid",
     },
     description: {
       baseName: "description",
