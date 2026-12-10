@@ -12781,6 +12781,263 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "TagRuleScoreResponse",
     },
+    "v2.ListGPUBenchmarks": {
+        "filterName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterDeploymentSource": {
+            "type": "GpuBenchmarkDeploymentSource",
+            "format": "",
+            },
+        "filterDeploymentTagKey": {
+            "type": "GpuBenchmarkDeploymentTagKey",
+            "format": "",
+            },
+        "filterDeploymentName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterDeploymentEnv": {
+            "type": "string",
+            "format": "",
+            },
+        "filterDeploymentNamespace": {
+            "type": "string",
+            "format": "",
+            },
+        "filterDeploymentDatacenter": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "GpuBenchmarksResponse",
+    },
+    "v2.CreateGPUBenchmark": {
+        "body": {
+            "type": "GpuBenchmarkCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkResponse",
+    },
+    "v2.ListGPUBenchmarkDatasets": {
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "GpuBenchmarkDatasetsResponse",
+    },
+    "v2.CreateGPUBenchmarkDataset": {
+        "body": {
+            "type": "GpuBenchmarkDatasetCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkDatasetResponse",
+    },
+    "v2.GetGPUBenchmarkDataset": {
+        "datasetId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkDatasetResponse",
+    },
+    "v2.DeleteGPUBenchmarkDataset": {
+        "datasetId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.CompleteGPUBenchmarkDataset": {
+        "datasetId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "GpuBenchmarkDatasetCompleteRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkDatasetResponse",
+    },
+    "v2.UploadGPUBenchmarkDatasetPart": {
+        "datasetId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "part": {
+            "type": "number",
+            "format": "int64",
+            },
+        "file": {
+            "type": "HttpFile",
+            "format": "binary",
+            },
+        "operationResponseType": "GpuBenchmarkDatasetPartResponse",
+    },
+    "v2.GetGPUBenchmarkRun": {
+        "runId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkRunResponse",
+    },
+    "v2.CancelGPUBenchmarkRun": {
+        "runId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkRunResponse",
+    },
+    "v2.CompareGPUBenchmarkRun": {
+        "runId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "_with": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkRunComparisonResponse",
+    },
+    "v2.DeclareGPUBenchmarkRunEndpointConfig": {
+        "runId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "GpuBenchmarkEndpointConfigRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkRunResponse",
+    },
+    "v2.GetGPUBenchmarkSweep": {
+        "sweepId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkSweepResponse",
+    },
+    "v2.CancelGPUBenchmarkSweep": {
+        "sweepId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkSweepResponse",
+    },
+    "v2.CompareGPUBenchmarkSweep": {
+        "sweepId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "_with": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkSweepComparisonResponse",
+    },
+    "v2.TestGPUBenchmarkConnection": {
+        "body": {
+            "type": "GpuBenchmarkConnectionTestRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkConnectionTestResponse",
+    },
+    "v2.GetGPUBenchmark": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "GpuBenchmarkResponse",
+    },
+    "v2.DeleteGPUBenchmark": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateGPUBenchmark": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "GpuBenchmarkUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkResponse",
+    },
+    "v2.ListGPUBenchmarkRuns": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "filterSweepId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "GpuBenchmarkRunsResponse",
+    },
+    "v2.CreateGPUBenchmarkRun": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "idempotencyKey": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkRunResponse",
+    },
+    "v2.ListGPUBenchmarkSweeps": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "GpuBenchmarkSweepsResponse",
+    },
+    "v2.CreateGPUBenchmarkSweep": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "idempotencyKey": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "GpuBenchmarkSweepCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "GpuBenchmarkSweepResponse",
+    },
     "v2.GetHamrOrgConnection": {
         "operationResponseType": "HamrOrgConnectionResponse",
     },
