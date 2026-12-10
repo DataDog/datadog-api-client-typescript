@@ -1411,6 +1411,9 @@ import { CreateEnvironmentRequest } from "./CreateEnvironmentRequest";
 import { CreateFeatureFlagAttributes } from "./CreateFeatureFlagAttributes";
 import { CreateFeatureFlagData } from "./CreateFeatureFlagData";
 import { CreateFeatureFlagRequest } from "./CreateFeatureFlagRequest";
+import { CreateFindingNotificationRuleAttributes } from "./CreateFindingNotificationRuleAttributes";
+import { CreateFindingNotificationRuleData } from "./CreateFindingNotificationRuleData";
+import { CreateFindingNotificationRuleRequest } from "./CreateFindingNotificationRuleRequest";
 import { CreateFlagSuggestionAttributes } from "./CreateFlagSuggestionAttributes";
 import { CreateFlagSuggestionData } from "./CreateFlagSuggestionData";
 import { CreateFlagSuggestionRequest } from "./CreateFlagSuggestionRequest";
@@ -2605,6 +2608,22 @@ import { FindingJiraIssueResult } from "./FindingJiraIssueResult";
 import { FindingLinearIssue } from "./FindingLinearIssue";
 import { FindingLinearIssueResult } from "./FindingLinearIssueResult";
 import { FindingMute } from "./FindingMute";
+import { FindingNotificationPreviewResponse } from "./FindingNotificationPreviewResponse";
+import { FindingNotificationPreviewResponseAttributes } from "./FindingNotificationPreviewResponseAttributes";
+import { FindingNotificationPreviewResponseData } from "./FindingNotificationPreviewResponseData";
+import { FindingNotificationPreviewResult } from "./FindingNotificationPreviewResult";
+import { FindingNotificationRule } from "./FindingNotificationRule";
+import { FindingNotificationRuleAggregation } from "./FindingNotificationRuleAggregation";
+import { FindingNotificationRuleAttributes } from "./FindingNotificationRuleAttributes";
+import { FindingNotificationRuleDynamicRouting } from "./FindingNotificationRuleDynamicRouting";
+import { FindingNotificationRuleListLinks } from "./FindingNotificationRuleListLinks";
+import { FindingNotificationRuleListMeta } from "./FindingNotificationRuleListMeta";
+import { FindingNotificationRuleListPageInfo } from "./FindingNotificationRuleListPageInfo";
+import { FindingNotificationRuleListResponse } from "./FindingNotificationRuleListResponse";
+import { FindingNotificationRuleManualRouting } from "./FindingNotificationRuleManualRouting";
+import { FindingNotificationRuleResponse } from "./FindingNotificationRuleResponse";
+import { FindingNotificationRuleScope } from "./FindingNotificationRuleScope";
+import { FindingNotificationRuleUser } from "./FindingNotificationRuleUser";
 import { FindingRule } from "./FindingRule";
 import { FindingServiceNowTicket } from "./FindingServiceNowTicket";
 import { FindingServiceNowTicketResult } from "./FindingServiceNowTicketResult";
@@ -5020,6 +5039,9 @@ import { PowerpackTemplateVariable } from "./PowerpackTemplateVariable";
 import { PowerpacksResponseMeta } from "./PowerpacksResponseMeta";
 import { PowerpacksResponseMetaPagination } from "./PowerpacksResponseMetaPagination";
 import { PreviewEntityResponseData } from "./PreviewEntityResponseData";
+import { PreviewFindingNotificationRuleAttributes } from "./PreviewFindingNotificationRuleAttributes";
+import { PreviewFindingNotificationRuleData } from "./PreviewFindingNotificationRuleData";
+import { PreviewFindingNotificationRuleRequest } from "./PreviewFindingNotificationRuleRequest";
 import { PrintReportRequest } from "./PrintReportRequest";
 import { PrintReportRequestAttributes } from "./PrintReportRequestAttributes";
 import { PrintReportRequestData } from "./PrintReportRequestData";
@@ -7246,6 +7268,9 @@ import { UpdateFeatureFlagApprovalsRequest } from "./UpdateFeatureFlagApprovalsR
 import { UpdateFeatureFlagAttributes } from "./UpdateFeatureFlagAttributes";
 import { UpdateFeatureFlagData } from "./UpdateFeatureFlagData";
 import { UpdateFeatureFlagRequest } from "./UpdateFeatureFlagRequest";
+import { UpdateFindingNotificationRuleAttributes } from "./UpdateFindingNotificationRuleAttributes";
+import { UpdateFindingNotificationRuleData } from "./UpdateFindingNotificationRuleData";
+import { UpdateFindingNotificationRuleRequest } from "./UpdateFindingNotificationRuleRequest";
 import { UpdateFlakyTestsRequest } from "./UpdateFlakyTestsRequest";
 import { UpdateFlakyTestsRequestAttributes } from "./UpdateFlakyTestsRequestAttributes";
 import { UpdateFlakyTestsRequestData } from "./UpdateFlakyTestsRequestData";
@@ -9092,6 +9117,24 @@ const enumsMap: { [key: string]: any[] } = {
     "NO_LONGER_ACCEPTED_RISK",
     "OTHER",
   ],
+  FindingNotificationPreviewResponseType: ["notification_preview_response"],
+  FindingNotificationPreviewStatus: ["success", "default", "error"],
+  FindingNotificationRuleFindingType: [
+    "api_security",
+    "attack_path",
+    "host_and_container_vulnerability",
+    "iac_misconfiguration",
+    "identity_risk",
+    "library_vulnerability",
+    "misconfiguration",
+    "runtime_code_vulnerability",
+    "secret",
+    "sensitive_data",
+    "static_code_vulnerability",
+    "workload_activity",
+  ],
+  FindingNotificationRuleRoutingMode: ["manual", "dynamic"],
+  FindingNotificationRuleType: ["notification_rules"],
   FindingStatus: ["critical", "high", "medium", "low", "info"],
   FindingType: ["finding"],
   FindingVulnerabilityType: [
@@ -13792,6 +13835,10 @@ const typeMap: { [index: string]: any } = {
   CreateFeatureFlagAttributes: CreateFeatureFlagAttributes,
   CreateFeatureFlagData: CreateFeatureFlagData,
   CreateFeatureFlagRequest: CreateFeatureFlagRequest,
+  CreateFindingNotificationRuleAttributes:
+    CreateFindingNotificationRuleAttributes,
+  CreateFindingNotificationRuleData: CreateFindingNotificationRuleData,
+  CreateFindingNotificationRuleRequest: CreateFindingNotificationRuleRequest,
   CreateFlagSuggestionAttributes: CreateFlagSuggestionAttributes,
   CreateFlagSuggestionData: CreateFlagSuggestionData,
   CreateFlagSuggestionRequest: CreateFlagSuggestionRequest,
@@ -15357,6 +15404,24 @@ const typeMap: { [index: string]: any } = {
   FindingLinearIssue: FindingLinearIssue,
   FindingLinearIssueResult: FindingLinearIssueResult,
   FindingMute: FindingMute,
+  FindingNotificationPreviewResponse: FindingNotificationPreviewResponse,
+  FindingNotificationPreviewResponseAttributes:
+    FindingNotificationPreviewResponseAttributes,
+  FindingNotificationPreviewResponseData:
+    FindingNotificationPreviewResponseData,
+  FindingNotificationPreviewResult: FindingNotificationPreviewResult,
+  FindingNotificationRule: FindingNotificationRule,
+  FindingNotificationRuleAggregation: FindingNotificationRuleAggregation,
+  FindingNotificationRuleAttributes: FindingNotificationRuleAttributes,
+  FindingNotificationRuleDynamicRouting: FindingNotificationRuleDynamicRouting,
+  FindingNotificationRuleListLinks: FindingNotificationRuleListLinks,
+  FindingNotificationRuleListMeta: FindingNotificationRuleListMeta,
+  FindingNotificationRuleListPageInfo: FindingNotificationRuleListPageInfo,
+  FindingNotificationRuleListResponse: FindingNotificationRuleListResponse,
+  FindingNotificationRuleManualRouting: FindingNotificationRuleManualRouting,
+  FindingNotificationRuleResponse: FindingNotificationRuleResponse,
+  FindingNotificationRuleScope: FindingNotificationRuleScope,
+  FindingNotificationRuleUser: FindingNotificationRuleUser,
   FindingRule: FindingRule,
   FindingServiceNowTicket: FindingServiceNowTicket,
   FindingServiceNowTicketResult: FindingServiceNowTicketResult,
@@ -18399,6 +18464,10 @@ const typeMap: { [index: string]: any } = {
   PowerpacksResponseMeta: PowerpacksResponseMeta,
   PowerpacksResponseMetaPagination: PowerpacksResponseMetaPagination,
   PreviewEntityResponseData: PreviewEntityResponseData,
+  PreviewFindingNotificationRuleAttributes:
+    PreviewFindingNotificationRuleAttributes,
+  PreviewFindingNotificationRuleData: PreviewFindingNotificationRuleData,
+  PreviewFindingNotificationRuleRequest: PreviewFindingNotificationRuleRequest,
   PrintReportRequest: PrintReportRequest,
   PrintReportRequestAttributes: PrintReportRequestAttributes,
   PrintReportRequestData: PrintReportRequestData,
@@ -21288,6 +21357,10 @@ const typeMap: { [index: string]: any } = {
   UpdateFeatureFlagAttributes: UpdateFeatureFlagAttributes,
   UpdateFeatureFlagData: UpdateFeatureFlagData,
   UpdateFeatureFlagRequest: UpdateFeatureFlagRequest,
+  UpdateFindingNotificationRuleAttributes:
+    UpdateFindingNotificationRuleAttributes,
+  UpdateFindingNotificationRuleData: UpdateFindingNotificationRuleData,
+  UpdateFindingNotificationRuleRequest: UpdateFindingNotificationRuleRequest,
   UpdateFlakyTestsRequest: UpdateFlakyTestsRequest,
   UpdateFlakyTestsRequestAttributes: UpdateFlakyTestsRequestAttributes,
   UpdateFlakyTestsRequestData: UpdateFlakyTestsRequestData,
@@ -22057,6 +22130,10 @@ const oneOfMap: { [index: string]: string[] } = {
   FeatureFlagForbiddenResponse: [
     "FeatureFlagAPIErrorResponse",
     "FeatureFlagJSONAPIErrorResponse",
+  ],
+  FindingNotificationRuleRouting: [
+    "FindingNotificationRuleManualRouting",
+    "FindingNotificationRuleDynamicRouting",
   ],
   FreshserviceAPIKeyApiKey: [
     "string",

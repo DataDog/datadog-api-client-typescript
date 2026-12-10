@@ -1843,6 +1843,7 @@ export {
   SecurityMonitoringApiCreateSecurityFindingsAutomationMuteRuleRequest,
   SecurityMonitoringApiCreateSecurityFindingsAutomationSeverityModifierRuleRequest,
   SecurityMonitoringApiCreateSecurityFindingsAutomationTicketCreationRuleRequest,
+  SecurityMonitoringApiCreateSecurityFindingsNotificationRuleRequest,
   SecurityMonitoringApiCreateSecurityMonitoringBatchMigrationRequest,
   SecurityMonitoringApiCreateSecurityMonitoringBatchMigrationResourcesRequest,
   SecurityMonitoringApiCreateSecurityMonitoringCriticalAssetRequest,
@@ -1866,6 +1867,7 @@ export {
   SecurityMonitoringApiDeleteSecurityFindingsAutomationMuteRuleRequest,
   SecurityMonitoringApiDeleteSecurityFindingsAutomationSeverityModifierRuleRequest,
   SecurityMonitoringApiDeleteSecurityFindingsAutomationTicketCreationRuleRequest,
+  SecurityMonitoringApiDeleteSecurityFindingsNotificationRuleRequest,
   SecurityMonitoringApiDeleteSecurityMonitoringBatchMigrationRequest,
   SecurityMonitoringApiDeleteSecurityMonitoringBatchMigrationResourcesRequest,
   SecurityMonitoringApiDeleteSecurityMonitoringCriticalAssetRequest,
@@ -1902,6 +1904,7 @@ export {
   SecurityMonitoringApiGetSecurityFindingsAutomationMuteRuleRequest,
   SecurityMonitoringApiGetSecurityFindingsAutomationSeverityModifierRuleRequest,
   SecurityMonitoringApiGetSecurityFindingsAutomationTicketCreationRuleRequest,
+  SecurityMonitoringApiGetSecurityFindingsNotificationRuleRequest,
   SecurityMonitoringApiGetSecurityMonitoringCriticalAssetRequest,
   SecurityMonitoringApiGetSecurityMonitoringDatasetRequest,
   SecurityMonitoringApiGetSecurityMonitoringDatasetByVersionRequest,
@@ -1939,6 +1942,7 @@ export {
   SecurityMonitoringApiListSecurityFindingsAutomationMuteRulesRequest,
   SecurityMonitoringApiListSecurityFindingsAutomationSeverityModifierRulesRequest,
   SecurityMonitoringApiListSecurityFindingsAutomationTicketCreationRulesRequest,
+  SecurityMonitoringApiListSecurityFindingsNotificationRulesRequest,
   SecurityMonitoringApiListSecurityMonitoringBatchMigrationResourcesRequest,
   SecurityMonitoringApiListSecurityMonitoringBatchMigrationsRequest,
   SecurityMonitoringApiListSecurityMonitoringDatasetsRequest,
@@ -1964,6 +1968,7 @@ export {
   SecurityMonitoringApiSearchSecurityFindingsRequest,
   SecurityMonitoringApiSearchSecurityMonitoringHistsignalsRequest,
   SecurityMonitoringApiSearchSecurityMonitoringSignalsRequest,
+  SecurityMonitoringApiSendSecurityFindingsNotificationPreviewRequest,
   SecurityMonitoringApiSendSecurityMonitoringNotificationPreviewRequest,
   SecurityMonitoringApiStartSecurityMonitoringBatchMigrationRequest,
   SecurityMonitoringApiStartSecurityMonitoringRuleProposalRequest,
@@ -1979,6 +1984,7 @@ export {
   SecurityMonitoringApiUpdateSecurityFindingsAutomationMuteRuleRequest,
   SecurityMonitoringApiUpdateSecurityFindingsAutomationSeverityModifierRuleRequest,
   SecurityMonitoringApiUpdateSecurityFindingsAutomationTicketCreationRuleRequest,
+  SecurityMonitoringApiUpdateSecurityFindingsNotificationRuleRequest,
   SecurityMonitoringApiUpdateSecurityMonitoringBatchMigrationRequest,
   SecurityMonitoringApiUpdateSecurityMonitoringBatchMigrationResourceRequest,
   SecurityMonitoringApiUpdateSecurityMonitoringCriticalAssetRequest,
@@ -4259,6 +4265,9 @@ export { CreateFeatureFlagData } from "./models/CreateFeatureFlagData";
 export { CreateFeatureFlagDataType } from "./models/CreateFeatureFlagDataType";
 export { CreateFeatureFlagRequest } from "./models/CreateFeatureFlagRequest";
 export { CreateFeatureFlagStalenessStatus } from "./models/CreateFeatureFlagStalenessStatus";
+export { CreateFindingNotificationRuleAttributes } from "./models/CreateFindingNotificationRuleAttributes";
+export { CreateFindingNotificationRuleData } from "./models/CreateFindingNotificationRuleData";
+export { CreateFindingNotificationRuleRequest } from "./models/CreateFindingNotificationRuleRequest";
 export { CreateFlagSuggestionAttributes } from "./models/CreateFlagSuggestionAttributes";
 export { CreateFlagSuggestionData } from "./models/CreateFlagSuggestionData";
 export { CreateFlagSuggestionRequest } from "./models/CreateFlagSuggestionRequest";
@@ -5774,6 +5783,28 @@ export { FindingLinearIssue } from "./models/FindingLinearIssue";
 export { FindingLinearIssueResult } from "./models/FindingLinearIssueResult";
 export { FindingMute } from "./models/FindingMute";
 export { FindingMuteReason } from "./models/FindingMuteReason";
+export { FindingNotificationPreviewResponse } from "./models/FindingNotificationPreviewResponse";
+export { FindingNotificationPreviewResponseAttributes } from "./models/FindingNotificationPreviewResponseAttributes";
+export { FindingNotificationPreviewResponseData } from "./models/FindingNotificationPreviewResponseData";
+export { FindingNotificationPreviewResponseType } from "./models/FindingNotificationPreviewResponseType";
+export { FindingNotificationPreviewResult } from "./models/FindingNotificationPreviewResult";
+export { FindingNotificationPreviewStatus } from "./models/FindingNotificationPreviewStatus";
+export { FindingNotificationRule } from "./models/FindingNotificationRule";
+export { FindingNotificationRuleAggregation } from "./models/FindingNotificationRuleAggregation";
+export { FindingNotificationRuleAttributes } from "./models/FindingNotificationRuleAttributes";
+export { FindingNotificationRuleDynamicRouting } from "./models/FindingNotificationRuleDynamicRouting";
+export { FindingNotificationRuleFindingType } from "./models/FindingNotificationRuleFindingType";
+export { FindingNotificationRuleListLinks } from "./models/FindingNotificationRuleListLinks";
+export { FindingNotificationRuleListMeta } from "./models/FindingNotificationRuleListMeta";
+export { FindingNotificationRuleListPageInfo } from "./models/FindingNotificationRuleListPageInfo";
+export { FindingNotificationRuleListResponse } from "./models/FindingNotificationRuleListResponse";
+export { FindingNotificationRuleManualRouting } from "./models/FindingNotificationRuleManualRouting";
+export { FindingNotificationRuleResponse } from "./models/FindingNotificationRuleResponse";
+export { FindingNotificationRuleRouting } from "./models/FindingNotificationRuleRouting";
+export { FindingNotificationRuleRoutingMode } from "./models/FindingNotificationRuleRoutingMode";
+export { FindingNotificationRuleScope } from "./models/FindingNotificationRuleScope";
+export { FindingNotificationRuleType } from "./models/FindingNotificationRuleType";
+export { FindingNotificationRuleUser } from "./models/FindingNotificationRuleUser";
 export { FindingRule } from "./models/FindingRule";
 export { Findings } from "./models/Findings";
 export { FindingServiceNowTicket } from "./models/FindingServiceNowTicket";
@@ -8994,6 +9025,9 @@ export { PRCoverageSummaryRequestAttributes } from "./models/PRCoverageSummaryRe
 export { PRCoverageSummaryRequestData } from "./models/PRCoverageSummaryRequestData";
 export { PRCoverageSummaryRequestType } from "./models/PRCoverageSummaryRequestType";
 export { PreviewEntityResponseData } from "./models/PreviewEntityResponseData";
+export { PreviewFindingNotificationRuleAttributes } from "./models/PreviewFindingNotificationRuleAttributes";
+export { PreviewFindingNotificationRuleData } from "./models/PreviewFindingNotificationRuleData";
+export { PreviewFindingNotificationRuleRequest } from "./models/PreviewFindingNotificationRuleRequest";
 export { PrintReportRequest } from "./models/PrintReportRequest";
 export { PrintReportRequestAttributes } from "./models/PrintReportRequestAttributes";
 export { PrintReportRequestData } from "./models/PrintReportRequestData";
@@ -11902,6 +11936,9 @@ export { UpdateFeatureFlagData } from "./models/UpdateFeatureFlagData";
 export { UpdateFeatureFlagDataType } from "./models/UpdateFeatureFlagDataType";
 export { UpdateFeatureFlagRequest } from "./models/UpdateFeatureFlagRequest";
 export { UpdateFeatureFlagStalenessStatus } from "./models/UpdateFeatureFlagStalenessStatus";
+export { UpdateFindingNotificationRuleAttributes } from "./models/UpdateFindingNotificationRuleAttributes";
+export { UpdateFindingNotificationRuleData } from "./models/UpdateFindingNotificationRuleData";
+export { UpdateFindingNotificationRuleRequest } from "./models/UpdateFindingNotificationRuleRequest";
 export { UpdateFlakyTestsRequest } from "./models/UpdateFlakyTestsRequest";
 export { UpdateFlakyTestsRequestAttributes } from "./models/UpdateFlakyTestsRequestAttributes";
 export { UpdateFlakyTestsRequestData } from "./models/UpdateFlakyTestsRequestData";
