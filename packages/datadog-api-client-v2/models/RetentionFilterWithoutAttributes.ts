@@ -8,7 +8,7 @@ import { ApmRetentionFilterType } from "./ApmRetentionFilterType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The retention filter object .
+ * The retention filter object.
  */
 export class RetentionFilterWithoutAttributes {
   /**

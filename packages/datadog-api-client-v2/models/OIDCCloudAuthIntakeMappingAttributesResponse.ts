@@ -12,10 +12,6 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class OIDCCloudAuthIntakeMappingAttributesResponse {
   /**
-   * Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-   */
-  "capabilities"?: Array<string>;
-  /**
    * Claim conditions that a token must match. A mapping uses either `claim_matchers` or `identity_pattern`.
    */
   "claimMatchers"?: Array<OIDCCloudAuthClaimMatcher>;
@@ -61,10 +57,6 @@ export class OIDCCloudAuthIntakeMappingAttributesResponse {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    capabilities: {
-      baseName: "capabilities",
-      type: "Array<string>",
-    },
     claimMatchers: {
       baseName: "claim_matchers",
       type: "Array<OIDCCloudAuthClaimMatcher>",

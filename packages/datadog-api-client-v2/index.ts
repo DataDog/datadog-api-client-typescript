@@ -519,7 +519,6 @@ export {
   CloudAuthenticationApiGetOIDCCloudAuthPersonaMappingRequest,
   CloudAuthenticationApiGetOIDCCloudAuthProviderRequest,
   CloudAuthenticationApiGetTerraformCloudAuthPersonaMappingRequest,
-  CloudAuthenticationApiUpdateAWSCloudAuthIntakeMappingRequest,
   CloudAuthenticationApi,
 } from "./apis/CloudAuthenticationApi";
 
@@ -3294,9 +3293,6 @@ export { AWSCloudAuthIntakeMappingDataResponse } from "./models/AWSCloudAuthInta
 export { AWSCloudAuthIntakeMappingResponse } from "./models/AWSCloudAuthIntakeMappingResponse";
 export { AWSCloudAuthIntakeMappingsResponse } from "./models/AWSCloudAuthIntakeMappingsResponse";
 export { AWSCloudAuthIntakeMappingType } from "./models/AWSCloudAuthIntakeMappingType";
-export { AWSCloudAuthIntakeMappingUpdateAttributes } from "./models/AWSCloudAuthIntakeMappingUpdateAttributes";
-export { AWSCloudAuthIntakeMappingUpdateData } from "./models/AWSCloudAuthIntakeMappingUpdateData";
-export { AWSCloudAuthIntakeMappingUpdateRequest } from "./models/AWSCloudAuthIntakeMappingUpdateRequest";
 export { AWSCloudAuthPersonaMappingAttributesResponse } from "./models/AWSCloudAuthPersonaMappingAttributesResponse";
 export { AWSCloudAuthPersonaMappingCreateAttributes } from "./models/AWSCloudAuthPersonaMappingCreateAttributes";
 export { AWSCloudAuthPersonaMappingCreateData } from "./models/AWSCloudAuthPersonaMappingCreateData";
