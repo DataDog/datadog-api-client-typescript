@@ -5945,6 +5945,7 @@ import { SecureEmbedUpdateResponseAttributes } from "./SecureEmbedUpdateResponse
 import { SecureEmbedUpdateResponseData } from "./SecureEmbedUpdateResponseData";
 import { SecureEmbedViewingPreferences } from "./SecureEmbedViewingPreferences";
 import { SecurityAgentInvestigationAttributes } from "./SecurityAgentInvestigationAttributes";
+import { SecurityAgentInvestigationContextKnowledge } from "./SecurityAgentInvestigationContextKnowledge";
 import { SecurityAgentInvestigationCount } from "./SecurityAgentInvestigationCount";
 import { SecurityAgentInvestigationCountsAttributes } from "./SecurityAgentInvestigationCountsAttributes";
 import { SecurityAgentInvestigationCountsData } from "./SecurityAgentInvestigationCountsData";
@@ -5956,17 +5957,22 @@ import { SecurityAgentInvestigationData } from "./SecurityAgentInvestigationData
 import { SecurityAgentInvestigationEntity } from "./SecurityAgentInvestigationEntity";
 import { SecurityAgentInvestigationKeyEntities } from "./SecurityAgentInvestigationKeyEntities";
 import { SecurityAgentInvestigationKeyEvidence } from "./SecurityAgentInvestigationKeyEvidence";
+import { SecurityAgentInvestigationLineageProcess } from "./SecurityAgentInvestigationLineageProcess";
 import { SecurityAgentInvestigationListItem } from "./SecurityAgentInvestigationListItem";
 import { SecurityAgentInvestigationListItemAttributes } from "./SecurityAgentInvestigationListItemAttributes";
 import { SecurityAgentInvestigationMitigationAction } from "./SecurityAgentInvestigationMitigationAction";
 import { SecurityAgentInvestigationMitigationSuggestion } from "./SecurityAgentInvestigationMitigationSuggestion";
+import { SecurityAgentInvestigationProcessLineage } from "./SecurityAgentInvestigationProcessLineage";
 import { SecurityAgentInvestigationResponse } from "./SecurityAgentInvestigationResponse";
 import { SecurityAgentInvestigationResponseSuggestions } from "./SecurityAgentInvestigationResponseSuggestions";
 import { SecurityAgentInvestigationRuleTuningCondition } from "./SecurityAgentInvestigationRuleTuningCondition";
 import { SecurityAgentInvestigationRuleTuningSuggestion } from "./SecurityAgentInvestigationRuleTuningSuggestion";
 import { SecurityAgentInvestigationRuleTuningSuggestions } from "./SecurityAgentInvestigationRuleTuningSuggestions";
 import { SecurityAgentInvestigationSignal } from "./SecurityAgentInvestigationSignal";
+import { SecurityAgentInvestigationSignalOccurrences } from "./SecurityAgentInvestigationSignalOccurrences";
 import { SecurityAgentInvestigationStep } from "./SecurityAgentInvestigationStep";
+import { SecurityAgentInvestigationStepDetail } from "./SecurityAgentInvestigationStepDetail";
+import { SecurityAgentInvestigationStepEntity } from "./SecurityAgentInvestigationStepEntity";
 import { SecurityAgentInvestigationsListMeta } from "./SecurityAgentInvestigationsListMeta";
 import { SecurityAgentInvestigationsListResponse } from "./SecurityAgentInvestigationsListResponse";
 import { SecurityAgentOutreachDomainAddRequest } from "./SecurityAgentOutreachDomainAddRequest";
@@ -11187,14 +11193,25 @@ const enumsMap: { [key: string]: any[] } = {
     "rule_id",
     "state",
     "verdict",
+    "verdict_category",
     "conclusion",
+    "verdict_reasoning",
     "signal",
+    "signal_occurrences",
     "key_entities",
     "key_evidence",
     "steps",
+    "step_details",
+    "process_lineage",
+    "context_knowledge",
     "response_suggestions",
     "created_at",
     "updated_at",
+  ],
+  SecurityAgentInvestigationLineageProcessVerdict: [
+    "benign",
+    "suspicious",
+    "uninvestigated",
   ],
   SecurityAgentInvestigationNoRunReason: [
     "investigation_not_started",
@@ -19617,6 +19634,8 @@ const typeMap: { [index: string]: any } = {
   SecureEmbedUpdateResponseData: SecureEmbedUpdateResponseData,
   SecureEmbedViewingPreferences: SecureEmbedViewingPreferences,
   SecurityAgentInvestigationAttributes: SecurityAgentInvestigationAttributes,
+  SecurityAgentInvestigationContextKnowledge:
+    SecurityAgentInvestigationContextKnowledge,
   SecurityAgentInvestigationCount: SecurityAgentInvestigationCount,
   SecurityAgentInvestigationCountsAttributes:
     SecurityAgentInvestigationCountsAttributes,
@@ -19632,6 +19651,8 @@ const typeMap: { [index: string]: any } = {
   SecurityAgentInvestigationEntity: SecurityAgentInvestigationEntity,
   SecurityAgentInvestigationKeyEntities: SecurityAgentInvestigationKeyEntities,
   SecurityAgentInvestigationKeyEvidence: SecurityAgentInvestigationKeyEvidence,
+  SecurityAgentInvestigationLineageProcess:
+    SecurityAgentInvestigationLineageProcess,
   SecurityAgentInvestigationListItem: SecurityAgentInvestigationListItem,
   SecurityAgentInvestigationListItemAttributes:
     SecurityAgentInvestigationListItemAttributes,
@@ -19639,6 +19660,8 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentInvestigationMitigationAction,
   SecurityAgentInvestigationMitigationSuggestion:
     SecurityAgentInvestigationMitigationSuggestion,
+  SecurityAgentInvestigationProcessLineage:
+    SecurityAgentInvestigationProcessLineage,
   SecurityAgentInvestigationResponse: SecurityAgentInvestigationResponse,
   SecurityAgentInvestigationResponseSuggestions:
     SecurityAgentInvestigationResponseSuggestions,
@@ -19649,7 +19672,11 @@ const typeMap: { [index: string]: any } = {
   SecurityAgentInvestigationRuleTuningSuggestions:
     SecurityAgentInvestigationRuleTuningSuggestions,
   SecurityAgentInvestigationSignal: SecurityAgentInvestigationSignal,
+  SecurityAgentInvestigationSignalOccurrences:
+    SecurityAgentInvestigationSignalOccurrences,
   SecurityAgentInvestigationStep: SecurityAgentInvestigationStep,
+  SecurityAgentInvestigationStepDetail: SecurityAgentInvestigationStepDetail,
+  SecurityAgentInvestigationStepEntity: SecurityAgentInvestigationStepEntity,
   SecurityAgentInvestigationsListMeta: SecurityAgentInvestigationsListMeta,
   SecurityAgentInvestigationsListResponse:
     SecurityAgentInvestigationsListResponse,
