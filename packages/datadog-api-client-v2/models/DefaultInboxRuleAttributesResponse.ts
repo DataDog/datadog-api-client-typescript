@@ -19,7 +19,7 @@ export class DefaultInboxRuleAttributesResponse {
    */
   "action": InboxRuleAction;
   /**
-   * The Unix timestamp in milliseconds when the rule definition was created. The definition is authored by Datadog.
+   * The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition is authored by Datadog.
    */
   "createdAt": Int64;
   /**
@@ -31,7 +31,7 @@ export class DefaultInboxRuleAttributesResponse {
    */
   "enabled": boolean;
   /**
-   * The Unix timestamp in milliseconds when the rule was last modified.
+   * The Unix timestamp in milliseconds (UTC) when the rule was last modified.
    */
   "modifiedAt": Int64;
   /**
