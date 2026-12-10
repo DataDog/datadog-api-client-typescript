@@ -11,6 +11,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class SBOMMetadataComponent {
   /**
+   * An identifier that can be used to reference the component elsewhere in the BOM. It is built as `<asset_type>|<asset_name>`.
+   */
+  "bomRef"?: string;
+  /**
    * The name of the component. This will often be a shortened, single name of the component.
    */
   "name"?: string;
@@ -35,6 +39,10 @@ export class SBOMMetadataComponent {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    bomRef: {
+      baseName: "bom-ref",
+      type: "string",
+    },
     name: {
       baseName: "name",
       type: "string",

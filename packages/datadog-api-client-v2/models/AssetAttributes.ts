@@ -39,7 +39,7 @@ export class AssetAttributes {
    */
   "teams"?: Array<string>;
   /**
-   * The asset type
+   * The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
    */
   "type": AssetType;
   /**

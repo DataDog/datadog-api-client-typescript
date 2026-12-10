@@ -31858,7 +31858,7 @@ export interface SecurityMonitoringApiListAssetsSBOMsRequest {
    */
   pageNumber?: Int64Input;
   /**
-   * The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunction`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
+   * The type of the assets for the SBOM request. Required for initial requests (when no `page[token]` is provided). Infrastructure types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`) and code types (`Repository`, `Service`) cannot be mixed in the same request.
    * @type AssetType
    */
   filterAssetType?: AssetType;
@@ -36337,7 +36337,7 @@ export class SecurityMonitoringApi {
    *
    * The `filter[asset_type]` parameter is required for initial requests (when no `page[token]` is provided).
    * Subsequent pages encode the asset type in the pagination token, so `filter[asset_type]` is not required
-   * for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunction`)
+   * for paginated requests. Mixing infrastructure asset types (`Host`, `HostImage`, `Image`, `ServerlessFunctionCode`)
    * with code asset types (`Repository`, `Service`) in the same request is not supported and returns a 400 error.
    *
    * ### Pagination

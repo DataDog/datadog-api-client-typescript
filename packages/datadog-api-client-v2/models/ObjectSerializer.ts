@@ -8198,6 +8198,7 @@ const enumsMap: { [key: string]: any[] } = {
     "HostImage",
     "Image",
     "ServerlessFunction",
+    "ServerlessFunctionCode",
   ],
   AssigneeDataType: ["assignee"],
   AttachmentDataAttributesAttachmentType: ["postmortem", "link"],
