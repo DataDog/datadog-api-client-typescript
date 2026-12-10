@@ -12,7 +12,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RUMOperationRequestAttributes {
   /**
-   * The RUM application ID the operation belongs to.
+   * RUM application ID.
    */
   "applicationId"?: string;
   /**
@@ -63,7 +63,6 @@ export class RUMOperationRequestAttributes {
     applicationId: {
       baseName: "application_id",
       type: "string",
-      format: "uuid",
     },
     category: {
       baseName: "category",
