@@ -3486,7 +3486,9 @@ export class MetricsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429
+      response.httpStatusCode === 429 ||
+      response.httpStatusCode === 500 ||
+      response.httpStatusCode === 503
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),

@@ -166,7 +166,7 @@ export class RumReplayHeatmapsApiRequestFactory extends BaseAPIRequestFactory {
     if (filterApplicationId !== undefined) {
       requestContext.setQueryParam(
         "filter[application_id]",
-        ObjectSerializer.serialize(filterApplicationId, "string", "uuid"),
+        ObjectSerializer.serialize(filterApplicationId, "string", ""),
         ""
       );
     }

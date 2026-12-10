@@ -17,7 +17,7 @@ export class RumArchiveConfigUpsertData {
    */
   "attributes": RumArchiveConfigUpsertAttributes;
   /**
-   * RUM application ID.
+   * Resource identifier.
    */
   "id": string;
   /**

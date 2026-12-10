@@ -20,7 +20,7 @@ export class RumArchiveSessionAttributes {
    */
   "anonymousId": string | null;
   /**
-   * RUM application ID.
+   * Application UUID.
    */
   "applicationId": string;
   /**
@@ -82,6 +82,7 @@ export class RumArchiveSessionAttributes {
       baseName: "application_id",
       type: "string",
       required: true,
+      format: "uuid",
     },
     country: {
       baseName: "country",
