@@ -7046,6 +7046,56 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "MuteFindingsResponse",
     },
+    "v2.ListSecurityFindingsNotificationRules": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "FindingNotificationRuleListResponse",
+    },
+    "v2.CreateSecurityFindingsNotificationRule": {
+        "body": {
+            "type": "CreateFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.SendSecurityFindingsNotificationPreview": {
+        "body": {
+            "type": "PreviewFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationPreviewResponse",
+    },
+    "v2.GetSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.UpdateSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "UpdateFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.DeleteSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.SearchSecurityFindings": {
         "body": {
             "type": "SecurityFindingsSearchRequest",
@@ -8197,6 +8247,27 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "HttpFile",
     },
+    "v2.ListSecurityMonitoringRuleHealth": {
+        "status": {
+            "type": "SecurityMonitoringRuleHealthStatus",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthListResponse",
+    },
+    "v2.BatchGetSecurityMonitoringRuleHealth": {
+        "body": {
+            "type": "SecurityMonitoringRuleHealthBatchGetRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthListResponse",
+    },
+    "v2.BatchRecordSecurityMonitoringRuleHygieneActions": {
+        "body": {
+            "type": "SecurityMonitoringRuleHygieneActionBatchRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionListResponse",
+    },
     "v2.StartSecurityMonitoringRuleProposal": {
         "body": {
             "type": "SecurityMonitoringRuleProposalStartRequest",
@@ -8256,6 +8327,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "SecurityMonitoringRuleConvertResponse",
+    },
+    "v2.GetSecurityMonitoringRuleHealth": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "includeLogCounts": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeFieldGates": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthResponse",
+    },
+    "v2.GetSecurityMonitoringRuleHygieneAction": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionResponse",
+    },
+    "v2.RecordSecurityMonitoringRuleHygieneAction": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityMonitoringRuleHygieneActionRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionResponse",
     },
     "v2.RestoreSecurityMonitoringRule": {
         "ruleId": {
