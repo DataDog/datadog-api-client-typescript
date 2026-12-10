@@ -5,6 +5,7 @@
  */
 import { CreateVariant } from "./CreateVariant";
 import { FeatureFlagDistributionChannel } from "./FeatureFlagDistributionChannel";
+import { UpdateFeatureFlagStalenessStatus } from "./UpdateFeatureFlagStalenessStatus";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -33,6 +34,13 @@ export class UpdateFeatureFlagAttributes {
    * Feature Flag Approvals Override permission.
    */
   "requireApproval"?: boolean;
+  /**
+   * The lifecycle to set. `ACTIVE` makes the flag temporary; `PERMANENT` excludes it from
+   * staleness detection. Either value clears any snooze; omit the field to keep the lifecycle.
+   * Do not copy the top-level `staleness_status` from a response into this field: that legacy
+   * response field is always `ACTIVE`.
+   */
+  "stalenessStatus"?: UpdateFeatureFlagStalenessStatus;
   /**
    * Tags associated with the feature flag. This field replaces the full set of
    * existing tags; omit it to leave tags unchanged, or pass an empty array to
@@ -85,6 +93,10 @@ export class UpdateFeatureFlagAttributes {
     requireApproval: {
       baseName: "require_approval",
       type: "boolean",
+    },
+    stalenessStatus: {
+      baseName: "staleness_status",
+      type: "UpdateFeatureFlagStalenessStatus",
     },
     tags: {
       baseName: "tags",

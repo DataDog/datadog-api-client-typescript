@@ -12191,6 +12191,49 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SavedFilterResponse",
     },
+    "v2.GetFlagSuggestion": {
+        "suggestionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "FeatureFlagSuggestionResponse",
+    },
+    "v2.DeleteFlagSuggestion": {
+        "suggestionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ApplyFlagSuggestion": {
+        "suggestionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "FeatureFlagSuggestionResponse",
+    },
+    "v2.ApproveFlagSuggestion": {
+        "suggestionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "ApproveFlagSuggestionRequest",
+            "format": "",
+            },
+        "operationResponseType": "FeatureFlagSuggestionResponse",
+    },
+    "v2.RejectFlagSuggestion": {
+        "suggestionId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "RejectFlagSuggestionRequest",
+            "format": "",
+            },
+        "operationResponseType": "FeatureFlagSuggestionResponse",
+    },
     "v2.GetFeatureFlag": {
         "featureFlagId": {
             "type": "string",
@@ -12232,6 +12275,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "environmentId": {
             "type": "string",
             "format": "uuid",
+            },
+        "defaultVariantKey": {
+            "type": "string",
+            "format": "",
             },
         "body": {
             "type": "OverwriteAllocationsRequest",
@@ -12275,6 +12322,28 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "uuid",
             },
         "operationResponseType": "{}",
+    },
+    "v2.UpdateFeatureFlagApprovals": {
+        "featureFlagId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "UpdateFeatureFlagApprovalsRequest",
+            "format": "",
+            },
+        "operationResponseType": "FeatureFlagResponse",
+    },
+    "v2.CreateFlagSuggestion": {
+        "featureFlagId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "CreateFlagSuggestionRequest",
+            "format": "",
+            },
+        "operationResponseType": "FeatureFlagSuggestionResponse",
     },
     "v2.UnarchiveFeatureFlag": {
         "creationSource": {
