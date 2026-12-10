@@ -2989,6 +2989,93 @@ import { GovernanceNotificationSettingsResponse } from "./GovernanceNotification
 import { GovernanceNotificationSettingsUpdateAttributes } from "./GovernanceNotificationSettingsUpdateAttributes";
 import { GovernanceNotificationSettingsUpdateData } from "./GovernanceNotificationSettingsUpdateData";
 import { GovernanceNotificationSettingsUpdateRequest } from "./GovernanceNotificationSettingsUpdateRequest";
+import { GpuBenchmarkAttributes } from "./GpuBenchmarkAttributes";
+import { GpuBenchmarkConfigCapture } from "./GpuBenchmarkConfigCapture";
+import { GpuBenchmarkConfigGroup } from "./GpuBenchmarkConfigGroup";
+import { GpuBenchmarkConfigSetting } from "./GpuBenchmarkConfigSetting";
+import { GpuBenchmarkConnectionTestAttributes } from "./GpuBenchmarkConnectionTestAttributes";
+import { GpuBenchmarkConnectionTestCreateAttributes } from "./GpuBenchmarkConnectionTestCreateAttributes";
+import { GpuBenchmarkConnectionTestCreateData } from "./GpuBenchmarkConnectionTestCreateData";
+import { GpuBenchmarkConnectionTestData } from "./GpuBenchmarkConnectionTestData";
+import { GpuBenchmarkConnectionTestRequest } from "./GpuBenchmarkConnectionTestRequest";
+import { GpuBenchmarkConnectionTestResponse } from "./GpuBenchmarkConnectionTestResponse";
+import { GpuBenchmarkCost } from "./GpuBenchmarkCost";
+import { GpuBenchmarkCostGpus } from "./GpuBenchmarkCostGpus";
+import { GpuBenchmarkCreateAttributes } from "./GpuBenchmarkCreateAttributes";
+import { GpuBenchmarkCreateData } from "./GpuBenchmarkCreateData";
+import { GpuBenchmarkCreateRequest } from "./GpuBenchmarkCreateRequest";
+import { GpuBenchmarkData } from "./GpuBenchmarkData";
+import { GpuBenchmarkDataset } from "./GpuBenchmarkDataset";
+import { GpuBenchmarkDatasetAttributes } from "./GpuBenchmarkDatasetAttributes";
+import { GpuBenchmarkDatasetCompleteAttributes } from "./GpuBenchmarkDatasetCompleteAttributes";
+import { GpuBenchmarkDatasetCompleteData } from "./GpuBenchmarkDatasetCompleteData";
+import { GpuBenchmarkDatasetCompleteRequest } from "./GpuBenchmarkDatasetCompleteRequest";
+import { GpuBenchmarkDatasetCreateAttributes } from "./GpuBenchmarkDatasetCreateAttributes";
+import { GpuBenchmarkDatasetCreateData } from "./GpuBenchmarkDatasetCreateData";
+import { GpuBenchmarkDatasetCreateRequest } from "./GpuBenchmarkDatasetCreateRequest";
+import { GpuBenchmarkDatasetPart } from "./GpuBenchmarkDatasetPart";
+import { GpuBenchmarkDatasetPartAttributes } from "./GpuBenchmarkDatasetPartAttributes";
+import { GpuBenchmarkDatasetPartResponse } from "./GpuBenchmarkDatasetPartResponse";
+import { GpuBenchmarkDatasetResponse } from "./GpuBenchmarkDatasetResponse";
+import { GpuBenchmarkDatasetVolume } from "./GpuBenchmarkDatasetVolume";
+import { GpuBenchmarkDatasetsResponse } from "./GpuBenchmarkDatasetsResponse";
+import { GpuBenchmarkDatasetsResponseMeta } from "./GpuBenchmarkDatasetsResponseMeta";
+import { GpuBenchmarkDeployment } from "./GpuBenchmarkDeployment";
+import { GpuBenchmarkDeploymentConfig } from "./GpuBenchmarkDeploymentConfig";
+import { GpuBenchmarkDeploymentSettingDiff } from "./GpuBenchmarkDeploymentSettingDiff";
+import { GpuBenchmarkDeploymentUpdate } from "./GpuBenchmarkDeploymentUpdate";
+import { GpuBenchmarkDistribution } from "./GpuBenchmarkDistribution";
+import { GpuBenchmarkEndpoint } from "./GpuBenchmarkEndpoint";
+import { GpuBenchmarkEndpointConfigAttributes } from "./GpuBenchmarkEndpointConfigAttributes";
+import { GpuBenchmarkEndpointConfigData } from "./GpuBenchmarkEndpointConfigData";
+import { GpuBenchmarkEndpointConfigGroup } from "./GpuBenchmarkEndpointConfigGroup";
+import { GpuBenchmarkEndpointConfigRequest } from "./GpuBenchmarkEndpointConfigRequest";
+import { GpuBenchmarkEndpointConfigSetting } from "./GpuBenchmarkEndpointConfigSetting";
+import { GpuBenchmarkEndpointInput } from "./GpuBenchmarkEndpointInput";
+import { GpuBenchmarkEndpointUpdate } from "./GpuBenchmarkEndpointUpdate";
+import { GpuBenchmarkGpu } from "./GpuBenchmarkGpu";
+import { GpuBenchmarkHeaderInput } from "./GpuBenchmarkHeaderInput";
+import { GpuBenchmarkHeaderName } from "./GpuBenchmarkHeaderName";
+import { GpuBenchmarkLatencyStats } from "./GpuBenchmarkLatencyStats";
+import { GpuBenchmarkListMeta } from "./GpuBenchmarkListMeta";
+import { GpuBenchmarkLocation } from "./GpuBenchmarkLocation";
+import { GpuBenchmarkMetricDelta } from "./GpuBenchmarkMetricDelta";
+import { GpuBenchmarkResponse } from "./GpuBenchmarkResponse";
+import { GpuBenchmarkRunAttributes } from "./GpuBenchmarkRunAttributes";
+import { GpuBenchmarkRunComparisonAttributes } from "./GpuBenchmarkRunComparisonAttributes";
+import { GpuBenchmarkRunComparisonData } from "./GpuBenchmarkRunComparisonData";
+import { GpuBenchmarkRunComparisonResponse } from "./GpuBenchmarkRunComparisonResponse";
+import { GpuBenchmarkRunData } from "./GpuBenchmarkRunData";
+import { GpuBenchmarkRunResponse } from "./GpuBenchmarkRunResponse";
+import { GpuBenchmarkRunSummary } from "./GpuBenchmarkRunSummary";
+import { GpuBenchmarkRunVerdict } from "./GpuBenchmarkRunVerdict";
+import { GpuBenchmarkRunsResponse } from "./GpuBenchmarkRunsResponse";
+import { GpuBenchmarkScenario } from "./GpuBenchmarkScenario";
+import { GpuBenchmarkSchedule } from "./GpuBenchmarkSchedule";
+import { GpuBenchmarkScheduleInput } from "./GpuBenchmarkScheduleInput";
+import { GpuBenchmarkSessionDurationStats } from "./GpuBenchmarkSessionDurationStats";
+import { GpuBenchmarkSessionSummary } from "./GpuBenchmarkSessionSummary";
+import { GpuBenchmarkSettingDiff } from "./GpuBenchmarkSettingDiff";
+import { GpuBenchmarkSweepAttributes } from "./GpuBenchmarkSweepAttributes";
+import { GpuBenchmarkSweepComparisonAttributes } from "./GpuBenchmarkSweepComparisonAttributes";
+import { GpuBenchmarkSweepComparisonData } from "./GpuBenchmarkSweepComparisonData";
+import { GpuBenchmarkSweepComparisonResponse } from "./GpuBenchmarkSweepComparisonResponse";
+import { GpuBenchmarkSweepComparisonStep } from "./GpuBenchmarkSweepComparisonStep";
+import { GpuBenchmarkSweepCreateAttributes } from "./GpuBenchmarkSweepCreateAttributes";
+import { GpuBenchmarkSweepCreateData } from "./GpuBenchmarkSweepCreateData";
+import { GpuBenchmarkSweepCreateRequest } from "./GpuBenchmarkSweepCreateRequest";
+import { GpuBenchmarkSweepData } from "./GpuBenchmarkSweepData";
+import { GpuBenchmarkSweepResponse } from "./GpuBenchmarkSweepResponse";
+import { GpuBenchmarkSweepResult } from "./GpuBenchmarkSweepResult";
+import { GpuBenchmarkSweepStep } from "./GpuBenchmarkSweepStep";
+import { GpuBenchmarkSweepsResponse } from "./GpuBenchmarkSweepsResponse";
+import { GpuBenchmarkTargets } from "./GpuBenchmarkTargets";
+import { GpuBenchmarkUpdateAttributes } from "./GpuBenchmarkUpdateAttributes";
+import { GpuBenchmarkUpdateData } from "./GpuBenchmarkUpdateData";
+import { GpuBenchmarkUpdateRequest } from "./GpuBenchmarkUpdateRequest";
+import { GpuBenchmarkWorkload } from "./GpuBenchmarkWorkload";
+import { GpuBenchmarkWorkloadDataset } from "./GpuBenchmarkWorkloadDataset";
+import { GpuBenchmarksResponse } from "./GpuBenchmarksResponse";
 import { GreyNoiseAPIKey } from "./GreyNoiseAPIKey";
 import { GreyNoiseAPIKeyUpdate } from "./GreyNoiseAPIKeyUpdate";
 import { GreyNoiseIntegration } from "./GreyNoiseIntegration";
@@ -9251,6 +9338,65 @@ const enumsMap: { [key: string]: any[] } = {
   GovernanceInsightResourceType: ["insight"],
   GovernanceNotificationSettingsResourceType: [
     "governance_notification_settings",
+  ],
+  GpuBenchmarkComparability: ["comparable", "settings_changed"],
+  GpuBenchmarkComparisonSource: ["requested", "baseline", "previous"],
+  GpuBenchmarkConfigCaptureStatus: ["complete", "partial", "failed"],
+  GpuBenchmarkConfigGroupRole: ["aggregated", "prefill", "decode", "frontend"],
+  GpuBenchmarkConfigSettingSource: [
+    "manifest",
+    "metrics",
+    "endpoint",
+    "declared",
+    "baseten_api",
+  ],
+  GpuBenchmarkConnectionTestType: ["gpu_benchmark_connection_tests"],
+  GpuBenchmarkCostSource: ["benchmark", "list_price"],
+  GpuBenchmarkDatasetFormat: ["mooncake_trace", "weka_trace"],
+  GpuBenchmarkDatasetPartEncoding: ["gzip", "identity"],
+  GpuBenchmarkDatasetPartType: ["gpu_benchmark_dataset_parts"],
+  GpuBenchmarkDatasetReplay: ["concurrency", "timestamps"],
+  GpuBenchmarkDatasetStatus: ["uploading", "ready"],
+  GpuBenchmarkDatasetType: ["gpu_benchmark_datasets"],
+  GpuBenchmarkDeploymentSource: ["dynamo", "vllm", "sglang"],
+  GpuBenchmarkDeploymentTagKey: ["dynamo_graph_deployment", "app", "service"],
+  GpuBenchmarkEndpointConfigSource: ["declared", "baseten_api"],
+  GpuBenchmarkEndpointConfigType: ["gpu_benchmark_endpoint_configs"],
+  GpuBenchmarkInferenceEngine: ["vllm", "sglang", "trtllm", "unknown"],
+  GpuBenchmarkLocationType: ["datadog", "cluster"],
+  GpuBenchmarkMetricSignificance: ["significant", "within_noise"],
+  GpuBenchmarkRunComparisonType: ["gpu_benchmark_run_comparisons"],
+  GpuBenchmarkRunStatus: [
+    "queued",
+    "applying",
+    "running",
+    "collecting",
+    "completed",
+    "cancelled",
+    "failed",
+    "invalid",
+    "timeout",
+  ],
+  GpuBenchmarkRunType: ["gpu_benchmark_runs"],
+  GpuBenchmarkScenarioContext: ["1m", "256k"],
+  GpuBenchmarkScenarioName: ["agentx"],
+  GpuBenchmarkSweepComparisonType: ["gpu_benchmark_sweep_comparisons"],
+  GpuBenchmarkSweepKind: ["search", "curve"],
+  GpuBenchmarkSweepResultKind: ["found", "reached_max", "none"],
+  GpuBenchmarkSweepStatus: [
+    "queued",
+    "running",
+    "completed",
+    "cancelled",
+    "failed",
+  ],
+  GpuBenchmarkSweepType: ["gpu_benchmark_sweeps"],
+  GpuBenchmarkType: ["gpu_benchmarks"],
+  GpuBenchmarkVerdict: [
+    "improvement",
+    "regression",
+    "neutral",
+    "not_comparable",
   ],
   GreyNoiseAPIKeyType: ["GreyNoiseAPIKey"],
   GreyNoiseIntegrationType: ["GreyNoise"],
@@ -15819,6 +15965,94 @@ const typeMap: { [index: string]: any } = {
     GovernanceNotificationSettingsUpdateData,
   GovernanceNotificationSettingsUpdateRequest:
     GovernanceNotificationSettingsUpdateRequest,
+  GpuBenchmarkAttributes: GpuBenchmarkAttributes,
+  GpuBenchmarkConfigCapture: GpuBenchmarkConfigCapture,
+  GpuBenchmarkConfigGroup: GpuBenchmarkConfigGroup,
+  GpuBenchmarkConfigSetting: GpuBenchmarkConfigSetting,
+  GpuBenchmarkConnectionTestAttributes: GpuBenchmarkConnectionTestAttributes,
+  GpuBenchmarkConnectionTestCreateAttributes:
+    GpuBenchmarkConnectionTestCreateAttributes,
+  GpuBenchmarkConnectionTestCreateData: GpuBenchmarkConnectionTestCreateData,
+  GpuBenchmarkConnectionTestData: GpuBenchmarkConnectionTestData,
+  GpuBenchmarkConnectionTestRequest: GpuBenchmarkConnectionTestRequest,
+  GpuBenchmarkConnectionTestResponse: GpuBenchmarkConnectionTestResponse,
+  GpuBenchmarkCost: GpuBenchmarkCost,
+  GpuBenchmarkCostGpus: GpuBenchmarkCostGpus,
+  GpuBenchmarkCreateAttributes: GpuBenchmarkCreateAttributes,
+  GpuBenchmarkCreateData: GpuBenchmarkCreateData,
+  GpuBenchmarkCreateRequest: GpuBenchmarkCreateRequest,
+  GpuBenchmarkData: GpuBenchmarkData,
+  GpuBenchmarkDataset: GpuBenchmarkDataset,
+  GpuBenchmarkDatasetAttributes: GpuBenchmarkDatasetAttributes,
+  GpuBenchmarkDatasetCompleteAttributes: GpuBenchmarkDatasetCompleteAttributes,
+  GpuBenchmarkDatasetCompleteData: GpuBenchmarkDatasetCompleteData,
+  GpuBenchmarkDatasetCompleteRequest: GpuBenchmarkDatasetCompleteRequest,
+  GpuBenchmarkDatasetCreateAttributes: GpuBenchmarkDatasetCreateAttributes,
+  GpuBenchmarkDatasetCreateData: GpuBenchmarkDatasetCreateData,
+  GpuBenchmarkDatasetCreateRequest: GpuBenchmarkDatasetCreateRequest,
+  GpuBenchmarkDatasetPart: GpuBenchmarkDatasetPart,
+  GpuBenchmarkDatasetPartAttributes: GpuBenchmarkDatasetPartAttributes,
+  GpuBenchmarkDatasetPartResponse: GpuBenchmarkDatasetPartResponse,
+  GpuBenchmarkDatasetResponse: GpuBenchmarkDatasetResponse,
+  GpuBenchmarkDatasetVolume: GpuBenchmarkDatasetVolume,
+  GpuBenchmarkDatasetsResponse: GpuBenchmarkDatasetsResponse,
+  GpuBenchmarkDatasetsResponseMeta: GpuBenchmarkDatasetsResponseMeta,
+  GpuBenchmarkDeployment: GpuBenchmarkDeployment,
+  GpuBenchmarkDeploymentConfig: GpuBenchmarkDeploymentConfig,
+  GpuBenchmarkDeploymentSettingDiff: GpuBenchmarkDeploymentSettingDiff,
+  GpuBenchmarkDeploymentUpdate: GpuBenchmarkDeploymentUpdate,
+  GpuBenchmarkDistribution: GpuBenchmarkDistribution,
+  GpuBenchmarkEndpoint: GpuBenchmarkEndpoint,
+  GpuBenchmarkEndpointConfigAttributes: GpuBenchmarkEndpointConfigAttributes,
+  GpuBenchmarkEndpointConfigData: GpuBenchmarkEndpointConfigData,
+  GpuBenchmarkEndpointConfigGroup: GpuBenchmarkEndpointConfigGroup,
+  GpuBenchmarkEndpointConfigRequest: GpuBenchmarkEndpointConfigRequest,
+  GpuBenchmarkEndpointConfigSetting: GpuBenchmarkEndpointConfigSetting,
+  GpuBenchmarkEndpointInput: GpuBenchmarkEndpointInput,
+  GpuBenchmarkEndpointUpdate: GpuBenchmarkEndpointUpdate,
+  GpuBenchmarkGpu: GpuBenchmarkGpu,
+  GpuBenchmarkHeaderInput: GpuBenchmarkHeaderInput,
+  GpuBenchmarkHeaderName: GpuBenchmarkHeaderName,
+  GpuBenchmarkLatencyStats: GpuBenchmarkLatencyStats,
+  GpuBenchmarkListMeta: GpuBenchmarkListMeta,
+  GpuBenchmarkLocation: GpuBenchmarkLocation,
+  GpuBenchmarkMetricDelta: GpuBenchmarkMetricDelta,
+  GpuBenchmarkResponse: GpuBenchmarkResponse,
+  GpuBenchmarkRunAttributes: GpuBenchmarkRunAttributes,
+  GpuBenchmarkRunComparisonAttributes: GpuBenchmarkRunComparisonAttributes,
+  GpuBenchmarkRunComparisonData: GpuBenchmarkRunComparisonData,
+  GpuBenchmarkRunComparisonResponse: GpuBenchmarkRunComparisonResponse,
+  GpuBenchmarkRunData: GpuBenchmarkRunData,
+  GpuBenchmarkRunResponse: GpuBenchmarkRunResponse,
+  GpuBenchmarkRunSummary: GpuBenchmarkRunSummary,
+  GpuBenchmarkRunVerdict: GpuBenchmarkRunVerdict,
+  GpuBenchmarkRunsResponse: GpuBenchmarkRunsResponse,
+  GpuBenchmarkScenario: GpuBenchmarkScenario,
+  GpuBenchmarkSchedule: GpuBenchmarkSchedule,
+  GpuBenchmarkScheduleInput: GpuBenchmarkScheduleInput,
+  GpuBenchmarkSessionDurationStats: GpuBenchmarkSessionDurationStats,
+  GpuBenchmarkSessionSummary: GpuBenchmarkSessionSummary,
+  GpuBenchmarkSettingDiff: GpuBenchmarkSettingDiff,
+  GpuBenchmarkSweepAttributes: GpuBenchmarkSweepAttributes,
+  GpuBenchmarkSweepComparisonAttributes: GpuBenchmarkSweepComparisonAttributes,
+  GpuBenchmarkSweepComparisonData: GpuBenchmarkSweepComparisonData,
+  GpuBenchmarkSweepComparisonResponse: GpuBenchmarkSweepComparisonResponse,
+  GpuBenchmarkSweepComparisonStep: GpuBenchmarkSweepComparisonStep,
+  GpuBenchmarkSweepCreateAttributes: GpuBenchmarkSweepCreateAttributes,
+  GpuBenchmarkSweepCreateData: GpuBenchmarkSweepCreateData,
+  GpuBenchmarkSweepCreateRequest: GpuBenchmarkSweepCreateRequest,
+  GpuBenchmarkSweepData: GpuBenchmarkSweepData,
+  GpuBenchmarkSweepResponse: GpuBenchmarkSweepResponse,
+  GpuBenchmarkSweepResult: GpuBenchmarkSweepResult,
+  GpuBenchmarkSweepStep: GpuBenchmarkSweepStep,
+  GpuBenchmarkSweepsResponse: GpuBenchmarkSweepsResponse,
+  GpuBenchmarkTargets: GpuBenchmarkTargets,
+  GpuBenchmarkUpdateAttributes: GpuBenchmarkUpdateAttributes,
+  GpuBenchmarkUpdateData: GpuBenchmarkUpdateData,
+  GpuBenchmarkUpdateRequest: GpuBenchmarkUpdateRequest,
+  GpuBenchmarkWorkload: GpuBenchmarkWorkload,
+  GpuBenchmarkWorkloadDataset: GpuBenchmarkWorkloadDataset,
+  GpuBenchmarksResponse: GpuBenchmarksResponse,
   GreyNoiseAPIKey: GreyNoiseAPIKey,
   GreyNoiseAPIKeyUpdate: GreyNoiseAPIKeyUpdate,
   GreyNoiseIntegration: GreyNoiseIntegration,

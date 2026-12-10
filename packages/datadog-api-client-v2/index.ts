@@ -1014,6 +1014,33 @@ export {
 } from "./apis/GCPIntegrationApi";
 
 export {
+  GPUBenchmarksApiCancelGPUBenchmarkRunRequest,
+  GPUBenchmarksApiCancelGPUBenchmarkSweepRequest,
+  GPUBenchmarksApiCompareGPUBenchmarkRunRequest,
+  GPUBenchmarksApiCompareGPUBenchmarkSweepRequest,
+  GPUBenchmarksApiCompleteGPUBenchmarkDatasetRequest,
+  GPUBenchmarksApiCreateGPUBenchmarkRequest,
+  GPUBenchmarksApiCreateGPUBenchmarkDatasetRequest,
+  GPUBenchmarksApiCreateGPUBenchmarkRunRequest,
+  GPUBenchmarksApiCreateGPUBenchmarkSweepRequest,
+  GPUBenchmarksApiDeclareGPUBenchmarkRunEndpointConfigRequest,
+  GPUBenchmarksApiDeleteGPUBenchmarkRequest,
+  GPUBenchmarksApiDeleteGPUBenchmarkDatasetRequest,
+  GPUBenchmarksApiGetGPUBenchmarkRequest,
+  GPUBenchmarksApiGetGPUBenchmarkDatasetRequest,
+  GPUBenchmarksApiGetGPUBenchmarkRunRequest,
+  GPUBenchmarksApiGetGPUBenchmarkSweepRequest,
+  GPUBenchmarksApiListGPUBenchmarkDatasetsRequest,
+  GPUBenchmarksApiListGPUBenchmarkRunsRequest,
+  GPUBenchmarksApiListGPUBenchmarkSweepsRequest,
+  GPUBenchmarksApiListGPUBenchmarksRequest,
+  GPUBenchmarksApiTestGPUBenchmarkConnectionRequest,
+  GPUBenchmarksApiUpdateGPUBenchmarkRequest,
+  GPUBenchmarksApiUploadGPUBenchmarkDatasetPartRequest,
+  GPUBenchmarksApi,
+} from "./apis/GPUBenchmarksApi";
+
+export {
   GitHubCostsIntegrationApiCreateGitHubCostsIntegrationAccountRequest,
   GitHubCostsIntegrationApiDeleteGitHubCostsIntegrationAccountRequest,
   GitHubCostsIntegrationApiGetGitHubCostsIntegrationAccountRequest,
@@ -6275,6 +6302,125 @@ export { GovernanceNotificationSettingsResponse } from "./models/GovernanceNotif
 export { GovernanceNotificationSettingsUpdateAttributes } from "./models/GovernanceNotificationSettingsUpdateAttributes";
 export { GovernanceNotificationSettingsUpdateData } from "./models/GovernanceNotificationSettingsUpdateData";
 export { GovernanceNotificationSettingsUpdateRequest } from "./models/GovernanceNotificationSettingsUpdateRequest";
+export { GpuBenchmarkAttributes } from "./models/GpuBenchmarkAttributes";
+export { GpuBenchmarkComparability } from "./models/GpuBenchmarkComparability";
+export { GpuBenchmarkComparisonSource } from "./models/GpuBenchmarkComparisonSource";
+export { GpuBenchmarkConfigCapture } from "./models/GpuBenchmarkConfigCapture";
+export { GpuBenchmarkConfigCaptureStatus } from "./models/GpuBenchmarkConfigCaptureStatus";
+export { GpuBenchmarkConfigGroup } from "./models/GpuBenchmarkConfigGroup";
+export { GpuBenchmarkConfigGroupRole } from "./models/GpuBenchmarkConfigGroupRole";
+export { GpuBenchmarkConfigSetting } from "./models/GpuBenchmarkConfigSetting";
+export { GpuBenchmarkConfigSettingSource } from "./models/GpuBenchmarkConfigSettingSource";
+export { GpuBenchmarkConnectionTestAttributes } from "./models/GpuBenchmarkConnectionTestAttributes";
+export { GpuBenchmarkConnectionTestCreateAttributes } from "./models/GpuBenchmarkConnectionTestCreateAttributes";
+export { GpuBenchmarkConnectionTestCreateData } from "./models/GpuBenchmarkConnectionTestCreateData";
+export { GpuBenchmarkConnectionTestData } from "./models/GpuBenchmarkConnectionTestData";
+export { GpuBenchmarkConnectionTestRequest } from "./models/GpuBenchmarkConnectionTestRequest";
+export { GpuBenchmarkConnectionTestResponse } from "./models/GpuBenchmarkConnectionTestResponse";
+export { GpuBenchmarkConnectionTestType } from "./models/GpuBenchmarkConnectionTestType";
+export { GpuBenchmarkCost } from "./models/GpuBenchmarkCost";
+export { GpuBenchmarkCostGpus } from "./models/GpuBenchmarkCostGpus";
+export { GpuBenchmarkCostSource } from "./models/GpuBenchmarkCostSource";
+export { GpuBenchmarkCreateAttributes } from "./models/GpuBenchmarkCreateAttributes";
+export { GpuBenchmarkCreateData } from "./models/GpuBenchmarkCreateData";
+export { GpuBenchmarkCreateRequest } from "./models/GpuBenchmarkCreateRequest";
+export { GpuBenchmarkData } from "./models/GpuBenchmarkData";
+export { GpuBenchmarkDataset } from "./models/GpuBenchmarkDataset";
+export { GpuBenchmarkDatasetAttributes } from "./models/GpuBenchmarkDatasetAttributes";
+export { GpuBenchmarkDatasetCompleteAttributes } from "./models/GpuBenchmarkDatasetCompleteAttributes";
+export { GpuBenchmarkDatasetCompleteData } from "./models/GpuBenchmarkDatasetCompleteData";
+export { GpuBenchmarkDatasetCompleteRequest } from "./models/GpuBenchmarkDatasetCompleteRequest";
+export { GpuBenchmarkDatasetCreateAttributes } from "./models/GpuBenchmarkDatasetCreateAttributes";
+export { GpuBenchmarkDatasetCreateData } from "./models/GpuBenchmarkDatasetCreateData";
+export { GpuBenchmarkDatasetCreateRequest } from "./models/GpuBenchmarkDatasetCreateRequest";
+export { GpuBenchmarkDatasetFormat } from "./models/GpuBenchmarkDatasetFormat";
+export { GpuBenchmarkDatasetPart } from "./models/GpuBenchmarkDatasetPart";
+export { GpuBenchmarkDatasetPartAttributes } from "./models/GpuBenchmarkDatasetPartAttributes";
+export { GpuBenchmarkDatasetPartEncoding } from "./models/GpuBenchmarkDatasetPartEncoding";
+export { GpuBenchmarkDatasetPartResponse } from "./models/GpuBenchmarkDatasetPartResponse";
+export { GpuBenchmarkDatasetPartType } from "./models/GpuBenchmarkDatasetPartType";
+export { GpuBenchmarkDatasetReplay } from "./models/GpuBenchmarkDatasetReplay";
+export { GpuBenchmarkDatasetResponse } from "./models/GpuBenchmarkDatasetResponse";
+export { GpuBenchmarkDatasetsResponse } from "./models/GpuBenchmarkDatasetsResponse";
+export { GpuBenchmarkDatasetsResponseMeta } from "./models/GpuBenchmarkDatasetsResponseMeta";
+export { GpuBenchmarkDatasetStatus } from "./models/GpuBenchmarkDatasetStatus";
+export { GpuBenchmarkDatasetType } from "./models/GpuBenchmarkDatasetType";
+export { GpuBenchmarkDatasetVolume } from "./models/GpuBenchmarkDatasetVolume";
+export { GpuBenchmarkDeployment } from "./models/GpuBenchmarkDeployment";
+export { GpuBenchmarkDeploymentConfig } from "./models/GpuBenchmarkDeploymentConfig";
+export { GpuBenchmarkDeploymentSettingDiff } from "./models/GpuBenchmarkDeploymentSettingDiff";
+export { GpuBenchmarkDeploymentSource } from "./models/GpuBenchmarkDeploymentSource";
+export { GpuBenchmarkDeploymentTagKey } from "./models/GpuBenchmarkDeploymentTagKey";
+export { GpuBenchmarkDeploymentUpdate } from "./models/GpuBenchmarkDeploymentUpdate";
+export { GpuBenchmarkDistribution } from "./models/GpuBenchmarkDistribution";
+export { GpuBenchmarkEndpoint } from "./models/GpuBenchmarkEndpoint";
+export { GpuBenchmarkEndpointConfigAttributes } from "./models/GpuBenchmarkEndpointConfigAttributes";
+export { GpuBenchmarkEndpointConfigData } from "./models/GpuBenchmarkEndpointConfigData";
+export { GpuBenchmarkEndpointConfigGroup } from "./models/GpuBenchmarkEndpointConfigGroup";
+export { GpuBenchmarkEndpointConfigRequest } from "./models/GpuBenchmarkEndpointConfigRequest";
+export { GpuBenchmarkEndpointConfigSetting } from "./models/GpuBenchmarkEndpointConfigSetting";
+export { GpuBenchmarkEndpointConfigSource } from "./models/GpuBenchmarkEndpointConfigSource";
+export { GpuBenchmarkEndpointConfigType } from "./models/GpuBenchmarkEndpointConfigType";
+export { GpuBenchmarkEndpointInput } from "./models/GpuBenchmarkEndpointInput";
+export { GpuBenchmarkEndpointUpdate } from "./models/GpuBenchmarkEndpointUpdate";
+export { GpuBenchmarkGpu } from "./models/GpuBenchmarkGpu";
+export { GpuBenchmarkHeaderInput } from "./models/GpuBenchmarkHeaderInput";
+export { GpuBenchmarkHeaderName } from "./models/GpuBenchmarkHeaderName";
+export { GpuBenchmarkInferenceEngine } from "./models/GpuBenchmarkInferenceEngine";
+export { GpuBenchmarkLatencyStats } from "./models/GpuBenchmarkLatencyStats";
+export { GpuBenchmarkListMeta } from "./models/GpuBenchmarkListMeta";
+export { GpuBenchmarkLocation } from "./models/GpuBenchmarkLocation";
+export { GpuBenchmarkLocationType } from "./models/GpuBenchmarkLocationType";
+export { GpuBenchmarkMetricDelta } from "./models/GpuBenchmarkMetricDelta";
+export { GpuBenchmarkMetricSignificance } from "./models/GpuBenchmarkMetricSignificance";
+export { GpuBenchmarkResponse } from "./models/GpuBenchmarkResponse";
+export { GpuBenchmarkRunAttributes } from "./models/GpuBenchmarkRunAttributes";
+export { GpuBenchmarkRunComparisonAttributes } from "./models/GpuBenchmarkRunComparisonAttributes";
+export { GpuBenchmarkRunComparisonData } from "./models/GpuBenchmarkRunComparisonData";
+export { GpuBenchmarkRunComparisonResponse } from "./models/GpuBenchmarkRunComparisonResponse";
+export { GpuBenchmarkRunComparisonType } from "./models/GpuBenchmarkRunComparisonType";
+export { GpuBenchmarkRunData } from "./models/GpuBenchmarkRunData";
+export { GpuBenchmarkRunResponse } from "./models/GpuBenchmarkRunResponse";
+export { GpuBenchmarkRunsResponse } from "./models/GpuBenchmarkRunsResponse";
+export { GpuBenchmarkRunStatus } from "./models/GpuBenchmarkRunStatus";
+export { GpuBenchmarkRunSummary } from "./models/GpuBenchmarkRunSummary";
+export { GpuBenchmarkRunType } from "./models/GpuBenchmarkRunType";
+export { GpuBenchmarkRunVerdict } from "./models/GpuBenchmarkRunVerdict";
+export { GpuBenchmarkScenario } from "./models/GpuBenchmarkScenario";
+export { GpuBenchmarkScenarioContext } from "./models/GpuBenchmarkScenarioContext";
+export { GpuBenchmarkScenarioName } from "./models/GpuBenchmarkScenarioName";
+export { GpuBenchmarkSchedule } from "./models/GpuBenchmarkSchedule";
+export { GpuBenchmarkScheduleInput } from "./models/GpuBenchmarkScheduleInput";
+export { GpuBenchmarkSessionDurationStats } from "./models/GpuBenchmarkSessionDurationStats";
+export { GpuBenchmarkSessionSummary } from "./models/GpuBenchmarkSessionSummary";
+export { GpuBenchmarkSettingDiff } from "./models/GpuBenchmarkSettingDiff";
+export { GpuBenchmarksResponse } from "./models/GpuBenchmarksResponse";
+export { GpuBenchmarkSweepAttributes } from "./models/GpuBenchmarkSweepAttributes";
+export { GpuBenchmarkSweepComparisonAttributes } from "./models/GpuBenchmarkSweepComparisonAttributes";
+export { GpuBenchmarkSweepComparisonData } from "./models/GpuBenchmarkSweepComparisonData";
+export { GpuBenchmarkSweepComparisonResponse } from "./models/GpuBenchmarkSweepComparisonResponse";
+export { GpuBenchmarkSweepComparisonStep } from "./models/GpuBenchmarkSweepComparisonStep";
+export { GpuBenchmarkSweepComparisonType } from "./models/GpuBenchmarkSweepComparisonType";
+export { GpuBenchmarkSweepCreateAttributes } from "./models/GpuBenchmarkSweepCreateAttributes";
+export { GpuBenchmarkSweepCreateData } from "./models/GpuBenchmarkSweepCreateData";
+export { GpuBenchmarkSweepCreateRequest } from "./models/GpuBenchmarkSweepCreateRequest";
+export { GpuBenchmarkSweepData } from "./models/GpuBenchmarkSweepData";
+export { GpuBenchmarkSweepKind } from "./models/GpuBenchmarkSweepKind";
+export { GpuBenchmarkSweepResponse } from "./models/GpuBenchmarkSweepResponse";
+export { GpuBenchmarkSweepResult } from "./models/GpuBenchmarkSweepResult";
+export { GpuBenchmarkSweepResultKind } from "./models/GpuBenchmarkSweepResultKind";
+export { GpuBenchmarkSweepsResponse } from "./models/GpuBenchmarkSweepsResponse";
+export { GpuBenchmarkSweepStatus } from "./models/GpuBenchmarkSweepStatus";
+export { GpuBenchmarkSweepStep } from "./models/GpuBenchmarkSweepStep";
+export { GpuBenchmarkSweepType } from "./models/GpuBenchmarkSweepType";
+export { GpuBenchmarkTargets } from "./models/GpuBenchmarkTargets";
+export { GpuBenchmarkType } from "./models/GpuBenchmarkType";
+export { GpuBenchmarkUpdateAttributes } from "./models/GpuBenchmarkUpdateAttributes";
+export { GpuBenchmarkUpdateData } from "./models/GpuBenchmarkUpdateData";
+export { GpuBenchmarkUpdateRequest } from "./models/GpuBenchmarkUpdateRequest";
+export { GpuBenchmarkVerdict } from "./models/GpuBenchmarkVerdict";
+export { GpuBenchmarkWorkload } from "./models/GpuBenchmarkWorkload";
+export { GpuBenchmarkWorkloadDataset } from "./models/GpuBenchmarkWorkloadDataset";
 export { GreyNoiseAPIKey } from "./models/GreyNoiseAPIKey";
 export { GreyNoiseAPIKeyApiKey } from "./models/GreyNoiseAPIKeyApiKey";
 export { GreyNoiseAPIKeyType } from "./models/GreyNoiseAPIKeyType";
