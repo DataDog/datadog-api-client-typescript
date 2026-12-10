@@ -11,7 +11,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RumRecoverySessionInput {
   /**
-   * Application UUID.
+   * RUM application ID.
    */
   "applicationId": string;
   /**
@@ -39,7 +39,6 @@ export class RumRecoverySessionInput {
       baseName: "application_id",
       type: "string",
       required: true,
-      format: "uuid",
     },
     sessionId: {
       baseName: "session_id",
