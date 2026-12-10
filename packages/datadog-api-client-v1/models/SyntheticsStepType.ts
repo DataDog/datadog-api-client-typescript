@@ -21,6 +21,7 @@ export type SyntheticsStepType =
   | typeof ASSERT_PAGE_CONTAINS
   | typeof ASSERT_PAGE_LACKS
   | typeof ASSERT_REQUESTS
+  | typeof ASSERT_VIDEO_PLAYING
   | typeof CLICK
   | typeof DRAG
   | typeof DROP
@@ -51,6 +52,7 @@ export const ASSERT_FROM_JAVASCRIPT = "assertFromJavascript";
 export const ASSERT_PAGE_CONTAINS = "assertPageContains";
 export const ASSERT_PAGE_LACKS = "assertPageLacks";
 export const ASSERT_REQUESTS = "assertRequests";
+export const ASSERT_VIDEO_PLAYING = "assertVideoPlaying";
 export const CLICK = "click";
 export const DRAG = "drag";
 export const DROP = "drop";
