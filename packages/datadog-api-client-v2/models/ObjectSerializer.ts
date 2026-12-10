@@ -5419,6 +5419,18 @@ import { ReactNativeSourcemapAttributes } from "./ReactNativeSourcemapAttributes
 import { ReactNativeSourcemapData } from "./ReactNativeSourcemapData";
 import { ReadinessGate } from "./ReadinessGate";
 import { RecentlyUpdatedEntitiesResponse } from "./RecentlyUpdatedEntitiesResponse";
+import { RecommendationsAggregateBucket } from "./RecommendationsAggregateBucket";
+import { RecommendationsAggregateBucketValueTimeseriesPoint } from "./RecommendationsAggregateBucketValueTimeseriesPoint";
+import { RecommendationsAggregateCompute } from "./RecommendationsAggregateCompute";
+import { RecommendationsAggregateGroupBy } from "./RecommendationsAggregateGroupBy";
+import { RecommendationsAggregateRequest } from "./RecommendationsAggregateRequest";
+import { RecommendationsAggregateRequestAttributes } from "./RecommendationsAggregateRequestAttributes";
+import { RecommendationsAggregateRequestData } from "./RecommendationsAggregateRequestData";
+import { RecommendationsAggregateResponse } from "./RecommendationsAggregateResponse";
+import { RecommendationsAggregateResponseAttributes } from "./RecommendationsAggregateResponseAttributes";
+import { RecommendationsAggregateResponseData } from "./RecommendationsAggregateResponseData";
+import { RecommendationsAggregateResponseMeta } from "./RecommendationsAggregateResponseMeta";
+import { RecommendationsAggregateSort } from "./RecommendationsAggregateSort";
 import { RecommendationsFilterRequest } from "./RecommendationsFilterRequest";
 import { RecommendationsFilterRequestData } from "./RecommendationsFilterRequestData";
 import { RecommendationsFilterRequestDataAttributes } from "./RecommendationsFilterRequestDataAttributes";
@@ -10880,6 +10892,26 @@ const enumsMap: { [key: string]: any[] } = {
   RUMTimeseriesType: ["timeseries"],
   ReactNativeSourcemapMapKind: ["react"],
   ReadinessGateThresholdType: ["ANY", "ALL"],
+  RecommendationsAggregateComputeType: ["total", "timeseries"],
+  RecommendationsAggregateFunction: [
+    "count",
+    "cardinality",
+    "sum",
+    "avg",
+    "min",
+    "max",
+    "median",
+    "pc75",
+    "pc90",
+    "pc95",
+    "pc98",
+    "pc99",
+  ],
+  RecommendationsAggregateRequestDataType: [
+    "recommendations_aggregate_request",
+  ],
+  RecommendationsAggregateResponseDataType: ["recommendations_aggregate"],
+  RecommendationsAggregateSortType: ["alphabetical", "measure"],
   RecommendationsFilterRequestDataType: ["recommendations_filter"],
   RecommendationsFilterRequestScope: ["ccm", "experiment", "*", ""],
   ReferenceTableCreateSourceType: ["LOCAL_FILE", "S3", "GCS", "AZURE"],
@@ -19099,6 +19131,21 @@ const typeMap: { [index: string]: any } = {
   ReactNativeSourcemapData: ReactNativeSourcemapData,
   ReadinessGate: ReadinessGate,
   RecentlyUpdatedEntitiesResponse: RecentlyUpdatedEntitiesResponse,
+  RecommendationsAggregateBucket: RecommendationsAggregateBucket,
+  RecommendationsAggregateBucketValueTimeseriesPoint:
+    RecommendationsAggregateBucketValueTimeseriesPoint,
+  RecommendationsAggregateCompute: RecommendationsAggregateCompute,
+  RecommendationsAggregateGroupBy: RecommendationsAggregateGroupBy,
+  RecommendationsAggregateRequest: RecommendationsAggregateRequest,
+  RecommendationsAggregateRequestAttributes:
+    RecommendationsAggregateRequestAttributes,
+  RecommendationsAggregateRequestData: RecommendationsAggregateRequestData,
+  RecommendationsAggregateResponse: RecommendationsAggregateResponse,
+  RecommendationsAggregateResponseAttributes:
+    RecommendationsAggregateResponseAttributes,
+  RecommendationsAggregateResponseData: RecommendationsAggregateResponseData,
+  RecommendationsAggregateResponseMeta: RecommendationsAggregateResponseMeta,
+  RecommendationsAggregateSort: RecommendationsAggregateSort,
   RecommendationsFilterRequest: RecommendationsFilterRequest,
   RecommendationsFilterRequestData: RecommendationsFilterRequestData,
   RecommendationsFilterRequestDataAttributes:
@@ -23028,6 +23075,10 @@ const oneOfMap: { [index: string]: string[] } = {
   RUMBucketGroupByValue: ["string", "number"],
   RUMGroupByMissing: ["string", "number"],
   RUMGroupByTotal: ["boolean", "string", "number"],
+  RecommendationsAggregateBucketValue: [
+    "number",
+    "Array<RecommendationsAggregateBucketValueTimeseriesPoint>",
+  ],
   ReportScheduleIncludedResource: [
     "ReportScheduleAuthor",
     "ReportScheduleResource",

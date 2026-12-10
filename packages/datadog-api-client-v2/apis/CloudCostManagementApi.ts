@@ -80,6 +80,8 @@ import { GCPUsageCostConfigsResponse } from "../models/GCPUsageCostConfigsRespon
 import { GenerateCostTagDescriptionResponse } from "../models/GenerateCostTagDescriptionResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 import { OCIConfigsResponse } from "../models/OCIConfigsResponse";
+import { RecommendationsAggregateRequest } from "../models/RecommendationsAggregateRequest";
+import { RecommendationsAggregateResponse } from "../models/RecommendationsAggregateResponse";
 import { RecommendationsFilterRequest } from "../models/RecommendationsFilterRequest";
 import { ReorderRuleResourceArray } from "../models/ReorderRuleResourceArray";
 import { ReorderRulesetResourceArray } from "../models/ReorderRulesetResourceArray";
@@ -97,6 +99,61 @@ import { UpdateRulesetRequest } from "../models/UpdateRulesetRequest";
 import { ValidationResponse } from "../models/ValidationResponse";
 
 export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory {
+  public async aggregateCostRecommendations(
+    body: RecommendationsAggregateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'aggregateCostRecommendations'");
+    if (!_config.unstableOperations["v2.aggregateCostRecommendations"]) {
+      throw new Error(
+        "Unstable operation 'aggregateCostRecommendations' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "aggregateCostRecommendations");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/cost/recommendations/aggregate";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.CloudCostManagementApi.aggregateCostRecommendations")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "RecommendationsAggregateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createCostAWSCURConfig(
     body: AwsCURConfigPostRequest,
     _options?: Configuration
@@ -4335,6 +4392,106 @@ export class CloudCostManagementApiResponseProcessor {
 
   public constructor(configuration?: Configuration) {
     this.configuration = configuration;
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to aggregateCostRecommendations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async aggregateCostRecommendations(
+    response: ResponseContext
+  ): Promise<RecommendationsAggregateResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RecommendationsAggregateResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "RecommendationsAggregateResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as RecommendationsAggregateResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RecommendationsAggregateResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "RecommendationsAggregateResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as RecommendationsAggregateResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
   }
 
   /**
@@ -10771,6 +10928,13 @@ export class CloudCostManagementApiResponseProcessor {
   }
 }
 
+export interface CloudCostManagementApiAggregateCostRecommendationsRequest {
+  /**
+   * @type RecommendationsAggregateRequest
+   */
+  body: RecommendationsAggregateRequest;
+}
+
 export interface CloudCostManagementApiCreateCostAWSCURConfigRequest {
   /**
    * @type AwsCURConfigPostRequest
@@ -11723,6 +11887,60 @@ export class CloudCostManagementApi {
     this.responseProcessor =
       responseProcessor ||
       new CloudCostManagementApiResponseProcessor(configuration);
+  }
+
+  /**
+   * Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+   * optionally over time. Use it for totals and breakdowns, and `SearchCostRecommendations` to list
+   * the recommendations themselves.
+   *
+   * Recommendations are generated once a day for each organization. Each run, called a generation,
+   * is a complete snapshot of the organization's recommendations, and all of its events carry the
+   * time of the run. The request aggregates the events with `from` <= timestamp < `to` (returned in
+   * `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+   * 24 hours, aggregates the current recommendations. A compute without `type` is a `total`, one value
+   * per bucket, unless it sets `interval` or the range holds more than one generation; then it is a
+   * `timeseries`. With `interval: 1d`, the default, each point is one generation, and its `time` is
+   * 00:00 UTC on the day of that generation. `interval` is a whole number of days, and a timeseries can have
+   * at most 100 points. A `type: total` compute over more than one generation aggregates every
+   * generation in the range, so `count` counts each recommendation once per generation it is in;
+   * use `cardinality` of `@id` to count distinct recommendations.
+   *
+   * `@a.b` refers to the recommendation attribute `a.b` (`custom.a.b` in a search `projection`), and a
+   * bare `a` refers to the tag `a` (`tag.a` in a search `projection`). Group by `@cloud_provider`
+   * along with `@resource_type`, because a resource type name isn't unique across cloud providers.
+   *
+   * Savings and costs are daily amounts, so a `sum` over one generation, such as the default range or a
+   * point with `interval: 1d`, is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+   * yearly amount. A `sum` over several generations adds up each generation's daily amount.
+   * Any compute on `@potential_daily_savings` or `@daily_cost`, except `count` and `cardinality`, is
+   * monetary. Datadog never combines amounts in different currencies, so the response also groups the
+   * buckets by currency and gives it in each bucket's `currency`. Computes on other money attributes
+   * aren't grouped by currency; add their currency attribute to `group_by` yourself.
+   *
+   * Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+   * reflect a dismissal or work item change. `meta.recently_changed` says how many matching
+   * recommendations changed status in that time, so may be counted under their previous status.
+   *
+   * The response isn't paginated: each `group_by` field returns at most its `limit` buckets. A request
+   * that doesn't complete in time returns a 504 error; retry it later.
+   * @param param The request object
+   */
+  public aggregateCostRecommendations(
+    param: CloudCostManagementApiAggregateCostRecommendationsRequest,
+    options?: Configuration
+  ): Promise<RecommendationsAggregateResponse> {
+    const requestContextPromise =
+      this.requestFactory.aggregateCostRecommendations(param.body, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.aggregateCostRecommendations(
+            responseContext
+          );
+        });
+    });
   }
 
   /**
@@ -13184,8 +13402,9 @@ export class CloudCostManagementApi {
    * returns in `tag.a`.
    *
    * Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-   * the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
-   * for a monthly amount or by 365 for a yearly amount.
+   * the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes and the monetary
+   * computes of `AggregateCostRecommendations`. Multiply them by 30 for a monthly amount or by 365 for
+   * a yearly amount.
    *
    * Status is live when the time range holds only the latest generation, as the default range does:
    * the `status` attribute, `view`, and a projected `@status` include dismissals and work item

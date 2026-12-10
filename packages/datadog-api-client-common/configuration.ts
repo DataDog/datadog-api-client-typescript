@@ -444,6 +444,7 @@ export function createConfiguration(
       "v2.validateSecurityMonitoringIntegrationConfig": false,
       "v2.validateSecurityMonitoringIntegrationCredentials": false,
       "v2.getRuleBasedView": false,
+      "v2.aggregateCostRecommendations": false,
       "v2.createUnitCost": false,
       "v2.deleteUnitCost": false,
       "v2.getCommitmentsCommitmentList": false,

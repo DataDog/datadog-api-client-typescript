@@ -523,6 +523,7 @@ export {
 } from "./apis/CloudAuthenticationApi";
 
 export {
+  CloudCostManagementApiAggregateCostRecommendationsRequest,
   CloudCostManagementApiCreateCostAWSCURConfigRequest,
   CloudCostManagementApiCreateCostAzureUCConfigsRequest,
   CloudCostManagementApiCreateCostGCPUsageCostConfigRequest,
@@ -9474,6 +9475,24 @@ export { ReactNativeSourcemapMapKind } from "./models/ReactNativeSourcemapMapKin
 export { ReadinessGate } from "./models/ReadinessGate";
 export { ReadinessGateThresholdType } from "./models/ReadinessGateThresholdType";
 export { RecentlyUpdatedEntitiesResponse } from "./models/RecentlyUpdatedEntitiesResponse";
+export { RecommendationsAggregateBucket } from "./models/RecommendationsAggregateBucket";
+export { RecommendationsAggregateBucketValue } from "./models/RecommendationsAggregateBucketValue";
+export { RecommendationsAggregateBucketValueTimeseriesPoint } from "./models/RecommendationsAggregateBucketValueTimeseriesPoint";
+export { RecommendationsAggregateCompute } from "./models/RecommendationsAggregateCompute";
+export { RecommendationsAggregateComputeType } from "./models/RecommendationsAggregateComputeType";
+export { RecommendationsAggregateFunction } from "./models/RecommendationsAggregateFunction";
+export { RecommendationsAggregateGroupBy } from "./models/RecommendationsAggregateGroupBy";
+export { RecommendationsAggregateRequest } from "./models/RecommendationsAggregateRequest";
+export { RecommendationsAggregateRequestAttributes } from "./models/RecommendationsAggregateRequestAttributes";
+export { RecommendationsAggregateRequestData } from "./models/RecommendationsAggregateRequestData";
+export { RecommendationsAggregateRequestDataType } from "./models/RecommendationsAggregateRequestDataType";
+export { RecommendationsAggregateResponse } from "./models/RecommendationsAggregateResponse";
+export { RecommendationsAggregateResponseAttributes } from "./models/RecommendationsAggregateResponseAttributes";
+export { RecommendationsAggregateResponseData } from "./models/RecommendationsAggregateResponseData";
+export { RecommendationsAggregateResponseDataType } from "./models/RecommendationsAggregateResponseDataType";
+export { RecommendationsAggregateResponseMeta } from "./models/RecommendationsAggregateResponseMeta";
+export { RecommendationsAggregateSort } from "./models/RecommendationsAggregateSort";
+export { RecommendationsAggregateSortType } from "./models/RecommendationsAggregateSortType";
 export { RecommendationsFilterRequest } from "./models/RecommendationsFilterRequest";
 export { RecommendationsFilterRequestData } from "./models/RecommendationsFilterRequestData";
 export { RecommendationsFilterRequestDataAttributes } from "./models/RecommendationsFilterRequestDataAttributes";
