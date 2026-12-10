@@ -24,7 +24,7 @@ export class RUMApplicationAttributes {
    */
   "apmRumFlatSamplingReplaySampleRate"?: number;
   /**
-   * ID of the RUM application.
+   * RUM application ID.
    */
   "applicationId": string;
   /**
