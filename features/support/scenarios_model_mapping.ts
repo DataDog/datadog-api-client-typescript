@@ -9429,6 +9429,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "CostRecommendationArray",
     },
+    "v2.AggregateCostRecommendations": {
+        "body": {
+            "type": "RecommendationsAggregateRequest",
+            "format": "",
+            },
+        "operationResponseType": "RecommendationsAggregateResponse",
+    },
     "v2.ListCostTagDescriptions": {
         "filterCloud": {
             "type": "string",
