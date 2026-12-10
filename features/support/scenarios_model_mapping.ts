@@ -15264,6 +15264,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IPAllowlistResponse",
     },
+    "v2.GetClusterAutoscalingPeriodicRecommendations": {
+        "clusterName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterClusterId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ClusterAutoscalingRecommendationsResponse",
+    },
     "v2.SubmitLog": {
         "contentEncoding": {
             "type": "ContentEncoding",

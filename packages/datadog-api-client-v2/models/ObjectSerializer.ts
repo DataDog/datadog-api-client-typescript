@@ -1123,6 +1123,14 @@ import { CloudflareGlobalAPIToken } from "./CloudflareGlobalAPIToken";
 import { CloudflareGlobalAPITokenUpdate } from "./CloudflareGlobalAPITokenUpdate";
 import { CloudflareIntegration } from "./CloudflareIntegration";
 import { CloudflareIntegrationUpdate } from "./CloudflareIntegrationUpdate";
+import { ClusterAutoscalingRecommendationAllocation } from "./ClusterAutoscalingRecommendationAllocation";
+import { ClusterAutoscalingRecommendationAlternateInstanceType } from "./ClusterAutoscalingRecommendationAlternateInstanceType";
+import { ClusterAutoscalingRecommendationAttributes } from "./ClusterAutoscalingRecommendationAttributes";
+import { ClusterAutoscalingRecommendationData } from "./ClusterAutoscalingRecommendationData";
+import { ClusterAutoscalingRecommendationResources } from "./ClusterAutoscalingRecommendationResources";
+import { ClusterAutoscalingRecommendationTotals } from "./ClusterAutoscalingRecommendationTotals";
+import { ClusterAutoscalingRecommendationsMeta } from "./ClusterAutoscalingRecommendationsMeta";
+import { ClusterAutoscalingRecommendationsResponse } from "./ClusterAutoscalingRecommendationsResponse";
 import { CodeLocation } from "./CodeLocation";
 import { CommitCoverageSummaryRequest } from "./CommitCoverageSummaryRequest";
 import { CommitCoverageSummaryRequestAttributes } from "./CommitCoverageSummaryRequestAttributes";
@@ -8262,6 +8270,7 @@ const enumsMap: { [key: string]: any[] } = {
   CloudflareAccountType: ["cloudflare-accounts"],
   CloudflareGlobalAPITokenType: ["CloudflareGlobalAPIToken"],
   CloudflareIntegrationType: ["Cloudflare"],
+  ClusterAutoscalingRecommendationType: ["recommendation"],
   CommitCoverageSummaryRequestType: ["ci_app_coverage_commit_summary_request"],
   CommitmentsAzureVMRIStatus: ["running", "expired", "cancelled"],
   CommitmentsCommitmentType: ["ri", "sp"],
@@ -13412,6 +13421,20 @@ const typeMap: { [index: string]: any } = {
   CloudflareGlobalAPITokenUpdate: CloudflareGlobalAPITokenUpdate,
   CloudflareIntegration: CloudflareIntegration,
   CloudflareIntegrationUpdate: CloudflareIntegrationUpdate,
+  ClusterAutoscalingRecommendationAllocation:
+    ClusterAutoscalingRecommendationAllocation,
+  ClusterAutoscalingRecommendationAlternateInstanceType:
+    ClusterAutoscalingRecommendationAlternateInstanceType,
+  ClusterAutoscalingRecommendationAttributes:
+    ClusterAutoscalingRecommendationAttributes,
+  ClusterAutoscalingRecommendationData: ClusterAutoscalingRecommendationData,
+  ClusterAutoscalingRecommendationResources:
+    ClusterAutoscalingRecommendationResources,
+  ClusterAutoscalingRecommendationTotals:
+    ClusterAutoscalingRecommendationTotals,
+  ClusterAutoscalingRecommendationsMeta: ClusterAutoscalingRecommendationsMeta,
+  ClusterAutoscalingRecommendationsResponse:
+    ClusterAutoscalingRecommendationsResponse,
   CodeLocation: CodeLocation,
   CommitCoverageSummaryRequest: CommitCoverageSummaryRequest,
   CommitCoverageSummaryRequestAttributes:

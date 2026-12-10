@@ -1467,6 +1467,11 @@ export {
 } from "./apis/OpsgenieIntegrationApi";
 
 export {
+  OrchestrationApiGetClusterAutoscalingPeriodicRecommendationsRequest,
+  OrchestrationApi,
+} from "./apis/OrchestrationApi";
+
+export {
   OrgAuthorizedClientsApiDeleteOrgAuthorizedClientRequest,
   OrgAuthorizedClientsApiDeleteOrgAuthorizedClientAllUserAuthorizationsRequest,
   OrgAuthorizedClientsApiDeleteOrgAuthorizedClientUserAuthorizationRequest,
@@ -3891,6 +3896,15 @@ export { CloudWorkloadSecurityAgentRuleUpdateAttributes } from "./models/CloudWo
 export { CloudWorkloadSecurityAgentRuleUpdateData } from "./models/CloudWorkloadSecurityAgentRuleUpdateData";
 export { CloudWorkloadSecurityAgentRuleUpdaterAttributes } from "./models/CloudWorkloadSecurityAgentRuleUpdaterAttributes";
 export { CloudWorkloadSecurityAgentRuleUpdateRequest } from "./models/CloudWorkloadSecurityAgentRuleUpdateRequest";
+export { ClusterAutoscalingRecommendationAllocation } from "./models/ClusterAutoscalingRecommendationAllocation";
+export { ClusterAutoscalingRecommendationAlternateInstanceType } from "./models/ClusterAutoscalingRecommendationAlternateInstanceType";
+export { ClusterAutoscalingRecommendationAttributes } from "./models/ClusterAutoscalingRecommendationAttributes";
+export { ClusterAutoscalingRecommendationData } from "./models/ClusterAutoscalingRecommendationData";
+export { ClusterAutoscalingRecommendationResources } from "./models/ClusterAutoscalingRecommendationResources";
+export { ClusterAutoscalingRecommendationsMeta } from "./models/ClusterAutoscalingRecommendationsMeta";
+export { ClusterAutoscalingRecommendationsResponse } from "./models/ClusterAutoscalingRecommendationsResponse";
+export { ClusterAutoscalingRecommendationTotals } from "./models/ClusterAutoscalingRecommendationTotals";
+export { ClusterAutoscalingRecommendationType } from "./models/ClusterAutoscalingRecommendationType";
 export { CodeLocation } from "./models/CodeLocation";
 export { CommitCoverageSummaryRequest } from "./models/CommitCoverageSummaryRequest";
 export { CommitCoverageSummaryRequestAttributes } from "./models/CommitCoverageSummaryRequestAttributes";
