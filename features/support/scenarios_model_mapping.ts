@@ -7046,6 +7046,56 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "MuteFindingsResponse",
     },
+    "v2.ListSecurityFindingsNotificationRules": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "FindingNotificationRuleListResponse",
+    },
+    "v2.CreateSecurityFindingsNotificationRule": {
+        "body": {
+            "type": "CreateFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.SendSecurityFindingsNotificationPreview": {
+        "body": {
+            "type": "PreviewFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationPreviewResponse",
+    },
+    "v2.GetSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.UpdateSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "UpdateFindingNotificationRuleRequest",
+            "format": "",
+            },
+        "operationResponseType": "FindingNotificationRuleResponse",
+    },
+    "v2.DeleteSecurityFindingsNotificationRule": {
+        "notificationRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.SearchSecurityFindings": {
         "body": {
             "type": "SecurityFindingsSearchRequest",
@@ -22859,6 +22909,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "{}",
+    },
+    "v2.UpdateAWSCloudAuthIntakeMapping": {
+        "intakeMappingId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "AWSCloudAuthIntakeMappingUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "AWSCloudAuthIntakeMappingResponse",
     },
     "v2.ListAWSCloudAuthPersonaMappings": {
         "operationResponseType": "AWSCloudAuthPersonaMappingsResponse",
