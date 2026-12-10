@@ -12223,6 +12223,32 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "string",
     },
+    "v2.ListSavedFilters": {
+        "search": {
+            "type": "string",
+            "format": "",
+            },
+        "offset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "includeArchived": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeRules": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "SavedFiltersListResponse",
+    },
+    "v2.CreateSavedFilter": {
+        "body": {
+            "type": "CreateSavedFilterRequest",
+            "format": "",
+            },
+        "operationResponseType": "SavedFilterResponse",
+    },
     "v2.GetSavedFilter": {
         "savedFilterId": {
             "type": "string",

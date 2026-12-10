@@ -1488,6 +1488,9 @@ import { CreateRulesetRequestDataAttributesRulesItemsQuery } from "./CreateRules
 import { CreateRulesetRequestDataAttributesRulesItemsQueryAddition } from "./CreateRulesetRequestDataAttributesRulesItemsQueryAddition";
 import { CreateRulesetRequestDataAttributesRulesItemsReferenceTable } from "./CreateRulesetRequestDataAttributesRulesItemsReferenceTable";
 import { CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems } from "./CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems";
+import { CreateSavedFilterAttributes } from "./CreateSavedFilterAttributes";
+import { CreateSavedFilterData } from "./CreateSavedFilterData";
+import { CreateSavedFilterRequest } from "./CreateSavedFilterRequest";
 import { CreateServiceNowTicketRequestArray } from "./CreateServiceNowTicketRequestArray";
 import { CreateServiceNowTicketRequestData } from "./CreateServiceNowTicketRequestData";
 import { CreateServiceNowTicketRequestDataAttributes } from "./CreateServiceNowTicketRequestDataAttributes";
@@ -5858,8 +5861,12 @@ import { SavedFilterPermissionDeniedAttributes } from "./SavedFilterPermissionDe
 import { SavedFilterPermissionDeniedData } from "./SavedFilterPermissionDeniedData";
 import { SavedFilterPermissionDeniedResponse } from "./SavedFilterPermissionDeniedResponse";
 import { SavedFilterResponse } from "./SavedFilterResponse";
+import { SavedFilterSummaryAttributes } from "./SavedFilterSummaryAttributes";
+import { SavedFilterSummaryData } from "./SavedFilterSummaryData";
 import { SavedFilterTargetingRule } from "./SavedFilterTargetingRule";
 import { SavedFilterTargetingRuleRequest } from "./SavedFilterTargetingRuleRequest";
+import { SavedFiltersListMeta } from "./SavedFiltersListMeta";
+import { SavedFiltersListResponse } from "./SavedFiltersListResponse";
 import { ScaRequest } from "./ScaRequest";
 import { ScaRequestData } from "./ScaRequestData";
 import { ScaRequestDataAttributes } from "./ScaRequestDataAttributes";
@@ -14117,6 +14124,9 @@ const typeMap: { [index: string]: any } = {
     CreateRulesetRequestDataAttributesRulesItemsReferenceTable,
   CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems:
     CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems,
+  CreateSavedFilterAttributes: CreateSavedFilterAttributes,
+  CreateSavedFilterData: CreateSavedFilterData,
+  CreateSavedFilterRequest: CreateSavedFilterRequest,
   CreateServiceNowTicketRequestArray: CreateServiceNowTicketRequestArray,
   CreateServiceNowTicketRequestData: CreateServiceNowTicketRequestData,
   CreateServiceNowTicketRequestDataAttributes:
@@ -19583,8 +19593,12 @@ const typeMap: { [index: string]: any } = {
   SavedFilterPermissionDeniedData: SavedFilterPermissionDeniedData,
   SavedFilterPermissionDeniedResponse: SavedFilterPermissionDeniedResponse,
   SavedFilterResponse: SavedFilterResponse,
+  SavedFilterSummaryAttributes: SavedFilterSummaryAttributes,
+  SavedFilterSummaryData: SavedFilterSummaryData,
   SavedFilterTargetingRule: SavedFilterTargetingRule,
   SavedFilterTargetingRuleRequest: SavedFilterTargetingRuleRequest,
+  SavedFiltersListMeta: SavedFiltersListMeta,
+  SavedFiltersListResponse: SavedFiltersListResponse,
   ScaRequest: ScaRequest,
   ScaRequestData: ScaRequestData,
   ScaRequestDataAttributes: ScaRequestDataAttributes,
