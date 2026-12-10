@@ -10769,6 +10769,7 @@ export { SensitiveDataScannerGroupDeleteResponse } from "./models/SensitiveDataS
 export { SensitiveDataScannerGroupIncludedItem } from "./models/SensitiveDataScannerGroupIncludedItem";
 export { SensitiveDataScannerGroupItem } from "./models/SensitiveDataScannerGroupItem";
 export { SensitiveDataScannerGroupList } from "./models/SensitiveDataScannerGroupList";
+export { SensitiveDataScannerGroupManagementMode } from "./models/SensitiveDataScannerGroupManagementMode";
 export { SensitiveDataScannerGroupRelationships } from "./models/SensitiveDataScannerGroupRelationships";
 export { SensitiveDataScannerGroupResponse } from "./models/SensitiveDataScannerGroupResponse";
 export { SensitiveDataScannerGroupTarget } from "./models/SensitiveDataScannerGroupTarget";

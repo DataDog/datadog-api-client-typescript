@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { SensitiveDataScannerGroupManagementMode } from "./SensitiveDataScannerGroupManagementMode";
 import { SensitiveDataScannerGroupTarget } from "./SensitiveDataScannerGroupTarget";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -20,9 +21,18 @@ export class SensitiveDataScannerTargetGroupAttributes {
    */
   "isEnabled": boolean;
   /**
+   * How the rules of the scanning group are managed. A `managed` group includes every library rule
+   * with one of its subscribed rule labels. A `user` group only includes the rules added to it.
+   */
+  "managementMode"?: SensitiveDataScannerGroupManagementMode;
+  /**
    * Name of the group.
    */
   "name": string;
+  /**
+   * Labels of the library rules included in a managed group. Empty for a user group.
+   */
+  "subscribedRuleLabels"?: Array<string>;
   /**
    * Targets the scanning group applies to. A scanning group has a single target for now.
    */
@@ -54,10 +64,18 @@ export class SensitiveDataScannerTargetGroupAttributes {
       type: "boolean",
       required: true,
     },
+    managementMode: {
+      baseName: "management_mode",
+      type: "SensitiveDataScannerGroupManagementMode",
+    },
     name: {
       baseName: "name",
       type: "string",
       required: true,
+    },
+    subscribedRuleLabels: {
+      baseName: "subscribed_rule_labels",
+      type: "Array<string>",
     },
     targets: {
       baseName: "targets",
