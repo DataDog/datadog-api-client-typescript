@@ -20084,6 +20084,34 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.ListSecurityAgentActionConnections": {
+        "operationResponseType": "SecurityAgentActionConnectionListResponse",
+    },
+    "v2.GetSecurityAgentActionConnection": {
+        "sourceId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentActionConnectionResponse",
+    },
+    "v2.UpdateSecurityAgentActionConnection": {
+        "sourceId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentActionConnectionUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentActionConnectionResponse",
+    },
+    "v2.DeleteSecurityAgentActionConnection": {
+        "sourceId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",
@@ -20235,6 +20263,67 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "SecurityAgentOutreachPolicyResponse",
+    },
+    "v2.ListSecurityAgentRuleActivations": {
+        "filterCompatible": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterEnabled": {
+            "type": "boolean",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentRuleActivationListResponse",
+    },
+    "v2.UpdateSecurityAgentRuleActivations": {
+        "body": {
+            "type": "SecurityAgentRuleActivationsBulkUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentRuleActivationsBulkUpdateResponse",
+    },
+    "v2.GetSecurityAgentRuleActivation": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentRuleActivationResponse",
+    },
+    "v2.UpdateSecurityAgentRuleActivation": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentRuleActivationUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentRuleActivationResponse",
+    },
+    "v2.DeleteSecurityAgentRuleActivation": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.GetSecurityAgentSettings": {
+        "operationResponseType": "SecurityAgentSettingsResponse",
+    },
+    "v2.UpdateSecurityAgentSettings": {
+        "body": {
+            "type": "SecurityAgentSettingsUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSettingsResponse",
     },
     "v2.ListScanningGroups": {
         "operationResponseType": "SensitiveDataScannerGetConfigResponse",

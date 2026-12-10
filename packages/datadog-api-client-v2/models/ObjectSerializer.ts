@@ -5849,6 +5849,16 @@ import { SecureEmbedUpdateResponse } from "./SecureEmbedUpdateResponse";
 import { SecureEmbedUpdateResponseAttributes } from "./SecureEmbedUpdateResponseAttributes";
 import { SecureEmbedUpdateResponseData } from "./SecureEmbedUpdateResponseData";
 import { SecureEmbedViewingPreferences } from "./SecureEmbedViewingPreferences";
+import { SecurityAgentActionConnectionAttributes } from "./SecurityAgentActionConnectionAttributes";
+import { SecurityAgentActionConnectionData } from "./SecurityAgentActionConnectionData";
+import { SecurityAgentActionConnectionListResponse } from "./SecurityAgentActionConnectionListResponse";
+import { SecurityAgentActionConnectionResponse } from "./SecurityAgentActionConnectionResponse";
+import { SecurityAgentActionConnectionUpdateAttributes } from "./SecurityAgentActionConnectionUpdateAttributes";
+import { SecurityAgentActionConnectionUpdateData } from "./SecurityAgentActionConnectionUpdateData";
+import { SecurityAgentActionConnectionUpdateRequest } from "./SecurityAgentActionConnectionUpdateRequest";
+import { SecurityAgentGroupingOnMatch } from "./SecurityAgentGroupingOnMatch";
+import { SecurityAgentGroupingSettings } from "./SecurityAgentGroupingSettings";
+import { SecurityAgentGroupingStrategy } from "./SecurityAgentGroupingStrategy";
 import { SecurityAgentInvestigationAttributes } from "./SecurityAgentInvestigationAttributes";
 import { SecurityAgentInvestigationCount } from "./SecurityAgentInvestigationCount";
 import { SecurityAgentInvestigationCountsAttributes } from "./SecurityAgentInvestigationCountsAttributes";
@@ -5887,6 +5897,26 @@ import { SecurityAgentOutreachRuleUpdate } from "./SecurityAgentOutreachRuleUpda
 import { SecurityAgentOutreachRulesUpdateAttributes } from "./SecurityAgentOutreachRulesUpdateAttributes";
 import { SecurityAgentOutreachRulesUpdateRequest } from "./SecurityAgentOutreachRulesUpdateRequest";
 import { SecurityAgentOutreachRulesUpdateRequestData } from "./SecurityAgentOutreachRulesUpdateRequestData";
+import { SecurityAgentRuleActivationAttributes } from "./SecurityAgentRuleActivationAttributes";
+import { SecurityAgentRuleActivationBulkItem } from "./SecurityAgentRuleActivationBulkItem";
+import { SecurityAgentRuleActivationData } from "./SecurityAgentRuleActivationData";
+import { SecurityAgentRuleActivationListMeta } from "./SecurityAgentRuleActivationListMeta";
+import { SecurityAgentRuleActivationListPageMeta } from "./SecurityAgentRuleActivationListPageMeta";
+import { SecurityAgentRuleActivationListResponse } from "./SecurityAgentRuleActivationListResponse";
+import { SecurityAgentRuleActivationResponse } from "./SecurityAgentRuleActivationResponse";
+import { SecurityAgentRuleActivationUpdateAttributes } from "./SecurityAgentRuleActivationUpdateAttributes";
+import { SecurityAgentRuleActivationUpdateData } from "./SecurityAgentRuleActivationUpdateData";
+import { SecurityAgentRuleActivationUpdateRequest } from "./SecurityAgentRuleActivationUpdateRequest";
+import { SecurityAgentRuleActivationsBulkUpdateAttributes } from "./SecurityAgentRuleActivationsBulkUpdateAttributes";
+import { SecurityAgentRuleActivationsBulkUpdateData } from "./SecurityAgentRuleActivationsBulkUpdateData";
+import { SecurityAgentRuleActivationsBulkUpdateRequest } from "./SecurityAgentRuleActivationsBulkUpdateRequest";
+import { SecurityAgentRuleActivationsBulkUpdateResponse } from "./SecurityAgentRuleActivationsBulkUpdateResponse";
+import { SecurityAgentSettingsAttributes } from "./SecurityAgentSettingsAttributes";
+import { SecurityAgentSettingsData } from "./SecurityAgentSettingsData";
+import { SecurityAgentSettingsResponse } from "./SecurityAgentSettingsResponse";
+import { SecurityAgentSettingsUpdateAttributes } from "./SecurityAgentSettingsUpdateAttributes";
+import { SecurityAgentSettingsUpdateData } from "./SecurityAgentSettingsUpdateData";
+import { SecurityAgentSettingsUpdateRequest } from "./SecurityAgentSettingsUpdateRequest";
 import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
@@ -11017,6 +11047,9 @@ const enumsMap: { [key: string]: any[] } = {
   SecureEmbedUpdateRequestType: ["secure_embed_update_request"],
   SecureEmbedUpdateResponseType: ["secure_embed_update_response"],
   SecureEmbedViewingPreferencesTheme: ["system", "light", "dark"],
+  SecurityAgentActionConnectionType: ["action_connection_binding"],
+  SecurityAgentGroupingAction: ["dedupe"],
+  SecurityAgentGroupingSettingsVersion: [1],
   SecurityAgentInvestigationCountField: [
     "verdict",
     "rule_type",
@@ -11052,6 +11085,9 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentRuleActivationType: ["rule_activation"],
+  SecurityAgentRuleActivationsBulkUpdateType: ["rule_activations_bulk_update"],
+  SecurityAgentSettingsType: ["security_agent_settings"],
   SecurityEntityRiskScoreAttributesSeverity: [
     "critical",
     "high",
@@ -19356,6 +19392,21 @@ const typeMap: { [index: string]: any } = {
   SecureEmbedUpdateResponseAttributes: SecureEmbedUpdateResponseAttributes,
   SecureEmbedUpdateResponseData: SecureEmbedUpdateResponseData,
   SecureEmbedViewingPreferences: SecureEmbedViewingPreferences,
+  SecurityAgentActionConnectionAttributes:
+    SecurityAgentActionConnectionAttributes,
+  SecurityAgentActionConnectionData: SecurityAgentActionConnectionData,
+  SecurityAgentActionConnectionListResponse:
+    SecurityAgentActionConnectionListResponse,
+  SecurityAgentActionConnectionResponse: SecurityAgentActionConnectionResponse,
+  SecurityAgentActionConnectionUpdateAttributes:
+    SecurityAgentActionConnectionUpdateAttributes,
+  SecurityAgentActionConnectionUpdateData:
+    SecurityAgentActionConnectionUpdateData,
+  SecurityAgentActionConnectionUpdateRequest:
+    SecurityAgentActionConnectionUpdateRequest,
+  SecurityAgentGroupingOnMatch: SecurityAgentGroupingOnMatch,
+  SecurityAgentGroupingSettings: SecurityAgentGroupingSettings,
+  SecurityAgentGroupingStrategy: SecurityAgentGroupingStrategy,
   SecurityAgentInvestigationAttributes: SecurityAgentInvestigationAttributes,
   SecurityAgentInvestigationCount: SecurityAgentInvestigationCount,
   SecurityAgentInvestigationCountsAttributes:
@@ -19410,6 +19461,34 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentOutreachRulesUpdateRequest,
   SecurityAgentOutreachRulesUpdateRequestData:
     SecurityAgentOutreachRulesUpdateRequestData,
+  SecurityAgentRuleActivationAttributes: SecurityAgentRuleActivationAttributes,
+  SecurityAgentRuleActivationBulkItem: SecurityAgentRuleActivationBulkItem,
+  SecurityAgentRuleActivationData: SecurityAgentRuleActivationData,
+  SecurityAgentRuleActivationListMeta: SecurityAgentRuleActivationListMeta,
+  SecurityAgentRuleActivationListPageMeta:
+    SecurityAgentRuleActivationListPageMeta,
+  SecurityAgentRuleActivationListResponse:
+    SecurityAgentRuleActivationListResponse,
+  SecurityAgentRuleActivationResponse: SecurityAgentRuleActivationResponse,
+  SecurityAgentRuleActivationUpdateAttributes:
+    SecurityAgentRuleActivationUpdateAttributes,
+  SecurityAgentRuleActivationUpdateData: SecurityAgentRuleActivationUpdateData,
+  SecurityAgentRuleActivationUpdateRequest:
+    SecurityAgentRuleActivationUpdateRequest,
+  SecurityAgentRuleActivationsBulkUpdateAttributes:
+    SecurityAgentRuleActivationsBulkUpdateAttributes,
+  SecurityAgentRuleActivationsBulkUpdateData:
+    SecurityAgentRuleActivationsBulkUpdateData,
+  SecurityAgentRuleActivationsBulkUpdateRequest:
+    SecurityAgentRuleActivationsBulkUpdateRequest,
+  SecurityAgentRuleActivationsBulkUpdateResponse:
+    SecurityAgentRuleActivationsBulkUpdateResponse,
+  SecurityAgentSettingsAttributes: SecurityAgentSettingsAttributes,
+  SecurityAgentSettingsData: SecurityAgentSettingsData,
+  SecurityAgentSettingsResponse: SecurityAgentSettingsResponse,
+  SecurityAgentSettingsUpdateAttributes: SecurityAgentSettingsUpdateAttributes,
+  SecurityAgentSettingsUpdateData: SecurityAgentSettingsUpdateData,
+  SecurityAgentSettingsUpdateRequest: SecurityAgentSettingsUpdateRequest,
   SecurityAutomationRulesLinks: SecurityAutomationRulesLinks,
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,
