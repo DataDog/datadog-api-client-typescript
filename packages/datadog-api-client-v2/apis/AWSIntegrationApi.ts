@@ -31,6 +31,8 @@ import { AWSEventBridgeDeleteRequest } from "../models/AWSEventBridgeDeleteReque
 import { AWSEventBridgeDeleteResponse } from "../models/AWSEventBridgeDeleteResponse";
 import { AWSEventBridgeListResponse } from "../models/AWSEventBridgeListResponse";
 import { AWSIntegrationIamPermissionsResponse } from "../models/AWSIntegrationIamPermissionsResponse";
+import { AWSManagedPolicyValidationRequest } from "../models/AWSManagedPolicyValidationRequest";
+import { AWSManagedPolicyValidationResponse } from "../models/AWSManagedPolicyValidationResponse";
 import { AWSMetricNameFilterPreviewRequest } from "../models/AWSMetricNameFilterPreviewRequest";
 import { AWSMetricNameFilterPreviewResponse } from "../models/AWSMetricNameFilterPreviewResponse";
 import { AWSNamespacesResponse } from "../models/AWSNamespacesResponse";
@@ -932,6 +934,61 @@ export class AWSIntegrationApiRequestFactory extends BaseAPIRequestFactory {
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
       ObjectSerializer.serialize(body, "AWSCcmConfigValidationRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async validateAWSManagedPolicy(
+    body: AWSManagedPolicyValidationRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'validateAWSManagedPolicy'");
+    if (!_config.unstableOperations["v2.validateAWSManagedPolicy"]) {
+      throw new Error(
+        "Unstable operation 'validateAWSManagedPolicy' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "validateAWSManagedPolicy");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/integration/aws/validate_managed_policy";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AWSIntegrationApi.validateAWSManagedPolicy")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "AWSManagedPolicyValidationRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -2841,6 +2898,110 @@ export class AWSIntegrationApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to validateAWSManagedPolicy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async validateAWSManagedPolicy(
+    response: ResponseContext
+  ): Promise<AWSManagedPolicyValidationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: AWSManagedPolicyValidationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AWSManagedPolicyValidationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AWSManagedPolicyValidationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 429 ||
+      response.httpStatusCode === 503
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: AWSManagedPolicyValidationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AWSManagedPolicyValidationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AWSManagedPolicyValidationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
 }
 
 export interface AWSIntegrationApiCreateAWSAccountRequest {
@@ -2990,6 +3151,14 @@ export interface AWSIntegrationApiValidateAWSCCMConfigRequest {
    * @type AWSCcmConfigValidationRequest
    */
   body: AWSCcmConfigValidationRequest;
+}
+
+export interface AWSIntegrationApiValidateAWSManagedPolicyRequest {
+  /**
+   * The AWS account and the managed policy to check.
+   * @type AWSManagedPolicyValidationRequest
+   */
+  body: AWSManagedPolicyValidationRequest;
 }
 
 export class AWSIntegrationApi {
@@ -3440,6 +3609,34 @@ export class AWSIntegrationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.validateAWSCCMConfig(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role
+   * or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS
+   * and does not change the integration.
+   *
+   * A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means
+   * Datadog could not complete the check, not that the policy is missing.
+   * @param param The request object
+   */
+  public validateAWSManagedPolicy(
+    param: AWSIntegrationApiValidateAWSManagedPolicyRequest,
+    options?: Configuration
+  ): Promise<AWSManagedPolicyValidationResponse> {
+    const requestContextPromise = this.requestFactory.validateAWSManagedPolicy(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.validateAWSManagedPolicy(
+            responseContext
+          );
         });
     });
   }

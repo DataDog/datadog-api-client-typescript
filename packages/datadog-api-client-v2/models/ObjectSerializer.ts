@@ -107,6 +107,12 @@ import { AWSLogsConfig } from "./AWSLogsConfig";
 import { AWSLogsServicesResponse } from "./AWSLogsServicesResponse";
 import { AWSLogsServicesResponseAttributes } from "./AWSLogsServicesResponseAttributes";
 import { AWSLogsServicesResponseData } from "./AWSLogsServicesResponseData";
+import { AWSManagedPolicyValidationRequest } from "./AWSManagedPolicyValidationRequest";
+import { AWSManagedPolicyValidationRequestAttributes } from "./AWSManagedPolicyValidationRequestAttributes";
+import { AWSManagedPolicyValidationRequestData } from "./AWSManagedPolicyValidationRequestData";
+import { AWSManagedPolicyValidationResponse } from "./AWSManagedPolicyValidationResponse";
+import { AWSManagedPolicyValidationResponseAttributes } from "./AWSManagedPolicyValidationResponseAttributes";
+import { AWSManagedPolicyValidationResponseData } from "./AWSManagedPolicyValidationResponseData";
 import { AWSMetricNameFilterPreviewDDName } from "./AWSMetricNameFilterPreviewDDName";
 import { AWSMetricNameFilterPreviewFilterMatch } from "./AWSMetricNameFilterPreviewFilterMatch";
 import { AWSMetricNameFilterPreviewMetric } from "./AWSMetricNameFilterPreviewMetric";
@@ -7721,6 +7727,14 @@ const enumsMap: { [key: string]: any[] } = {
   AWSIntegrationIamPermissionsResponseDataType: ["permissions"],
   AWSIntegrationType: ["AWS"],
   AWSLogsServicesResponseDataType: ["logs_services"],
+  AWSManagedPolicyValidationStatus: [
+    "VALIDATION_STATUS_UNSPECIFIED",
+    "VALIDATION_STATUS_OK",
+    "VALIDATION_STATUS_MISSING_POLICY",
+    "VALIDATION_STATUS_CREDENTIAL_ERROR",
+    "VALIDATION_STATUS_PERMISSION_ERROR",
+  ],
+  AWSManagedPolicyValidationType: ["managed_policy_validation"],
   AWSMetricNameFilterPreviewType: ["metric_name_filter_preview"],
   AWSNamespacesResponseDataType: ["namespaces"],
   AWSNewExternalIDResponseDataType: ["external_id"],
@@ -12399,6 +12413,15 @@ const typeMap: { [index: string]: any } = {
   AWSLogsServicesResponse: AWSLogsServicesResponse,
   AWSLogsServicesResponseAttributes: AWSLogsServicesResponseAttributes,
   AWSLogsServicesResponseData: AWSLogsServicesResponseData,
+  AWSManagedPolicyValidationRequest: AWSManagedPolicyValidationRequest,
+  AWSManagedPolicyValidationRequestAttributes:
+    AWSManagedPolicyValidationRequestAttributes,
+  AWSManagedPolicyValidationRequestData: AWSManagedPolicyValidationRequestData,
+  AWSManagedPolicyValidationResponse: AWSManagedPolicyValidationResponse,
+  AWSManagedPolicyValidationResponseAttributes:
+    AWSManagedPolicyValidationResponseAttributes,
+  AWSManagedPolicyValidationResponseData:
+    AWSManagedPolicyValidationResponseData,
   AWSMetricNameFilterPreviewDDName: AWSMetricNameFilterPreviewDDName,
   AWSMetricNameFilterPreviewFilterMatch: AWSMetricNameFilterPreviewFilterMatch,
   AWSMetricNameFilterPreviewMetric: AWSMetricNameFilterPreviewMetric,

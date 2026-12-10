@@ -14708,6 +14708,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "AWSCcmConfigValidationResponse",
     },
+    "v2.ValidateAWSManagedPolicy": {
+        "body": {
+            "type": "AWSManagedPolicyValidationRequest",
+            "format": "",
+            },
+        "operationResponseType": "AWSManagedPolicyValidationResponse",
+    },
     "v2.ListAWSLogsServices": {
         "operationResponseType": "AWSLogsServicesResponse",
     },

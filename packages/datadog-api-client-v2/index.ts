@@ -98,6 +98,7 @@ export {
   AWSIntegrationApiUpdateAWSAccountRequest,
   AWSIntegrationApiUpdateAWSAccountCCMConfigRequest,
   AWSIntegrationApiValidateAWSCCMConfigRequest,
+  AWSIntegrationApiValidateAWSManagedPolicyRequest,
   AWSIntegrationApi,
 } from "./apis/AWSIntegrationApi";
 
@@ -3354,6 +3355,14 @@ export { AWSLogsServicesResponse } from "./models/AWSLogsServicesResponse";
 export { AWSLogsServicesResponseAttributes } from "./models/AWSLogsServicesResponseAttributes";
 export { AWSLogsServicesResponseData } from "./models/AWSLogsServicesResponseData";
 export { AWSLogsServicesResponseDataType } from "./models/AWSLogsServicesResponseDataType";
+export { AWSManagedPolicyValidationRequest } from "./models/AWSManagedPolicyValidationRequest";
+export { AWSManagedPolicyValidationRequestAttributes } from "./models/AWSManagedPolicyValidationRequestAttributes";
+export { AWSManagedPolicyValidationRequestData } from "./models/AWSManagedPolicyValidationRequestData";
+export { AWSManagedPolicyValidationResponse } from "./models/AWSManagedPolicyValidationResponse";
+export { AWSManagedPolicyValidationResponseAttributes } from "./models/AWSManagedPolicyValidationResponseAttributes";
+export { AWSManagedPolicyValidationResponseData } from "./models/AWSManagedPolicyValidationResponseData";
+export { AWSManagedPolicyValidationStatus } from "./models/AWSManagedPolicyValidationStatus";
+export { AWSManagedPolicyValidationType } from "./models/AWSManagedPolicyValidationType";
 export { AWSMetricNameFilterPreviewDDName } from "./models/AWSMetricNameFilterPreviewDDName";
 export { AWSMetricNameFilterPreviewFilterMatch } from "./models/AWSMetricNameFilterPreviewFilterMatch";
 export { AWSMetricNameFilterPreviewMetric } from "./models/AWSMetricNameFilterPreviewMetric";
