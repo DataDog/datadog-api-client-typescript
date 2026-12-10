@@ -11,7 +11,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class WatchDataAttributes {
   /**
-   * RUM application ID.
+   * Unique identifier of the RUM application containing the session.
    */
   "applicationId": string;
   /**

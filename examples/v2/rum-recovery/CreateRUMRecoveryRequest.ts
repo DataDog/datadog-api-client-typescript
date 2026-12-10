@@ -14,7 +14,7 @@ const params: v2.RUMRecoveryApiCreateRUMRecoveryRequestRequest = {
         requestType: "sessions",
         sessions: [
           {
-            applicationId: "abcd1234-0000-0000-abcd-1234abcd5678",
+            applicationId: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
             sessionId: "00000000-0000-4000-8000-000000000001",
           },
         ],

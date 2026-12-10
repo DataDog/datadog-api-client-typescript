@@ -11,7 +11,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class SnapshotDataAttributes {
   /**
-   * RUM application ID.
+   * Unique identifier of the RUM application.
    */
   "applicationId"?: string;
   /**

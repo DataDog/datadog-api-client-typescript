@@ -18627,7 +18627,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "filterApplicationId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "SnapshotArray",
     },
@@ -18820,21 +18820,21 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.GetRUMApplication": {
         "id": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "RUMApplicationResponse",
     },
     "v2.DeleteRUMApplication": {
         "id": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "{}",
     },
     "v2.UpdateRUMApplication": {
         "id": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "body": {
             "type": "RUMApplicationUpdateRequest",
@@ -19228,7 +19228,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.OrderRetentionFilters": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "body": {
             "type": "RumRetentionFiltersOrderRequest",
@@ -19239,14 +19239,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.ListRetentionFilters": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "RumRetentionFiltersResponse",
     },
     "v2.CreateRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "body": {
             "type": "RumRetentionFilterCreateRequest",
@@ -19257,14 +19257,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.ListExclusionFilters": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "RumExclusionFiltersResponse",
     },
     "v2.CreateExclusionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "body": {
             "type": "RumExclusionFilterCreateRequest",
@@ -19275,7 +19275,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.GetExclusionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "efId": {
             "type": "string",
@@ -19286,7 +19286,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.DeleteExclusionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "efId": {
             "type": "string",
@@ -19297,7 +19297,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.UpdateExclusionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "efId": {
             "type": "string",
@@ -19312,14 +19312,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.ListPermanentRetentionFilters": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "RumPermanentRetentionFiltersResponse",
     },
     "v2.GetPermanentRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "permanentRfId": {
             "type": "RumPermanentRetentionFilterID",
@@ -19330,7 +19330,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.UpdatePermanentRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "permanentRfId": {
             "type": "RumPermanentRetentionFilterID",
@@ -19345,7 +19345,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.GetRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "rfId": {
             "type": "string",
@@ -19356,7 +19356,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.DeleteRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "rfId": {
             "type": "string",
@@ -19367,7 +19367,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
     "v2.UpdateRetentionFilter": {
         "appId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "rfId": {
             "type": "string",
@@ -19966,7 +19966,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "filterApplicationId": {
             "type": "string",
-            "format": "uuid",
+            "format": "",
             },
         "operationResponseType": "ViewershipHistorySessionArray",
     },

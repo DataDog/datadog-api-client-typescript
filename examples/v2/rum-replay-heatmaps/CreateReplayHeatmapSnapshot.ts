@@ -17,7 +17,7 @@ const params: v2.RumReplayHeatmapsApiCreateReplayHeatmapSnapshotRequest = {
   body: {
     data: {
       attributes: {
-        applicationId: "abcd1234-0000-0000-abcd-1234abcd5678",
+        applicationId: "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
         deviceType: "desktop",
         eventId: "11111111-2222-3333-4444-555555555555",
         isDeviceTypeSelectedByUser: false,

@@ -55,7 +55,6 @@ export class TeamsOwnershipRuleResponseAttributes {
       baseName: "application_id",
       type: "string",
       required: true,
-      format: "uuid",
     },
     matchType: {
       baseName: "match_type",

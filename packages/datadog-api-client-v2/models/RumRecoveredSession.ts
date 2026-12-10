@@ -12,7 +12,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class RumRecoveredSession {
   /**
-   * RUM application ID.
+   * Application UUID.
    */
   "applicationId": string;
   /**
@@ -52,6 +52,7 @@ export class RumRecoveredSession {
       baseName: "application_id",
       type: "string",
       required: true,
+      format: "uuid",
     },
     errorMessage: {
       baseName: "error_message",

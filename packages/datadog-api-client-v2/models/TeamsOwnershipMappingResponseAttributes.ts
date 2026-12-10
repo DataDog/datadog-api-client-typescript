@@ -66,7 +66,6 @@ export class TeamsOwnershipMappingResponseAttributes {
       baseName: "application_id",
       type: "string",
       required: true,
-      format: "uuid",
     },
     createdAt: {
       baseName: "created_at",

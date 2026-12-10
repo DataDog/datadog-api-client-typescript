@@ -13,7 +13,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class AggregatedWaterfallResponseAttributes {
   /**
-   * RUM application ID.
+   * The RUM application ID that was analyzed.
    */
   "applicationId": string;
   /**
@@ -70,6 +70,7 @@ export class AggregatedWaterfallResponseAttributes {
       baseName: "application_id",
       type: "string",
       required: true,
+      format: "uuid",
     },
     criteria: {
       baseName: "criteria",

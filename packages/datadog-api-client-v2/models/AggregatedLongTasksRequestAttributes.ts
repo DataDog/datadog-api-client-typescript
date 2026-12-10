@@ -12,7 +12,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class AggregatedLongTasksRequestAttributes {
   /**
-   * RUM application ID.
+   * The RUM application ID to analyze.
    */
   "applicationId": string;
   /**
@@ -63,6 +63,7 @@ export class AggregatedLongTasksRequestAttributes {
       baseName: "application_id",
       type: "string",
       required: true,
+      format: "uuid",
     },
     criteria: {
       baseName: "criteria",
