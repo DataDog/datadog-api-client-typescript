@@ -6224,6 +6224,29 @@ import { SecurityMonitoringRuleConvertBulkAttributes } from "./SecurityMonitorin
 import { SecurityMonitoringRuleConvertBulkData } from "./SecurityMonitoringRuleConvertBulkData";
 import { SecurityMonitoringRuleConvertBulkPayload } from "./SecurityMonitoringRuleConvertBulkPayload";
 import { SecurityMonitoringRuleConvertResponse } from "./SecurityMonitoringRuleConvertResponse";
+import { SecurityMonitoringRuleHealthAttributes } from "./SecurityMonitoringRuleHealthAttributes";
+import { SecurityMonitoringRuleHealthBatchGetRequest } from "./SecurityMonitoringRuleHealthBatchGetRequest";
+import { SecurityMonitoringRuleHealthBatchGetRequestAttributes } from "./SecurityMonitoringRuleHealthBatchGetRequestAttributes";
+import { SecurityMonitoringRuleHealthBatchGetRequestData } from "./SecurityMonitoringRuleHealthBatchGetRequestData";
+import { SecurityMonitoringRuleHealthData } from "./SecurityMonitoringRuleHealthData";
+import { SecurityMonitoringRuleHealthFieldGates } from "./SecurityMonitoringRuleHealthFieldGates";
+import { SecurityMonitoringRuleHealthFieldPresence } from "./SecurityMonitoringRuleHealthFieldPresence";
+import { SecurityMonitoringRuleHealthListResponse } from "./SecurityMonitoringRuleHealthListResponse";
+import { SecurityMonitoringRuleHealthLogCount } from "./SecurityMonitoringRuleHealthLogCount";
+import { SecurityMonitoringRuleHealthResponse } from "./SecurityMonitoringRuleHealthResponse";
+import { SecurityMonitoringRuleHealthSummaryAttributes } from "./SecurityMonitoringRuleHealthSummaryAttributes";
+import { SecurityMonitoringRuleHealthSummaryData } from "./SecurityMonitoringRuleHealthSummaryData";
+import { SecurityMonitoringRuleHygieneActionAttributes } from "./SecurityMonitoringRuleHygieneActionAttributes";
+import { SecurityMonitoringRuleHygieneActionBatchItem } from "./SecurityMonitoringRuleHygieneActionBatchItem";
+import { SecurityMonitoringRuleHygieneActionBatchRequest } from "./SecurityMonitoringRuleHygieneActionBatchRequest";
+import { SecurityMonitoringRuleHygieneActionBatchRequestAttributes } from "./SecurityMonitoringRuleHygieneActionBatchRequestAttributes";
+import { SecurityMonitoringRuleHygieneActionBatchRequestData } from "./SecurityMonitoringRuleHygieneActionBatchRequestData";
+import { SecurityMonitoringRuleHygieneActionData } from "./SecurityMonitoringRuleHygieneActionData";
+import { SecurityMonitoringRuleHygieneActionListResponse } from "./SecurityMonitoringRuleHygieneActionListResponse";
+import { SecurityMonitoringRuleHygieneActionRequest } from "./SecurityMonitoringRuleHygieneActionRequest";
+import { SecurityMonitoringRuleHygieneActionRequestAttributes } from "./SecurityMonitoringRuleHygieneActionRequestAttributes";
+import { SecurityMonitoringRuleHygieneActionRequestData } from "./SecurityMonitoringRuleHygieneActionRequestData";
+import { SecurityMonitoringRuleHygieneActionResponse } from "./SecurityMonitoringRuleHygieneActionResponse";
 import { SecurityMonitoringRuleImpossibleTravelOptions } from "./SecurityMonitoringRuleImpossibleTravelOptions";
 import { SecurityMonitoringRuleNewValueOptions } from "./SecurityMonitoringRuleNewValueOptions";
 import { SecurityMonitoringRuleOptions } from "./SecurityMonitoringRuleOptions";
@@ -11517,6 +11540,29 @@ const enumsMap: { [key: string]: any[] } = {
     0, 60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400,
   ],
   SecurityMonitoringRuleHardcodedEvaluatorType: ["log4shell"],
+  SecurityMonitoringRuleHealthBatchGetRequestType: [
+    "batch_get_rule_health_request",
+  ],
+  SecurityMonitoringRuleHealthFieldPresenceStatus: [
+    "MONITORING",
+    "DRIFTING",
+    "TRAILING_SILENCE",
+    "NO_MATCHES",
+    "UNSUPPORTED",
+  ],
+  SecurityMonitoringRuleHealthStatus: [
+    "UNSUPPORTED",
+    "MONITORING",
+    "NEEDS_ATTENTION",
+    "MUTED",
+    "ACK",
+  ],
+  SecurityMonitoringRuleHealthType: ["rule_health"],
+  SecurityMonitoringRuleHygieneActionBatchRequestType: [
+    "batch_rule_hygiene_action_request",
+  ],
+  SecurityMonitoringRuleHygieneActionResourceType: ["rule_hygiene_action"],
+  SecurityMonitoringRuleHygieneActionType: ["MUTED", "ACK", "NO_ACTION"],
   SecurityMonitoringRuleKeepAlive: [
     0, 60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400,
   ],
@@ -20122,6 +20168,49 @@ const typeMap: { [index: string]: any } = {
   SecurityMonitoringRuleConvertBulkPayload:
     SecurityMonitoringRuleConvertBulkPayload,
   SecurityMonitoringRuleConvertResponse: SecurityMonitoringRuleConvertResponse,
+  SecurityMonitoringRuleHealthAttributes:
+    SecurityMonitoringRuleHealthAttributes,
+  SecurityMonitoringRuleHealthBatchGetRequest:
+    SecurityMonitoringRuleHealthBatchGetRequest,
+  SecurityMonitoringRuleHealthBatchGetRequestAttributes:
+    SecurityMonitoringRuleHealthBatchGetRequestAttributes,
+  SecurityMonitoringRuleHealthBatchGetRequestData:
+    SecurityMonitoringRuleHealthBatchGetRequestData,
+  SecurityMonitoringRuleHealthData: SecurityMonitoringRuleHealthData,
+  SecurityMonitoringRuleHealthFieldGates:
+    SecurityMonitoringRuleHealthFieldGates,
+  SecurityMonitoringRuleHealthFieldPresence:
+    SecurityMonitoringRuleHealthFieldPresence,
+  SecurityMonitoringRuleHealthListResponse:
+    SecurityMonitoringRuleHealthListResponse,
+  SecurityMonitoringRuleHealthLogCount: SecurityMonitoringRuleHealthLogCount,
+  SecurityMonitoringRuleHealthResponse: SecurityMonitoringRuleHealthResponse,
+  SecurityMonitoringRuleHealthSummaryAttributes:
+    SecurityMonitoringRuleHealthSummaryAttributes,
+  SecurityMonitoringRuleHealthSummaryData:
+    SecurityMonitoringRuleHealthSummaryData,
+  SecurityMonitoringRuleHygieneActionAttributes:
+    SecurityMonitoringRuleHygieneActionAttributes,
+  SecurityMonitoringRuleHygieneActionBatchItem:
+    SecurityMonitoringRuleHygieneActionBatchItem,
+  SecurityMonitoringRuleHygieneActionBatchRequest:
+    SecurityMonitoringRuleHygieneActionBatchRequest,
+  SecurityMonitoringRuleHygieneActionBatchRequestAttributes:
+    SecurityMonitoringRuleHygieneActionBatchRequestAttributes,
+  SecurityMonitoringRuleHygieneActionBatchRequestData:
+    SecurityMonitoringRuleHygieneActionBatchRequestData,
+  SecurityMonitoringRuleHygieneActionData:
+    SecurityMonitoringRuleHygieneActionData,
+  SecurityMonitoringRuleHygieneActionListResponse:
+    SecurityMonitoringRuleHygieneActionListResponse,
+  SecurityMonitoringRuleHygieneActionRequest:
+    SecurityMonitoringRuleHygieneActionRequest,
+  SecurityMonitoringRuleHygieneActionRequestAttributes:
+    SecurityMonitoringRuleHygieneActionRequestAttributes,
+  SecurityMonitoringRuleHygieneActionRequestData:
+    SecurityMonitoringRuleHygieneActionRequestData,
+  SecurityMonitoringRuleHygieneActionResponse:
+    SecurityMonitoringRuleHygieneActionResponse,
   SecurityMonitoringRuleImpossibleTravelOptions:
     SecurityMonitoringRuleImpossibleTravelOptions,
   SecurityMonitoringRuleNewValueOptions: SecurityMonitoringRuleNewValueOptions,

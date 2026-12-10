@@ -180,6 +180,14 @@ import { SecurityMonitoringRuleConvertBulkPayload } from "../models/SecurityMoni
 import { SecurityMonitoringRuleConvertPayload } from "../models/SecurityMonitoringRuleConvertPayload";
 import { SecurityMonitoringRuleConvertResponse } from "../models/SecurityMonitoringRuleConvertResponse";
 import { SecurityMonitoringRuleCreatePayload } from "../models/SecurityMonitoringRuleCreatePayload";
+import { SecurityMonitoringRuleHealthBatchGetRequest } from "../models/SecurityMonitoringRuleHealthBatchGetRequest";
+import { SecurityMonitoringRuleHealthListResponse } from "../models/SecurityMonitoringRuleHealthListResponse";
+import { SecurityMonitoringRuleHealthResponse } from "../models/SecurityMonitoringRuleHealthResponse";
+import { SecurityMonitoringRuleHealthStatus } from "../models/SecurityMonitoringRuleHealthStatus";
+import { SecurityMonitoringRuleHygieneActionBatchRequest } from "../models/SecurityMonitoringRuleHygieneActionBatchRequest";
+import { SecurityMonitoringRuleHygieneActionListResponse } from "../models/SecurityMonitoringRuleHygieneActionListResponse";
+import { SecurityMonitoringRuleHygieneActionRequest } from "../models/SecurityMonitoringRuleHygieneActionRequest";
+import { SecurityMonitoringRuleHygieneActionResponse } from "../models/SecurityMonitoringRuleHygieneActionResponse";
 import { SecurityMonitoringRuleProposalResponse } from "../models/SecurityMonitoringRuleProposalResponse";
 import { SecurityMonitoringRuleProposalStartRequest } from "../models/SecurityMonitoringRuleProposalStartRequest";
 import { SecurityMonitoringRuleProposalStartResponse } from "../models/SecurityMonitoringRuleProposalStartResponse";
@@ -603,6 +611,118 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "SecurityMonitoringDatasetDependenciesRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async batchGetSecurityMonitoringRuleHealth(
+    body: SecurityMonitoringRuleHealthBatchGetRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "batchGetSecurityMonitoringRuleHealth");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security_monitoring/rules/health/batch";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.batchGetSecurityMonitoringRuleHealth"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityMonitoringRuleHealthBatchGetRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async batchRecordSecurityMonitoringRuleHygieneActions(
+    body: SecurityMonitoringRuleHygieneActionBatchRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "batchRecordSecurityMonitoringRuleHygieneActions"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/hygiene/actions/batch";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.batchRecordSecurityMonitoringRuleHygieneActions"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityMonitoringRuleHygieneActionBatchRequest",
         ""
       ),
       contentType,
@@ -6263,6 +6383,109 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getSecurityMonitoringRuleHealth(
+    ruleId: string,
+    includeLogCounts?: boolean,
+    includeFieldGates?: boolean,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "getSecurityMonitoringRuleHealth");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/{rule_id}/health".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.getSecurityMonitoringRuleHealth")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (includeLogCounts !== undefined) {
+      requestContext.setQueryParam(
+        "includeLogCounts",
+        ObjectSerializer.serialize(includeLogCounts, "boolean", ""),
+        ""
+      );
+    }
+    if (includeFieldGates !== undefined) {
+      requestContext.setQueryParam(
+        "includeFieldGates",
+        ObjectSerializer.serialize(includeFieldGates, "boolean", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getSecurityMonitoringRuleHygieneAction(
+    ruleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError(
+        "ruleId",
+        "getSecurityMonitoringRuleHygieneAction"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.getSecurityMonitoringRuleHygieneAction"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getSecurityMonitoringRuleProposal(
     proposalId: string,
     _options?: Configuration
@@ -8722,6 +8945,50 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listSecurityMonitoringRuleHealth(
+    status?: SecurityMonitoringRuleHealthStatus,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // Path Params
+    const localVarPath = "/api/v2/security_monitoring/rules/health";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.listSecurityMonitoringRuleHealth")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (status !== undefined) {
+      requestContext.setQueryParam(
+        "status",
+        ObjectSerializer.serialize(
+          status,
+          "SecurityMonitoringRuleHealthStatus",
+          ""
+        ),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listSecurityMonitoringRules(
     pageSize?: Int64Input,
     pageNumber?: Int64Input,
@@ -9814,6 +10081,76 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "SecurityMonitoringBatchMigrationPublishRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async recordSecurityMonitoringRuleHygieneAction(
+    ruleId: string,
+    body: SecurityMonitoringRuleHygieneActionRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError(
+        "ruleId",
+        "recordSecurityMonitoringRuleHygieneAction"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "recordSecurityMonitoringRuleHygieneAction"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/{rule_id}/hygiene/actions".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.recordSecurityMonitoringRuleHygieneAction"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityMonitoringRuleHygieneActionRequest",
         ""
       ),
       contentType,
@@ -12998,6 +13335,171 @@ export class SecurityMonitoringApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityMonitoringDatasetDependenciesResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to batchGetSecurityMonitoringRuleHealth
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async batchGetSecurityMonitoringRuleHealth(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHealthListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringRuleHealthListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHealthListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to batchRecordSecurityMonitoringRuleHygieneActions
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async batchRecordSecurityMonitoringRuleHygieneActions(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHygieneActionListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: SecurityMonitoringRuleHygieneActionListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHygieneActionListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionListResponse;
       return body;
     }
 
@@ -22122,6 +22624,172 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getSecurityMonitoringRuleHealth
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityMonitoringRuleHealth(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHealthResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringRuleHealthResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHealthResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getSecurityMonitoringRuleHygieneAction
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityMonitoringRuleHygieneAction(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHygieneActionResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringRuleHygieneActionResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHygieneActionResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getSecurityMonitoringRuleProposal
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -25931,6 +26599,88 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listSecurityMonitoringRuleHealth
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSecurityMonitoringRuleHealth(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHealthListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringRuleHealthListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHealthListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHealthListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHealthListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listSecurityMonitoringRules
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -26846,6 +27596,89 @@ export class SecurityMonitoringApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityMonitoringBatchMigrationPublishResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to recordSecurityMonitoringRuleHygieneAction
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async recordSecurityMonitoringRuleHygieneAction(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringRuleHygieneActionResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: SecurityMonitoringRuleHygieneActionResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringRuleHygieneActionResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringRuleHygieneActionResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringRuleHygieneActionResponse;
       return body;
     }
 
@@ -30677,6 +31510,20 @@ export interface SecurityMonitoringApiBatchGetSecurityMonitoringDatasetDependenc
   body: SecurityMonitoringDatasetDependenciesRequest;
 }
 
+export interface SecurityMonitoringApiBatchGetSecurityMonitoringRuleHealthRequest {
+  /**
+   * @type SecurityMonitoringRuleHealthBatchGetRequest
+   */
+  body: SecurityMonitoringRuleHealthBatchGetRequest;
+}
+
+export interface SecurityMonitoringApiBatchRecordSecurityMonitoringRuleHygieneActionsRequest {
+  /**
+   * @type SecurityMonitoringRuleHygieneActionBatchRequest
+   */
+  body: SecurityMonitoringRuleHygieneActionBatchRequest;
+}
+
 export interface SecurityMonitoringApiBulkConvertExistingSecurityMonitoringRulesRequest {
   /**
    * @type SecurityMonitoringRuleConvertBulkPayload
@@ -31670,6 +32517,32 @@ export interface SecurityMonitoringApiGetSecurityMonitoringRuleRequest {
   ruleId: string;
 }
 
+export interface SecurityMonitoringApiGetSecurityMonitoringRuleHealthRequest {
+  /**
+   * The ID of the rule.
+   * @type string
+   */
+  ruleId: string;
+  /**
+   * Set to `true` to include each field's 30-day log count history (`logCounts`) in `fieldPresence`.
+   * @type boolean
+   */
+  includeLogCounts?: boolean;
+  /**
+   * Set to `true` to include each field's drift gates (`gates`) in `fieldPresence`.
+   * @type boolean
+   */
+  includeFieldGates?: boolean;
+}
+
+export interface SecurityMonitoringApiGetSecurityMonitoringRuleHygieneActionRequest {
+  /**
+   * The ID of the rule.
+   * @type string
+   */
+  ruleId: string;
+}
+
 export interface SecurityMonitoringApiGetSecurityMonitoringRuleProposalRequest {
   /**
    * The ID of the rule proposal, returned by the start a rule proposal endpoint.
@@ -32306,6 +33179,15 @@ export interface SecurityMonitoringApiListSecurityMonitoringIntegrationConfigsRe
   filterIntegrationType?: SecurityMonitoringIntegrationType;
 }
 
+export interface SecurityMonitoringApiListSecurityMonitoringRuleHealthRequest {
+  /**
+   * Filter rules by health status, case-insensitive. Filters on the status returned in the
+   * response, after any `MUTED` or `ACK` override.
+   * @type SecurityMonitoringRuleHealthStatus
+   */
+  status?: SecurityMonitoringRuleHealthStatus;
+}
+
 export interface SecurityMonitoringApiListSecurityMonitoringRulesRequest {
   /**
    * Number of items to return per page. The maximum allowed value is 100.
@@ -32732,6 +33614,18 @@ export interface SecurityMonitoringApiPublishSecurityMonitoringBatchMigrationReq
    * @type SecurityMonitoringBatchMigrationPublishRequest
    */
   body: SecurityMonitoringBatchMigrationPublishRequest;
+}
+
+export interface SecurityMonitoringApiRecordSecurityMonitoringRuleHygieneActionRequest {
+  /**
+   * The ID of the rule.
+   * @type string
+   */
+  ruleId: string;
+  /**
+   * @type SecurityMonitoringRuleHygieneActionRequest
+   */
+  body: SecurityMonitoringRuleHygieneActionRequest;
 }
 
 export interface SecurityMonitoringApiReorderSecurityFindingsAutomationDueDateRulesRequest {
@@ -33334,6 +34228,57 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.batchGetSecurityMonitoringDatasetDependencies(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the health status of up to 500 Cloud SIEM detection rules, in the order of the
+   * requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
+   * @param param The request object
+   */
+  public batchGetSecurityMonitoringRuleHealth(
+    param: SecurityMonitoringApiBatchGetSecurityMonitoringRuleHealthRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHealthListResponse> {
+    const requestContextPromise =
+      this.requestFactory.batchGetSecurityMonitoringRuleHealth(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.batchGetSecurityMonitoringRuleHealth(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Record a hygiene action for each of up to 500 Cloud SIEM detection rules. Each rule ID
+   * can appear only once per request. If any rule has no health data, no action is recorded
+   * and the request fails with a `404`.
+   * @param param The request object
+   */
+  public batchRecordSecurityMonitoringRuleHygieneActions(
+    param: SecurityMonitoringApiBatchRecordSecurityMonitoringRuleHygieneActionsRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHygieneActionListResponse> {
+    const requestContextPromise =
+      this.requestFactory.batchRecordSecurityMonitoringRuleHygieneActions(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.batchRecordSecurityMonitoringRuleHygieneActions(
             responseContext
           );
         });
@@ -35880,6 +36825,59 @@ export class SecurityMonitoringApi {
   }
 
   /**
+   * Get the health detail of a Cloud SIEM detection rule, including the presence of each
+   * field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene
+   * action recorded on the rule.
+   * @param param The request object
+   */
+  public getSecurityMonitoringRuleHealth(
+    param: SecurityMonitoringApiGetSecurityMonitoringRuleHealthRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHealthResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityMonitoringRuleHealth(
+        param.ruleId,
+        param.includeLogCounts,
+        param.includeFieldGates,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityMonitoringRuleHealth(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the latest hygiene action recorded on a Cloud SIEM detection rule. A rule without
+   * any recorded action is returned with the action `NO_ACTION`.
+   * @param param The request object
+   */
+  public getSecurityMonitoringRuleHygieneAction(
+    param: SecurityMonitoringApiGetSecurityMonitoringRuleHygieneActionRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHygieneActionResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityMonitoringRuleHygieneAction(
+        param.ruleId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityMonitoringRuleHygieneAction(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Get the status of a rule proposal started with the start-a-rule-proposal endpoint.
    * While the status is `pending` or `in_progress`, the proposed rule is still being
    * generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains
@@ -37201,6 +38199,31 @@ export class SecurityMonitoringApi {
   }
 
   /**
+   * List the health status of your organization's Cloud SIEM detection rules. The status
+   * reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
+   * @param param The request object
+   */
+  public listSecurityMonitoringRuleHealth(
+    param: SecurityMonitoringApiListSecurityMonitoringRuleHealthRequest = {},
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHealthListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSecurityMonitoringRuleHealth(
+        param.status,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSecurityMonitoringRuleHealth(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * List rules.
    * @param param The request object
    */
@@ -37712,6 +38735,35 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.publishSecurityMonitoringBatchMigration(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Record a hygiene action on a Cloud SIEM detection rule. `MUTED` overrides the rule's
+   * health status for 30 days. `ACK` overrides it until the rule's detection logic changes and
+   * the rule has health data for the new version. Updates that only change the rule's name,
+   * message, tags, or notifications do not end an `ACK`. `NO_ACTION` clears any previous
+   * override.
+   * @param param The request object
+   */
+  public recordSecurityMonitoringRuleHygieneAction(
+    param: SecurityMonitoringApiRecordSecurityMonitoringRuleHygieneActionRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringRuleHygieneActionResponse> {
+    const requestContextPromise =
+      this.requestFactory.recordSecurityMonitoringRuleHygieneAction(
+        param.ruleId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.recordSecurityMonitoringRuleHygieneAction(
             responseContext
           );
         });
