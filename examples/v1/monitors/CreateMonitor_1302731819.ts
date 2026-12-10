@@ -31,9 +31,6 @@ const params: v1.MonitorsApiCreateMonitorRequest = {
           jobType: "databricks.job",
           queryDialect: "aastra",
           runFilter: "env:prod",
-          monitorOptions: {
-            alertOnEveryFailure: true,
-          },
         },
       ],
     },
