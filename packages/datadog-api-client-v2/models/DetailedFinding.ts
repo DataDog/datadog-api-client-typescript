@@ -9,7 +9,7 @@ import { DetailedFindingType } from "./DetailedFindingType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A single finding with with message and resource configuration.
+ * A single finding with message and resource configuration.
  */
 export class DetailedFinding {
   /**

@@ -20,6 +20,7 @@ const params: v2.AIGatewayApiCreateAiGatewayRoutingRuleRequest = {
       attributes: {
         description: "Routes coding traffic to the fastest available model.",
         displayName: "Coding fallback",
+        fallbackStatusCodes: [400],
         initialBindings: [
           {
             principals: ["org:11111111-1111-1111-1111-111111111111"],
