@@ -17,7 +17,7 @@ const params: v2.RumReplayViewershipApiCreateRumReplaySessionWatchRequest = {
   body: {
     data: {
       attributes: {
-        applicationId: "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
+        applicationId: "abcd1234-0000-0000-abcd-1234abcd5678",
         eventId: "11111111-2222-3333-4444-555555555555",
         timestamp: new Date(2026, 1, 13, 17, 15, 53, 208340),
       },

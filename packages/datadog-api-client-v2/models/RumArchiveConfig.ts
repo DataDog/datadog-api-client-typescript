@@ -17,7 +17,7 @@ export class RumArchiveConfig {
    */
   "attributes": RumArchiveConfigAttributes;
   /**
-   * Resource identifier.
+   * RUM application ID.
    */
   "id": string;
   /**

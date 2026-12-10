@@ -14,11 +14,11 @@ const params: v2.RUMManagedArchivesApiUpdateRUMArchiveConfigRequest = {
         enabled: true,
         retentionDays: 90,
       },
-      id: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
+      id: "abcd1234-0000-0000-abcd-1234abcd5678",
       type: "rum_archive_config",
     },
   },
-  appId: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
+  appId: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
 };
 
 apiInstance
