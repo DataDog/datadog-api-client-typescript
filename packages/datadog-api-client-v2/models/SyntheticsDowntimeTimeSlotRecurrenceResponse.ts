@@ -15,6 +15,10 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class SyntheticsDowntimeTimeSlotRecurrenceResponse {
   /**
+   * A specific date and time used to define the start or end of a Synthetics downtime time slot.
+   */
+  "end"?: SyntheticsDowntimeTimeSlotDate;
+  /**
    * The recurrence frequency of a Synthetics downtime time slot.
    */
   "frequency": SyntheticsDowntimeFrequency;
@@ -51,6 +55,10 @@ export class SyntheticsDowntimeTimeSlotRecurrenceResponse {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    end: {
+      baseName: "end",
+      type: "SyntheticsDowntimeTimeSlotDate",
+    },
     frequency: {
       baseName: "frequency",
       type: "SyntheticsDowntimeFrequency",
