@@ -26,7 +26,7 @@ export class OIDCCloudAuthProviderCreateAttributes {
    */
   "identityClaimName"?: string;
   /**
-   * HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+   * HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
    */
   "issuerUrl": string;
   /**
