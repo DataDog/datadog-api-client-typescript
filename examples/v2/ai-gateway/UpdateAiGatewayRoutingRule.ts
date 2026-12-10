@@ -21,6 +21,7 @@ const params: v2.AIGatewayApiUpdateAiGatewayRoutingRuleRequest = {
         description: "Routes coding traffic to the fastest available model.",
         displayName: "Coding fallback",
         expectedUpdatedAt: new Date(2026, 8, 24, 12, 0, 0, 0),
+        fallbackStatusCodes: [400],
         removedTargetIds: [901],
         tiers: [
           {

@@ -50,7 +50,7 @@ export class SLOHistoryResponseData {
    */
   "series"?: SLOHistoryMetrics;
   /**
-   * mapping of string timeframe to the SLO threshold.
+   * Mapping of string timeframe to the SLO threshold.
    */
   "thresholds"?: { [key: string]: SLOThreshold };
   /**
