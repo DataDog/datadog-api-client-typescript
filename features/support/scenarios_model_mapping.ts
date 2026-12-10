@@ -20352,6 +20352,45 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.ListSecurityAgentProceduralKnowledge": {
+        "status": {
+            "type": "SecurityAgentProceduralKnowledgeStatus",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeListResponse",
+    },
+    "v2.CreateSecurityAgentProceduralKnowledge": {
+        "body": {
+            "type": "SecurityAgentProceduralKnowledgeRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.GetSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentProceduralKnowledgeRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.DeleteSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",

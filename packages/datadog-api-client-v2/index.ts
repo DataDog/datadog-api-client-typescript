@@ -311,11 +311,16 @@ export {
   BitsSecurityAnalystApiAddSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiCountSecurityAgentInvestigationsRequest,
   BitsSecurityAnalystApiCreateSecurityAgentInvestigationRequest,
+  BitsSecurityAnalystApiCreateSecurityAgentProceduralKnowledgeRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentProceduralKnowledgeRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
+  BitsSecurityAnalystApiGetSecurityAgentProceduralKnowledgeRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
+  BitsSecurityAnalystApiListSecurityAgentProceduralKnowledgeRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentProceduralKnowledgeRequest,
   BitsSecurityAnalystApi,
 } from "./apis/BitsSecurityAnalystApi";
 
@@ -10283,6 +10288,21 @@ export { SecurityAgentOutreachRulesUpdateRequest } from "./models/SecurityAgentO
 export { SecurityAgentOutreachRulesUpdateRequestData } from "./models/SecurityAgentOutreachRulesUpdateRequestData";
 export { SecurityAgentOutreachRulesUpdateType } from "./models/SecurityAgentOutreachRulesUpdateType";
 export { SecurityAgentOutreachRuleUpdate } from "./models/SecurityAgentOutreachRuleUpdate";
+export { SecurityAgentProceduralKnowledge } from "./models/SecurityAgentProceduralKnowledge";
+export { SecurityAgentProceduralKnowledgeAttributes } from "./models/SecurityAgentProceduralKnowledgeAttributes";
+export { SecurityAgentProceduralKnowledgeEntry } from "./models/SecurityAgentProceduralKnowledgeEntry";
+export { SecurityAgentProceduralKnowledgeEntryStatus } from "./models/SecurityAgentProceduralKnowledgeEntryStatus";
+export { SecurityAgentProceduralKnowledgeList } from "./models/SecurityAgentProceduralKnowledgeList";
+export { SecurityAgentProceduralKnowledgeListAttributes } from "./models/SecurityAgentProceduralKnowledgeListAttributes";
+export { SecurityAgentProceduralKnowledgeListMeta } from "./models/SecurityAgentProceduralKnowledgeListMeta";
+export { SecurityAgentProceduralKnowledgeListResponse } from "./models/SecurityAgentProceduralKnowledgeListResponse";
+export { SecurityAgentProceduralKnowledgeListType } from "./models/SecurityAgentProceduralKnowledgeListType";
+export { SecurityAgentProceduralKnowledgeRequest } from "./models/SecurityAgentProceduralKnowledgeRequest";
+export { SecurityAgentProceduralKnowledgeRequestAttributes } from "./models/SecurityAgentProceduralKnowledgeRequestAttributes";
+export { SecurityAgentProceduralKnowledgeRequestData } from "./models/SecurityAgentProceduralKnowledgeRequestData";
+export { SecurityAgentProceduralKnowledgeResponse } from "./models/SecurityAgentProceduralKnowledgeResponse";
+export { SecurityAgentProceduralKnowledgeStatus } from "./models/SecurityAgentProceduralKnowledgeStatus";
+export { SecurityAgentProceduralKnowledgeType } from "./models/SecurityAgentProceduralKnowledgeType";
 export { SecurityAutomationRulesLinks } from "./models/SecurityAutomationRulesLinks";
 export { SecurityAutomationRulesMeta } from "./models/SecurityAutomationRulesMeta";
 export { SecurityAutomationRulesPageInfo } from "./models/SecurityAutomationRulesPageInfo";
