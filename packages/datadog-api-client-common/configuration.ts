@@ -720,6 +720,7 @@ export function createConfiguration(
       "v2.listJiraAccounts": false,
       "v2.listJiraIssueTemplates": false,
       "v2.updateJiraIssueTemplate": false,
+      "v2.getClusterAutoscalingPeriodicRecommendations": false,
       "v2.cancelArchiveSearch": false,
       "v2.createArchiveSearch": false,
       "v2.getArchiveSearch": false,
