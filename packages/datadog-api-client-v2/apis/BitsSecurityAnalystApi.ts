@@ -29,6 +29,12 @@ import { SecurityAgentOutreachModeResponse } from "../models/SecurityAgentOutrea
 import { SecurityAgentOutreachModeUpdateRequest } from "../models/SecurityAgentOutreachModeUpdateRequest";
 import { SecurityAgentOutreachPolicyResponse } from "../models/SecurityAgentOutreachPolicyResponse";
 import { SecurityAgentOutreachRulesUpdateRequest } from "../models/SecurityAgentOutreachRulesUpdateRequest";
+import { SecurityAgentSituationalKnowledgeCountsResponse } from "../models/SecurityAgentSituationalKnowledgeCountsResponse";
+import { SecurityAgentSituationalKnowledgeGroupBy } from "../models/SecurityAgentSituationalKnowledgeGroupBy";
+import { SecurityAgentSituationalKnowledgeListResponse } from "../models/SecurityAgentSituationalKnowledgeListResponse";
+import { SecurityAgentSituationalKnowledgeNonDeletedStatus } from "../models/SecurityAgentSituationalKnowledgeNonDeletedStatus";
+import { SecurityAgentSituationalKnowledgeRequest } from "../models/SecurityAgentSituationalKnowledgeRequest";
+import { SecurityAgentSituationalKnowledgeResponse } from "../models/SecurityAgentSituationalKnowledgeResponse";
 
 export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory {
   public async addSecurityAgentOutreachPolicyDomain(
@@ -294,6 +300,141 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async createSecurityAgentSituationalKnowledge(
+    body: SecurityAgentSituationalKnowledgeRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'createSecurityAgentSituationalKnowledge'"
+    );
+    if (
+      !_config.unstableOperations["v2.createSecurityAgentSituationalKnowledge"]
+    ) {
+      throw new Error(
+        "Unstable operation 'createSecurityAgentSituationalKnowledge' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "createSecurityAgentSituationalKnowledge"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.createSecurityAgentSituationalKnowledge"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityAgentSituationalKnowledgeRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteSecurityAgentSituationalKnowledge(
+    knowledgeId: string,
+    expectedVersion?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'deleteSecurityAgentSituationalKnowledge'"
+    );
+    if (
+      !_config.unstableOperations["v2.deleteSecurityAgentSituationalKnowledge"]
+    ) {
+      throw new Error(
+        "Unstable operation 'deleteSecurityAgentSituationalKnowledge' is disabled"
+      );
+    }
+
+    // verify required parameter 'knowledgeId' is not null or undefined
+    if (knowledgeId === null || knowledgeId === undefined) {
+      throw new RequiredError(
+        "knowledgeId",
+        "deleteSecurityAgentSituationalKnowledge"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}".replace(
+        "{knowledge_id}",
+        encodeURIComponent(String(knowledgeId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.deleteSecurityAgentSituationalKnowledge"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (expectedVersion !== undefined) {
+      requestContext.setQueryParam(
+        "expected_version",
+        ObjectSerializer.serialize(expectedVersion, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getSecurityAgentInvestigation(
     investigationId: string,
     fieldsInvestigations?: Array<SecurityAgentInvestigationField>,
@@ -384,6 +525,182 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getSecurityAgentSituationalKnowledge(
+    knowledgeId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getSecurityAgentSituationalKnowledge'"
+    );
+    if (
+      !_config.unstableOperations["v2.getSecurityAgentSituationalKnowledge"]
+    ) {
+      throw new Error(
+        "Unstable operation 'getSecurityAgentSituationalKnowledge' is disabled"
+      );
+    }
+
+    // verify required parameter 'knowledgeId' is not null or undefined
+    if (knowledgeId === null || knowledgeId === undefined) {
+      throw new RequiredError(
+        "knowledgeId",
+        "getSecurityAgentSituationalKnowledge"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}".replace(
+        "{knowledge_id}",
+        encodeURIComponent(String(knowledgeId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.getSecurityAgentSituationalKnowledge"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getSecurityAgentSituationalKnowledgeCounts(
+    groupBy: Array<SecurityAgentSituationalKnowledgeGroupBy>,
+    q?: string,
+    status?: SecurityAgentSituationalKnowledgeNonDeletedStatus,
+    authorUuid?: Array<string>,
+    knowledgeId?: Array<string>,
+    expiresBefore?: Date,
+    expiresAfter?: Date,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getSecurityAgentSituationalKnowledgeCounts'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.getSecurityAgentSituationalKnowledgeCounts"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'getSecurityAgentSituationalKnowledgeCounts' is disabled"
+      );
+    }
+
+    // verify required parameter 'groupBy' is not null or undefined
+    if (groupBy === null || groupBy === undefined) {
+      throw new RequiredError(
+        "groupBy",
+        "getSecurityAgentSituationalKnowledgeCounts"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge/counts";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.getSecurityAgentSituationalKnowledgeCounts"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (q !== undefined) {
+      requestContext.setQueryParam(
+        "q",
+        ObjectSerializer.serialize(q, "string", ""),
+        ""
+      );
+    }
+    if (status !== undefined) {
+      requestContext.setQueryParam(
+        "status",
+        ObjectSerializer.serialize(
+          status,
+          "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+          ""
+        ),
+        ""
+      );
+    }
+    if (authorUuid !== undefined) {
+      requestContext.setQueryParam(
+        "author_uuid",
+        ObjectSerializer.serialize(authorUuid, "Array<string>", ""),
+        "multi"
+      );
+    }
+    if (knowledgeId !== undefined) {
+      requestContext.setQueryParam(
+        "knowledge_id",
+        ObjectSerializer.serialize(knowledgeId, "Array<string>", ""),
+        "multi"
+      );
+    }
+    if (expiresBefore !== undefined) {
+      requestContext.setQueryParam(
+        "expires_before",
+        ObjectSerializer.serialize(expiresBefore, "Date", "date-time"),
+        ""
+      );
+    }
+    if (expiresAfter !== undefined) {
+      requestContext.setQueryParam(
+        "expires_after",
+        ObjectSerializer.serialize(expiresAfter, "Date", "date-time"),
+        ""
+      );
+    }
+    if (groupBy !== undefined) {
+      requestContext.setQueryParam(
+        "group_by",
+        ObjectSerializer.serialize(
+          groupBy,
+          "Array<SecurityAgentSituationalKnowledgeGroupBy>",
+          ""
+        ),
+        "multi"
+      );
     }
 
     // Apply auth methods
@@ -521,6 +838,128 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
       requestContext.setQueryParam(
         "filter[entity]",
         ObjectSerializer.serialize(filterEntity, "string", ""),
+        ""
+      );
+    }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "string", ""),
+        ""
+      );
+    }
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page[number]",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listSecurityAgentSituationalKnowledge(
+    q?: string,
+    status?: SecurityAgentSituationalKnowledgeNonDeletedStatus,
+    authorUuid?: Array<string>,
+    knowledgeId?: Array<string>,
+    expiresBefore?: Date,
+    expiresAfter?: Date,
+    sort?: string,
+    pageNumber?: Int64Input,
+    pageSize?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listSecurityAgentSituationalKnowledge'"
+    );
+    if (
+      !_config.unstableOperations["v2.listSecurityAgentSituationalKnowledge"]
+    ) {
+      throw new Error(
+        "Unstable operation 'listSecurityAgentSituationalKnowledge' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.listSecurityAgentSituationalKnowledge"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (q !== undefined) {
+      requestContext.setQueryParam(
+        "q",
+        ObjectSerializer.serialize(q, "string", ""),
+        ""
+      );
+    }
+    if (status !== undefined) {
+      requestContext.setQueryParam(
+        "status",
+        ObjectSerializer.serialize(
+          status,
+          "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+          ""
+        ),
+        ""
+      );
+    }
+    if (authorUuid !== undefined) {
+      requestContext.setQueryParam(
+        "author_uuid",
+        ObjectSerializer.serialize(authorUuid, "Array<string>", ""),
+        "multi"
+      );
+    }
+    if (knowledgeId !== undefined) {
+      requestContext.setQueryParam(
+        "knowledge_id",
+        ObjectSerializer.serialize(knowledgeId, "Array<string>", ""),
+        "multi"
+      );
+    }
+    if (expiresBefore !== undefined) {
+      requestContext.setQueryParam(
+        "expires_before",
+        ObjectSerializer.serialize(expiresBefore, "Date", "date-time"),
+        ""
+      );
+    }
+    if (expiresAfter !== undefined) {
+      requestContext.setQueryParam(
+        "expires_after",
+        ObjectSerializer.serialize(expiresAfter, "Date", "date-time"),
         ""
       );
     }
@@ -721,6 +1160,87 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
       ObjectSerializer.serialize(
         body,
         "SecurityAgentOutreachRulesUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateSecurityAgentSituationalKnowledge(
+    knowledgeId: string,
+    body: SecurityAgentSituationalKnowledgeRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'updateSecurityAgentSituationalKnowledge'"
+    );
+    if (
+      !_config.unstableOperations["v2.updateSecurityAgentSituationalKnowledge"]
+    ) {
+      throw new Error(
+        "Unstable operation 'updateSecurityAgentSituationalKnowledge' is disabled"
+      );
+    }
+
+    // verify required parameter 'knowledgeId' is not null or undefined
+    if (knowledgeId === null || knowledgeId === undefined) {
+      throw new RequiredError(
+        "knowledgeId",
+        "updateSecurityAgentSituationalKnowledge"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "updateSecurityAgentSituationalKnowledge"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}".replace(
+        "{knowledge_id}",
+        encodeURIComponent(String(knowledgeId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.BitsSecurityAnalystApi.updateSecurityAgentSituationalKnowledge"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityAgentSituationalKnowledgeRequest",
         ""
       ),
       contentType,
@@ -998,6 +1518,171 @@ export class BitsSecurityAnalystApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createSecurityAgentSituationalKnowledge
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createSecurityAgentSituationalKnowledge(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteSecurityAgentSituationalKnowledge
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteSecurityAgentSituationalKnowledge(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getSecurityAgentInvestigation
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1161,6 +1846,169 @@ export class BitsSecurityAnalystApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getSecurityAgentSituationalKnowledge
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityAgentSituationalKnowledge(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getSecurityAgentSituationalKnowledgeCounts
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityAgentSituationalKnowledgeCounts(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeCountsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentSituationalKnowledgeCountsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeCountsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeCountsResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeCountsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeCountsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeCountsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listSecurityAgentInvestigations
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1228,6 +2076,87 @@ export class BitsSecurityAnalystApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityAgentInvestigationsListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listSecurityAgentSituationalKnowledge
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSecurityAgentSituationalKnowledge(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentSituationalKnowledgeListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeListResponse;
       return body;
     }
 
@@ -1485,6 +2414,89 @@ export class BitsSecurityAnalystApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateSecurityAgentSituationalKnowledge
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateSecurityAgentSituationalKnowledge(
+    response: ResponseContext
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentSituationalKnowledgeResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentSituationalKnowledgeResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentSituationalKnowledgeResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
 }
 
 export interface BitsSecurityAnalystApiAddSecurityAgentOutreachPolicyDomainRequest {
@@ -1568,6 +2580,28 @@ export interface BitsSecurityAnalystApiCreateSecurityAgentInvestigationRequest {
   body: SecurityAgentInvestigationCreateRequest;
 }
 
+export interface BitsSecurityAnalystApiCreateSecurityAgentSituationalKnowledgeRequest {
+  /**
+   * The entry to create.
+   * @type SecurityAgentSituationalKnowledgeRequest
+   */
+  body: SecurityAgentSituationalKnowledgeRequest;
+}
+
+export interface BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest {
+  /**
+   * The ID of the situational knowledge entry.
+   * @type string
+   */
+  knowledgeId: string;
+  /**
+   * The version of the entry the caller reviewed. When set, the request fails with `409` if the entry changed
+   * since.
+   * @type Int64Input
+   */
+  expectedVersion?: Int64Input;
+}
+
 export interface BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest {
   /**
    * The ID of the investigation, as returned by the list.
@@ -1580,6 +2614,54 @@ export interface BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest {
    * @type Array<SecurityAgentInvestigationField>
    */
   fieldsInvestigations?: Array<SecurityAgentInvestigationField>;
+}
+
+export interface BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest {
+  /**
+   * The ID of the situational knowledge entry.
+   * @type string
+   */
+  knowledgeId: string;
+}
+
+export interface BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeCountsRequest {
+  /**
+   * The fields to group by. Repeat the parameter to group by several fields.
+   * @type Array<SecurityAgentSituationalKnowledgeGroupBy>
+   */
+  groupBy: Array<SecurityAgentSituationalKnowledgeGroupBy>;
+  /**
+   * Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+   * typos.
+   * @type string
+   */
+  q?: string;
+  /**
+   * Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+   * @type SecurityAgentSituationalKnowledgeNonDeletedStatus
+   */
+  status?: SecurityAgentSituationalKnowledgeNonDeletedStatus;
+  /**
+   * Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+   * @type Array<string>
+   */
+  authorUuid?: Array<string>;
+  /**
+   * Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+   * matching entry are left out.
+   * @type Array<string>
+   */
+  knowledgeId?: Array<string>;
+  /**
+   * Only return entries that expire strictly before this time. Entries that never expire are left out.
+   * @type Date
+   */
+  expiresBefore?: Date;
+  /**
+   * Only return entries that expire at or after this time, and entries that never expire.
+   * @type Date
+   */
+  expiresAfter?: Date;
 }
 
 export interface BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest {
@@ -1673,6 +2755,58 @@ export interface BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest {
   pageSize?: Int64Input;
 }
 
+export interface BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequest {
+  /**
+   * Keyword filter on title and content, at most 256 bytes. Matches partial words, reordered words, and small
+   * typos.
+   * @type string
+   */
+  q?: string;
+  /**
+   * Only return entries with this status. When omitted, returns entries of every status except `deleted`.
+   * @type SecurityAgentSituationalKnowledgeNonDeletedStatus
+   */
+  status?: SecurityAgentSituationalKnowledgeNonDeletedStatus;
+  /**
+   * Only return entries saved by one of these users. Repeat the parameter for several users, at most 100.
+   * @type Array<string>
+   */
+  authorUuid?: Array<string>;
+  /**
+   * Only return the entries with these IDs. Repeat the parameter for several entries, at most 100. IDs with no
+   * matching entry are left out.
+   * @type Array<string>
+   */
+  knowledgeId?: Array<string>;
+  /**
+   * Only return entries that expire strictly before this time. Entries that never expire are left out.
+   * @type Date
+   */
+  expiresBefore?: Date;
+  /**
+   * Only return entries that expire at or after this time, and entries that never expire.
+   * @type Date
+   */
+  expiresAfter?: Date;
+  /**
+   * Comma-separated sort keys; prefix a key with `-` for descending order, like `status,-modified_at`. Allowed
+   * keys: `modified_at`, `created_at`, `expiration_time`, `status`, `author_uuid`, `description`. Defaults to
+   * `-modified_at`.
+   * @type string
+   */
+  sort?: string;
+  /**
+   * The 1-indexed page to return. Defaults to 1.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+  /**
+   * The maximum number of entries per page. Defaults to 10; values above 50 are capped at 50.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+}
+
 export interface BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest {
   /**
    * The allowed email domain to remove, for example `example.com`. Case-insensitive.
@@ -1695,6 +2829,19 @@ export interface BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesReq
    * @type SecurityAgentOutreachRulesUpdateRequest
    */
   body: SecurityAgentOutreachRulesUpdateRequest;
+}
+
+export interface BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest {
+  /**
+   * The ID of the situational knowledge entry.
+   * @type string
+   */
+  knowledgeId: string;
+  /**
+   * The new fields of the entry.
+   * @type SecurityAgentSituationalKnowledgeRequest
+   */
+  body: SecurityAgentSituationalKnowledgeRequest;
 }
 
 export class BitsSecurityAnalystApi {
@@ -1813,6 +2960,57 @@ export class BitsSecurityAnalystApi {
   }
 
   /**
+   * Create a situational knowledge entry. The server assigns its `knowledge_id`. A new entry's `status` must be
+   * `enabled` or `disabled`.
+   * @param param The request object
+   */
+  public createSecurityAgentSituationalKnowledge(
+    param: BitsSecurityAnalystApiCreateSecurityAgentSituationalKnowledgeRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const requestContextPromise =
+      this.requestFactory.createSecurityAgentSituationalKnowledge(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createSecurityAgentSituationalKnowledge(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete a situational knowledge entry and return it with status `deleted`. Deleting a deleted entry changes
+   * nothing.
+   * @param param The request object
+   */
+  public deleteSecurityAgentSituationalKnowledge(
+    param: BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const requestContextPromise =
+      this.requestFactory.deleteSecurityAgentSituationalKnowledge(
+        param.knowledgeId,
+        param.expectedVersion,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteSecurityAgentSituationalKnowledge(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
    * response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
    * process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
@@ -1864,6 +3062,62 @@ export class BitsSecurityAnalystApi {
   }
 
   /**
+   * Get one situational knowledge entry. Returns `404` for an entry the list does not return, such as a deleted
+   * entry.
+   * @param param The request object
+   */
+  public getSecurityAgentSituationalKnowledge(
+    param: BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityAgentSituationalKnowledge(
+        param.knowledgeId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityAgentSituationalKnowledge(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Count the organization's situational knowledge entries that match the filters, grouped by the `group_by`
+   * fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+   * @param param The request object
+   */
+  public getSecurityAgentSituationalKnowledgeCounts(
+    param: BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeCountsRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeCountsResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityAgentSituationalKnowledgeCounts(
+        param.groupBy,
+        param.q,
+        param.status,
+        param.authorUuid,
+        param.knowledgeId,
+        param.expiresBefore,
+        param.expiresAfter,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityAgentSituationalKnowledgeCounts(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * List Bits Security Analyst investigations.
    *
    * Without `filter[signal_id]`, returns the latest investigation of each signal, filtered, sorted, and paginated.
@@ -1899,6 +3153,40 @@ export class BitsSecurityAnalystApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listSecurityAgentInvestigations(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+   * investigations they apply to. Entries are filtered, sorted, and paginated; `meta.total_count` is the size of
+   * the filtered set. Deleted entries are never returned.
+   * @param param The request object
+   */
+  public listSecurityAgentSituationalKnowledge(
+    param: BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequest = {},
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSecurityAgentSituationalKnowledge(
+        param.q,
+        param.status,
+        param.authorUuid,
+        param.knowledgeId,
+        param.expiresBefore,
+        param.expiresAfter,
+        param.sort,
+        param.pageNumber,
+        param.pageSize,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSecurityAgentSituationalKnowledge(
             responseContext
           );
         });
@@ -1972,6 +3260,36 @@ export class BitsSecurityAnalystApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateSecurityAgentOutreachPolicyRules(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Replace a situational knowledge entry with the given fields. Each change increments `version`; sending the
+   * current fields again changes nothing.
+   *
+   * To approve an entry Bits Security Analyst suggested (status `pending_approval`), send the reviewed fields
+   * with `approve: true`, `status: enabled`, and the reviewed `expected_version`. Editing a pending entry also
+   * requires `expected_version`.
+   * @param param The request object
+   */
+  public updateSecurityAgentSituationalKnowledge(
+    param: BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentSituationalKnowledgeResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateSecurityAgentSituationalKnowledge(
+        param.knowledgeId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateSecurityAgentSituationalKnowledge(
             responseContext
           );
         });

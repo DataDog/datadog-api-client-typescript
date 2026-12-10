@@ -5991,6 +5991,23 @@ import { SecurityAgentOutreachRuleUpdate } from "./SecurityAgentOutreachRuleUpda
 import { SecurityAgentOutreachRulesUpdateAttributes } from "./SecurityAgentOutreachRulesUpdateAttributes";
 import { SecurityAgentOutreachRulesUpdateRequest } from "./SecurityAgentOutreachRulesUpdateRequest";
 import { SecurityAgentOutreachRulesUpdateRequestData } from "./SecurityAgentOutreachRulesUpdateRequestData";
+import { SecurityAgentSituationalKnowledge } from "./SecurityAgentSituationalKnowledge";
+import { SecurityAgentSituationalKnowledgeAttributes } from "./SecurityAgentSituationalKnowledgeAttributes";
+import { SecurityAgentSituationalKnowledgeCount } from "./SecurityAgentSituationalKnowledgeCount";
+import { SecurityAgentSituationalKnowledgeCounts } from "./SecurityAgentSituationalKnowledgeCounts";
+import { SecurityAgentSituationalKnowledgeCountsAttributes } from "./SecurityAgentSituationalKnowledgeCountsAttributes";
+import { SecurityAgentSituationalKnowledgeCountsMeta } from "./SecurityAgentSituationalKnowledgeCountsMeta";
+import { SecurityAgentSituationalKnowledgeCountsResponse } from "./SecurityAgentSituationalKnowledgeCountsResponse";
+import { SecurityAgentSituationalKnowledgeEntry } from "./SecurityAgentSituationalKnowledgeEntry";
+import { SecurityAgentSituationalKnowledgeList } from "./SecurityAgentSituationalKnowledgeList";
+import { SecurityAgentSituationalKnowledgeListAttributes } from "./SecurityAgentSituationalKnowledgeListAttributes";
+import { SecurityAgentSituationalKnowledgeListMeta } from "./SecurityAgentSituationalKnowledgeListMeta";
+import { SecurityAgentSituationalKnowledgeListResponse } from "./SecurityAgentSituationalKnowledgeListResponse";
+import { SecurityAgentSituationalKnowledgeRequest } from "./SecurityAgentSituationalKnowledgeRequest";
+import { SecurityAgentSituationalKnowledgeRequestAttributes } from "./SecurityAgentSituationalKnowledgeRequestAttributes";
+import { SecurityAgentSituationalKnowledgeRequestData } from "./SecurityAgentSituationalKnowledgeRequestData";
+import { SecurityAgentSituationalKnowledgeResponse } from "./SecurityAgentSituationalKnowledgeResponse";
+import { SecurityAgentSituationalKnowledgeSource } from "./SecurityAgentSituationalKnowledgeSource";
 import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
@@ -11227,6 +11244,31 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentSituationalKnowledgeCountsType: [
+    "bits-ai-analyst-situational-knowledge-counts",
+  ],
+  SecurityAgentSituationalKnowledgeGroupBy: [
+    "status",
+    "expired",
+    "author_uuid",
+  ],
+  SecurityAgentSituationalKnowledgeListType: [
+    "bits-ai-analyst-situational-knowledge-list",
+  ],
+  SecurityAgentSituationalKnowledgeNonDeletedStatus: [
+    "pending_approval",
+    "enabled",
+    "disabled",
+  ],
+  SecurityAgentSituationalKnowledgeStatus: [
+    "pending_approval",
+    "enabled",
+    "disabled",
+    "deleted",
+  ],
+  SecurityAgentSituationalKnowledgeType: [
+    "bits-ai-analyst-situational-knowledge",
+  ],
   SecurityEntityRiskScoreAttributesSeverity: [
     "critical",
     "high",
@@ -19702,6 +19744,38 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentOutreachRulesUpdateRequest,
   SecurityAgentOutreachRulesUpdateRequestData:
     SecurityAgentOutreachRulesUpdateRequestData,
+  SecurityAgentSituationalKnowledge: SecurityAgentSituationalKnowledge,
+  SecurityAgentSituationalKnowledgeAttributes:
+    SecurityAgentSituationalKnowledgeAttributes,
+  SecurityAgentSituationalKnowledgeCount:
+    SecurityAgentSituationalKnowledgeCount,
+  SecurityAgentSituationalKnowledgeCounts:
+    SecurityAgentSituationalKnowledgeCounts,
+  SecurityAgentSituationalKnowledgeCountsAttributes:
+    SecurityAgentSituationalKnowledgeCountsAttributes,
+  SecurityAgentSituationalKnowledgeCountsMeta:
+    SecurityAgentSituationalKnowledgeCountsMeta,
+  SecurityAgentSituationalKnowledgeCountsResponse:
+    SecurityAgentSituationalKnowledgeCountsResponse,
+  SecurityAgentSituationalKnowledgeEntry:
+    SecurityAgentSituationalKnowledgeEntry,
+  SecurityAgentSituationalKnowledgeList: SecurityAgentSituationalKnowledgeList,
+  SecurityAgentSituationalKnowledgeListAttributes:
+    SecurityAgentSituationalKnowledgeListAttributes,
+  SecurityAgentSituationalKnowledgeListMeta:
+    SecurityAgentSituationalKnowledgeListMeta,
+  SecurityAgentSituationalKnowledgeListResponse:
+    SecurityAgentSituationalKnowledgeListResponse,
+  SecurityAgentSituationalKnowledgeRequest:
+    SecurityAgentSituationalKnowledgeRequest,
+  SecurityAgentSituationalKnowledgeRequestAttributes:
+    SecurityAgentSituationalKnowledgeRequestAttributes,
+  SecurityAgentSituationalKnowledgeRequestData:
+    SecurityAgentSituationalKnowledgeRequestData,
+  SecurityAgentSituationalKnowledgeResponse:
+    SecurityAgentSituationalKnowledgeResponse,
+  SecurityAgentSituationalKnowledgeSource:
+    SecurityAgentSituationalKnowledgeSource,
   SecurityAutomationRulesLinks: SecurityAutomationRulesLinks,
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,

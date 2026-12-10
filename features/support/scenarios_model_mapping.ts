@@ -20352,6 +20352,112 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.ListSecurityAgentSituationalKnowledge": {
+        "q": {
+            "type": "string",
+            "format": "",
+            },
+        "status": {
+            "type": "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+            "format": "",
+            },
+        "authorUuid": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "knowledgeId": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "expiresBefore": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "expiresAfter": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeListResponse",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge": {
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.GetSecurityAgentSituationalKnowledgeCounts": {
+        "q": {
+            "type": "string",
+            "format": "",
+            },
+        "status": {
+            "type": "SecurityAgentSituationalKnowledgeNonDeletedStatus",
+            "format": "",
+            },
+        "authorUuid": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "knowledgeId": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "expiresBefore": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "expiresAfter": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "groupBy": {
+            "type": "Array<SecurityAgentSituationalKnowledgeGroupBy>",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeCountsResponse",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "expectedVersion": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",
