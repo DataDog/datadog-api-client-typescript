@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { AiGatewayProviderInitialBinding } from "./AiGatewayProviderInitialBinding";
+import { AiGatewayRoutingRuleFallbackStatusCode } from "./AiGatewayRoutingRuleFallbackStatusCode";
 import { AiGatewayRoutingRuleTierRequest } from "./AiGatewayRoutingRuleTierRequest";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -22,6 +23,12 @@ export class AiGatewayRoutingRuleCreateAttributes {
    * Leading and trailing spaces are trimmed, and a blank value is the same as none.
    */
   "displayName"?: string;
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+   * Omit it or send an empty array to keep the default behavior, where these statuses are returned to the caller.
+   * A request that every target rejects returns the last target's response.
+   */
+  "fallbackStatusCodes"?: Array<AiGatewayRoutingRuleFallbackStatusCode>;
   /**
    * Reserved for initial View and Edit permissions. Supplying this attribute returns HTTP 400 and doesn't
    * create the route. Create the route, then set its permissions through the restriction policy API.
@@ -56,6 +63,10 @@ export class AiGatewayRoutingRuleCreateAttributes {
     displayName: {
       baseName: "display_name",
       type: "string",
+    },
+    fallbackStatusCodes: {
+      baseName: "fallback_status_codes",
+      type: "Array<AiGatewayRoutingRuleFallbackStatusCode>",
     },
     initialBindings: {
       baseName: "initial_bindings",

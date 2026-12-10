@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AiGatewayRoutingRuleFallbackStatusCode } from "./AiGatewayRoutingRuleFallbackStatusCode";
 import { AiGatewayRoutingRuleTier } from "./AiGatewayRoutingRuleTier";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
@@ -23,6 +24,12 @@ export class AiGatewayRoutingRuleAttributes {
    * Human-readable name of the routing rule. Absent when unset; show the slug instead.
    */
   "displayName"?: string;
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+   * Empty keeps the default behavior, where these statuses are returned to the caller. Older versions of the
+   * API omit it, which also means none.
+   */
+  "fallbackStatusCodes"?: Array<AiGatewayRoutingRuleFallbackStatusCode>;
   /**
    * Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
    */
@@ -62,6 +69,10 @@ export class AiGatewayRoutingRuleAttributes {
     displayName: {
       baseName: "display_name",
       type: "string",
+    },
+    fallbackStatusCodes: {
+      baseName: "fallback_status_codes",
+      type: "Array<AiGatewayRoutingRuleFallbackStatusCode>",
     },
     routeId: {
       baseName: "route_id",

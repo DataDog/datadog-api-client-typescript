@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AiGatewayRoutingRuleFallbackStatusCode } from "./AiGatewayRoutingRuleFallbackStatusCode";
 import { AiGatewayRoutingRuleTierRequest } from "./AiGatewayRoutingRuleTierRequest";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
@@ -25,6 +26,11 @@ export class AiGatewayRoutingRuleReplaceAttributes {
    * Saved route revision. A mismatched value returns 409 without changes.
    */
   "expectedUpdatedAt"?: Date;
+  /**
+   * Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+   * Omit it or send null to keep the saved list. Send an empty array to restore the default behavior.
+   */
+  "fallbackStatusCodes"?: Array<AiGatewayRoutingRuleFallbackStatusCode>;
   /**
    * Parent-local saved occurrence IDs explicitly removed from the submitted tiers. IDs must be distinct, belong to this route, and not also be retained.
    */
@@ -59,6 +65,10 @@ export class AiGatewayRoutingRuleReplaceAttributes {
       baseName: "expected_updated_at",
       type: "Date",
       format: "date-time",
+    },
+    fallbackStatusCodes: {
+      baseName: "fallback_status_codes",
+      type: "Array<AiGatewayRoutingRuleFallbackStatusCode>",
     },
     removedTargetIds: {
       baseName: "removed_target_ids",
