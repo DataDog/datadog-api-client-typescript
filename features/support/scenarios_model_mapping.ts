@@ -18504,6 +18504,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "{}",
     },
     "v2.ListApplicationSecurityWAFPolicies": {
+        "filterEnv": {
+            "type": "string",
+            "format": "",
+            },
+        "filterService": {
+            "type": "string",
+            "format": "",
+            },
         "operationResponseType": "ApplicationSecurityPolicyListResponse",
     },
     "v2.CreateApplicationSecurityWafPolicy": {

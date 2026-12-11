@@ -9,15 +9,15 @@ import { ApplicationSecurityWafCustomRuleActionParameters } from "./ApplicationS
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The definition of `ApplicationSecurityWafCustomRuleAction` object.
+ * The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
  */
 export class ApplicationSecurityWafCustomRuleAction {
   /**
-   * Override the default action to take when the WAF custom rule would block.
+   * The type of action to take when the WAF custom rule blocks a request.
    */
-  "action"?: ApplicationSecurityWafCustomRuleActionAction;
+  "action": ApplicationSecurityWafCustomRuleActionAction;
   /**
-   * The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+   * The parameters of the action. Required when the action is `block_request` or `redirect_request`.
    */
   "parameters"?: ApplicationSecurityWafCustomRuleActionParameters;
 
@@ -40,6 +40,7 @@ export class ApplicationSecurityWafCustomRuleAction {
     action: {
       baseName: "action",
       type: "ApplicationSecurityWafCustomRuleActionAction",
+      required: true,
     },
     parameters: {
       baseName: "parameters",

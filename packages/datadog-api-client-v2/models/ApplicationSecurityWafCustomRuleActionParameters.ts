@@ -7,15 +7,17 @@
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+ * The parameters of the action. Required when the action is `block_request` or `redirect_request`.
  */
 export class ApplicationSecurityWafCustomRuleActionParameters {
   /**
-   * The location to redirect to when the WAF custom rule triggers.
+   * The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
+   * where it is required. Must be a path starting with `/` or an `http` or `https` URL.
    */
   "location"?: string;
   /**
    * The status code to return when the WAF custom rule triggers.
+   * With `redirect_request`, it must be 301, 302, 303, or 307.
    */
   "statusCode"?: Int64;
 

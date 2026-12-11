@@ -35,11 +35,14 @@ export class ApplicationSecurityWafCustomRuleConditionParameters {
    */
   "regex"?: string;
   /**
-   * The type of the value to compare against. Only used with the equals and !equals operator.
+   * The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+   * `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+   * `float`.
    */
   "type"?: ApplicationSecurityWafCustomRuleConditionParametersType;
   /**
    * Store the captured value in the specified tag name. Only used with the capture_data operator.
+   * With the `equals`, `!equals`, `greater_than`, and `lower_than` operators, the value to compare against.
    */
   "value"?: string;
 

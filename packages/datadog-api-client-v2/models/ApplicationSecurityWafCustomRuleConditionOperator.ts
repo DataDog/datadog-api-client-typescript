@@ -26,6 +26,8 @@ export type ApplicationSecurityWafCustomRuleConditionOperator =
   | typeof NOT_EXISTS
   | typeof EQUALS
   | typeof NOT_EQUALS
+  | typeof GREATER_THAN
+  | typeof LOWER_THAN
   | UnparsedObject;
 export const MATCH_REGEX = "match_regex";
 export const NOT_MATCH_REGEX = "!match_regex";
@@ -42,3 +44,5 @@ export const EXISTS = "exists";
 export const NOT_EXISTS = "!exists";
 export const EQUALS = "equals";
 export const NOT_EQUALS = "!equals";
+export const GREATER_THAN = "greater_than";
+export const LOWER_THAN = "lower_than";

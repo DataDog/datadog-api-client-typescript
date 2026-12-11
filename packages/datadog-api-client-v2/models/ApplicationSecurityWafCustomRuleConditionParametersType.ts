@@ -7,7 +7,9 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The type of the value to compare against. Only used with the equals and !equals operator.
+ * The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+ * `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+ * `float`.
  */
 
 export type ApplicationSecurityWafCustomRuleConditionParametersType =

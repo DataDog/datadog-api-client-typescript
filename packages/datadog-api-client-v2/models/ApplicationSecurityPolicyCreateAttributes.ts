@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { ApplicationSecurityPolicyProtectionPreset } from "./ApplicationSecurityPolicyProtectionPreset";
 import { ApplicationSecurityPolicyRuleOverride } from "./ApplicationSecurityPolicyRuleOverride";
 import { ApplicationSecurityPolicyRulesetOverride } from "./ApplicationSecurityPolicyRulesetOverride";
 import { ApplicationSecurityPolicyScope } from "./ApplicationSecurityPolicyScope";
@@ -14,7 +15,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class ApplicationSecurityPolicyCreateAttributes {
   /**
-   * When creating a new policy, clone the policy indicated by this identifier.
+   * When creating a new policy, clone the policy indicated by this identifier. The new policy copies the base policy's protection presets. For a custom base policy, it also copies the description, version, and rule overrides. Fields sent in the request override the copied values. The base policy's scope is not copied. An unknown identifier returns a `404` error.
    */
   "basedOn": string;
   /**
@@ -31,9 +32,9 @@ export class ApplicationSecurityPolicyCreateAttributes {
    */
   "name": string;
   /**
-   * Presets enabled on this policy.
+   * Presets enabled on this policy. Unknown presets are ignored.
    */
-  "protectionPresets"?: Array<string>;
+  "protectionPresets"?: Array<ApplicationSecurityPolicyProtectionPreset>;
   /**
    * Rule overrides applied by the policy.
    */
@@ -88,7 +89,7 @@ export class ApplicationSecurityPolicyCreateAttributes {
     },
     protectionPresets: {
       baseName: "protectionPresets",
-      type: "Array<string>",
+      type: "Array<ApplicationSecurityPolicyProtectionPreset>",
     },
     rules: {
       baseName: "rules",

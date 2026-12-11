@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { ApplicationSecurityPolicyProtectionPreset } from "./ApplicationSecurityPolicyProtectionPreset";
 import { ApplicationSecurityPolicyRuleOverride } from "./ApplicationSecurityPolicyRuleOverride";
 import { ApplicationSecurityPolicyRulesetOverride } from "./ApplicationSecurityPolicyRulesetOverride";
 import { ApplicationSecurityPolicyScope } from "./ApplicationSecurityPolicyScope";
@@ -27,9 +28,9 @@ export class ApplicationSecurityPolicyAttributes {
    */
   "name": string;
   /**
-   * Presets enabled on this policy.
+   * Presets enabled on this policy. Unknown presets are ignored.
    */
-  "protectionPresets"?: Array<string>;
+  "protectionPresets"?: Array<ApplicationSecurityPolicyProtectionPreset>;
   /**
    * Rule overrides applied by the policy.
    */
@@ -79,7 +80,7 @@ export class ApplicationSecurityPolicyAttributes {
     },
     protectionPresets: {
       baseName: "protectionPresets",
-      type: "Array<string>",
+      type: "Array<ApplicationSecurityPolicyProtectionPreset>",
     },
     rules: {
       baseName: "rules",

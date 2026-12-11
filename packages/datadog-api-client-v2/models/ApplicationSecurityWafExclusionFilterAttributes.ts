@@ -3,6 +3,8 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { ApplicationSecurityWafExclusionFilterCondition } from "./ApplicationSecurityWafExclusionFilterCondition";
+import { ApplicationSecurityWafExclusionFilterInput } from "./ApplicationSecurityWafExclusionFilterInput";
 import { ApplicationSecurityWafExclusionFilterMetadata } from "./ApplicationSecurityWafExclusionFilterMetadata";
 import { ApplicationSecurityWafExclusionFilterOnMatch } from "./ApplicationSecurityWafExclusionFilterOnMatch";
 import { ApplicationSecurityWafExclusionFilterRulesTarget } from "./ApplicationSecurityWafExclusionFilterRulesTarget";
@@ -14,6 +16,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * Attributes describing a WAF exclusion filter.
  */
 export class ApplicationSecurityWafExclusionFilterAttributes {
+  /**
+   * Conditions on the request that must all match for the exclusion filter to apply, in addition to `path_glob` and `ip_list`.
+   */
+  "conditions"?: Array<ApplicationSecurityWafExclusionFilterCondition>;
   /**
    * A description for the exclusion filter.
    */
@@ -27,6 +33,10 @@ export class ApplicationSecurityWafExclusionFilterAttributes {
    */
   "eventQuery"?: string;
   /**
+   * Request inputs excluded from the evaluation of the targeted WAF rules.
+   */
+  "inputs"?: Array<ApplicationSecurityWafExclusionFilterInput>;
+  /**
    * The client IP addresses matched by the exclusion filter (CIDR notation is supported).
    */
   "ipList"?: Array<string>;
@@ -35,7 +45,10 @@ export class ApplicationSecurityWafExclusionFilterAttributes {
    */
   "metadata"?: ApplicationSecurityWafExclusionFilterMetadata;
   /**
-   * The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+   * The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the
+   * requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+   * A `monitor` exclusion filter can match only on `ip_list`: it cannot have `path_glob`, `parameters`,
+   * `rules_target`, `conditions`, or `inputs`.
    */
   "onMatch"?: ApplicationSecurityWafExclusionFilterOnMatch;
   /**
@@ -75,6 +88,10 @@ export class ApplicationSecurityWafExclusionFilterAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    conditions: {
+      baseName: "conditions",
+      type: "Array<ApplicationSecurityWafExclusionFilterCondition>",
+    },
     description: {
       baseName: "description",
       type: "string",
@@ -86,6 +103,10 @@ export class ApplicationSecurityWafExclusionFilterAttributes {
     eventQuery: {
       baseName: "event_query",
       type: "string",
+    },
+    inputs: {
+      baseName: "inputs",
+      type: "Array<ApplicationSecurityWafExclusionFilterInput>",
     },
     ipList: {
       baseName: "ip_list",

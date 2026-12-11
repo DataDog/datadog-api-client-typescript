@@ -49,8 +49,28 @@ const params: v2.ApplicationSecurityApiCreateApplicationSecurityWafCustomRuleReq
             },
           ],
           enabled: false,
+          expireAtSeconds: 1767225600,
           name: "Block request from a bad useragent",
+          output: {
+            attributes: [
+              {
+                address: "server.db.statement",
+                keyPath: [],
+                path: "custom.business_logic.login_method",
+                transformers: ["lowercase"],
+              },
+            ],
+            event: true,
+            keep: true,
+          },
           pathGlob: "/api/search/*",
+          policies: [
+            {
+              blocking: false,
+              enabled: true,
+              policyId: "recommended",
+            },
+          ],
           scope: [
             {
               env: "prod",
@@ -61,6 +81,7 @@ const params: v2.ApplicationSecurityApiCreateApplicationSecurityWafCustomRuleReq
             category: "business_logic",
             type: "users.login.success",
           },
+          transformers: ["lowercase"],
         },
         type: "custom_rule",
       },
