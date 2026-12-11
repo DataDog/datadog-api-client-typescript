@@ -263,7 +263,7 @@ export class OnCallPagingApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 202) {
+    if (response.httpStatusCode === 204) {
       return;
     }
     if (response.httpStatusCode === 429) {
@@ -318,7 +318,7 @@ export class OnCallPagingApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 200) {
+    if (response.httpStatusCode === 201) {
       const body: CreatePageResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
@@ -391,7 +391,7 @@ export class OnCallPagingApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 202) {
+    if (response.httpStatusCode === 204) {
       return;
     }
     if (response.httpStatusCode === 429) {
@@ -502,7 +502,7 @@ export class OnCallPagingApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 202) {
+    if (response.httpStatusCode === 204) {
       return;
     }
     if (response.httpStatusCode === 429) {
@@ -547,7 +547,7 @@ export class OnCallPagingApiResponseProcessor {
 
 export interface OnCallPagingApiAcknowledgeOnCallPageRequest {
   /**
-   * The page ID.
+   * The Page ID.
    * @type string
    */
   pageId: string;
@@ -562,7 +562,7 @@ export interface OnCallPagingApiCreateOnCallPageRequest {
 
 export interface OnCallPagingApiEscalateOnCallPageRequest {
   /**
-   * The page ID.
+   * The Page ID.
    * @type string
    */
   pageId: string;
@@ -570,7 +570,7 @@ export interface OnCallPagingApiEscalateOnCallPageRequest {
 
 export interface OnCallPagingApiRerouteOnCallPageRequest {
   /**
-   * The page ID.
+   * The Page ID.
    * @type string
    */
   pageId: string;
@@ -582,7 +582,7 @@ export interface OnCallPagingApiRerouteOnCallPageRequest {
 
 export interface OnCallPagingApiResolveOnCallPageRequest {
   /**
-   * The page ID.
+   * The Page ID.
    * @type string
    */
   pageId: string;
