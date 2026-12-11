@@ -11,19 +11,19 @@ const configuration = client.createConfiguration({
     },
   },
 });
-const apiInstance = new v2.RumRetentionFiltersApi(configuration);
+const apiInstance = new v2.RUMRetentionFiltersApi(configuration);
 
 // there is a valid "rum_application" in the system
 const RUM_APPLICATION_DATA_ID = process.env.RUM_APPLICATION_DATA_ID as string;
 
-const params: v2.RumRetentionFiltersApiGetPermanentRetentionFilterRequest = {
+const params: v2.RUMRetentionFiltersApiGetPermanentRetentionFilterRequest = {
   appId: RUM_APPLICATION_DATA_ID,
   permanentRfId: "synthetics_sessions",
 };
 
 apiInstance
   .getPermanentRetentionFilter(params)
-  .then((data: v2.RumPermanentRetentionFilterResponse) => {
+  .then((data: v2.RUMPermanentRetentionFilterResponse) => {
     console.log(
       "API called successfully. Returned data: " + JSON.stringify(data)
     );

@@ -17,10 +17,10 @@ import { ObjectSerializer } from "../models/ObjectSerializer";
 import { ApiException } from "../../datadog-api-client-common/exception";
 
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
-import { RumArchiveConfigListResponse } from "../models/RumArchiveConfigListResponse";
-import { RumArchiveConfigResponse } from "../models/RumArchiveConfigResponse";
-import { RumArchiveConfigUpsertRequest } from "../models/RumArchiveConfigUpsertRequest";
-import { RumManagedArchiveErrorResponse } from "../models/RumManagedArchiveErrorResponse";
+import { RUMArchiveConfigListResponse } from "../models/RUMArchiveConfigListResponse";
+import { RUMArchiveConfigResponse } from "../models/RUMArchiveConfigResponse";
+import { RUMArchiveConfigUpsertRequest } from "../models/RUMArchiveConfigUpsertRequest";
+import { RUMManagedArchiveErrorResponse } from "../models/RUMManagedArchiveErrorResponse";
 
 export class RUMManagedArchivesApiRequestFactory extends BaseAPIRequestFactory {
   public async deleteRUMArchiveConfig(
@@ -148,7 +148,7 @@ export class RUMManagedArchivesApiRequestFactory extends BaseAPIRequestFactory {
 
   public async updateRUMArchiveConfig(
     appId: string,
-    body: RumArchiveConfigUpsertRequest,
+    body: RUMArchiveConfigUpsertRequest,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -187,7 +187,7 @@ export class RUMManagedArchivesApiRequestFactory extends BaseAPIRequestFactory {
     ]);
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
-      ObjectSerializer.serialize(body, "RumArchiveConfigUpsertRequest", ""),
+      ObjectSerializer.serialize(body, "RUMArchiveConfigUpsertRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -262,22 +262,22 @@ export class RUMManagedArchivesApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: RumManagedArchiveErrorResponse;
+      let body: RUMManagedArchiveErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "RumManagedArchiveErrorResponse",
+          "RUMManagedArchiveErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as RumManagedArchiveErrorResponse;
+        ) as RUMManagedArchiveErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<RumManagedArchiveErrorResponse>(
+        throw new ApiException<RUMManagedArchiveErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<RumManagedArchiveErrorResponse>(
+      throw new ApiException<RUMManagedArchiveErrorResponse>(
         response.httpStatusCode,
         body
       );
@@ -304,21 +304,21 @@ export class RUMManagedArchivesApiResponseProcessor {
    */
   public async getRUMArchiveConfig(
     response: ResponseContext
-  ): Promise<RumArchiveConfigResponse> {
+  ): Promise<RUMArchiveConfigResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 200) {
-      const body: RumArchiveConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigResponse",
+        "RUMArchiveConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigResponse;
+      ) as RUMArchiveConfigResponse;
       return body;
     }
     if (
@@ -357,22 +357,22 @@ export class RUMManagedArchivesApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: RumManagedArchiveErrorResponse;
+      let body: RUMManagedArchiveErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "RumManagedArchiveErrorResponse",
+          "RUMManagedArchiveErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as RumManagedArchiveErrorResponse;
+        ) as RUMManagedArchiveErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<RumManagedArchiveErrorResponse>(
+        throw new ApiException<RUMManagedArchiveErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<RumManagedArchiveErrorResponse>(
+      throw new ApiException<RUMManagedArchiveErrorResponse>(
         response.httpStatusCode,
         body
       );
@@ -380,16 +380,16 @@ export class RUMManagedArchivesApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumArchiveConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigResponse",
+        "RUMArchiveConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigResponse;
+      ) as RUMArchiveConfigResponse;
       return body;
     }
 
@@ -409,21 +409,21 @@ export class RUMManagedArchivesApiResponseProcessor {
    */
   public async listRUMArchiveConfigs(
     response: ResponseContext
-  ): Promise<RumArchiveConfigListResponse> {
+  ): Promise<RUMArchiveConfigListResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 200) {
-      const body: RumArchiveConfigListResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigListResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigListResponse",
+        "RUMArchiveConfigListResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigListResponse;
+      ) as RUMArchiveConfigListResponse;
       return body;
     }
     if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
@@ -458,22 +458,22 @@ export class RUMManagedArchivesApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: RumManagedArchiveErrorResponse;
+      let body: RUMManagedArchiveErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "RumManagedArchiveErrorResponse",
+          "RUMManagedArchiveErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as RumManagedArchiveErrorResponse;
+        ) as RUMManagedArchiveErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<RumManagedArchiveErrorResponse>(
+        throw new ApiException<RUMManagedArchiveErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<RumManagedArchiveErrorResponse>(
+      throw new ApiException<RUMManagedArchiveErrorResponse>(
         response.httpStatusCode,
         body
       );
@@ -481,16 +481,16 @@ export class RUMManagedArchivesApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumArchiveConfigListResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigListResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigListResponse",
+        "RUMArchiveConfigListResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigListResponse;
+      ) as RUMArchiveConfigListResponse;
       return body;
     }
 
@@ -510,21 +510,21 @@ export class RUMManagedArchivesApiResponseProcessor {
    */
   public async updateRUMArchiveConfig(
     response: ResponseContext
-  ): Promise<RumArchiveConfigResponse> {
+  ): Promise<RUMArchiveConfigResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 200) {
-      const body: RumArchiveConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigResponse",
+        "RUMArchiveConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigResponse;
+      ) as RUMArchiveConfigResponse;
       return body;
     }
     if (
@@ -563,22 +563,22 @@ export class RUMManagedArchivesApiResponseProcessor {
         contentType,
         this.configuration?.preserveLargeIntegers
       );
-      let body: RumManagedArchiveErrorResponse;
+      let body: RUMManagedArchiveErrorResponse;
       try {
         body = ObjectSerializer.deserialize(
           bodyText,
-          "RumManagedArchiveErrorResponse",
+          "RUMManagedArchiveErrorResponse",
           "",
           this.configuration?.preserveLargeIntegers
-        ) as RumManagedArchiveErrorResponse;
+        ) as RUMManagedArchiveErrorResponse;
       } catch (error) {
         logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<RumManagedArchiveErrorResponse>(
+        throw new ApiException<RUMManagedArchiveErrorResponse>(
           response.httpStatusCode,
           bodyText
         );
       }
-      throw new ApiException<RumManagedArchiveErrorResponse>(
+      throw new ApiException<RUMManagedArchiveErrorResponse>(
         response.httpStatusCode,
         body
       );
@@ -586,16 +586,16 @@ export class RUMManagedArchivesApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumArchiveConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMArchiveConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumArchiveConfigResponse",
+        "RUMArchiveConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumArchiveConfigResponse;
+      ) as RUMArchiveConfigResponse;
       return body;
     }
 
@@ -644,9 +644,9 @@ export interface RUMManagedArchivesApiUpdateRUMArchiveConfigRequest {
   appId: string;
   /**
    * JSON:API request body.
-   * @type RumArchiveConfigUpsertRequest
+   * @type RUMArchiveConfigUpsertRequest
    */
-  body: RumArchiveConfigUpsertRequest;
+  body: RUMArchiveConfigUpsertRequest;
 }
 
 export class RUMManagedArchivesApi {
@@ -695,7 +695,7 @@ export class RUMManagedArchivesApi {
   public getRUMArchiveConfig(
     param: RUMManagedArchivesApiGetRUMArchiveConfigRequest,
     options?: Configuration
-  ): Promise<RumArchiveConfigResponse> {
+  ): Promise<RUMArchiveConfigResponse> {
     const requestContextPromise = this.requestFactory.getRUMArchiveConfig(
       param.appId,
       options
@@ -716,7 +716,7 @@ export class RUMManagedArchivesApi {
   public listRUMArchiveConfigs(
     param: RUMManagedArchivesApiListRUMArchiveConfigsRequest = {},
     options?: Configuration
-  ): Promise<RumArchiveConfigListResponse> {
+  ): Promise<RUMArchiveConfigListResponse> {
     const requestContextPromise = this.requestFactory.listRUMArchiveConfigs(
       param.pageNumber,
       param.pageSize,
@@ -738,7 +738,7 @@ export class RUMManagedArchivesApi {
   public updateRUMArchiveConfig(
     param: RUMManagedArchivesApiUpdateRUMArchiveConfigRequest,
     options?: Configuration
-  ): Promise<RumArchiveConfigResponse> {
+  ): Promise<RUMArchiveConfigResponse> {
     const requestContextPromise = this.requestFactory.updateRUMArchiveConfig(
       param.appId,
       param.body,

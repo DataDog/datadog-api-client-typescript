@@ -11,20 +11,20 @@ const configuration = client.createConfiguration({
     },
   },
 });
-const apiInstance = new v2.RumRetentionFiltersApi(configuration);
+const apiInstance = new v2.RUMRetentionFiltersApi(configuration);
 
 // there is a valid "rum_exclusion_filter" in the system
 const RUM_EXCLUSION_FILTER_DATA_ID = process.env
   .RUM_EXCLUSION_FILTER_DATA_ID as string;
 
-const params: v2.RumRetentionFiltersApiGetExclusionFilterRequest = {
+const params: v2.RUMRetentionFiltersApiGetExclusionFilterRequest = {
   appId: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
   efId: RUM_EXCLUSION_FILTER_DATA_ID,
 };
 
 apiInstance
   .getExclusionFilter(params)
-  .then((data: v2.RumExclusionFilterResponse) => {
+  .then((data: v2.RUMExclusionFilterResponse) => {
     console.log(
       "API called successfully. Returned data: " + JSON.stringify(data)
     );

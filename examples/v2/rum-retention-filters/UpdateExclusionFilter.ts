@@ -11,20 +11,20 @@ const configuration = client.createConfiguration({
     },
   },
 });
-const apiInstance = new v2.RumRetentionFiltersApi(configuration);
+const apiInstance = new v2.RUMRetentionFiltersApi(configuration);
 
 // there is a valid "rum_exclusion_filter" in the system
 const RUM_EXCLUSION_FILTER_DATA_ID = process.env
   .RUM_EXCLUSION_FILTER_DATA_ID as string;
 
-const params: v2.RumRetentionFiltersApiUpdateExclusionFilterRequest = {
+const params: v2.RUMRetentionFiltersApiUpdateExclusionFilterRequest = {
   body: {
     data: {
       id: RUM_EXCLUSION_FILTER_DATA_ID,
       type: "exclusion_filters",
       attributes: {
         enabled: false,
-        name: "Example-Rum-Retention-Filter-updated",
+        name: "Example-RUM-Retention-Filter-updated",
       },
     },
   },
@@ -34,7 +34,7 @@ const params: v2.RumRetentionFiltersApiUpdateExclusionFilterRequest = {
 
 apiInstance
   .updateExclusionFilter(params)
-  .then((data: v2.RumExclusionFilterResponse) => {
+  .then((data: v2.RUMExclusionFilterResponse) => {
     console.log(
       "API called successfully. Returned data: " + JSON.stringify(data)
     );
