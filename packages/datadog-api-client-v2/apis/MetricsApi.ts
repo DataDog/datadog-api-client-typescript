@@ -3486,9 +3486,7 @@ export class MetricsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
-      response.httpStatusCode === 429 ||
-      response.httpStatusCode === 500 ||
-      response.httpStatusCode === 503
+      response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -5912,9 +5910,10 @@ export class MetricsApi {
   /**
    * Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and
    * historical metrics settings, how the metric is ingested, and the product that reports it.
-   * Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`.
-   * The request doesn't fail, and no not-found entry is returned. To find missing metrics, compare the returned `id`
-   * values with the names you requested.
+   * Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,
+   * and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you
+   * requested. If the service can't check which of the requested metrics belong to your organization, the whole
+   * request fails with a server error instead of leaving metrics out; retry the request.
    * @param param The request object
    */
   public listMetricMetadata(
