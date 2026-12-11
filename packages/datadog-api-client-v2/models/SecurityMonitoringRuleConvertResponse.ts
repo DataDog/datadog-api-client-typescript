@@ -11,7 +11,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class SecurityMonitoringRuleConvertResponse {
   /**
-   * the ID of the rule.
+   * The ID of the rule.
    */
   "ruleId"?: string;
   /**
