@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { SecurityEntityConfigRisks } from "./SecurityEntityConfigRisks";
+import { SecurityEntityIdentityAttributes } from "./SecurityEntityIdentityAttributes";
 import { SecurityEntityMetadata } from "./SecurityEntityMetadata";
 import { SecurityEntityRiskScoreAttributesSeverity } from "./SecurityEntityRiskScoreAttributesSeverity";
 
@@ -17,6 +18,14 @@ export class SecurityEntityRiskScoreAttributes {
    * Cloud account IDs associated with the entity.
    */
   "accountIds": Array<string>;
+  /**
+   * Pre-modifier risk score, before any entity-level multipliers are applied.
+   */
+  "baseRiskScore"?: number;
+  /**
+   * Number of raw entities collapsed under this resolved identity. Absent on unresolved rows.
+   */
+  "childEntityCount"?: Int64;
   /**
    * Configuration risks associated with the entity
    */
@@ -54,6 +63,12 @@ export class SecurityEntityRiskScoreAttributes {
    */
   "firstDetected": Int64;
   /**
+   * Identity-provider attributes associated with the entity.
+   * Every field is optional and only present when the underlying identity source provides it.
+   * Array-valued fields can hold multiple values when several identity sources map to the same entity.
+   */
+  "identityAttributes"?: SecurityEntityIdentityAttributes;
+  /**
    * Title of the most recent signal detected for this entity.
    */
   "lastActivityTitle": string;
@@ -62,13 +77,23 @@ export class SecurityEntityRiskScoreAttributes {
    */
   "lastDetected": Int64;
   /**
+   * Grouping key for entities resolved against an identity provider.
+   * Set to the resolved identity (for example, an email address) for grouped rows,
+   * and absent for unresolved entities.
+   */
+  "resolvedEntityId"?: string;
+  /**
+   * Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
+   */
+  "resolvedEntityName"?: string;
+  /**
    * Current risk score for the entity.
    */
-  "riskScore": Int64;
+  "riskScore": number;
   /**
    * Change in risk score compared to previous period.
    */
-  "riskScoreEvolution": Int64;
+  "riskScoreEvolution": number;
   /**
    * Severity level based on risk score
    */
@@ -77,6 +102,14 @@ export class SecurityEntityRiskScoreAttributes {
    * Number of risk-contributing security signals detected for this entity.
    */
   "signalsDetected": Int64;
+  /**
+   * Names of the top contributing entities, ordered by contribution. Populated only in grouped-mode responses.
+   */
+  "topContributorNames"?: Array<string>;
+  /**
+   * Risk scores of the top contributing entities, aligned by index with the top contributor names. Populated only in grouped-mode responses.
+   */
+  "topContributorScores"?: Array<number>;
 
   /**
    * A container for additional, undeclared properties.
@@ -98,6 +131,16 @@ export class SecurityEntityRiskScoreAttributes {
       baseName: "accountIds",
       type: "Array<string>",
       required: true,
+    },
+    baseRiskScore: {
+      baseName: "baseRiskScore",
+      type: "number",
+      format: "double",
+    },
+    childEntityCount: {
+      baseName: "childEntityCount",
+      type: "number",
+      format: "int64",
     },
     configRisks: {
       baseName: "configRisks",
@@ -141,6 +184,10 @@ export class SecurityEntityRiskScoreAttributes {
       required: true,
       format: "int64",
     },
+    identityAttributes: {
+      baseName: "identityAttributes",
+      type: "SecurityEntityIdentityAttributes",
+    },
     lastActivityTitle: {
       baseName: "lastActivityTitle",
       type: "string",
@@ -152,17 +199,25 @@ export class SecurityEntityRiskScoreAttributes {
       required: true,
       format: "int64",
     },
+    resolvedEntityId: {
+      baseName: "resolvedEntityID",
+      type: "string",
+    },
+    resolvedEntityName: {
+      baseName: "resolvedEntityName",
+      type: "string",
+    },
     riskScore: {
       baseName: "riskScore",
       type: "number",
       required: true,
-      format: "int64",
+      format: "double",
     },
     riskScoreEvolution: {
       baseName: "riskScoreEvolution",
       type: "number",
       required: true,
-      format: "int64",
+      format: "double",
     },
     severity: {
       baseName: "severity",
@@ -174,6 +229,14 @@ export class SecurityEntityRiskScoreAttributes {
       type: "number",
       required: true,
       format: "int64",
+    },
+    topContributorNames: {
+      baseName: "topContributorNames",
+      type: "Array<string>",
+    },
+    topContributorScores: {
+      baseName: "topContributorScores",
+      type: "Array<number>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
