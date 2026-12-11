@@ -48,6 +48,12 @@ export class ObservabilityPipelineConfig {
    */
   "sources": Array<ObservabilityPipelineConfigSourceItem>;
   /**
+   * Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually.
+   * Preserve the exact value returned by the API when updating a pipeline. Omit it to remove the UI rendering hints.
+   * The decoded JSON object must not exceed 10,240 bytes. Invalid metadata is discarded without rejecting an otherwise valid pipeline.
+   */
+  "uiMetadata"?: string;
+  /**
    * Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`.
    * The legacy syntax is deprecated and will eventually be removed.
    * Requires Observability Pipelines Worker 2.11 or later.
@@ -101,6 +107,10 @@ export class ObservabilityPipelineConfig {
       baseName: "sources",
       type: "Array<ObservabilityPipelineConfigSourceItem>",
       required: true,
+    },
+    uiMetadata: {
+      baseName: "ui_metadata",
+      type: "string",
     },
     useLegacySearchSyntax: {
       baseName: "use_legacy_search_syntax",
