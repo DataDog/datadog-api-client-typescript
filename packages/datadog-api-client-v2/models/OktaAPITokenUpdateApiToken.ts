@@ -8,7 +8,7 @@ import { ActionConnectionAWSSecretsManagerReference } from "./ActionConnectionAW
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The `OktaAPITokenUpdate` `api_token`.
+ * Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
  */
 
 export type OktaAPITokenUpdateApiToken =
