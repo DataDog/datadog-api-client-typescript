@@ -17238,6 +17238,16 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "ScheduleOnCallResponders",
     },
+    "v2.ListOnCallTeams": {
+        "operationResponseType": "OnCallTeamsResponse",
+    },
+    "v2.GetOnCallTeam": {
+        "teamId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "OnCallTeamResponse",
+    },
     "v2.GetTeamOnCallUsers": {
         "include": {
             "type": "string",

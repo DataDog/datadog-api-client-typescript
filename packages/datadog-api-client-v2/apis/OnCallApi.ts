@@ -36,6 +36,8 @@ import { OnCallPageData } from "../models/OnCallPageData";
 import { OnCallPageResponse } from "../models/OnCallPageResponse";
 import { OnCallPagesResponse } from "../models/OnCallPagesResponse";
 import { OnCallPagesSort } from "../models/OnCallPagesSort";
+import { OnCallTeamResponse } from "../models/OnCallTeamResponse";
+import { OnCallTeamsResponse } from "../models/OnCallTeamsResponse";
 import { OverrideCreateResponse } from "../models/OverrideCreateResponse";
 import { OverrideData } from "../models/OverrideData";
 import { Overrides } from "../models/Overrides";
@@ -769,6 +771,45 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getOnCallTeam(
+    teamId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'teamId' is not null or undefined
+    if (teamId === null || teamId === undefined) {
+      throw new RequiredError("teamId", "getOnCallTeam");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/on-call/teams/{team_id}".replace(
+      "{team_id}",
+      encodeURIComponent(String(teamId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.getOnCallTeam")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getOnCallTeamRoutingRules(
     teamId: string,
     include?: string,
@@ -1312,6 +1353,36 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(include, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listOnCallTeams(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // Path Params
+    const localVarPath = "/api/v2/on-call/teams";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.listOnCallTeams")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -3105,6 +3176,108 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getOnCallTeam
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getOnCallTeam(
+    response: ResponseContext
+  ): Promise<OnCallTeamResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: OnCallTeamResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "OnCallTeamResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as OnCallTeamResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: OnCallTeamResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "OnCallTeamResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as OnCallTeamResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getOnCallTeamRoutingRules
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4001,6 +4174,104 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listOnCallTeams
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOnCallTeams(
+    response: ResponseContext
+  ): Promise<OnCallTeamsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: OnCallTeamsResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "OnCallTeamsResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as OnCallTeamsResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: OnCallTeamsResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "OnCallTeamsResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as OnCallTeamsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listScheduleOverrides
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4861,6 +5132,14 @@ export interface OnCallApiGetOnCallScheduleRequest {
   include?: string;
 }
 
+export interface OnCallApiGetOnCallTeamRequest {
+  /**
+   * The team ID
+   * @type string
+   */
+  teamId: string;
+}
+
 export interface OnCallApiGetOnCallTeamRoutingRulesRequest {
   /**
    * The team ID
@@ -5525,6 +5804,27 @@ export class OnCallApi {
   }
 
   /**
+   * Get a team that has On-Call configured. Returns `404` if the team doesn't exist or doesn't have On-Call configured.
+   * @param param The request object
+   */
+  public getOnCallTeam(
+    param: OnCallApiGetOnCallTeamRequest,
+    options?: Configuration
+  ): Promise<OnCallTeamResponse> {
+    const requestContextPromise = this.requestFactory.getOnCallTeam(
+      param.teamId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getOnCallTeam(responseContext);
+        });
+    });
+  }
+
+  /**
    * Get a team's On-Call routing rules
    * @param param The request object
    */
@@ -5884,6 +6184,23 @@ export class OnCallApi {
       }
       param.pageNumber = Number(param.pageNumber) + 1;
     }
+  }
+
+  /**
+   * List all teams in the organization that have On-Call configured.
+   * @param param The request object
+   */
+  public listOnCallTeams(
+    options?: Configuration
+  ): Promise<OnCallTeamsResponse> {
+    const requestContextPromise = this.requestFactory.listOnCallTeams(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOnCallTeams(responseContext);
+        });
+    });
   }
 
   /**

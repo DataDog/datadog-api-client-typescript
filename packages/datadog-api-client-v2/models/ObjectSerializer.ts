@@ -4783,6 +4783,10 @@ import { OnCallPagesResponse } from "./OnCallPagesResponse";
 import { OnCallPhoneNotificationRuleSettings } from "./OnCallPhoneNotificationRuleSettings";
 import { OnCallShiftChangeTrigger } from "./OnCallShiftChangeTrigger";
 import { OnCallShiftChangeTriggerWrapper } from "./OnCallShiftChangeTriggerWrapper";
+import { OnCallTeamAttributes } from "./OnCallTeamAttributes";
+import { OnCallTeamData } from "./OnCallTeamData";
+import { OnCallTeamResponse } from "./OnCallTeamResponse";
+import { OnCallTeamsResponse } from "./OnCallTeamsResponse";
 import { OnCallTrigger } from "./OnCallTrigger";
 import { OnCallTriggerWrapper } from "./OnCallTriggerWrapper";
 import { OnDemandConcurrencyCap } from "./OnDemandConcurrencyCap";
@@ -10593,6 +10597,7 @@ const enumsMap: { [key: string]: any[] } = {
     "-priority",
   ],
   OnCallPhoneNotificationRuleMethod: ["sms", "voice"],
+  OnCallTeamDataType: ["teams"],
   OnDemandConcurrencyCapType: ["on_demand_concurrency_cap"],
   OpenAIAPIKeyType: ["OpenAIAPIKey"],
   OpenAICodexIntegrationAccountBearerTokenAuthType: ["bearer_token"],
@@ -18373,6 +18378,10 @@ const typeMap: { [index: string]: any } = {
   OnCallPhoneNotificationRuleSettings: OnCallPhoneNotificationRuleSettings,
   OnCallShiftChangeTrigger: OnCallShiftChangeTrigger,
   OnCallShiftChangeTriggerWrapper: OnCallShiftChangeTriggerWrapper,
+  OnCallTeamAttributes: OnCallTeamAttributes,
+  OnCallTeamData: OnCallTeamData,
+  OnCallTeamResponse: OnCallTeamResponse,
+  OnCallTeamsResponse: OnCallTeamsResponse,
   OnCallTrigger: OnCallTrigger,
   OnCallTriggerWrapper: OnCallTriggerWrapper,
   OnDemandConcurrencyCap: OnDemandConcurrencyCap,
