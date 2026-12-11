@@ -70,6 +70,9 @@ import { AWSCloudAuthIntakeMappingCreateData } from "./AWSCloudAuthIntakeMapping
 import { AWSCloudAuthIntakeMappingCreateRequest } from "./AWSCloudAuthIntakeMappingCreateRequest";
 import { AWSCloudAuthIntakeMappingDataResponse } from "./AWSCloudAuthIntakeMappingDataResponse";
 import { AWSCloudAuthIntakeMappingResponse } from "./AWSCloudAuthIntakeMappingResponse";
+import { AWSCloudAuthIntakeMappingUpdateAttributes } from "./AWSCloudAuthIntakeMappingUpdateAttributes";
+import { AWSCloudAuthIntakeMappingUpdateData } from "./AWSCloudAuthIntakeMappingUpdateData";
+import { AWSCloudAuthIntakeMappingUpdateRequest } from "./AWSCloudAuthIntakeMappingUpdateRequest";
 import { AWSCloudAuthIntakeMappingsResponse } from "./AWSCloudAuthIntakeMappingsResponse";
 import { AWSCloudAuthPersonaMappingAttributesResponse } from "./AWSCloudAuthPersonaMappingAttributesResponse";
 import { AWSCloudAuthPersonaMappingCreateAttributes } from "./AWSCloudAuthPersonaMappingCreateAttributes";
@@ -12421,6 +12424,11 @@ const typeMap: { [index: string]: any } = {
     AWSCloudAuthIntakeMappingCreateRequest,
   AWSCloudAuthIntakeMappingDataResponse: AWSCloudAuthIntakeMappingDataResponse,
   AWSCloudAuthIntakeMappingResponse: AWSCloudAuthIntakeMappingResponse,
+  AWSCloudAuthIntakeMappingUpdateAttributes:
+    AWSCloudAuthIntakeMappingUpdateAttributes,
+  AWSCloudAuthIntakeMappingUpdateData: AWSCloudAuthIntakeMappingUpdateData,
+  AWSCloudAuthIntakeMappingUpdateRequest:
+    AWSCloudAuthIntakeMappingUpdateRequest,
   AWSCloudAuthIntakeMappingsResponse: AWSCloudAuthIntakeMappingsResponse,
   AWSCloudAuthPersonaMappingAttributesResponse:
     AWSCloudAuthPersonaMappingAttributesResponse,

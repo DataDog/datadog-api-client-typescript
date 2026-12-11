@@ -965,6 +965,7 @@ export function createConfiguration(
       "v2.listOIDCCloudAuthPersonaMappings": false,
       "v2.listOIDCCloudAuthProviders": false,
       "v2.listTerraformCloudAuthPersonaMappings": false,
+      "v2.updateAWSCloudAuthIntakeMapping": false,
     },
     conf.isIaC || false,
     conf.preserveLargeIntegers || false
