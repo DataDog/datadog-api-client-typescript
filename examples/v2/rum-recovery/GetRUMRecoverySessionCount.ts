@@ -10,13 +10,12 @@ const apiInstance = new v2.RUMRecoveryApi(configuration);
 const params: v2.RUMRecoveryApiGetRUMRecoverySessionCountRequest = {
   body: {
     data: {
-      attributes: {
-        from: 1789905600000,
-        query: "service:web",
-        to: 1789992000000,
-      },
-      id: "11111111-1111-4111-8111-111111111111",
       type: "rum_recovery_count",
+      attributes: {
+        query: "service:rum18600-fixture",
+        from: 1621077071000,
+        to: 1636629071000,
+      },
     },
   },
 };

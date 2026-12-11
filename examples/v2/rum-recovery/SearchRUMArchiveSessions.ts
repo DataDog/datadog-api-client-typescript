@@ -10,16 +10,13 @@ const apiInstance = new v2.RUMRecoveryApi(configuration);
 const params: v2.RUMRecoveryApiSearchRUMArchiveSessionsRequest = {
   body: {
     data: {
-      attributes: {
-        cursor: "example",
-        from: 1789905600000,
-        hideRetained: false,
-        limit: 0,
-        query: "service:web",
-        to: 1789992000000,
-      },
-      id: "11111111-1111-4111-8111-111111111111",
       type: "rum_archive_sessions_request",
+      attributes: {
+        query: "service:rum18600-fixture",
+        from: 1636024271000,
+        to: 1636629071000,
+        limit: 1,
+      },
     },
   },
 };
