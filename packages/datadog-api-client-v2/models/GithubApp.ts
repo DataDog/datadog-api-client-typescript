@@ -16,19 +16,19 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class GithubApp {
   /**
-   * The numeric ID of the GitHub App.
+   * The numeric ID of your GitHub App, found on the app settings page.
    */
   "githubAppId": GithubAppGithubAppId;
   /**
-   * The installation ID of the GitHub App.
+   * The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
    */
   "githubInstallationId": GithubAppGithubInstallationId;
   /**
-   * Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+   * Override for GitHub Enterprise Server (leave blank for github.com).
    */
   "hostname"?: GithubAppHostname;
   /**
-   * PEM-encoded RSA private key for the GitHub App.
+   * PEM-encoded RSA private key generated from the GitHub App settings page.
    */
   "privateKey": GithubAppPrivateKey;
   /**

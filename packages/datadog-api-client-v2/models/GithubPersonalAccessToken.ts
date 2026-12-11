@@ -18,7 +18,7 @@ export class GithubPersonalAccessToken {
    */
   "accessToken": GithubPersonalAccessTokenAccessToken;
   /**
-   * Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+   * Override for GitHub Enterprise Server (leave blank for github.com).
    */
   "hostname"?: GithubPersonalAccessTokenHostname;
   /**

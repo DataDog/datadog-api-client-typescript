@@ -8,7 +8,7 @@ import { ActionConnectionAWSSecretsManagerReference } from "./ActionConnectionAW
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The installation ID of the GitHub App.
+ * The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
  */
 
 export type GithubAppUpdateGithubInstallationId =

@@ -8,7 +8,7 @@ import { ActionConnectionAWSSecretsManagerReference } from "./ActionConnectionAW
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * PEM-encoded RSA private key for the GitHub App.
+ * PEM-encoded RSA private key generated from the GitHub App settings page.
  */
 
 export type GithubAppUpdatePrivateKey =
