@@ -948,6 +948,7 @@ export {
   FeatureFlagsApiCreateFeatureFlagRequest,
   FeatureFlagsApiCreateFeatureFlagsEnvironmentRequest,
   FeatureFlagsApiCreateFlagSuggestionRequest,
+  FeatureFlagsApiCreateSavedFilterRequest,
   FeatureFlagsApiCreateVariantForFeatureFlagRequest,
   FeatureFlagsApiDeleteFeatureFlagsEnvironmentRequest,
   FeatureFlagsApiDeleteFlagSuggestionRequest,
@@ -962,6 +963,7 @@ export {
   FeatureFlagsApiListFeatureFlagHistoryRequest,
   FeatureFlagsApiListFeatureFlagsRequest,
   FeatureFlagsApiListFeatureFlagsEnvironmentsRequest,
+  FeatureFlagsApiListSavedFiltersRequest,
   FeatureFlagsApiPauseExposureScheduleRequest,
   FeatureFlagsApiRejectFlagSuggestionRequest,
   FeatureFlagsApiResumeExposureScheduleRequest,
@@ -4380,6 +4382,9 @@ export { CreateRulesetRequestDataAttributesRulesItemsQueryAddition } from "./mod
 export { CreateRulesetRequestDataAttributesRulesItemsReferenceTable } from "./models/CreateRulesetRequestDataAttributesRulesItemsReferenceTable";
 export { CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems } from "./models/CreateRulesetRequestDataAttributesRulesItemsReferenceTableFieldPairsItems";
 export { CreateRulesetRequestDataType } from "./models/CreateRulesetRequestDataType";
+export { CreateSavedFilterAttributes } from "./models/CreateSavedFilterAttributes";
+export { CreateSavedFilterData } from "./models/CreateSavedFilterData";
+export { CreateSavedFilterRequest } from "./models/CreateSavedFilterRequest";
 export { CreateServiceNowTicketRequestArray } from "./models/CreateServiceNowTicketRequestArray";
 export { CreateServiceNowTicketRequestData } from "./models/CreateServiceNowTicketRequestData";
 export { CreateServiceNowTicketRequestDataAttributes } from "./models/CreateServiceNowTicketRequestDataAttributes";
@@ -10117,6 +10122,10 @@ export { SavedFilterPermissionDeniedData } from "./models/SavedFilterPermissionD
 export { SavedFilterPermissionDeniedResponse } from "./models/SavedFilterPermissionDeniedResponse";
 export { SavedFilterPermissionDeniedType } from "./models/SavedFilterPermissionDeniedType";
 export { SavedFilterResponse } from "./models/SavedFilterResponse";
+export { SavedFiltersListMeta } from "./models/SavedFiltersListMeta";
+export { SavedFiltersListResponse } from "./models/SavedFiltersListResponse";
+export { SavedFilterSummaryAttributes } from "./models/SavedFilterSummaryAttributes";
+export { SavedFilterSummaryData } from "./models/SavedFilterSummaryData";
 export { SavedFilterTargetingRule } from "./models/SavedFilterTargetingRule";
 export { SavedFilterTargetingRuleRequest } from "./models/SavedFilterTargetingRuleRequest";
 export { SBOM } from "./models/SBOM";

@@ -25,6 +25,7 @@ import { CreateAllocationsRequest } from "../models/CreateAllocationsRequest";
 import { CreateEnvironmentRequest } from "../models/CreateEnvironmentRequest";
 import { CreateFeatureFlagRequest } from "../models/CreateFeatureFlagRequest";
 import { CreateFlagSuggestionRequest } from "../models/CreateFlagSuggestionRequest";
+import { CreateSavedFilterRequest } from "../models/CreateSavedFilterRequest";
 import { CreateVariantRequest } from "../models/CreateVariantRequest";
 import { EnvironmentResponse } from "../models/EnvironmentResponse";
 import { FeatureFlagApprovalRequiredResponse } from "../models/FeatureFlagApprovalRequiredResponse";
@@ -45,7 +46,9 @@ import { PatchSavedFilterConflictResponse } from "../models/PatchSavedFilterConf
 import { PatchSavedFilterForbiddenResponse } from "../models/PatchSavedFilterForbiddenResponse";
 import { PatchSavedFilterRequest } from "../models/PatchSavedFilterRequest";
 import { RejectFlagSuggestionRequest } from "../models/RejectFlagSuggestionRequest";
+import { SavedFilterJSONAPIErrorResponse } from "../models/SavedFilterJSONAPIErrorResponse";
 import { SavedFilterResponse } from "../models/SavedFilterResponse";
+import { SavedFiltersListResponse } from "../models/SavedFiltersListResponse";
 import { UpdateEnvironmentRequest } from "../models/UpdateEnvironmentRequest";
 import { UpdateFeatureFlagApprovalsRequest } from "../models/UpdateFeatureFlagApprovalsRequest";
 import { UpdateFeatureFlagRequest } from "../models/UpdateFeatureFlagRequest";
@@ -433,6 +436,54 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
       ObjectSerializer.serialize(body, "CreateFlagSuggestionRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createSavedFilter(
+    body: CreateSavedFilterRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createSavedFilter");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FeatureFlagsApi.createSavedFilter")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "CreateSavedFilterRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -1338,6 +1389,70 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "offset",
         ObjectSerializer.serialize(offset, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listSavedFilters(
+    search?: string,
+    offset?: Int64Input,
+    includeArchived?: boolean,
+    includeRules?: boolean,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // Path Params
+    const localVarPath = "/api/v2/feature-flags/saved-filters";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FeatureFlagsApi.listSavedFilters")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (search !== undefined) {
+      requestContext.setQueryParam(
+        "search",
+        ObjectSerializer.serialize(search, "string", ""),
+        ""
+      );
+    }
+    if (offset !== undefined) {
+      requestContext.setQueryParam(
+        "offset",
+        ObjectSerializer.serialize(offset, "number", "int64"),
+        ""
+      );
+    }
+    if (includeArchived !== undefined) {
+      requestContext.setQueryParam(
+        "include_archived",
+        ObjectSerializer.serialize(includeArchived, "boolean", ""),
+        ""
+      );
+    }
+    if (includeRules !== undefined) {
+      requestContext.setQueryParam(
+        "include_rules",
+        ObjectSerializer.serialize(includeRules, "boolean", ""),
         ""
       );
     }
@@ -2796,6 +2911,111 @@ export class FeatureFlagsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createSavedFilter
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createSavedFilter(
+    response: ResponseContext
+  ): Promise<SavedFilterResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: SavedFilterResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SavedFilterResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SavedFilterResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 409) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: SavedFilterJSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "SavedFilterJSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SavedFilterJSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<SavedFilterJSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<SavedFilterJSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SavedFilterResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SavedFilterResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SavedFilterResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createVariantForFeatureFlag
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4051,6 +4271,85 @@ export class FeatureFlagsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as ListEnvironmentsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listSavedFilters
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSavedFilters(
+    response: ResponseContext
+  ): Promise<SavedFiltersListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SavedFiltersListResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SavedFiltersListResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SavedFiltersListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SavedFiltersListResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SavedFiltersListResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SavedFiltersListResponse;
       return body;
     }
 
@@ -5445,6 +5744,13 @@ export interface FeatureFlagsApiCreateFlagSuggestionRequest {
   body: CreateFlagSuggestionRequest;
 }
 
+export interface FeatureFlagsApiCreateSavedFilterRequest {
+  /**
+   * @type CreateSavedFilterRequest
+   */
+  body: CreateSavedFilterRequest;
+}
+
 export interface FeatureFlagsApiCreateVariantForFeatureFlagRequest {
   /**
    * The ID of the feature flag.
@@ -5762,6 +6068,29 @@ export interface FeatureFlagsApiListFeatureFlagsEnvironmentsRequest {
    * @type Int64Input
    */
   offset?: Int64Input;
+}
+
+export interface FeatureFlagsApiListSavedFiltersRequest {
+  /**
+   * Filter saved filters by a case-insensitive substring match on the name.
+   * @type string
+   */
+  search?: string;
+  /**
+   * The page offset. Must be zero or greater. Page size is fixed at 50.
+   * @type Int64Input
+   */
+  offset?: Int64Input;
+  /**
+   * If `true`, include archived saved filters. Defaults to `false`.
+   * @type boolean
+   */
+  includeArchived?: boolean;
+  /**
+   * If `true`, include the full targeting rules and conditions for each saved filter. Defaults to `false`.
+   * @type boolean
+   */
+  includeRules?: boolean;
 }
 
 export interface FeatureFlagsApiPauseExposureScheduleRequest {
@@ -6178,6 +6507,36 @@ export class FeatureFlagsApi {
   }
 
   /**
+   * Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+   * Datadog generates the saved filter ID; use the `data.id` returned in the response to reference the filter
+   * from dependent operations.
+   * Supports both `RULES` and `LIST` filters. Must contain at least one targeting rule.
+   * Filter names are unique within an organization, so a name that is already in use returns `409 Conflict`.
+   * Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+   * `400 Bad Request`. A saved filter can be referenced from a feature flag's allocation targeting rules and
+   * from experiment protocol targeting rules.
+   * The optional `migration_metadata` attribute is returned by this operation and by the list operation, which
+   * lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+   * @param param The request object
+   */
+  public createSavedFilter(
+    param: FeatureFlagsApiCreateSavedFilterRequest,
+    options?: Configuration
+  ): Promise<SavedFilterResponse> {
+    const requestContextPromise = this.requestFactory.createSavedFilter(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createSavedFilter(responseContext);
+        });
+    });
+  }
+
+  /**
    * Adds a single new variant to an existing feature flag. This endpoint is
    * additive-only: it never modifies existing variants. A request whose `key`
    * already exists on the flag is rejected with `409 Conflict`; a `value`
@@ -6583,6 +6942,33 @@ export class FeatureFlagsApi {
           return this.responseProcessor.listFeatureFlagsEnvironments(
             responseContext
           );
+        });
+    });
+  }
+
+  /**
+   * Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+   * Page size is fixed at 50; paginate by stepping `offset`. The `meta.total` field carries the full count.
+   * Each item includes `migration_metadata` when present, which lets a migration tool match filters against its
+   * source system without fetching each one individually.
+   * @param param The request object
+   */
+  public listSavedFilters(
+    param: FeatureFlagsApiListSavedFiltersRequest = {},
+    options?: Configuration
+  ): Promise<SavedFiltersListResponse> {
+    const requestContextPromise = this.requestFactory.listSavedFilters(
+      param.search,
+      param.offset,
+      param.includeArchived,
+      param.includeRules,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSavedFilters(responseContext);
         });
     });
   }
