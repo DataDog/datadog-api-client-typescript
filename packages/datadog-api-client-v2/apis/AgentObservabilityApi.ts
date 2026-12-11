@@ -1023,13 +1023,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteLLMObsCustomEvalConfig'");
-    if (!_config.unstableOperations["v2.deleteLLMObsCustomEvalConfig"]) {
-      throw new Error(
-        "Unstable operation 'deleteLLMObsCustomEvalConfig' is disabled"
-      );
-    }
-
     // verify required parameter 'evalName' is not null or undefined
     if (evalName === null || evalName === undefined) {
       throw new RequiredError("evalName", "deleteLLMObsCustomEvalConfig");
@@ -1037,7 +1030,7 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
 
     // Path Params
     const localVarPath =
-      "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}".replace(
+      "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}".replace(
         "{eval_name}",
         encodeURIComponent(String(evalName))
       );
@@ -1638,13 +1631,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getLLMObsCustomEvalConfig'");
-    if (!_config.unstableOperations["v2.getLLMObsCustomEvalConfig"]) {
-      throw new Error(
-        "Unstable operation 'getLLMObsCustomEvalConfig' is disabled"
-      );
-    }
-
     // verify required parameter 'evalName' is not null or undefined
     if (evalName === null || evalName === undefined) {
       throw new RequiredError("evalName", "getLLMObsCustomEvalConfig");
@@ -1652,7 +1638,7 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
 
     // Path Params
     const localVarPath =
-      "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}".replace(
+      "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}".replace(
         "{eval_name}",
         encodeURIComponent(String(evalName))
       );
@@ -1946,15 +1932,8 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listLLMObsCustomEvalConfigs'");
-    if (!_config.unstableOperations["v2.listLLMObsCustomEvalConfigs"]) {
-      throw new Error(
-        "Unstable operation 'listLLMObsCustomEvalConfigs' is disabled"
-      );
-    }
-
     // Path Params
-    const localVarPath = "/api/unstable/llm-obs/config/evaluators/custom";
+    const localVarPath = "/api/v2/llm-obs/v1/evaluators/custom";
 
     // Make Request Context
     const requestContext = _config
@@ -3569,13 +3548,6 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'updateLLMObsCustomEvalConfig'");
-    if (!_config.unstableOperations["v2.updateLLMObsCustomEvalConfig"]) {
-      throw new Error(
-        "Unstable operation 'updateLLMObsCustomEvalConfig' is disabled"
-      );
-    }
-
     // verify required parameter 'evalName' is not null or undefined
     if (evalName === null || evalName === undefined) {
       throw new RequiredError("evalName", "updateLLMObsCustomEvalConfig");
@@ -3588,7 +3560,7 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
 
     // Path Params
     const localVarPath =
-      "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}".replace(
+      "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}".replace(
         "{eval_name}",
         encodeURIComponent(String(evalName))
       );
