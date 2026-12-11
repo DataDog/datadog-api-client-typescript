@@ -11,6 +11,10 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class ApplicationSecurityWafCustomRuleActionParameters {
   /**
+   * The gRPC status code to return when the WAF custom rule blocks a gRPC request. Used only with `block_request`.
+   */
+  "grpcStatusCode"?: Int64;
+  /**
    * The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
    * where it is required. Must be a path starting with `/` or an `http` or `https` URL.
    */
@@ -20,6 +24,11 @@ export class ApplicationSecurityWafCustomRuleActionParameters {
    * With `redirect_request`, it must be 301, 302, 303, or 307.
    */
   "statusCode"?: Int64;
+  /**
+   * The type of the blocking response body. Used only with `block_request`. Tracers support `auto`,
+   * `html`, and `json`.
+   */
+  "type"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -37,6 +46,11 @@ export class ApplicationSecurityWafCustomRuleActionParameters {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    grpcStatusCode: {
+      baseName: "grpc_status_code",
+      type: "number",
+      format: "int64",
+    },
     location: {
       baseName: "location",
       type: "string",
@@ -45,6 +59,10 @@ export class ApplicationSecurityWafCustomRuleActionParameters {
       baseName: "status_code",
       type: "number",
       format: "int64",
+    },
+    type: {
+      baseName: "type",
+      type: "string",
     },
     additionalProperties: {
       baseName: "additionalProperties",
