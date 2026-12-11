@@ -7813,6 +7813,7 @@ const enumsMap: { [key: string]: any[] } = {
   AiGatewayBudgetInstancesSummaryType: ["budget-instances-summary"],
   AiGatewayBudgetLimitMode: ["shared", "per_instance"],
   AiGatewayBudgetPeriodType: ["budget-periods"],
+  AiGatewayBudgetTrackExistingStatus: ["succeeded", "failed"],
   AiGatewayBudgetType: ["budgets"],
   AiGatewayBudgetWindowPolicy: ["DAILY", "WEEKLY", "MONTHLY"],
   AiGatewayCaptureConfigurationResponseDataAttributesDefaultMode: [

@@ -5,6 +5,7 @@
  */
 import { AiGatewayBudgetEnforcement } from "./AiGatewayBudgetEnforcement";
 import { AiGatewayBudgetSelectorEntry } from "./AiGatewayBudgetSelectorEntry";
+import { AiGatewayBudgetTrackExistingStatus } from "./AiGatewayBudgetTrackExistingStatus";
 import { AiGatewayBudgetWindowPolicy } from "./AiGatewayBudgetWindowPolicy";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
@@ -46,6 +47,13 @@ export class AiGatewayBudgetAttributes {
    */
   "scopeRestricted": boolean;
   /**
+   * Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+   * has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+   * string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+   * date type with millisecond precision still matches.
+   */
+  "scopeUpdatedAt"?: Date;
+  /**
    * Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
    */
   "selector"?: Array<AiGatewayBudgetSelectorEntry>;
@@ -57,6 +65,12 @@ export class AiGatewayBudgetAttributes {
    * Optional Datadog Team scope.
    */
   "teamId"?: string;
+  /**
+   * Result of the `track_existing` recount. Present on update responses only when the request sets
+   * `track_existing` to `true`. A failed recount leaves the other changes, including a scope change, saved.
+   * Retry it with another update.
+   */
+  "trackExistingStatus"?: AiGatewayBudgetTrackExistingStatus;
   /**
    * Time when the resource was last updated.
    */
@@ -133,6 +147,11 @@ export class AiGatewayBudgetAttributes {
       type: "boolean",
       required: true,
     },
+    scopeUpdatedAt: {
+      baseName: "scope_updated_at",
+      type: "Date",
+      format: "date-time",
+    },
     selector: {
       baseName: "selector",
       type: "Array<AiGatewayBudgetSelectorEntry>",
@@ -146,6 +165,10 @@ export class AiGatewayBudgetAttributes {
       baseName: "team_id",
       type: "string",
       format: "uuid",
+    },
+    trackExistingStatus: {
+      baseName: "track_existing_status",
+      type: "AiGatewayBudgetTrackExistingStatus",
     },
     updatedAt: {
       baseName: "updated_at",
