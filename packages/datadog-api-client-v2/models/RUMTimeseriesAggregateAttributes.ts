@@ -23,7 +23,7 @@ export class RUMTimeseriesAggregateAttributes {
    */
   "name": string;
   /**
-   * Stored timeseries schema (`object-v2`).
+   * Timeseries schema.
    */
   "schema": string;
 

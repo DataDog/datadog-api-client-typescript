@@ -2723,7 +2723,7 @@ export interface RUMApiAggregateRUMTimeseriesRequest {
    */
   applicationId: string;
   /**
-   * Name of the `object-v2` timeseries to query.
+   * Performance signal to query.
    * @type RUMTimeseriesName
    */
   timeseriesName: RUMTimeseriesName;
@@ -3140,7 +3140,7 @@ export interface RUMApiQueryRUMTimeseriesRequest {
    */
   applicationId: string;
   /**
-   * Name of the `object-v2` timeseries to query.
+   * Performance signal to query.
    * @type RUMTimeseriesName
    */
   timeseriesName: RUMTimeseriesName;
@@ -3338,7 +3338,13 @@ export class RUMApi {
   }
 
   /**
-   * Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+   * Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one
+   * RUM application and session within an inclusive time window.
+   *
+   * The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored
+   * events and batches with incompatible value columns are skipped. If no valid events match, the result is
+   * empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`
+   * array.
    * @param param The request object
    */
   public aggregateRUMTimeseries(
@@ -3798,7 +3804,13 @@ export class RUMApi {
   }
 
   /**
-   * Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+   * Return samples for the requested RUM Performance Timeseries signal from one RUM application and session
+   * within an inclusive time window.
+   *
+   * The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve
+   * browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid
+   * events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy
+   * string errors in the `errors` array.
    * @param param The request object
    */
   public queryRUMTimeseries(
