@@ -851,6 +851,7 @@ export class ApplicationSecurityApiResponseProcessor {
     }
     if (
       response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
       response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
@@ -2111,6 +2112,7 @@ export class ApplicationSecurityApiResponseProcessor {
     }
     if (
       response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
       response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
@@ -2865,6 +2867,7 @@ export class ApplicationSecurityApi {
    * Update a specific WAF custom Rule.
    * Returns the Custom Rule object when the request is successful.
    * If no custom rule has the given ID, the rule is created with that ID.
+   * Creating it this way with an unknown policy identifier returns a 404.
    * Making a `business_logic` rule blocking returns a 403.
    * @param param The request object
    */
@@ -2891,6 +2894,8 @@ export class ApplicationSecurityApi {
 
   /**
    * Update a specific WAF exclusion filter using its identifier.
+   * The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier
+   * in the path is used instead of `data.id`. The creation metadata is kept.
    * Returns the exclusion filter object when the request is successful.
    * @param param The request object
    */

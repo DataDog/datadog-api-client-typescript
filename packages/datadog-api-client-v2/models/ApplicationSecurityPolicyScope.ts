@@ -11,7 +11,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class ApplicationSecurityPolicyScope {
   /**
-   * The environment scope for the WAF policy.
+   * The environment scope for the WAF policy. Responses return `none` for a scope entry without an environment.
    */
   "env": string;
   /**
