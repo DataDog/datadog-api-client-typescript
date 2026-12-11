@@ -59,6 +59,13 @@ export class AiGatewayBudgetListAttributes {
    */
   "scopeRestricted": boolean;
   /**
+   * Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+   * has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+   * string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+   * date type with millisecond precision still matches.
+   */
+  "scopeUpdatedAt"?: Date;
+  /**
    * Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
    */
   "selector"?: Array<AiGatewayBudgetSelectorEntry>;
@@ -169,6 +176,11 @@ export class AiGatewayBudgetListAttributes {
       baseName: "scope_restricted",
       type: "boolean",
       required: true,
+    },
+    scopeUpdatedAt: {
+      baseName: "scope_updated_at",
+      type: "Date",
+      format: "date-time",
     },
     selector: {
       baseName: "selector",

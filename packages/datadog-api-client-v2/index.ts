@@ -2595,6 +2595,7 @@ export { AiGatewayBudgetReportingSummary } from "./models/AiGatewayBudgetReporti
 export { AiGatewayBudgetResource } from "./models/AiGatewayBudgetResource";
 export { AiGatewayBudgetResponse } from "./models/AiGatewayBudgetResponse";
 export { AiGatewayBudgetSelectorEntry } from "./models/AiGatewayBudgetSelectorEntry";
+export { AiGatewayBudgetTrackExistingStatus } from "./models/AiGatewayBudgetTrackExistingStatus";
 export { AiGatewayBudgetType } from "./models/AiGatewayBudgetType";
 export { AiGatewayBudgetUpdateAttributes } from "./models/AiGatewayBudgetUpdateAttributes";
 export { AiGatewayBudgetUpdateData } from "./models/AiGatewayBudgetUpdateData";

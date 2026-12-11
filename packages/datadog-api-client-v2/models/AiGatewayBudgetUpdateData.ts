@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class AiGatewayBudgetUpdateData {
   /**
-   * Mutable attributes of an AI Gateway budget.
+   * Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
    */
   "attributes": AiGatewayBudgetUpdateAttributes;
   /**
