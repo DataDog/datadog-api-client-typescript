@@ -13,7 +13,7 @@ export class TimelineCellContentComment {
   /**
    * The text content of the comment. Supports Markdown formatting.
    */
-  "message"?: string;
+  "message": string;
 
   /**
    * A container for additional, undeclared properties.
@@ -34,6 +34,7 @@ export class TimelineCellContentComment {
     message: {
       baseName: "message",
       type: "string",
+      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

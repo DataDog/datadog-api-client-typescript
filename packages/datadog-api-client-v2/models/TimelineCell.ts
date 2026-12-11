@@ -18,7 +18,7 @@ export class TimelineCell {
    */
   "author"?: TimelineCellAuthor;
   /**
-   * The content payload of a timeline cell, varying by cell type.
+   * The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their `cell_content` unparsed.
    */
   "cellContent"?: TimelineCellContent;
   /**
@@ -34,7 +34,7 @@ export class TimelineCell {
    */
   "modifiedAt"?: Date;
   /**
-   * The type of content in the timeline cell. Currently only `COMMENT` is supported in this endpoint.
+   * The type of the timeline event. `COMMENT` cells carry a comment message, `CASE_CREATED` the work item's initial fields, `CASE_LIFECYCLE` a status change, `ATTRIBUTE_UPDATE` and `CUSTOM_ATTRIBUTE_UPDATED` a field change. The other types have no typed content, so strictly typed clients receive their `cell_content` unparsed.
    */
   "type"?: TimelineCellType;
 

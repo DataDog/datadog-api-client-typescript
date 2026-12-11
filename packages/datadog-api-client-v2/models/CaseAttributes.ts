@@ -10,6 +10,7 @@ import { CaseStatusGroup } from "./CaseStatusGroup";
 import { CaseType } from "./CaseType";
 import { CustomAttributeValue } from "./CustomAttributeValue";
 import { JiraIssue } from "./JiraIssue";
+import { LinearIssue } from "./LinearIssue";
 import { ServiceNowTicket } from "./ServiceNowTicket";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -23,6 +24,10 @@ export class CaseAttributes {
    */
   "archivedAt"?: Date;
   /**
+   * Identifier of the agent assigned to the work item. Omitted when no agent is assigned.
+   */
+  "assignedAgentId"?: string;
+  /**
    * Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
    */
   "attributes"?: { [key: string]: Array<string> };
@@ -35,6 +40,10 @@ export class CaseAttributes {
    */
   "createdAt"?: Date;
   /**
+   * How the work item was created, for example `MANUAL` or `MCP_DATADOG`.
+   */
+  "creationSource"?: string;
+  /**
    * Work item custom attributes
    */
   "customAttributes"?: { [key: string]: CustomAttributeValue };
@@ -42,6 +51,14 @@ export class CaseAttributes {
    * Description
    */
   "description"?: string;
+  /**
+   * Due date of the work item in `YYYY-MM-DD` format. Omitted when no due date is set.
+   */
+  "dueDate"?: string;
+  /**
+   * Identifier of the incident linked to the work item. Omitted when no incident is linked.
+   */
+  "incidentId"?: string;
   /**
    * Insights attached to the work item.
    */
@@ -55,6 +72,14 @@ export class CaseAttributes {
    */
   "key"?: string;
   /**
+   * Linear issue attached to work item.
+   */
+  "linearIssue"?: LinearIssue;
+  /**
+   * Merge status of the work item, for example `NOT_MERGED`.
+   */
+  "mergeStatus"?: string;
+  /**
    * Timestamp of when the work item was last modified
    */
   "modifiedAt"?: Date;
@@ -63,9 +88,21 @@ export class CaseAttributes {
    */
   "priority"?: CasePriority;
   /**
+   * Deprecated numeric identifier of the work item, as a string.
+   */
+  "publicId"?: string;
+  /**
+   * Reason a security work item was resolved. Only returned for security work items that have a resolution reason.
+   */
+  "securityResolvedReason"?: string;
+  /**
    * ServiceNow ticket attached to work item
    */
   "serviceNowTicket"?: ServiceNowTicket;
+  /**
+   * ServiceNow ticket attached to work item
+   */
+  "servicenowTicket"?: ServiceNowTicket;
   /**
    * Deprecated way of representing the work item status, which only supports OPEN, IN_PROGRESS, and CLOSED statuses. Use `status_name` instead.
    */
@@ -112,6 +149,10 @@ export class CaseAttributes {
       type: "Date",
       format: "date-time",
     },
+    assignedAgentId: {
+      baseName: "assigned_agent_id",
+      type: "string",
+    },
     attributes: {
       baseName: "attributes",
       type: "{ [key: string]: Array<string>; }",
@@ -126,12 +167,24 @@ export class CaseAttributes {
       type: "Date",
       format: "date-time",
     },
+    creationSource: {
+      baseName: "creation_source",
+      type: "string",
+    },
     customAttributes: {
       baseName: "custom_attributes",
       type: "{ [key: string]: CustomAttributeValue; }",
     },
     description: {
       baseName: "description",
+      type: "string",
+    },
+    dueDate: {
+      baseName: "due_date",
+      type: "string",
+    },
+    incidentId: {
+      baseName: "incident_id",
       type: "string",
     },
     insights: {
@@ -146,6 +199,14 @@ export class CaseAttributes {
       baseName: "key",
       type: "string",
     },
+    linearIssue: {
+      baseName: "linear_issue",
+      type: "LinearIssue",
+    },
+    mergeStatus: {
+      baseName: "merge_status",
+      type: "string",
+    },
     modifiedAt: {
       baseName: "modified_at",
       type: "Date",
@@ -155,8 +216,20 @@ export class CaseAttributes {
       baseName: "priority",
       type: "CasePriority",
     },
+    publicId: {
+      baseName: "public_id",
+      type: "string",
+    },
+    securityResolvedReason: {
+      baseName: "security_resolved_reason",
+      type: "string",
+    },
     serviceNowTicket: {
       baseName: "service_now_ticket",
+      type: "ServiceNowTicket",
+    },
+    servicenowTicket: {
+      baseName: "servicenow_ticket",
       type: "ServiceNowTicket",
     },
     status: {
