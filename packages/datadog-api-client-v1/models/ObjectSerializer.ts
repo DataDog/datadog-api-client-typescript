@@ -1946,6 +1946,7 @@ const enumsMap: { [key: string]: any[] } = {
     "assertPageContains",
     "assertPageLacks",
     "assertRequests",
+    "assertVideoPlaying",
     "click",
     "drag",
     "drop",
