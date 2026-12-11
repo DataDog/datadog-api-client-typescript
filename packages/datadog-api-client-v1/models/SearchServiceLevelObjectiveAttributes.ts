@@ -64,7 +64,7 @@ export class SearchServiceLevelObjectiveAttributes {
    */
   "name"?: string;
   /**
-   * calculated status and error budget remaining.
+   * Calculated status and error budget remaining.
    */
   "overallStatus"?: Array<SLOOverallStatuses>;
   /**
