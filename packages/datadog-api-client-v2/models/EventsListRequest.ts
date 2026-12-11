@@ -29,6 +29,8 @@ export class EventsListRequest {
   "page"?: EventsRequestPage;
   /**
    * The sort parameters when querying events.
+   * The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+   * so one page may not reach the end of the time range.
    */
   "sort"?: EventsSort;
 
