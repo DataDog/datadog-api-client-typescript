@@ -36,6 +36,10 @@ export class SecurityMonitoringSignalRuleResponseQuery {
    */
   "groupByFields"?: Array<string>;
   /**
+   * When `false`, the rule ignores events without a group-by value. When `true`, the rule processes events with missing group-by fields and replaces the missing values with `N/A`.
+   */
+  "hasOptionalGroupByFields"?: boolean;
+  /**
    * Group of target fields to aggregate over.
    */
   "metrics"?: Array<string>;
@@ -88,6 +92,10 @@ export class SecurityMonitoringSignalRuleResponseQuery {
     groupByFields: {
       baseName: "groupByFields",
       type: "Array<string>",
+    },
+    hasOptionalGroupByFields: {
+      baseName: "hasOptionalGroupByFields",
+      type: "boolean",
     },
     metrics: {
       baseName: "metrics",
