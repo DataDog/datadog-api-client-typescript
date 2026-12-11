@@ -2243,6 +2243,36 @@ import { EventCreateResponseAttributesAttributesEvt } from "./EventCreateRespons
 import { EventCreateResponsePayload } from "./EventCreateResponsePayload";
 import { EventCreateResponsePayloadLinks } from "./EventCreateResponsePayloadLinks";
 import { EventPayload } from "./EventPayload";
+import { EventPipelineAggregationKeyProcessor } from "./EventPipelineAggregationKeyProcessor";
+import { EventPipelineArithmeticProcessor } from "./EventPipelineArithmeticProcessor";
+import { EventPipelineAttributeRemapper } from "./EventPipelineAttributeRemapper";
+import { EventPipelineAttributes } from "./EventPipelineAttributes";
+import { EventPipelineCategoryProcessor } from "./EventPipelineCategoryProcessor";
+import { EventPipelineCategoryProcessorCategory } from "./EventPipelineCategoryProcessorCategory";
+import { EventPipelineCreateAttributes } from "./EventPipelineCreateAttributes";
+import { EventPipelineCreateData } from "./EventPipelineCreateData";
+import { EventPipelineCreateRequest } from "./EventPipelineCreateRequest";
+import { EventPipelineData } from "./EventPipelineData";
+import { EventPipelineDateRemapper } from "./EventPipelineDateRemapper";
+import { EventPipelineFilter } from "./EventPipelineFilter";
+import { EventPipelineGrokParser } from "./EventPipelineGrokParser";
+import { EventPipelineGrokParserRules } from "./EventPipelineGrokParserRules";
+import { EventPipelineLookupProcessor } from "./EventPipelineLookupProcessor";
+import { EventPipelineOrderAttributes } from "./EventPipelineOrderAttributes";
+import { EventPipelineOrderData } from "./EventPipelineOrderData";
+import { EventPipelineOrderResponse } from "./EventPipelineOrderResponse";
+import { EventPipelineOrderUpdateData } from "./EventPipelineOrderUpdateData";
+import { EventPipelineOrderUpdateRequest } from "./EventPipelineOrderUpdateRequest";
+import { EventPipelineReferenceTableLookupProcessor } from "./EventPipelineReferenceTableLookupProcessor";
+import { EventPipelineResponse } from "./EventPipelineResponse";
+import { EventPipelineServiceRemapper } from "./EventPipelineServiceRemapper";
+import { EventPipelineStatusRemapper } from "./EventPipelineStatusRemapper";
+import { EventPipelineStringBuilderProcessor } from "./EventPipelineStringBuilderProcessor";
+import { EventPipelineUpdateAttributes } from "./EventPipelineUpdateAttributes";
+import { EventPipelineUpdateData } from "./EventPipelineUpdateData";
+import { EventPipelineUpdateRequest } from "./EventPipelineUpdateRequest";
+import { EventPipelineVrlProcessor } from "./EventPipelineVrlProcessor";
+import { EventPipelinesListResponse } from "./EventPipelinesListResponse";
 import { EventResponse } from "./EventResponse";
 import { EventResponseAttributes } from "./EventResponseAttributes";
 import { EventSystemAttributes } from "./EventSystemAttributes";
@@ -8855,6 +8885,25 @@ const enumsMap: { [key: string]: any[] } = {
   EventCategory: ["change", "alert"],
   EventCreateRequestType: ["event"],
   EventPayloadIntegrationId: ["custom-events"],
+  EventPipelineAggregationKeyProcessorType: ["aggregation-key-processor"],
+  EventPipelineArithmeticProcessorType: ["arithmetic-processor"],
+  EventPipelineAttributeRemapperTargetFormat: [
+    "auto",
+    "string",
+    "integer",
+    "double",
+  ],
+  EventPipelineAttributeRemapperType: ["attribute-remapper"],
+  EventPipelineCategoryProcessorType: ["category-processor"],
+  EventPipelineDateRemapperType: ["date-remapper"],
+  EventPipelineGrokParserType: ["grok-parser"],
+  EventPipelineLookupProcessorType: ["lookup-processor"],
+  EventPipelineOrderType: ["event_pipeline_order"],
+  EventPipelineServiceRemapperType: ["service-remapper"],
+  EventPipelineStatusRemapperType: ["status-remapper"],
+  EventPipelineStringBuilderProcessorType: ["string-builder-processor"],
+  EventPipelineType: ["event_pipeline"],
+  EventPipelineVrlProcessorType: ["vrl-processor"],
   EventPriority: ["normal", "low", "1", "2", "3", "4", "5"],
   EventStatusType: [
     "failure",
@@ -15184,6 +15233,38 @@ const typeMap: { [index: string]: any } = {
   EventCreateResponsePayload: EventCreateResponsePayload,
   EventCreateResponsePayloadLinks: EventCreateResponsePayloadLinks,
   EventPayload: EventPayload,
+  EventPipelineAggregationKeyProcessor: EventPipelineAggregationKeyProcessor,
+  EventPipelineArithmeticProcessor: EventPipelineArithmeticProcessor,
+  EventPipelineAttributeRemapper: EventPipelineAttributeRemapper,
+  EventPipelineAttributes: EventPipelineAttributes,
+  EventPipelineCategoryProcessor: EventPipelineCategoryProcessor,
+  EventPipelineCategoryProcessorCategory:
+    EventPipelineCategoryProcessorCategory,
+  EventPipelineCreateAttributes: EventPipelineCreateAttributes,
+  EventPipelineCreateData: EventPipelineCreateData,
+  EventPipelineCreateRequest: EventPipelineCreateRequest,
+  EventPipelineData: EventPipelineData,
+  EventPipelineDateRemapper: EventPipelineDateRemapper,
+  EventPipelineFilter: EventPipelineFilter,
+  EventPipelineGrokParser: EventPipelineGrokParser,
+  EventPipelineGrokParserRules: EventPipelineGrokParserRules,
+  EventPipelineLookupProcessor: EventPipelineLookupProcessor,
+  EventPipelineOrderAttributes: EventPipelineOrderAttributes,
+  EventPipelineOrderData: EventPipelineOrderData,
+  EventPipelineOrderResponse: EventPipelineOrderResponse,
+  EventPipelineOrderUpdateData: EventPipelineOrderUpdateData,
+  EventPipelineOrderUpdateRequest: EventPipelineOrderUpdateRequest,
+  EventPipelineReferenceTableLookupProcessor:
+    EventPipelineReferenceTableLookupProcessor,
+  EventPipelineResponse: EventPipelineResponse,
+  EventPipelineServiceRemapper: EventPipelineServiceRemapper,
+  EventPipelineStatusRemapper: EventPipelineStatusRemapper,
+  EventPipelineStringBuilderProcessor: EventPipelineStringBuilderProcessor,
+  EventPipelineUpdateAttributes: EventPipelineUpdateAttributes,
+  EventPipelineUpdateData: EventPipelineUpdateData,
+  EventPipelineUpdateRequest: EventPipelineUpdateRequest,
+  EventPipelineVrlProcessor: EventPipelineVrlProcessor,
+  EventPipelinesListResponse: EventPipelinesListResponse,
   EventResponse: EventResponse,
   EventResponseAttributes: EventResponseAttributes,
   EventSystemAttributes: EventSystemAttributes,
@@ -22549,6 +22630,20 @@ const oneOfMap: { [index: string]: string[] } = {
   EventPayloadAttributes: [
     "ChangeEventCustomAttributes",
     "AlertEventCustomAttributes",
+  ],
+  EventPipelineProcessor: [
+    "EventPipelineAggregationKeyProcessor",
+    "EventPipelineArithmeticProcessor",
+    "EventPipelineAttributeRemapper",
+    "EventPipelineCategoryProcessor",
+    "EventPipelineDateRemapper",
+    "EventPipelineGrokParser",
+    "EventPipelineLookupProcessor",
+    "EventPipelineReferenceTableLookupProcessor",
+    "EventPipelineServiceRemapper",
+    "EventPipelineStatusRemapper",
+    "EventPipelineStringBuilderProcessor",
+    "EventPipelineVrlProcessor",
   ],
   ExperimentsCreateMetricV2RequestDataAttributes: [
     "ExperimentsCreateMetricNumeratorAttributes",

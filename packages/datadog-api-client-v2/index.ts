@@ -841,6 +841,15 @@ export {
 } from "./apis/ErrorTrackingApi";
 
 export {
+  EventPipelinesApiCreateEventPipelineRequest,
+  EventPipelinesApiDeleteEventPipelineRequest,
+  EventPipelinesApiGetEventPipelineRequest,
+  EventPipelinesApiUpdateEventPipelineRequest,
+  EventPipelinesApiUpdateEventPipelineOrderRequest,
+  EventPipelinesApi,
+} from "./apis/EventPipelinesApi";
+
+export {
   EventsApiCreateEventRequest,
   EventsApiGetEventRequest,
   EventsApiListEventsRequest,
@@ -5342,6 +5351,51 @@ export { EventCreateResponsePayloadLinks } from "./models/EventCreateResponsePay
 export { EventPayload } from "./models/EventPayload";
 export { EventPayloadAttributes } from "./models/EventPayloadAttributes";
 export { EventPayloadIntegrationId } from "./models/EventPayloadIntegrationId";
+export { EventPipelineAggregationKeyProcessor } from "./models/EventPipelineAggregationKeyProcessor";
+export { EventPipelineAggregationKeyProcessorType } from "./models/EventPipelineAggregationKeyProcessorType";
+export { EventPipelineArithmeticProcessor } from "./models/EventPipelineArithmeticProcessor";
+export { EventPipelineArithmeticProcessorType } from "./models/EventPipelineArithmeticProcessorType";
+export { EventPipelineAttributeRemapper } from "./models/EventPipelineAttributeRemapper";
+export { EventPipelineAttributeRemapperTargetFormat } from "./models/EventPipelineAttributeRemapperTargetFormat";
+export { EventPipelineAttributeRemapperType } from "./models/EventPipelineAttributeRemapperType";
+export { EventPipelineAttributes } from "./models/EventPipelineAttributes";
+export { EventPipelineCategoryProcessor } from "./models/EventPipelineCategoryProcessor";
+export { EventPipelineCategoryProcessorCategory } from "./models/EventPipelineCategoryProcessorCategory";
+export { EventPipelineCategoryProcessorType } from "./models/EventPipelineCategoryProcessorType";
+export { EventPipelineCreateAttributes } from "./models/EventPipelineCreateAttributes";
+export { EventPipelineCreateData } from "./models/EventPipelineCreateData";
+export { EventPipelineCreateRequest } from "./models/EventPipelineCreateRequest";
+export { EventPipelineData } from "./models/EventPipelineData";
+export { EventPipelineDateRemapper } from "./models/EventPipelineDateRemapper";
+export { EventPipelineDateRemapperType } from "./models/EventPipelineDateRemapperType";
+export { EventPipelineFilter } from "./models/EventPipelineFilter";
+export { EventPipelineGrokParser } from "./models/EventPipelineGrokParser";
+export { EventPipelineGrokParserRules } from "./models/EventPipelineGrokParserRules";
+export { EventPipelineGrokParserType } from "./models/EventPipelineGrokParserType";
+export { EventPipelineLookupProcessor } from "./models/EventPipelineLookupProcessor";
+export { EventPipelineLookupProcessorType } from "./models/EventPipelineLookupProcessorType";
+export { EventPipelineOrderAttributes } from "./models/EventPipelineOrderAttributes";
+export { EventPipelineOrderData } from "./models/EventPipelineOrderData";
+export { EventPipelineOrderResponse } from "./models/EventPipelineOrderResponse";
+export { EventPipelineOrderType } from "./models/EventPipelineOrderType";
+export { EventPipelineOrderUpdateData } from "./models/EventPipelineOrderUpdateData";
+export { EventPipelineOrderUpdateRequest } from "./models/EventPipelineOrderUpdateRequest";
+export { EventPipelineProcessor } from "./models/EventPipelineProcessor";
+export { EventPipelineReferenceTableLookupProcessor } from "./models/EventPipelineReferenceTableLookupProcessor";
+export { EventPipelineResponse } from "./models/EventPipelineResponse";
+export { EventPipelineServiceRemapper } from "./models/EventPipelineServiceRemapper";
+export { EventPipelineServiceRemapperType } from "./models/EventPipelineServiceRemapperType";
+export { EventPipelinesListResponse } from "./models/EventPipelinesListResponse";
+export { EventPipelineStatusRemapper } from "./models/EventPipelineStatusRemapper";
+export { EventPipelineStatusRemapperType } from "./models/EventPipelineStatusRemapperType";
+export { EventPipelineStringBuilderProcessor } from "./models/EventPipelineStringBuilderProcessor";
+export { EventPipelineStringBuilderProcessorType } from "./models/EventPipelineStringBuilderProcessorType";
+export { EventPipelineType } from "./models/EventPipelineType";
+export { EventPipelineUpdateAttributes } from "./models/EventPipelineUpdateAttributes";
+export { EventPipelineUpdateData } from "./models/EventPipelineUpdateData";
+export { EventPipelineUpdateRequest } from "./models/EventPipelineUpdateRequest";
+export { EventPipelineVrlProcessor } from "./models/EventPipelineVrlProcessor";
+export { EventPipelineVrlProcessorType } from "./models/EventPipelineVrlProcessorType";
 export { EventPriority } from "./models/EventPriority";
 export { EventResponse } from "./models/EventResponse";
 export { EventResponseAttributes } from "./models/EventResponseAttributes";
