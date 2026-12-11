@@ -2528,884 +2528,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "FleetScheduleV2Response",
     },
-    "v2.ListLLMObsCustomEvalConfigs": {
-        "operationResponseType": "LLMObsCustomEvalConfigListResponse",
-    },
-    "v2.GetLLMObsCustomEvalConfig": {
-        "evalName": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsCustomEvalConfigResponse",
-    },
-    "v2.UpdateLLMObsCustomEvalConfig": {
-        "evalName": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsCustomEvalConfigUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.DeleteLLMObsCustomEvalConfig": {
-        "evalName": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.GetLLMObsAnnotatedInteractionsByTraceIDs": {
-        "contentIds": {
-            "type": "Array<string>",
-            "format": "",
-            },
-        "offset": {
-            "type": "number",
-            "format": "int32",
-            },
-        "limit": {
-            "type": "number",
-            "format": "int32",
-            },
-        "operationResponseType": "LLMObsAnnotatedInteractionsByTraceResponse",
-    },
-    "v2.ListLLMObsAnnotationQueues": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "queueIds": {
-            "type": "Array<string>",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueuesResponse",
-    },
-    "v2.CreateLLMObsAnnotationQueue": {
-        "body": {
-            "type": "LLMObsAnnotationQueueRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueueResponse",
-    },
-    "v2.DeleteLLMObsAnnotationQueue": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.UpdateLLMObsAnnotationQueue": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsAnnotationQueueUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueueResponse",
-    },
-    "v2.GetLLMObsAnnotatedInteractions": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotatedInteractionsResponse",
-    },
-    "v2.GetLLMObsAnnotatedInteraction": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "interactionId": {
-            "type": "string",
-            "format": "",
-            },
-        "limit": {
-            "type": "number",
-            "format": "int32",
-            },
-        "cursor": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotatedInteractionResponse",
-    },
-    "v2.UpsertLLMObsAnnotations": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsAnnotationsRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationsResponse",
-    },
-    "v2.DeleteLLMObsAnnotations": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDeleteAnnotationsRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDeleteAnnotationsResponse",
-    },
-    "v2.CreateLLMObsAnnotationQueueInteractions": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsAnnotationQueueInteractionsRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueueInteractionsResponse",
-    },
-    "v2.DeleteLLMObsAnnotationQueueInteractions": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDeleteAnnotationQueueInteractionsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.GetLLMObsAnnotationQueueLabelSchema": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueueLabelSchemaResponse",
-    },
-    "v2.UpdateLLMObsAnnotationQueueLabelSchema": {
-        "queueId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsAnnotationQueueLabelSchemaResponse",
-    },
-    "v2.AggregateLLMObsExperimentation": {
-        "body": {
-            "type": "LLMObsExperimentationAnalyticsRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentationAnalyticsResponse",
-    },
-    "v2.SearchLLMObsExperimentation": {
-        "body": {
-            "type": "LLMObsExperimentationSearchRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentationSearchResponse",
-    },
-    "v2.SimpleSearchLLMObsExperimentation": {
-        "body": {
-            "type": "LLMObsExperimentationSimpleSearchRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentationSimpleSearchResponse",
-    },
-    "v2.ListLLMObsExperiments": {
-        "filterProjectId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterDatasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterName": {
-            "type": "string",
-            "format": "",
-            },
-        "filterExperiment": {
-            "type": "string",
-            "format": "",
-            },
-        "filterMetadata": {
-            "type": "string",
-            "format": "",
-            },
-        "filterParentExperimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterIsDeleted": {
-            "type": "boolean",
-            "format": "",
-            },
-        "includeUserData": {
-            "type": "boolean",
-            "format": "",
-            },
-        "includeDatasetNames": {
-            "type": "boolean",
-            "format": "",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "LLMObsExperimentsResponse",
-    },
-    "v2.CreateLLMObsExperiment": {
-        "body": {
-            "type": "LLMObsExperimentRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentResponse",
-    },
-    "v2.DeleteLLMObsExperiments": {
-        "body": {
-            "type": "LLMObsDeleteExperimentsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.UpdateLLMObsExperiment": {
-        "experimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsExperimentUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentResponse",
-    },
-    "v2.ListLLMObsExperimentEventsV1": {
-        "experimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentSpansResponse",
-    },
-    "v2.CreateLLMObsExperimentEvents": {
-        "experimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsExperimentEventsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.ListLLMObsIntegrationAccounts": {
-        "integration": {
-            "type": "LLMObsIntegrationName",
-            "format": "",
-            },
-        "operationResponseType": "Array<LLMObsIntegrationAccount>",
-    },
-    "v2.CreateLLMObsIntegrationInference": {
-        "integration": {
-            "type": "LLMObsIntegrationName",
-            "format": "",
-            },
-        "accountId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsIntegrationInferenceRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsIntegrationInferenceResponse",
-    },
-    "v2.ListLLMObsIntegrationModels": {
-        "integration": {
-            "type": "LLMObsIntegrationName",
-            "format": "",
-            },
-        "accountId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "Array<LLMObsIntegrationModel>",
-    },
-    "v2.ListLLMObsProjects": {
-        "filterId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterName": {
-            "type": "string",
-            "format": "",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "LLMObsProjectsResponse",
-    },
-    "v2.CreateLLMObsProject": {
-        "body": {
-            "type": "LLMObsProjectRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsProjectResponse",
-    },
-    "v2.DeleteLLMObsProjects": {
-        "body": {
-            "type": "LLMObsDeleteProjectsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.UpdateLLMObsProject": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsProjectUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsProjectResponse",
-    },
-    "v2.ListLLMObsPrompts": {
-        "filterPromptId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptsResponse",
-    },
-    "v2.CreateLLMObsPrompt": {
-        "body": {
-            "type": "LLMObsCreatePromptRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsCreatePromptResponse",
-    },
-    "v2.GetLLMObsPrompt": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "label": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptSDKResponse",
-    },
-    "v2.DeleteLLMObsPrompt": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDeletedPromptResponse",
-    },
-    "v2.UpdateLLMObsPrompt": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsUpdatePromptRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptResponse",
-    },
-    "v2.ListLLMObsPromptVersions": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptVersionsResponse",
-    },
-    "v2.CreateLLMObsPromptVersion": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsCreatePromptVersionRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptVersionResponse",
-    },
-    "v2.GetLLMObsPromptVersion": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "version": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "LLMObsPromptVersionResponse",
-    },
-    "v2.UpdateLLMObsPromptVersion": {
-        "promptId": {
-            "type": "string",
-            "format": "",
-            },
-        "version": {
-            "type": "number",
-            "format": "int64",
-            },
-        "body": {
-            "type": "LLMObsUpdatePromptVersionRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPromptVersionResponse",
-    },
-    "v2.ListLLMObsSpans": {
-        "filterFrom": {
-            "type": "string",
-            "format": "",
-            },
-        "filterTo": {
-            "type": "string",
-            "format": "",
-            },
-        "filterQuery": {
-            "type": "string",
-            "format": "",
-            },
-        "filterSpanId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterTraceId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterSpanKind": {
-            "type": "string",
-            "format": "",
-            },
-        "filterSpanName": {
-            "type": "string",
-            "format": "",
-            },
-        "filterMlApp": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "sort": {
-            "type": "string",
-            "format": "",
-            },
-        "includeAttachments": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsSpansResponse",
-    },
-    "v2.SearchLLMObsSpans": {
-        "body": {
-            "type": "LLMObsSearchSpansRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsSpansResponse",
-    },
-    "v2.ListLLMObsPatternsClusteredPoints": {
-        "topicId": {
-            "type": "string",
-            "format": "",
-            },
-        "pageSize": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageToken": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsClusteredPointsResponse",
-    },
-    "v2.ListLLMObsPatternsConfigs": {
-        "operationResponseType": "LLMObsPatternsConfigsResponse",
-    },
-    "v2.UpsertLLMObsPatternsConfig": {
-        "body": {
-            "type": "LLMObsPatternsConfigUpsertRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsConfigResponse",
-    },
-    "v2.GetLLMObsPatternsConfig": {
-        "operationResponseType": "LLMObsPatternsConfigResponse",
-    },
-    "v2.DeleteLLMObsPatternsConfig": {
-        "configId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.ListLLMObsPatternsRuns": {
-        "configId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsRunsResponse",
-    },
-    "v2.TriggerLLMObsPatterns": {
-        "body": {
-            "type": "LLMObsPatternsTriggerRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsTriggerResponse",
-    },
-    "v2.GetLLMObsPatternsRunStatus": {
-        "configId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsRunStatusResponse",
-    },
-    "v2.ListLLMObsPatternsTemplates": {
-        "operationResponseType": "LLMObsPatternsTemplatesResponse",
-    },
-    "v2.ListLLMObsPatternsTopics": {
-        "configId": {
-            "type": "string",
-            "format": "",
-            },
-        "runId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsTopicsResponse",
-    },
-    "v2.ListLLMObsPatternsTopicsWithClusteredPoints": {
-        "configId": {
-            "type": "string",
-            "format": "",
-            },
-        "runId": {
-            "type": "string",
-            "format": "",
-            },
-        "includeMetrics": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsPatternsTopicsWithClusteredPointsResponse",
-    },
-    "v2.ListLLMObsDatasets": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterName": {
-            "type": "string",
-            "format": "",
-            },
-        "filterId": {
-            "type": "string",
-            "format": "",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "LLMObsDatasetsResponse",
-    },
-    "v2.CreateLLMObsDataset": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetResponse",
-    },
-    "v2.DeleteLLMObsDatasets": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDeleteDatasetsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.UpdateLLMObsDataset": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetResponse",
-    },
-    "v2.BatchUpdateLLMObsDataset": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetBatchUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
-    },
-    "v2.CloneLLMObsDataset": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetCloneRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetResponse",
-    },
-    "v2.GetLLMObsDatasetDraftState": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetDraftStateResponse",
-    },
-    "v2.LockLLMObsDatasetDraftState": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetDraftStateResponse",
-    },
-    "v2.UnlockLLMObsDatasetDraftState": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.ExportLLMObsDataset": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "format": {
-            "type": "LLMObsDatasetExportFormat",
-            "format": "",
-            },
-        "version": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "string",
-    },
-    "v2.ListLLMObsDatasetRecords": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "filterVersion": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "operationResponseType": "LLMObsDatasetRecordsListResponse",
-    },
-    "v2.CreateLLMObsDatasetRecords": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetRecordsRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
-    },
-    "v2.UpdateLLMObsDatasetRecords": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetRecordsUpdateRequest",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
-    },
-    "v2.DeleteLLMObsDatasetRecords": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDeleteDatasetRecordsRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.RestoreLLMObsDatasetVersion": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "LLMObsDatasetRestoreVersionRequest",
-            "format": "",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.ListLLMObsDatasetVersions": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsDatasetVersionsResponse",
-    },
-    "v2.ListLLMObsExperimentEventsV2": {
-        "experimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentEventsV2Response",
-    },
-    "v2.UploadLLMObsDatasetRecordsFile": {
-        "projectId": {
-            "type": "string",
-            "format": "",
-            },
-        "datasetId": {
-            "type": "string",
-            "format": "",
-            },
-        "deduplicate": {
-            "type": "boolean",
-            "format": "",
-            },
-        "overwrite": {
-            "type": "boolean",
-            "format": "",
-            },
-        "tags": {
-            "type": "Array<string>",
-            "format": "",
-            },
-        "includeUserData": {
-            "type": "boolean",
-            "format": "",
-            },
-        "file": {
-            "type": "HttpFile",
-            "format": "binary",
-            },
-        "operationResponseType": "{}",
-    },
-    "v2.ListLLMObsExperimentEvents": {
-        "experimentId": {
-            "type": "string",
-            "format": "",
-            },
-        "pageLimit": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageCursor": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "LLMObsExperimentEventsV2Response",
-    },
     "v2.ListDatastores": {
         "operationResponseType": "DatastoreArray",
     },
@@ -15621,6 +14743,884 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "ClusterAutoscalingRecommendationsResponse",
+    },
+    "v2.GetLLMObsAnnotatedInteractionsByTraceIDs": {
+        "contentIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "offset": {
+            "type": "number",
+            "format": "int32",
+            },
+        "limit": {
+            "type": "number",
+            "format": "int32",
+            },
+        "operationResponseType": "LLMObsAnnotatedInteractionsByTraceResponse",
+    },
+    "v2.ListLLMObsAnnotationQueues": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "queueIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueuesResponse",
+    },
+    "v2.CreateLLMObsAnnotationQueue": {
+        "body": {
+            "type": "LLMObsAnnotationQueueRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueueResponse",
+    },
+    "v2.DeleteLLMObsAnnotationQueue": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateLLMObsAnnotationQueue": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsAnnotationQueueUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueueResponse",
+    },
+    "v2.GetLLMObsAnnotatedInteractions": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotatedInteractionsResponse",
+    },
+    "v2.GetLLMObsAnnotatedInteraction": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "interactionId": {
+            "type": "string",
+            "format": "",
+            },
+        "limit": {
+            "type": "number",
+            "format": "int32",
+            },
+        "cursor": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotatedInteractionResponse",
+    },
+    "v2.UpsertLLMObsAnnotations": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsAnnotationsRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationsResponse",
+    },
+    "v2.DeleteLLMObsAnnotations": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDeleteAnnotationsRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDeleteAnnotationsResponse",
+    },
+    "v2.CreateLLMObsAnnotationQueueInteractions": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsAnnotationQueueInteractionsRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueueInteractionsResponse",
+    },
+    "v2.DeleteLLMObsAnnotationQueueInteractions": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDeleteAnnotationQueueInteractionsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.GetLLMObsAnnotationQueueLabelSchema": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueueLabelSchemaResponse",
+    },
+    "v2.UpdateLLMObsAnnotationQueueLabelSchema": {
+        "queueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsAnnotationQueueLabelSchemaResponse",
+    },
+    "v2.ListLLMObsCustomEvalConfigs": {
+        "operationResponseType": "LLMObsCustomEvalConfigListResponse",
+    },
+    "v2.GetLLMObsCustomEvalConfig": {
+        "evalName": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsCustomEvalConfigResponse",
+    },
+    "v2.UpdateLLMObsCustomEvalConfig": {
+        "evalName": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsCustomEvalConfigUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.DeleteLLMObsCustomEvalConfig": {
+        "evalName": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.AggregateLLMObsExperimentation": {
+        "body": {
+            "type": "LLMObsExperimentationAnalyticsRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentationAnalyticsResponse",
+    },
+    "v2.SearchLLMObsExperimentation": {
+        "body": {
+            "type": "LLMObsExperimentationSearchRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentationSearchResponse",
+    },
+    "v2.SimpleSearchLLMObsExperimentation": {
+        "body": {
+            "type": "LLMObsExperimentationSimpleSearchRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentationSimpleSearchResponse",
+    },
+    "v2.ListLLMObsExperiments": {
+        "filterProjectId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterDatasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterExperiment": {
+            "type": "string",
+            "format": "",
+            },
+        "filterMetadata": {
+            "type": "string",
+            "format": "",
+            },
+        "filterParentExperimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterIsDeleted": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeUserData": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeDatasetNames": {
+            "type": "boolean",
+            "format": "",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsExperimentsResponse",
+    },
+    "v2.CreateLLMObsExperiment": {
+        "body": {
+            "type": "LLMObsExperimentRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentResponse",
+    },
+    "v2.DeleteLLMObsExperiments": {
+        "body": {
+            "type": "LLMObsDeleteExperimentsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateLLMObsExperiment": {
+        "experimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsExperimentUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentResponse",
+    },
+    "v2.ListLLMObsExperimentEventsV1": {
+        "experimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentSpansResponse",
+    },
+    "v2.CreateLLMObsExperimentEvents": {
+        "experimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsExperimentEventsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ListLLMObsIntegrationAccounts": {
+        "integration": {
+            "type": "LLMObsIntegrationName",
+            "format": "",
+            },
+        "operationResponseType": "Array<LLMObsIntegrationAccount>",
+    },
+    "v2.CreateLLMObsIntegrationInference": {
+        "integration": {
+            "type": "LLMObsIntegrationName",
+            "format": "",
+            },
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsIntegrationInferenceRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsIntegrationInferenceResponse",
+    },
+    "v2.ListLLMObsIntegrationModels": {
+        "integration": {
+            "type": "LLMObsIntegrationName",
+            "format": "",
+            },
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "Array<LLMObsIntegrationModel>",
+    },
+    "v2.ListLLMObsProjects": {
+        "filterId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterName": {
+            "type": "string",
+            "format": "",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsProjectsResponse",
+    },
+    "v2.CreateLLMObsProject": {
+        "body": {
+            "type": "LLMObsProjectRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsProjectResponse",
+    },
+    "v2.DeleteLLMObsProjects": {
+        "body": {
+            "type": "LLMObsDeleteProjectsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateLLMObsProject": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsProjectUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsProjectResponse",
+    },
+    "v2.ListLLMObsPrompts": {
+        "filterPromptId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptsResponse",
+    },
+    "v2.CreateLLMObsPrompt": {
+        "body": {
+            "type": "LLMObsCreatePromptRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsCreatePromptResponse",
+    },
+    "v2.GetLLMObsPrompt": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "label": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptSDKResponse",
+    },
+    "v2.DeleteLLMObsPrompt": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDeletedPromptResponse",
+    },
+    "v2.UpdateLLMObsPrompt": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsUpdatePromptRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptResponse",
+    },
+    "v2.ListLLMObsPromptVersions": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptVersionsResponse",
+    },
+    "v2.CreateLLMObsPromptVersion": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsCreatePromptVersionRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptVersionResponse",
+    },
+    "v2.GetLLMObsPromptVersion": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "version": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsPromptVersionResponse",
+    },
+    "v2.UpdateLLMObsPromptVersion": {
+        "promptId": {
+            "type": "string",
+            "format": "",
+            },
+        "version": {
+            "type": "number",
+            "format": "int64",
+            },
+        "body": {
+            "type": "LLMObsUpdatePromptVersionRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPromptVersionResponse",
+    },
+    "v2.ListLLMObsSpans": {
+        "filterFrom": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTo": {
+            "type": "string",
+            "format": "",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSpanId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTraceId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSpanKind": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSpanName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterMlApp": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
+        "includeAttachments": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsSpansResponse",
+    },
+    "v2.SearchLLMObsSpans": {
+        "body": {
+            "type": "LLMObsSearchSpansRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsSpansResponse",
+    },
+    "v2.ListLLMObsPatternsClusteredPoints": {
+        "topicId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageToken": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsClusteredPointsResponse",
+    },
+    "v2.ListLLMObsPatternsConfigs": {
+        "operationResponseType": "LLMObsPatternsConfigsResponse",
+    },
+    "v2.UpsertLLMObsPatternsConfig": {
+        "body": {
+            "type": "LLMObsPatternsConfigUpsertRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsConfigResponse",
+    },
+    "v2.GetLLMObsPatternsConfig": {
+        "operationResponseType": "LLMObsPatternsConfigResponse",
+    },
+    "v2.DeleteLLMObsPatternsConfig": {
+        "configId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ListLLMObsPatternsRuns": {
+        "configId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsRunsResponse",
+    },
+    "v2.TriggerLLMObsPatterns": {
+        "body": {
+            "type": "LLMObsPatternsTriggerRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsTriggerResponse",
+    },
+    "v2.GetLLMObsPatternsRunStatus": {
+        "configId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsRunStatusResponse",
+    },
+    "v2.ListLLMObsPatternsTemplates": {
+        "operationResponseType": "LLMObsPatternsTemplatesResponse",
+    },
+    "v2.ListLLMObsPatternsTopics": {
+        "configId": {
+            "type": "string",
+            "format": "",
+            },
+        "runId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsTopicsResponse",
+    },
+    "v2.ListLLMObsPatternsTopicsWithClusteredPoints": {
+        "configId": {
+            "type": "string",
+            "format": "",
+            },
+        "runId": {
+            "type": "string",
+            "format": "",
+            },
+        "includeMetrics": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsPatternsTopicsWithClusteredPointsResponse",
+    },
+    "v2.ListLLMObsDatasets": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsDatasetsResponse",
+    },
+    "v2.CreateLLMObsDataset": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetResponse",
+    },
+    "v2.DeleteLLMObsDatasets": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDeleteDatasetsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateLLMObsDataset": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetResponse",
+    },
+    "v2.BatchUpdateLLMObsDataset": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetBatchUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
+    },
+    "v2.CloneLLMObsDataset": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetCloneRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetResponse",
+    },
+    "v2.GetLLMObsDatasetDraftState": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetDraftStateResponse",
+    },
+    "v2.LockLLMObsDatasetDraftState": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetDraftStateResponse",
+    },
+    "v2.UnlockLLMObsDatasetDraftState": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ExportLLMObsDataset": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "format": {
+            "type": "LLMObsDatasetExportFormat",
+            "format": "",
+            },
+        "version": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "string",
+    },
+    "v2.ListLLMObsDatasetRecords": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterVersion": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsDatasetRecordsListResponse",
+    },
+    "v2.CreateLLMObsDatasetRecords": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetRecordsRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
+    },
+    "v2.UpdateLLMObsDatasetRecords": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetRecordsUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetRecordsMutationResponse",
+    },
+    "v2.DeleteLLMObsDatasetRecords": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDeleteDatasetRecordsRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.RestoreLLMObsDatasetVersion": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "LLMObsDatasetRestoreVersionRequest",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ListLLMObsDatasetVersions": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsDatasetVersionsResponse",
+    },
+    "v2.ListLLMObsExperimentEventsV2": {
+        "experimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentEventsV2Response",
+    },
+    "v2.UploadLLMObsDatasetRecordsFile": {
+        "projectId": {
+            "type": "string",
+            "format": "",
+            },
+        "datasetId": {
+            "type": "string",
+            "format": "",
+            },
+        "deduplicate": {
+            "type": "boolean",
+            "format": "",
+            },
+        "overwrite": {
+            "type": "boolean",
+            "format": "",
+            },
+        "tags": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "includeUserData": {
+            "type": "boolean",
+            "format": "",
+            },
+        "file": {
+            "type": "HttpFile",
+            "format": "binary",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ListLLMObsExperimentEvents": {
+        "experimentId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsExperimentEventsV2Response",
     },
     "v2.SubmitLog": {
         "contentEncoding": {
