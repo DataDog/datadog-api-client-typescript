@@ -11,6 +11,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class ProjectCreateAttributes {
   /**
+   * The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Defaults to the Standard type ID when omitted.
+   */
+  "defaultWorkTypeId"?: string;
+  /**
    * List of enabled custom work item type IDs.
    */
   "enabledCustomCaseTypes"?: Array<string>;
@@ -43,6 +47,10 @@ export class ProjectCreateAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    defaultWorkTypeId: {
+      baseName: "default_work_type_id",
+      type: "string",
+    },
     enabledCustomCaseTypes: {
       baseName: "enabled_custom_case_types",
       type: "Array<string>",

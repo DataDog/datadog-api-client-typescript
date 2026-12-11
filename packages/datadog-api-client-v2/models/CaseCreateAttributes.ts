@@ -38,7 +38,7 @@ export class CaseCreateAttributes {
    */
   "title": string;
   /**
-   * Work item type UUID
+   * Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
    */
   "typeId": string;
 
