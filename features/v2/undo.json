@@ -148,6 +148,12 @@
       "type": "safe"
     }
   },
+  "AggregateCostRecommendations": {
+    "tag": "Cloud Cost Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "AggregateLLMObsExperimentation": {
     "tag": "Agent Observability",
     "undo": {
@@ -166,6 +172,12 @@
       "type": "safe"
     }
   },
+  "AggregateRUMTimeseries": {
+    "tag": "RUM",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "AggregateSpans": {
     "tag": "Spans",
     "undo": {
@@ -176,6 +188,18 @@
     "tag": "Users",
     "undo": {
       "type": "idempotent"
+    }
+  },
+  "ApplyFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
+  "ApproveFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "unsafe"
     }
   },
   "ArchiveCase": {
@@ -1535,6 +1559,19 @@
       "type": "unsafe"
     }
   },
+  "CreateFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "operationId": "DeleteFlagSuggestion",
+      "parameters": [
+        {
+          "name": "suggestion_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateFleetDeploymentConfigureV2": {
     "tag": "Fleet Automation",
     "undo": {
@@ -2215,6 +2252,19 @@
       "type": "unsafe"
     }
   },
+  "CreateOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "operationId": "DeleteOIDCCloudAuthIntakeMapping",
+      "parameters": [
+        {
+          "name": "intake_mapping_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
   "CreateOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -2553,12 +2603,30 @@
   "CreateRUMOperation": {
     "tag": "RUM Operations",
     "undo": {
+      "operationId": "DeleteRUMOperation",
+      "parameters": [
+        {
+          "name": "rum_operation_id",
+          "source": "data.id"
+        }
+      ],
       "type": "unsafe"
     }
   },
   "CreateRUMOperationStrongLink": {
     "tag": "RUM Operations",
     "undo": {
+      "operationId": "DeleteRUMOperationStrongLink",
+      "parameters": [
+        {
+          "name": "rum_operation_id",
+          "source": "data.attributes.operation_id"
+        },
+        {
+          "name": "feature_id",
+          "source": "data.attributes.feature_id"
+        }
+      ],
       "type": "unsafe"
     }
   },
@@ -2817,6 +2885,12 @@
       "type": "unsafe"
     }
   },
+  "CreateSecurityAgentInvestigation": {
+    "tag": "Bits Security Analyst",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
   "CreateSecurityFilter": {
     "tag": "Security Monitoring",
     "undo": {
@@ -2886,6 +2960,32 @@
     "tag": "Security Monitoring",
     "undo": {
       "operationId": "DeleteSecurityFindingsAutomationTicketCreationRule",
+      "parameters": [
+        {
+          "name": "rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "operationId": "DeleteSecurityFindingsNotificationRule",
+      "parameters": [
+        {
+          "name": "notification_rule_id",
+          "source": "data.id"
+        }
+      ],
+      "type": "unsafe"
+    }
+  },
+  "CreateSecurityIaCCustomRule": {
+    "tag": "Code Security",
+    "undo": {
+      "operationId": "DeleteSecurityIaCCustomRule",
       "parameters": [
         {
           "name": "rule_id",
@@ -3574,6 +3674,18 @@
       "type": "idempotent"
     }
   },
+  "DeleteAIGatewayModelByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteAPIKey": {
     "tag": "Key Management",
     "undo": {
@@ -4102,6 +4214,12 @@
       "type": "idempotent"
     }
   },
+  "DeleteFlagSuggestion": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "DeleteFleetSchedule": {
     "tag": "Fleet Automation",
     "undo": {
@@ -4418,6 +4536,12 @@
   },
   "DeleteOAuth2ClientCredentials": {
     "tag": "Webhooks Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
     "undo": {
       "type": "idempotent"
     }
@@ -4745,6 +4869,18 @@
   },
   "DeleteSecurityFindingsAutomationTicketCreationRule": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "DeleteSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "idempotent"
     }
@@ -5227,6 +5363,12 @@
       "type": "safe"
     }
   },
+  "GetAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetAPIKey": {
     "tag": "Key Management",
     "undo": {
@@ -5253,6 +5395,12 @@
   },
   "GetAWSCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetAWSIdentityCenterAWSAccounts": {
+    "tag": "Security Monitoring",
     "undo": {
       "type": "safe"
     }
@@ -5683,6 +5831,12 @@
       "type": "safe"
     }
   },
+  "GetClusterAutoscalingPeriodicRecommendations": {
+    "tag": "Orchestration",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetCodeCoverageBranchSummary": {
     "tag": "Code Coverage",
     "undo": {
@@ -6061,6 +6215,12 @@
       "type": "safe"
     }
   },
+  "GetErrorTrackingIngestionSummary": {
+    "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetEstimatedCostByOrg": {
     "tag": "Usage Metering",
     "undo": {
@@ -6153,6 +6313,12 @@
   },
   "GetFinding": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetFlagSuggestion": {
+    "tag": "Feature Flags",
     "undo": {
       "type": "safe"
     }
@@ -6625,6 +6791,12 @@
       "type": "safe"
     }
   },
+  "GetOIDCCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "GetOIDCCloudAuthPersonaMapping": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -6656,6 +6828,12 @@
     }
   },
   "GetOnCallSchedule": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetOnCallTeam": {
     "tag": "On-Call",
     "undo": {
       "type": "safe"
@@ -7089,6 +7267,18 @@
   },
   "GetSecurityFindingsAutomationTicketCreationRule": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "GetSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "safe"
     }
@@ -8416,6 +8606,12 @@
       "type": "safe"
     }
   },
+  "ListErrorTrackingSkipReasons": {
+    "tag": "Error Tracking",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListEvents": {
     "tag": "Events",
     "undo": {
@@ -8932,6 +9128,12 @@
       "type": "safe"
     }
   },
+  "ListMetricMetadata": {
+    "tag": "Metrics",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListMetricSQLModels": {
     "tag": "Experiments",
     "undo": {
@@ -9022,6 +9224,12 @@
       "type": "safe"
     }
   },
+  "ListOIDCCloudAuthIntakeMappings": {
+    "tag": "Cloud Authentication",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListOIDCCloudAuthPersonaMappings": {
     "tag": "Cloud Authentication",
     "undo": {
@@ -9053,6 +9261,12 @@
     }
   },
   "ListOnCallSchedules": {
+    "tag": "On-Call",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListOnCallTeams": {
     "tag": "On-Call",
     "undo": {
       "type": "safe"
@@ -9352,6 +9566,12 @@
       "type": "safe"
     }
   },
+  "ListSavedFilters": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ListScannedAssetsMetadata": {
     "tag": "Security Monitoring",
     "undo": {
@@ -9456,6 +9676,24 @@
   },
   "ListSecurityFindingsAutomationTicketCreationRules": {
     "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityFindingsNotificationRules": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityIaCCustomRuleRevisions": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ListSecurityIaCCustomRules": {
+    "tag": "Code Security",
     "undo": {
       "type": "safe"
     }
@@ -10106,6 +10344,12 @@
       "type": "idempotent"
     }
   },
+  "PublishSecurityIaCCustomRule": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "PublishSecurityMonitoringBatchMigration": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10214,6 +10458,12 @@
       "type": "safe"
     }
   },
+  "QueryRUMTimeseries": {
+    "tag": "RUM",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "QueryScalarData": {
     "tag": "Metrics",
     "undo": {
@@ -10264,6 +10514,12 @@
   },
   "RehydrateArchiveSearch": {
     "tag": "Logs Archive Searches",
+    "undo": {
+      "type": "unsafe"
+    }
+  },
+  "RejectFlagSuggestion": {
+    "tag": "Feature Flags",
     "undo": {
       "type": "unsafe"
     }
@@ -10611,6 +10867,12 @@
       "type": "safe"
     }
   },
+  "SendSecurityFindingsNotificationPreview": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "SendSecurityMonitoringNotificationPreview": {
     "tag": "Security Monitoring",
     "undo": {
@@ -10891,6 +11153,18 @@
       "type": "idempotent"
     }
   },
+  "UpdateAIGatewayModelByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAIGatewayModelPricingByCanonical": {
+    "tag": "AI Gateway",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateAPIKey": {
     "tag": "Key Management",
     "undo": {
@@ -10905,6 +11179,12 @@
   },
   "UpdateAWSAccountCCMConfig": {
     "tag": "AWS Integration",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateAWSCloudAuthIntakeMapping": {
+    "tag": "Cloud Authentication",
     "undo": {
       "type": "idempotent"
     }
@@ -11409,6 +11689,12 @@
     }
   },
   "UpdateFeatureFlag": {
+    "tag": "Feature Flags",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateFeatureFlagApprovals": {
     "tag": "Feature Flags",
     "undo": {
       "type": "idempotent"
@@ -12112,6 +12398,18 @@
       "type": "idempotent"
     }
   },
+  "UpdateSecurityFindingsNotificationRule": {
+    "tag": "Security Monitoring",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
+  "UpdateSecurityIaCCustomRule": {
+    "tag": "Code Security",
+    "undo": {
+      "type": "idempotent"
+    }
+  },
   "UpdateSecurityMonitoringBatchMigration": {
     "tag": "Security Monitoring",
     "undo": {
@@ -12525,6 +12823,12 @@
       "type": "safe"
     }
   },
+  "ValidateAWSManagedPolicy": {
+    "tag": "AWS Integration",
+    "undo": {
+      "type": "safe"
+    }
+  },
   "ValidateBudget": {
     "tag": "Cloud Cost Management",
     "undo": {
@@ -12557,6 +12861,12 @@
   },
   "ValidateQuery": {
     "tag": "Cloud Cost Management",
+    "undo": {
+      "type": "safe"
+    }
+  },
+  "ValidateSecurityIaCCustomRule": {
+    "tag": "Code Security",
     "undo": {
       "type": "safe"
     }

@@ -703,6 +703,13 @@
     {
       "feature": "Dashboards",
       "feature_file": "../../v1/dashboards.feature",
+      "file": "v1/dashboards/create-a-new-dashboard-with-scatterplot-widget-and-palette.json",
+      "scenario": "Create a new dashboard with scatterplot widget and palette",
+      "version": "v1"
+    },
+    {
+      "feature": "Dashboards",
+      "feature_file": "../../v1/dashboards.feature",
       "file": "v1/dashboards/create-a-new-dashboard-with-servicemap-widget.json",
       "scenario": "Create a new dashboard with servicemap widget",
       "version": "v1"
@@ -3447,6 +3454,13 @@
     {
       "feature": "Application Security",
       "feature_file": "../../v2/application_security.feature",
+      "file": "v2/application-security/delete-a-waf-policy-returns-bad-request-response.json",
+      "scenario": "Delete a WAF Policy returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Application Security",
+      "feature_file": "../../v2/application_security.feature",
       "file": "v2/application-security/delete-a-waf-exclusion-filter-returns-not-found-response.json",
       "scenario": "Delete a WAF exclusion filter returns \"Not Found\" response",
       "version": "v2"
@@ -3827,6 +3841,13 @@
       "feature_file": "../../v2/case_management.feature",
       "file": "v2/case-management/create-a-case-returns-not-found-response.json",
       "scenario": "Create a case returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Case Management",
+      "feature_file": "../../v2/case_management.feature",
+      "file": "v2/case-management/create-a-case-with-insights-returns-created-response.json",
+      "scenario": "Create a case with insights returns \"CREATED\" response",
       "version": "v2"
     },
     {
@@ -4217,6 +4238,13 @@
     {
       "feature": "Cloud Authentication",
       "feature_file": "../../v2/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/create-a-custom-oidc-intake-mapping-returns-created-response.json",
+      "scenario": "Create a Custom OIDC intake mapping returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/cloud_authentication.feature",
       "file": "v2/cloud-authentication/create-a-custom-oidc-persona-mapping-returns-created-response.json",
       "scenario": "Create a Custom OIDC persona mapping returns \"Created\" response",
       "version": "v2"
@@ -4266,6 +4294,13 @@
     {
       "feature": "Cloud Authentication",
       "feature_file": "../../v2/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/delete-a-custom-oidc-intake-mapping-returns-no-content-response.json",
+      "scenario": "Delete a Custom OIDC intake mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/cloud_authentication.feature",
       "file": "v2/cloud-authentication/delete-a-custom-oidc-persona-mapping-returns-no-content-response.json",
       "scenario": "Delete a Custom OIDC persona mapping returns \"No Content\" response",
       "version": "v2"
@@ -4296,6 +4331,13 @@
       "feature_file": "../../v2/cloud_authentication.feature",
       "file": "v2/cloud-authentication/delete-an-hcp-terraform-persona-mapping-returns-no-content-response.json",
       "scenario": "Delete an HCP Terraform persona mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/get-a-custom-oidc-intake-mapping-returns-ok-response.json",
+      "scenario": "Get a Custom OIDC intake mapping returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -4352,6 +4394,13 @@
       "feature_file": "../../v2/cloud_authentication.feature",
       "file": "v2/cloud-authentication/list-hcp-terraform-persona-mappings-returns-ok-response.json",
       "scenario": "List HCP Terraform persona mappings returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Cloud Authentication",
+      "feature_file": "../../v2/cloud_authentication.feature",
+      "file": "v2/cloud-authentication/list-all-custom-oidc-intake-mappings-returns-ok-response.json",
+      "scenario": "List all Custom OIDC intake mappings returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -5400,6 +5449,13 @@
     {
       "feature": "Deployment Gates",
       "feature_file": "../../v2/deployment_gates.feature",
+      "file": "v2/deployment-gates/create-bits-deployment-analysis-deployment-rule-returns-ok-response.json",
+      "scenario": "Create bits deployment analysis deployment rule returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Deployment Gates",
+      "feature_file": "../../v2/deployment_gates.feature",
       "file": "v2/deployment-gates/create-deployment-gate-returns-bad-request-response.json",
       "scenario": "Create deployment gate returns \"Bad Request\" response",
       "version": "v2"
@@ -5577,6 +5633,13 @@
       "feature_file": "../../v2/deployment_gates.feature",
       "file": "v2/deployment-gates/trigger-a-deployment-gates-evaluation-returns-deployment-gate-not-found-response.json",
       "scenario": "Trigger a deployment gates evaluation returns \"Deployment gate not found.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Deployment Gates",
+      "feature_file": "../../v2/deployment_gates.feature",
+      "file": "v2/deployment-gates/trigger-a-deployment-gates-evaluation-with-an-inline-bits-deployment-analysis-rule-returns-accepted-response.json",
+      "scenario": "Trigger a deployment gates evaluation with an inline bits deployment analysis rule returns \"Accepted\" response",
       "version": "v2"
     },
     {
@@ -5778,6 +5841,13 @@
     {
       "feature": "Error Tracking",
       "feature_file": "../../v2/error_tracking.feature",
+      "file": "v2/error-tracking/get-the-details-of-an-error-tracking-issue-with-lifecycle-returns-ok-response.json",
+      "scenario": "Get the details of an error tracking issue with lifecycle returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Error Tracking",
+      "feature_file": "../../v2/error_tracking.feature",
       "file": "v2/error-tracking/get-the-details-of-an-error-tracking-issue-with-samples-returns-ok-response.json",
       "scenario": "Get the details of an error tracking issue with samples returns \"OK\" response",
       "version": "v2"
@@ -5934,6 +6004,20 @@
       "feature_file": "../../v2/execution_policy.feature",
       "file": "v2/execution-policy/create-a-slack-execution-policy-with-scope-and-targets-returns-created-response.json",
       "scenario": "Create a Slack execution policy with scope and targets returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Execution Policy",
+      "feature_file": "../../v2/execution_policy.feature",
+      "file": "v2/execution-policy/create-an-aws-execution-policy-with-scope-and-account-target-returns-created-response.json",
+      "scenario": "Create an AWS execution policy with scope and account target returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Execution Policy",
+      "feature_file": "../../v2/execution_policy.feature",
+      "file": "v2/execution-policy/create-an-azure-execution-policy-with-scope-and-account-target-returns-created-response.json",
+      "scenario": "Create an Azure execution policy with scope and account target returns \"Created\" response",
       "version": "v2"
     },
     {
@@ -6541,6 +6625,13 @@
     {
       "feature": "Feature Flags",
       "feature_file": "../../v2/feature_flags.feature",
+      "file": "v2/feature-flags/create-an-environment-with-subject-authorization-enabled-without-a-provider-returns-bad-request-response.json",
+      "scenario": "Create an environment with subject authorization enabled without a provider returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/feature_flags.feature",
       "file": "v2/feature-flags/delete-an-environment-returns-not-found-response.json",
       "scenario": "Delete an environment returns \"Not Found\" response",
       "version": "v2"
@@ -6914,6 +7005,13 @@
       "feature_file": "../../v2/feature_flags.feature",
       "file": "v2/feature-flags/update-an-environment-to-preserve-enabled-full-evaluation-data-when-omitted-returns-ok-response.json",
       "scenario": "Update an environment to preserve enabled full evaluation data when omitted returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Feature Flags",
+      "feature_file": "../../v2/feature_flags.feature",
+      "file": "v2/feature-flags/update-an-environment-with-subject-authorization-enabled-without-a-provider-returns-bad-request-response.json",
+      "scenario": "Update an environment with subject authorization enabled without a provider returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -7719,6 +7817,13 @@
       "feature_file": "../../v2/key_management.feature",
       "file": "v2/key-management/update-a-personal-access-token-returns-ok-response.json",
       "scenario": "Update a personal access token returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Key Management",
+      "feature_file": "../../v2/key_management.feature",
+      "file": "v2/key-management/validate-api-key-returns-ok-response.json",
+      "scenario": "Validate API key returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -8991,6 +9096,13 @@
     {
       "feature": "Monitors",
       "feature_file": "../../v2/monitors.feature",
+      "file": "v2/monitors/create-a-monitor-notification-rule-with-bundle-enabled-returns-ok-response.json",
+      "scenario": "Create a monitor notification rule with bundle enabled returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Monitors",
+      "feature_file": "../../v2/monitors.feature",
       "file": "v2/monitors/create-a-monitor-notification-rule-with-conditional-recipients-returns-ok-response.json",
       "scenario": "Create a monitor notification rule with conditional recipients returns \"OK\" response",
       "version": "v2"
@@ -9180,6 +9292,13 @@
     {
       "feature": "Monitors",
       "feature_file": "../../v2/monitors.feature",
+      "file": "v2/monitors/update-a-monitor-notification-rule-with-bundle-enabled-returns-ok-response.json",
+      "scenario": "Update a monitor notification rule with bundle enabled returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Monitors",
+      "feature_file": "../../v2/monitors.feature",
       "file": "v2/monitors/update-a-monitor-notification-rule-with-conditional-recipients-returns-ok-response.json",
       "scenario": "Update a monitor notification rule with conditional_recipients returns \"OK\" response",
       "version": "v2"
@@ -9362,6 +9481,20 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/create-a-pipeline-preserves-encoded-empty-ui-metadata.json",
+      "scenario": "Create a pipeline preserves encoded empty UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/create-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Create a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
       "file": "v2/observability-pipelines/create-a-pipeline-with-dedupe-processor-with-cache-returns-ok-response.json",
       "scenario": "Create a pipeline with dedupe processor with cache returns \"OK\" response",
       "version": "v2"
@@ -9390,6 +9523,13 @@
     {
       "feature": "Observability Pipelines",
       "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/get-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Get a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
       "file": "v2/observability-pipelines/get-a-specific-pipeline-returns-ok-response.json",
       "scenario": "Get a specific pipeline returns \"OK\" response",
       "version": "v2"
@@ -9406,6 +9546,34 @@
       "feature_file": "../../v2/observability_pipelines.feature",
       "file": "v2/observability-pipelines/list-pipelines-returns-ok-response.json",
       "scenario": "List pipelines returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-discards-invalid-base64-ui-metadata.json",
+      "scenario": "Update a pipeline discards invalid base64 UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-discards-unknown-ui-metadata-properties.json",
+      "scenario": "Update a pipeline discards unknown UI metadata properties",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-preserves-opaque-ui-metadata.json",
+      "scenario": "Update a pipeline preserves opaque UI metadata",
+      "version": "v2"
+    },
+    {
+      "feature": "Observability Pipelines",
+      "feature_file": "../../v2/observability_pipelines.feature",
+      "file": "v2/observability-pipelines/update-a-pipeline-removes-omitted-ui-metadata.json",
+      "scenario": "Update a pipeline removes omitted UI metadata",
       "version": "v2"
     },
     {
@@ -9803,6 +9971,20 @@
     {
       "feature": "On-Call",
       "feature_file": "../../v2/on-call.feature",
+      "file": "v2/on-call/get-on-call-team-returns-not-found-response.json",
+      "scenario": "Get On-Call team returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/on-call.feature",
+      "file": "v2/on-call/get-on-call-team-returns-ok-response.json",
+      "scenario": "Get On-Call team returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/on-call.feature",
       "file": "v2/on-call/get-an-on-call-notification-channel-for-a-user-returns-ok-response.json",
       "scenario": "Get an On-Call notification channel for a user returns \"OK\" response",
       "version": "v2"
@@ -9880,6 +10062,13 @@
     {
       "feature": "On-Call",
       "feature_file": "../../v2/on-call.feature",
+      "file": "v2/on-call/list-on-call-teams-returns-ok-response.json",
+      "scenario": "List On-Call teams returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "On-Call",
+      "feature_file": "../../v2/on-call.feature",
       "file": "v2/on-call/set-on-call-team-routing-rules-returns-ok-response.json",
       "scenario": "Set On-Call team routing rules returns \"OK\" response",
       "version": "v2"
@@ -9938,6 +10127,20 @@
       "feature_file": "../../v2/opsgenie_integration.feature",
       "file": "v2/opsgenie-integration/update-a-single-service-object-returns-ok-response.json",
       "scenario": "Update a single service object returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Orchestration",
+      "feature_file": "../../v2/orchestration.feature",
+      "file": "v2/orchestration/get-periodic-cluster-autoscaling-recommendations-decodes-a-populated-response-filtered-by-cluster-id.json",
+      "scenario": "Get periodic cluster autoscaling recommendations decodes a populated response filtered by cluster ID",
+      "version": "v2"
+    },
+    {
+      "feature": "Orchestration",
+      "feature_file": "../../v2/orchestration.feature",
+      "file": "v2/orchestration/get-periodic-cluster-autoscaling-recommendations-returns-the-latest-recommendations-or-an-empty-data-array-for-a-cluster-that-is-not-visible-response.json",
+      "scenario": "Get periodic cluster autoscaling recommendations returns \"The latest recommendations, or an empty data array for a cluster that is not visible.\" response",
       "version": "v2"
     },
     {
@@ -10363,8 +10566,29 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/aggregate-rum-events-returns-bad-request-response.json",
+      "scenario": "Aggregate RUM events returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/aggregate-rum-events-returns-ok-response.json",
       "scenario": "Aggregate RUM events returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/aggregate-rum-session-timeseries-returns-successful-response-response.json",
+      "scenario": "Aggregate RUM session timeseries returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/create-a-new-rum-application-returns-bad-request-response.json",
+      "scenario": "Create a new RUM application returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -10405,8 +10629,29 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/delete-source-maps-returns-bad-request-response.json",
+      "scenario": "Delete source maps returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/delete-source-maps-returns-not-found-response.json",
+      "scenario": "Delete source maps returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/delete-source-maps-returns-ok-response.json",
       "scenario": "Delete source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/get-a-javascript-source-map-returns-bad-request-response.json",
+      "scenario": "Get a JavaScript source map returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -10428,6 +10673,13 @@
       "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/get-a-rum-application-returns-ok-response.json",
       "scenario": "Get a RUM application returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/get-a-list-of-rum-events-returns-bad-request-response.json",
+      "scenario": "Get a list of RUM events returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -10461,6 +10713,13 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/list-all-the-rum-applications-returns-bad-request-response.json",
+      "scenario": "List all the RUM applications returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/list-all-the-rum-applications-returns-ok-response.json",
       "scenario": "List all the RUM applications returns \"OK\" response",
       "version": "v2"
@@ -10482,8 +10741,36 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/query-rum-session-timeseries-returns-successful-response-response.json",
+      "scenario": "Query RUM session timeseries returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/restore-source-maps-returns-bad-request-response.json",
+      "scenario": "Restore source maps returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/restore-source-maps-returns-not-found-response.json",
+      "scenario": "Restore source maps returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/restore-source-maps-returns-ok-response.json",
       "scenario": "Restore source maps returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/search-rum-events-returns-bad-request-response.json",
+      "scenario": "Search RUM events returns \"Bad Request\" response",
       "version": "v2"
     },
     {
@@ -10503,6 +10790,20 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/update-a-rum-application-returns-bad-request-response.json",
+      "scenario": "Update a RUM application returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
+      "file": "v2/rum/update-a-rum-application-returns-not-found-response.json",
+      "scenario": "Update a RUM application returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM",
+      "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/update-a-rum-application-returns-ok-response.json",
       "scenario": "Update a RUM application returns \"OK\" response",
       "version": "v2"
@@ -10510,8 +10811,8 @@
     {
       "feature": "RUM",
       "feature_file": "../../v2/rum.feature",
-      "file": "v2/rum/update-a-rum-application-returns-unprocessable-entity-response.json",
-      "scenario": "Update a RUM application returns \"Unprocessable Entity.\" response",
+      "file": "v2/rum/update-a-rum-application-returns-unprocessable-entity-the-data-id-of-the-request-body-does-not-match-the-id-path-parameter-response.json",
+      "scenario": "Update a RUM application returns \"Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.\" response",
       "version": "v2"
     },
     {
@@ -10519,6 +10820,48 @@
       "feature_file": "../../v2/rum.feature",
       "file": "v2/rum/update-a-rum-application-with-product-scales-returns-ok-response.json",
       "scenario": "Update a RUM application with Product Scales returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Config",
+      "feature_file": "../../v2/rum_config.feature",
+      "file": "v2/rum-config/get-the-rum-configuration-returns-ok-response.json",
+      "scenario": "Get the RUM configuration returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Config",
+      "feature_file": "../../v2/rum_config.feature",
+      "file": "v2/rum-config/update-the-rum-configuration-returns-ok-response.json",
+      "scenario": "Update the RUM configuration returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "feature_file": "../../v2/rum_insights.feature",
+      "file": "v2/rum-insights/query-aggregated-long-tasks-returns-bad-request-response.json",
+      "scenario": "Query aggregated long tasks returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "feature_file": "../../v2/rum_insights.feature",
+      "file": "v2/rum-insights/query-aggregated-long-tasks-returns-successful-response-response.json",
+      "scenario": "Query aggregated long tasks returns \"Successful response\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "feature_file": "../../v2/rum_insights.feature",
+      "file": "v2/rum-insights/query-aggregated-waterfall-returns-bad-request-response.json",
+      "scenario": "Query aggregated waterfall returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "feature_file": "../../v2/rum_insights.feature",
+      "file": "v2/rum-insights/query-aggregated-waterfall-returns-successful-response-response.json",
+      "scenario": "Query aggregated waterfall returns \"Successful response\" response",
       "version": "v2"
     },
     {
@@ -10648,31 +10991,206 @@
       "version": "v2"
     },
     {
-      "feature": "RUM Recovery",
-      "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/cancel-an-unknown-batch-recovery-returns-not-found-response.json",
-      "scenario": "Cancel an unknown batch recovery returns \"Not Found\" response",
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-link-returns-bad-request-response.json",
+      "scenario": "Create a RUM operation link returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-link-returns-conflict-a-link-between-this-operation-and-journey-already-exists-response.json",
+      "scenario": "Create a RUM operation link returns \"Conflict. A link between this operation and journey already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-link-returns-created-response.json",
+      "scenario": "Create a RUM operation link returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-link-returns-not-found-the-referenced-operation-id-does-not-exist-response.json",
+      "scenario": "Create a RUM operation link returns \"Not Found. The referenced `operation_id` does not exist.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-returns-bad-request-response.json",
+      "scenario": "Create a RUM operation returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-returns-conflict-an-operation-with-this-name-already-exists-response.json",
+      "scenario": "Create a RUM operation returns \"Conflict. An operation with this name already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/create-a-rum-operation-returns-ok-response.json",
+      "scenario": "Create a RUM operation returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/delete-a-rum-operation-link-returns-no-content-response.json",
+      "scenario": "Delete a RUM operation link returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/delete-a-rum-operation-link-returns-not-found-response.json",
+      "scenario": "Delete a RUM operation link returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/delete-a-rum-operation-returns-no-content-response.json",
+      "scenario": "Delete a RUM operation returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/delete-a-rum-operation-returns-not-found-response.json",
+      "scenario": "Delete a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/get-a-rum-operation-by-name-returns-not-found-response.json",
+      "scenario": "Get a RUM operation by name returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/get-a-rum-operation-by-name-returns-ok-response.json",
+      "scenario": "Get a RUM operation by name returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/get-a-rum-operation-returns-not-found-response.json",
+      "scenario": "Get a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/get-a-rum-operation-returns-ok-response.json",
+      "scenario": "Get a RUM operation returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/list-rum-operation-links-returns-bad-request-response.json",
+      "scenario": "List RUM operation links returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/list-rum-operation-links-returns-ok-response.json",
+      "scenario": "List RUM operation links returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/search-rum-operations-returns-bad-request-response.json",
+      "scenario": "Search RUM operations returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/search-rum-operations-returns-ok-response.json",
+      "scenario": "Search RUM operations returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-link-returns-not-found-response.json",
+      "scenario": "Update a RUM operation link returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-link-returns-ok-response.json",
+      "scenario": "Update a RUM operation link returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-returns-bad-request-response.json",
+      "scenario": "Update a RUM operation returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-returns-conflict-an-operation-with-this-name-already-exists-response.json",
+      "scenario": "Update a RUM operation returns \"Conflict. An operation with this name already exists.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-returns-not-found-response.json",
+      "scenario": "Update a RUM operation returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "feature_file": "../../v2/rum_operations.feature",
+      "file": "v2/rum-operations/update-a-rum-operation-returns-ok-response.json",
+      "scenario": "Update a RUM operation returns \"OK\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/count-recoverable-sessions-accepts-exactly-180-days.json",
-      "scenario": "Count recoverable sessions accepts exactly 180 days",
+      "file": "v2/rum-recovery/cancel-a-batch-recovery-request-returns-bad-request-response.json",
+      "scenario": "Cancel a batch recovery request returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/count-recoverable-sessions-rejects-a-range-wider-than-180-days.json",
-      "scenario": "Count recoverable sessions rejects a range wider than 180 days",
+      "file": "v2/rum-recovery/cancel-a-batch-recovery-request-returns-not-found-response.json",
+      "scenario": "Cancel a batch recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/create-batch-recovery-rejects-a-range-wider-than-180-days.json",
-      "scenario": "Create batch recovery rejects a range wider than 180 days",
+      "file": "v2/rum-recovery/create-a-recovery-request-returns-bad-request-response.json",
+      "scenario": "Create a recovery request returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/rum_recovery.feature",
+      "file": "v2/rum-recovery/create-a-recovery-request-returns-not-found-response.json",
+      "scenario": "Create a recovery request returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -10685,15 +11203,29 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/get-an-unknown-recovery-request-returns-not-found-response.json",
-      "scenario": "Get an unknown recovery request returns \"Not Found\" response",
+      "file": "v2/rum-recovery/estimate-recoverable-sessions-returns-bad-request-response.json",
+      "scenario": "Estimate recoverable sessions returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/list-batch-history-filters-request-creation-time-independently-of-session-time.json",
-      "scenario": "List batch history filters request creation time independently of session time",
+      "file": "v2/rum-recovery/estimate-recoverable-sessions-returns-ok-response.json",
+      "scenario": "Estimate recoverable sessions returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/rum_recovery.feature",
+      "file": "v2/rum-recovery/get-recovery-request-progress-returns-bad-request-response.json",
+      "scenario": "Get recovery request progress returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/rum_recovery.feature",
+      "file": "v2/rum-recovery/get-recovery-request-progress-returns-not-found-response.json",
+      "scenario": "Get recovery request progress returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -10706,13 +11238,6 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/list-batch-history-rejects-an-invalid-cursor.json",
-      "scenario": "List batch history rejects an invalid cursor",
-      "version": "v2"
-    },
-    {
-      "feature": "RUM Recovery",
-      "feature_file": "../../v2/rum_recovery.feature",
       "file": "v2/rum-recovery/list-batch-history-rejects-equal-creation-time-bounds.json",
       "scenario": "List batch history rejects equal creation-time bounds",
       "version": "v2"
@@ -10720,15 +11245,29 @@
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/search-archived-sessions-rejects-an-empty-query.json",
-      "scenario": "Search archived sessions rejects an empty query",
+      "file": "v2/rum-recovery/list-batch-recovery-requests-returns-bad-request-response.json",
+      "scenario": "List batch recovery requests returns \"Bad Request\" response",
       "version": "v2"
     },
     {
       "feature": "RUM Recovery",
       "feature_file": "../../v2/rum_recovery.feature",
-      "file": "v2/rum-recovery/search-archived-sessions-returns-canonical-data-and-first-page-metadata.json",
-      "scenario": "Search archived sessions returns canonical data and first-page metadata",
+      "file": "v2/rum-recovery/list-batch-recovery-requests-returns-ok-response.json",
+      "scenario": "List batch recovery requests returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/rum_recovery.feature",
+      "file": "v2/rum-recovery/search-archived-sessions-returns-bad-request-response.json",
+      "scenario": "Search archived sessions returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Recovery",
+      "feature_file": "../../v2/rum_recovery.feature",
+      "file": "v2/rum-recovery/search-archived-sessions-returns-ok-response.json",
+      "scenario": "Search archived sessions returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -10748,6 +11287,20 @@
     {
       "feature": "Rum Retention Filters",
       "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/create-a-rum-exclusion-filter-returns-bad-request-response.json",
+      "scenario": "Create a RUM exclusion filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/create-a-rum-exclusion-filter-returns-created-response.json",
+      "scenario": "Create a RUM exclusion filter returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-retention-filter-returns-bad-request-response.json",
       "scenario": "Create a RUM retention filter returns \"Bad Request\" response",
       "version": "v2"
@@ -10757,6 +11310,27 @@
       "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/create-a-rum-retention-filter-returns-created-response.json",
       "scenario": "Create a RUM retention filter returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-method-not-allowed-response.json",
+      "scenario": "Delete a RUM exclusion filter returns \"Method Not Allowed\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-no-content-response.json",
+      "scenario": "Delete a RUM exclusion filter returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/delete-a-rum-exclusion-filter-returns-not-found-response.json",
+      "scenario": "Delete a RUM exclusion filter returns \"Not Found\" response",
       "version": "v2"
     },
     {
@@ -10776,6 +11350,20 @@
     {
       "feature": "Rum Retention Filters",
       "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-a-rum-exclusion-filter-returns-not-found-response.json",
+      "scenario": "Get a RUM exclusion filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-a-rum-exclusion-filter-returns-ok-response.json",
+      "scenario": "Get a RUM exclusion filter returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-a-rum-retention-filter-returns-not-found-response.json",
       "scenario": "Get a RUM retention filter returns \"Not Found\" response",
       "version": "v2"
@@ -10790,8 +11378,36 @@
     {
       "feature": "Rum Retention Filters",
       "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-a-permanent-rum-retention-filter-returns-not-found-response.json",
+      "scenario": "Get a permanent RUM retention filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-a-permanent-rum-retention-filter-returns-ok-response.json",
+      "scenario": "Get a permanent RUM retention filter returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-all-rum-exclusion-filters-returns-ok-response.json",
+      "scenario": "Get all RUM exclusion filters returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/get-all-rum-retention-filters-returns-ok-response.json",
       "scenario": "Get all RUM retention filters returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/get-all-permanent-rum-retention-filters-returns-ok-response.json",
+      "scenario": "Get all permanent RUM retention filters returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -10806,6 +11422,34 @@
       "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/order-rum-retention-filters-returns-ordered-response.json",
       "scenario": "Order RUM retention filters returns \"Ordered\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-bad-request-response.json",
+      "scenario": "Update a RUM exclusion filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-conflict-response.json",
+      "scenario": "Update a RUM exclusion filter returns \"Conflict\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-not-found-response.json",
+      "scenario": "Update a RUM exclusion filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-rum-exclusion-filter-returns-updated-response.json",
+      "scenario": "Update a RUM exclusion filter returns \"Updated\" response",
       "version": "v2"
     },
     {
@@ -10827,6 +11471,125 @@
       "feature_file": "../../v2/rum_retention_filters.feature",
       "file": "v2/rum-retention-filters/update-a-rum-retention-filter-returns-updated-response.json",
       "scenario": "Update a RUM retention filter returns \"Updated\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-bad-request-response.json",
+      "scenario": "Update a permanent RUM retention filter returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-not-found-response.json",
+      "scenario": "Update a permanent RUM retention filter returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Retention Filters",
+      "feature_file": "../../v2/rum_retention_filters.feature",
+      "file": "v2/rum-retention-filters/update-a-permanent-rum-retention-filter-returns-updated-response.json",
+      "scenario": "Update a permanent RUM retention filter returns \"Updated\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-bad-request-one-or-more-operations-failed-validation-so-none-of-the-operations-were-applied-response.json",
+      "scenario": "Bulk create and remove teams ownership mappings returns \"Bad Request. One or more operations failed validation, so none of the operations were applied.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-not-found-one-or-more-mappings-requested-for-removal-do-not-exist-response.json",
+      "scenario": "Bulk create and remove teams ownership mappings returns \"Not Found. One or more mappings requested for removal do not exist.\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/bulk-create-and-remove-teams-ownership-mappings-returns-ok-response.json",
+      "scenario": "Bulk create and remove teams ownership mappings returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/bulk-create-teams-ownership-mappings-without-a-service-or-application-id-returns-bad-request-response.json",
+      "scenario": "Bulk create teams ownership mappings without a service or application ID returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/create-a-teams-ownership-mapping-returns-bad-request-response.json",
+      "scenario": "Create a teams ownership mapping returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/create-a-teams-ownership-mapping-returns-created-response.json",
+      "scenario": "Create a teams ownership mapping returns \"Created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/delete-a-teams-ownership-mapping-returns-no-content-response.json",
+      "scenario": "Delete a teams ownership mapping returns \"No Content\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/delete-a-teams-ownership-mapping-returns-not-found-response.json",
+      "scenario": "Delete a teams ownership mapping returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/get-a-teams-ownership-mapping-returns-not-found-response.json",
+      "scenario": "Get a teams ownership mapping returns \"Not Found\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/get-a-teams-ownership-mapping-returns-ok-response.json",
+      "scenario": "Get a teams ownership mapping returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/list-teams-ownership-mappings-returns-bad-request-response.json",
+      "scenario": "List teams ownership mappings returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/list-teams-ownership-mappings-returns-ok-response.json",
+      "scenario": "List teams ownership mappings returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/list-teams-ownership-rules-returns-bad-request-response.json",
+      "scenario": "List teams ownership rules returns \"Bad Request\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "feature_file": "../../v2/rum_teams_ownership.feature",
+      "file": "v2/rum-teams-ownership/list-teams-ownership-rules-returns-ok-response.json",
+      "scenario": "List teams ownership rules returns \"OK\" response",
       "version": "v2"
     },
     {
@@ -12290,6 +13053,20 @@
       "feature_file": "../../v2/security_monitoring.feature",
       "file": "v2/security-monitoring/run-a-historical-job-returns-status-created-response.json",
       "scenario": "Run a historical job returns \"Status created\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-host-and-container-vulnerabilities-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by host and container vulnerabilities returns \"OK\" response",
+      "version": "v2"
+    },
+    {
+      "feature": "Security Monitoring",
+      "feature_file": "../../v2/security_monitoring.feature",
+      "file": "v2/security-monitoring/search-remediation-groups-filtered-by-status-and-assignee-returns-ok-response.json",
+      "scenario": "Search remediation groups filtered by status and assignee returns \"OK\" response",
       "version": "v2"
     },
     {

@@ -3669,6 +3669,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       type: "AgentHealthIssuesCountBy",
       format: "",
     },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    pageOffset: {
+      type: "number",
+      format: "int64",
+    },
     filterSeverity: {
       type: "string",
       format: "",
@@ -5192,6 +5200,69 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "AiGatewayProviderResponse",
+  },
+  "AIGatewayApi.V2.DeleteAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelCatalogEntryResponse",
+  },
+  "AIGatewayApi.V2.GetAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelPricingRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.DeleteAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
   },
   "AIGatewayApi.V2.ListAiGatewayModels": {
     providerId: {
@@ -6999,6 +7070,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "MuteFindingsResponse",
   },
+  "SecurityMonitoringApi.V2.ListSecurityFindingsNotificationRules": {
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "FindingNotificationRuleListResponse",
+  },
+  "SecurityMonitoringApi.V2.CreateSecurityFindingsNotificationRule": {
+    body: {
+      type: "CreateFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.SendSecurityFindingsNotificationPreview": {
+    body: {
+      type: "PreviewFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationPreviewResponse",
+  },
+  "SecurityMonitoringApi.V2.GetSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.UpdateSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "UpdateFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.DeleteSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
   "SecurityMonitoringApi.V2.SearchSecurityFindings": {
     body: {
       type: "SecurityFindingsSearchRequest",
@@ -7034,6 +7155,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     filterQuery: {
       type: "string",
+      format: "",
+    },
+    filterStatus: {
+      type: "Array<RemediationGroupStatus>",
+      format: "",
+    },
+    filterAssigneeId: {
+      type: "Array<string>",
       format: "",
     },
     sort: {
@@ -7701,6 +7830,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "SecurityMonitoringIntegrationConfigResponse",
+  },
+  "SecurityMonitoringApi.V2.GetAWSIdentityCenterAWSAccounts": {
+    operationResponseType:
+      "SecurityMonitoringAWSIdentityCenterAWSAccountsResponse",
   },
   "SecurityMonitoringApi.V2.GetEntraIdAzureAppRegistrations": {
     operationResponseType:
@@ -9324,6 +9457,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "CostRecommendationArray",
   },
+  "CloudCostManagementApi.V2.AggregateCostRecommendations": {
+    body: {
+      type: "RecommendationsAggregateRequest",
+      format: "",
+    },
+    operationResponseType: "RecommendationsAggregateResponse",
+  },
   "CloudCostManagementApi.V2.ListCostTagDescriptions": {
     filterCloud: {
       type: "string",
@@ -10906,6 +11046,36 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "MonitorDowntimeMatchResponse",
   },
+  "ErrorTrackingApi.V2.ListErrorTrackingSkipReasons": {
+    filterId: {
+      type: "Array<string>",
+      format: "",
+    },
+    filterSource: {
+      type: "Array<ErrorTrackingIngestionSource>",
+      format: "",
+    },
+    operationResponseType: "ErrorTrackingSkipReasonsResponse",
+  },
+  "ErrorTrackingApi.V2.GetErrorTrackingIngestionSummary": {
+    filterFrom: {
+      type: "number",
+      format: "int64",
+    },
+    filterTo: {
+      type: "number",
+      format: "int64",
+    },
+    filterQuery: {
+      type: "string",
+      format: "",
+    },
+    filterSource: {
+      type: "Array<ErrorTrackingIngestionSource>",
+      format: "",
+    },
+    operationResponseType: "ErrorTrackingIngestionSummaryResponse",
+  },
   "ErrorTrackingApi.V2.SearchIssues": {
     include: {
       type: "Array<SearchIssuesIncludeQueryParameterItem>",
@@ -11925,6 +12095,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "ListFeatureFlagsResponse",
   },
   "FeatureFlagsApi.V2.CreateFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     body: {
       type: "CreateFeatureFlagRequest",
       format: "",
@@ -12084,6 +12258,32 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "string",
   },
+  "FeatureFlagsApi.V2.ListSavedFilters": {
+    search: {
+      type: "string",
+      format: "",
+    },
+    offset: {
+      type: "number",
+      format: "int64",
+    },
+    includeArchived: {
+      type: "boolean",
+      format: "",
+    },
+    includeRules: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "SavedFiltersListResponse",
+  },
+  "FeatureFlagsApi.V2.CreateSavedFilter": {
+    body: {
+      type: "CreateSavedFilterRequest",
+      format: "",
+    },
+    operationResponseType: "SavedFilterResponse",
+  },
   "FeatureFlagsApi.V2.GetSavedFilter": {
     savedFilterId: {
       type: "string",
@@ -12102,6 +12302,49 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "SavedFilterResponse",
   },
+  "FeatureFlagsApi.V2.GetFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.DeleteFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "{}",
+  },
+  "FeatureFlagsApi.V2.ApplyFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.ApproveFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "ApproveFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.RejectFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "RejectFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
   "FeatureFlagsApi.V2.GetFeatureFlag": {
     featureFlagId: {
       type: "string",
@@ -12110,6 +12353,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.UpdateFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12121,6 +12368,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.ArchiveFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12135,6 +12386,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     environmentId: {
       type: "string",
       format: "uuid",
+    },
+    defaultVariantKey: {
+      type: "string",
+      format: "",
     },
     body: {
       type: "OverwriteAllocationsRequest",
@@ -12179,7 +12434,33 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
+  "FeatureFlagsApi.V2.UpdateFeatureFlagApprovals": {
+    featureFlagId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "UpdateFeatureFlagApprovalsRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagResponse",
+  },
+  "FeatureFlagsApi.V2.CreateFlagSuggestion": {
+    featureFlagId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "CreateFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
   "FeatureFlagsApi.V2.UnarchiveFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12187,6 +12468,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.CreateVariantForFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12198,6 +12483,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "VariantResponse",
   },
   "FeatureFlagsApi.V2.UpdateVariantForFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12213,6 +12502,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "{}",
   },
   "FeatureFlagsApi.V2.DeleteVariantFromFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -14241,6 +14534,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "AWSCcmConfigValidationResponse",
   },
+  "AWSIntegrationApi.V2.ValidateAWSManagedPolicy": {
+    body: {
+      type: "AWSManagedPolicyValidationRequest",
+      format: "",
+    },
+    operationResponseType: "AWSManagedPolicyValidationResponse",
+  },
   "AWSLogsIntegrationApi.V2.ListAWSLogsServices": {
     operationResponseType: "AWSLogsServicesResponse",
   },
@@ -15104,6 +15404,17 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "IPAllowlistResponse",
   },
+  "OrchestrationApi.V2.GetClusterAutoscalingPeriodicRecommendations": {
+    clusterName: {
+      type: "string",
+      format: "",
+    },
+    filterClusterId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "ClusterAutoscalingRecommendationsResponse",
+  },
   "LogsApi.V2.SubmitLog": {
     contentEncoding: {
       type: "ContentEncoding",
@@ -15598,6 +15909,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "TagIndexingRuleExemptionsResponse",
+  },
+  "MetricsApi.V2.ListMetricMetadata": {
+    filterMetricName: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "MetricMetadataListResponse",
   },
   "MetricsApi.V2.ListTagIndexingRules": {
     pageLimit: {
@@ -16712,6 +17030,16 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "ScheduleOnCallResponders",
+  },
+  "OnCallApi.V2.ListOnCallTeams": {
+    operationResponseType: "OnCallTeamsResponse",
+  },
+  "OnCallApi.V2.GetOnCallTeam": {
+    teamId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "OnCallTeamResponse",
   },
   "OnCallApi.V2.GetTeamOnCallUsers": {
     include: {
@@ -17969,6 +18297,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "{}",
   },
   "ApplicationSecurityApi.V2.ListApplicationSecurityWAFPolicies": {
+    filterEnv: {
+      type: "string",
+      format: "",
+    },
+    filterService: {
+      type: "string",
+      format: "",
+    },
     operationResponseType: "ApplicationSecurityPolicyListResponse",
   },
   "ApplicationSecurityApi.V2.CreateApplicationSecurityWafPolicy": {
@@ -18142,7 +18478,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     filterApplicationId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "SnapshotArray",
   },
@@ -18335,21 +18671,21 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RUMApi.V2.GetRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "RUMApplicationResponse",
   },
   "RUMApi.V2.DeleteRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },
   "RUMApi.V2.UpdateRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
       type: "RUMApplicationUpdateRequest",
@@ -18390,6 +18726,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "RUMEventsResponse",
+  },
+  "RUMApi.V2.QueryRUMTimeseries": {
+    sessionId: {
+      type: "string",
+      format: "uuid",
+    },
+    applicationId: {
+      type: "string",
+      format: "uuid",
+    },
+    timeseriesName: {
+      type: "RUMTimeseriesName",
+      format: "",
+    },
+    from: {
+      type: "number",
+      format: "int64",
+    },
+    to: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "RUMTimeseriesResponse",
+  },
+  "RUMApi.V2.AggregateRUMTimeseries": {
+    sessionId: {
+      type: "string",
+      format: "uuid",
+    },
+    applicationId: {
+      type: "string",
+      format: "uuid",
+    },
+    timeseriesName: {
+      type: "RUMTimeseriesName",
+      format: "",
+    },
+    from: {
+      type: "number",
+      format: "int64",
+    },
+    to: {
+      type: "number",
+      format: "int64",
+    },
+    aggregations: {
+      type: "Array<RUMTimeseriesAggregation>",
+      format: "",
+    },
+    operationResponseType: "RUMTimeseriesAggregateResponse",
   },
   "RUMApi.V2.GetSourcemaps": {
     debugId: {
@@ -18693,7 +19079,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.OrderRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
       type: "RumRetentionFiltersOrderRequest",
@@ -18704,14 +19090,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.ListRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "RumRetentionFiltersResponse",
   },
   "RumRetentionFiltersApi.V2.CreateRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
       type: "RumRetentionFilterCreateRequest",
@@ -18722,14 +19108,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.ListExclusionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "RumExclusionFiltersResponse",
   },
   "RumRetentionFiltersApi.V2.CreateExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
       type: "RumExclusionFilterCreateRequest",
@@ -18740,7 +19126,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.GetExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
@@ -18751,7 +19137,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.DeleteExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
@@ -18762,7 +19148,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.UpdateExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
@@ -18777,14 +19163,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.ListPermanentRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "RumPermanentRetentionFiltersResponse",
   },
   "RumRetentionFiltersApi.V2.GetPermanentRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     permanentRfId: {
       type: "RumPermanentRetentionFilterID",
@@ -18795,7 +19181,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.UpdatePermanentRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     permanentRfId: {
       type: "RumPermanentRetentionFilterID",
@@ -18810,7 +19196,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.GetRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
@@ -18821,7 +19207,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.DeleteRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
@@ -18832,7 +19218,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   "RumRetentionFiltersApi.V2.UpdateRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
@@ -19431,7 +19817,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     filterApplicationId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "ViewershipHistorySessionArray",
   },
@@ -19760,6 +20146,98 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "SecurityEntityRiskScoreResponse",
   },
+  "CodeSecurityApi.V2.ListSecurityIaCCustomRules": {
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    filterPlatform: {
+      type: "SecurityIaCCustomRulePlatform",
+      format: "",
+    },
+    filterProvider: {
+      type: "string",
+      format: "",
+    },
+    filterIsPublished: {
+      type: "boolean",
+      format: "",
+    },
+    filterQuery: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRulesResponse",
+  },
+  "CodeSecurityApi.V2.CreateSecurityIaCCustomRule": {
+    body: {
+      type: "SecurityIaCCustomRuleCreateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.ValidateSecurityIaCCustomRule": {
+    body: {
+      type: "SecurityIaCCustomRuleValidationRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleValidationResponse",
+  },
+  "CodeSecurityApi.V2.GetSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.DeleteSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "CodeSecurityApi.V2.UpdateSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "SecurityIaCCustomRuleUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.PublishSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "SecurityIaCCustomRulePublishRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.ListSecurityIaCCustomRuleRevisions": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "SecurityIaCCustomRuleRevisionsResponse",
+  },
   "ThreatIntelligenceApi.V2.AddSTIXThreatIntel": {
     tiVendor: {
       type: "string",
@@ -19837,6 +20315,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "int64",
     },
     operationResponseType: "SecurityAgentInvestigationsListResponse",
+  },
+  "BitsSecurityAnalystApi.V2.CreateSecurityAgentInvestigation": {
+    body: {
+      type: "SecurityAgentInvestigationCreateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityAgentInvestigationResponse",
   },
   "BitsSecurityAnalystApi.V2.CountSecurityAgentInvestigations": {
     field: {
@@ -22277,6 +22762,17 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
+  "CloudAuthenticationApi.V2.UpdateAWSCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AWSCloudAuthIntakeMappingUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "AWSCloudAuthIntakeMappingResponse",
+  },
   "CloudAuthenticationApi.V2.ListAWSCloudAuthPersonaMappings": {
     operationResponseType: "AWSCloudAuthPersonaMappingsResponse",
   },
@@ -22346,6 +22842,30 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     personaMappingId: {
       type: "string",
       format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "CloudAuthenticationApi.V2.ListOIDCCloudAuthIntakeMappings": {
+    operationResponseType: "OIDCCloudAuthIntakeMappingsResponse",
+  },
+  "CloudAuthenticationApi.V2.CreateOIDCCloudAuthIntakeMapping": {
+    body: {
+      type: "OIDCCloudAuthIntakeMappingCreateRequest",
+      format: "",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.GetOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.DeleteOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },

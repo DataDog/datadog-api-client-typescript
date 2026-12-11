@@ -436,6 +436,11 @@
       "version": "v2"
     },
     {
+      "feature": "Orchestration",
+      "file": "v2/orchestration.json",
+      "version": "v2"
+    },
+    {
       "feature": "Org Connections",
       "file": "v2/org-connections.json",
       "version": "v2"
@@ -461,8 +466,23 @@
       "version": "v2"
     },
     {
+      "feature": "RUM Config",
+      "file": "v2/rum-config.json",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Insights",
+      "file": "v2/rum-insights.json",
+      "version": "v2"
+    },
+    {
       "feature": "RUM Managed Archives",
       "file": "v2/rum-managed-archives.json",
+      "version": "v2"
+    },
+    {
+      "feature": "RUM Operations",
+      "file": "v2/rum-operations.json",
       "version": "v2"
     },
     {
@@ -498,6 +518,11 @@
     {
       "feature": "Rum Retention Filters",
       "file": "v2/rum-retention-filters.json",
+      "version": "v2"
+    },
+    {
+      "feature": "Rum Teams Ownership",
+      "file": "v2/rum-teams-ownership.json",
       "version": "v2"
     },
     {

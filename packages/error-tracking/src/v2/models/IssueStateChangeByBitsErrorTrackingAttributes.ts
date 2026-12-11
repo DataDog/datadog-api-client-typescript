@@ -1,0 +1,76 @@
+import { AttributeTypeMap } from "@datadog/datadog-api-client-core";
+
+import { IssueState } from "./IssueState";
+import { IssueStateChangeByBitsErrorTrackingReason } from "./IssueStateChangeByBitsErrorTrackingReason";
+
+/**
+ * A state change made by Bits AI on behalf of a user.
+ */
+export class IssueStateChangeByBitsErrorTrackingAttributes {
+  /**
+   * Timestamp of the state change.
+   */
+  "createdAt": Date;
+  /**
+   * State of the issue
+   */
+  "next": IssueState;
+  /**
+   * State of the issue
+   */
+  "previous": IssueState;
+  /**
+   * Why the issue state changed.
+   */
+  "reason": IssueStateChangeByBitsErrorTrackingReason;
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  "additionalProperties"?: { [key: string]: any };
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    createdAt: {
+      baseName: "created_at",
+      type: "Date",
+      required: true,
+      format: "date-time",
+    },
+    next: {
+      baseName: "next",
+      type: "IssueState",
+      required: true,
+    },
+    previous: {
+      baseName: "previous",
+      type: "IssueState",
+      required: true,
+    },
+    reason: {
+      baseName: "reason",
+      type: "IssueStateChangeByBitsErrorTrackingReason",
+      required: true,
+    },
+    additionalProperties: {
+      baseName: "additionalProperties",
+      type: "{ [key: string]: any; }",
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return IssueStateChangeByBitsErrorTrackingAttributes.attributeTypeMap;
+  }
+
+  public constructor() {}
+}
