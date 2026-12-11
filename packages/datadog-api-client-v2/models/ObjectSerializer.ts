@@ -857,6 +857,16 @@ import { CILogIntakeError } from "./CILogIntakeError";
 import { CILogIntakeErrors } from "./CILogIntakeErrors";
 import { CILogItem } from "./CILogItem";
 import { CSMAgentsMetadata } from "./CSMAgentsMetadata";
+import { CSMThreatsAgentEvent } from "./CSMThreatsAgentEvent";
+import { CSMThreatsAgentEventAttributes } from "./CSMThreatsAgentEventAttributes";
+import { CSMThreatsAgentEventsQueryFilter } from "./CSMThreatsAgentEventsQueryFilter";
+import { CSMThreatsAgentEventsQueryOptions } from "./CSMThreatsAgentEventsQueryOptions";
+import { CSMThreatsAgentEventsQueryPageOptions } from "./CSMThreatsAgentEventsQueryPageOptions";
+import { CSMThreatsAgentEventsResponse } from "./CSMThreatsAgentEventsResponse";
+import { CSMThreatsAgentEventsResponseMetadata } from "./CSMThreatsAgentEventsResponseMetadata";
+import { CSMThreatsAgentEventsResponsePage } from "./CSMThreatsAgentEventsResponsePage";
+import { CSMThreatsAgentEventsSearchRequest } from "./CSMThreatsAgentEventsSearchRequest";
+import { CSMThreatsAgentEventsWarning } from "./CSMThreatsAgentEventsWarning";
 import { CVSS } from "./CVSS";
 import { CalculatedField } from "./CalculatedField";
 import { CampaignResponse } from "./CampaignResponse";
@@ -8343,6 +8353,9 @@ const enumsMap: { [key: string]: any[] } = {
   CIAppTestLevel: ["session", "module", "suite", "test"],
   CILogContentEncoding: ["identity", "gzip"],
   CSMAgentsType: ["datadog_agent"],
+  CSMThreatsAgentEventType: ["secruntime"],
+  CSMThreatsAgentEventsResponseStatus: ["done", "timeout"],
+  CSMThreatsAgentEventsSort: ["timestamp", "-timestamp"],
   CampaignStatus: ["in_progress", "not_started", "completed"],
   CampaignType: ["campaign"],
   Case3rdPartyTicketStatus: ["IN_PROGRESS", "COMPLETED", "FAILED"],
@@ -13357,6 +13370,16 @@ const typeMap: { [index: string]: any } = {
   CILogIntakeErrors: CILogIntakeErrors,
   CILogItem: CILogItem,
   CSMAgentsMetadata: CSMAgentsMetadata,
+  CSMThreatsAgentEvent: CSMThreatsAgentEvent,
+  CSMThreatsAgentEventAttributes: CSMThreatsAgentEventAttributes,
+  CSMThreatsAgentEventsQueryFilter: CSMThreatsAgentEventsQueryFilter,
+  CSMThreatsAgentEventsQueryOptions: CSMThreatsAgentEventsQueryOptions,
+  CSMThreatsAgentEventsQueryPageOptions: CSMThreatsAgentEventsQueryPageOptions,
+  CSMThreatsAgentEventsResponse: CSMThreatsAgentEventsResponse,
+  CSMThreatsAgentEventsResponseMetadata: CSMThreatsAgentEventsResponseMetadata,
+  CSMThreatsAgentEventsResponsePage: CSMThreatsAgentEventsResponsePage,
+  CSMThreatsAgentEventsSearchRequest: CSMThreatsAgentEventsSearchRequest,
+  CSMThreatsAgentEventsWarning: CSMThreatsAgentEventsWarning,
   CVSS: CVSS,
   CalculatedField: CalculatedField,
   CampaignResponse: CampaignResponse,

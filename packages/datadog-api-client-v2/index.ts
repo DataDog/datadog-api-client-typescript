@@ -381,6 +381,7 @@ export {
   CSMThreatsApiGetCSMThreatsAgentRuleRequest,
   CSMThreatsApiGetCloudWorkloadSecurityAgentRuleRequest,
   CSMThreatsApiListCSMThreatsAgentRulesRequest,
+  CSMThreatsApiSearchCSMThreatsAgentEventsRequest,
   CSMThreatsApiUpdateCSMThreatsAgentPolicyRequest,
   CSMThreatsApiUpdateCSMThreatsAgentRuleRequest,
   CSMThreatsApi,
@@ -4479,6 +4480,19 @@ export { CsmServerlessCoverageAnalysisAttributes } from "./models/CsmServerlessC
 export { CsmServerlessCoverageAnalysisData } from "./models/CsmServerlessCoverageAnalysisData";
 export { CsmServerlessCoverageAnalysisResponse } from "./models/CsmServerlessCoverageAnalysisResponse";
 export { CsmSettingsMeta } from "./models/CsmSettingsMeta";
+export { CSMThreatsAgentEvent } from "./models/CSMThreatsAgentEvent";
+export { CSMThreatsAgentEventAttributes } from "./models/CSMThreatsAgentEventAttributes";
+export { CSMThreatsAgentEventsQueryFilter } from "./models/CSMThreatsAgentEventsQueryFilter";
+export { CSMThreatsAgentEventsQueryOptions } from "./models/CSMThreatsAgentEventsQueryOptions";
+export { CSMThreatsAgentEventsQueryPageOptions } from "./models/CSMThreatsAgentEventsQueryPageOptions";
+export { CSMThreatsAgentEventsResponse } from "./models/CSMThreatsAgentEventsResponse";
+export { CSMThreatsAgentEventsResponseMetadata } from "./models/CSMThreatsAgentEventsResponseMetadata";
+export { CSMThreatsAgentEventsResponsePage } from "./models/CSMThreatsAgentEventsResponsePage";
+export { CSMThreatsAgentEventsResponseStatus } from "./models/CSMThreatsAgentEventsResponseStatus";
+export { CSMThreatsAgentEventsSearchRequest } from "./models/CSMThreatsAgentEventsSearchRequest";
+export { CSMThreatsAgentEventsSort } from "./models/CSMThreatsAgentEventsSort";
+export { CSMThreatsAgentEventsWarning } from "./models/CSMThreatsAgentEventsWarning";
+export { CSMThreatsAgentEventType } from "./models/CSMThreatsAgentEventType";
 export { CsmUnifiedHostAttributes } from "./models/CsmUnifiedHostAttributes";
 export { CsmUnifiedHostData } from "./models/CsmUnifiedHostData";
 export { CsmUnifiedHostFacetData } from "./models/CsmUnifiedHostFacetData";
