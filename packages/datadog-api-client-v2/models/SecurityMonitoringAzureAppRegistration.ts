@@ -15,6 +15,10 @@ export class SecurityMonitoringAzureAppRegistration {
    */
   "clientId": string;
   /**
+   * The display name of the App Registration, if known.
+   */
+  "displayName"?: string;
+  /**
    * The number of errors encountered while crawling resources for this App Registration.
    */
   "errorCount": Int64;
@@ -51,6 +55,10 @@ export class SecurityMonitoringAzureAppRegistration {
       baseName: "client_id",
       type: "string",
       required: true,
+    },
+    displayName: {
+      baseName: "display_name",
+      type: "string",
     },
     errorCount: {
       baseName: "error_count",
