@@ -11199,6 +11199,51 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "V2EventResponse",
     },
+    "v2.GetEventPipelineOrder": {
+        "operationResponseType": "EventPipelineOrderResponse",
+    },
+    "v2.UpdateEventPipelineOrder": {
+        "body": {
+            "type": "EventPipelineOrderUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "EventPipelineOrderResponse",
+    },
+    "v2.ListEventPipelines": {
+        "operationResponseType": "EventPipelinesListResponse",
+    },
+    "v2.CreateEventPipeline": {
+        "body": {
+            "type": "EventPipelineCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "EventPipelineResponse",
+    },
+    "v2.GetEventPipeline": {
+        "pipelineId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "EventPipelineResponse",
+    },
+    "v2.UpdateEventPipeline": {
+        "pipelineId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "EventPipelineUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "EventPipelineResponse",
+    },
+    "v2.DeleteEventPipeline": {
+        "pipelineId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListExperiments": {
         "concludedSince": {
             "type": "Date",
