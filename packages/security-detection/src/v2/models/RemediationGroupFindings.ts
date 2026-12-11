@@ -1,0 +1,74 @@
+import { AttributeTypeMap } from "@datadog/datadog-api-client-core";
+
+import { RemediationGroupFindingsBySeverity } from "./RemediationGroupFindingsBySeverity";
+
+/**
+ * The group's findings details.
+ */
+export class RemediationGroupFindings {
+  /**
+   * Number of the group's findings for each value of their `@severity` attribute. The response includes every
+   * level, including levels with a count of zero.
+   */
+  "bySeverity": RemediationGroupFindingsBySeverity;
+  /**
+   * Query that selects exactly the findings that the counts cover, to use with the
+   * [search security findings endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings).
+   * It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
+   * field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
+   * `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
+   * findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
+   * `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
+   * against `@container_image.repository` for findings with no file.
+   */
+  "query": string;
+  /**
+   * Number of findings in the group.
+   */
+  "total": number;
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  "additionalProperties"?: { [key: string]: any };
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    bySeverity: {
+      baseName: "by_severity",
+      type: "RemediationGroupFindingsBySeverity",
+      required: true,
+    },
+    query: {
+      baseName: "query",
+      type: "string",
+      required: true,
+    },
+    total: {
+      baseName: "total",
+      type: "number",
+      required: true,
+      format: "int64",
+    },
+    additionalProperties: {
+      baseName: "additionalProperties",
+      type: "{ [key: string]: any; }",
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return RemediationGroupFindings.attributeTypeMap;
+  }
+
+  public constructor() {}
+}

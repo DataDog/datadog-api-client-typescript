@@ -13,6 +13,22 @@ Feature: Cloud Cost Management
     And a valid "appKeyAuth" key in the system
     And an instance of "CloudCostManagement" API
 
+  @generated @skip @team:ddoghq/ccm-optimize
+  Scenario: Aggregate cost recommendations returns "Bad Request" response
+    Given operation "AggregateCostRecommendations" enabled
+    And new "AggregateCostRecommendations" request
+    And body with value {"data": {"attributes": {"computes": [{"aggregation": "sum", "expression": "@potential_daily_savings", "output": "savings"}, {"aggregation": "count", "output": "recs"}], "filter": "@status:Open", "group_by": [{"expression": "@cloud_provider", "limit": 5, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}, {"expression": "@resource_type", "limit": 20, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}]}, "type": "recommendations_aggregate_request"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/ccm-optimize
+  Scenario: Aggregate cost recommendations returns "OK" response
+    Given operation "AggregateCostRecommendations" enabled
+    And new "AggregateCostRecommendations" request
+    And body with value {"data": {"attributes": {"computes": [{"aggregation": "sum", "expression": "@potential_daily_savings", "output": "savings"}, {"aggregation": "count", "output": "recs"}], "filter": "@status:Open", "group_by": [{"expression": "@cloud_provider", "limit": 5, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}, {"expression": "@resource_type", "limit": 20, "sort": {"aggregation": "sum", "expression": "@potential_daily_savings", "order": "desc", "type": "measure"}}]}, "type": "recommendations_aggregate_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+
   @generated @skip @team:ddoghq/cloud-cost-management
   Scenario: Create Cloud Cost Management AWS CUR config returns "Bad Request" response
     Given new "CreateCostAWSCURConfig" request
@@ -57,6 +73,14 @@ Feature: Cloud Cost Management
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.account_id" is equal to "123456_A123BC_12AB34"
+
+  @replay-only @skip @team:ddoghq/cloud-cost-management
+  Scenario: Create Google Cloud Usage Cost config with CUD metadata returns "OK" response
+    Given new "CreateCostGCPUsageCostConfig" request
+    And body with value {"data": {"attributes": {"billing_account_id": "123456_A123BC_12AB34", "bucket_name": "dd-cost-bucket", "cud_metadata_config": {"dataset_id": "billing_cud_metadata", "project_id": "my-cud-project-123", "table_id": "cud_subscriptions_export"}, "export_dataset_name": "billing", "export_prefix": "datadog_cloud_cost_usage_export", "export_project_name": "dd-cloud-cost-report", "service_account": "dd-ccm-gcp-integration@my-environment.iam.gserviceaccount.com"}, "type": "gcp_uc_config_post_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.cud_metadata_config.table_id" is equal to "cud_subscriptions_export"
 
   @generated @skip @team:ddoghq/ccm-roi
   Scenario: Create a unit cost returns "Bad Request" response
@@ -107,21 +131,21 @@ Feature: Cloud Cost Management
   @generated @skip @team:ddoghq/cloud-cost-management
   Scenario: Create or update a budget returns "Bad Request" response
     Given new "UpsertBudget" request
-    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
+    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/cloud-cost-management
   Scenario: Create or update a budget returns "Not Found" response
     Given new "UpsertBudget" request
-    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
+    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/cloud-cost-management
   Scenario: Create or update a budget returns "OK" response
     Given new "UpsertBudget" request
-    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
+    And body with value {"data": {"attributes": {"costs": {"actual": null, "amount": null, "forecast": null, "ootb_forecast": null}, "costs_unit": {"id": 42}, "created_at": 1738258683590, "created_by": "00000000-0a0a-0a0a-aaa0-00000000000a", "end_month": 202502, "entries": [{"costs": {"actual": null, "amount": null, "custom_forecast": null, "forecast": null, "ootb_forecast": null}, "tag_filters": [{}]}], "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "metrics_query": "aws.cost.amortized{service:ec2} by {service}", "name": "my budget", "org_id": 123, "start_month": 202501, "tags": ["service"], "total_amount": 1000, "updated_at": 1738258683590, "updated_by": "00000000-0a0a-0a0a-aaa0-00000000000a"}, "id": "00000000-0a0a-0a0a-aaa0-00000000000a", "type": ""}, "meta": {"error": ""}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1028,7 +1052,7 @@ Feature: Cloud Cost Management
   Scenario: Search cost recommendations returns "Bad Request" response
     Given operation "SearchCostRecommendations" enabled
     And new "SearchCostRecommendations" request
-    And body with value {"data": {"attributes": {"extra_fields": ["tags.env"], "scope": "ccm", "sort": [{"expression": "@potential_daily_savings", "order": "DESC"}]}, "id": "@resource_table:aws_ec2_instance", "type": "recommendations_filter"}}
+    And body with value {"data": {"attributes": {"projection": ["@recommender.id", "env"], "scope": "ccm", "sort": [{"expression": "@potential_daily_savings", "order": "DESC"}]}, "id": "@resource_table:aws_ec2_instance", "type": "recommendations_filter"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1036,8 +1060,16 @@ Feature: Cloud Cost Management
   Scenario: Search cost recommendations returns "OK" response
     Given operation "SearchCostRecommendations" enabled
     And new "SearchCostRecommendations" request
-    And body with value {"data": {"attributes": {"extra_fields": ["tags.env"], "scope": "ccm", "sort": [{"expression": "@potential_daily_savings", "order": "DESC"}]}, "id": "@resource_table:aws_ec2_instance", "type": "recommendations_filter"}}
+    And body with value {"data": {"attributes": {"projection": ["@recommender.id", "env"], "scope": "ccm", "sort": [{"expression": "@potential_daily_savings", "order": "DESC"}]}, "id": "@resource_table:aws_ec2_instance", "type": "recommendations_filter"}}
     When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/ccm-optimize @with-pagination
+  Scenario: Search cost recommendations returns "OK" response with pagination
+    Given operation "SearchCostRecommendations" enabled
+    And new "SearchCostRecommendations" request
+    And body with value {"data": {"attributes": {"projection": ["@recommender.id", "env"], "scope": "ccm", "sort": [{"expression": "@potential_daily_savings", "order": "DESC"}]}, "id": "@resource_table:aws_ec2_instance", "type": "recommendations_filter"}}
+    When the request with pagination is sent
     Then the response status is 200 OK
 
   @team:ddoghq/cloud-cost-management
@@ -1100,11 +1132,20 @@ Feature: Cloud Cost Management
     Then the response status is 200 OK
     And the response "data.attributes.ai_provider" is equal to true
 
-  @generated @skip @team:ddoghq/cloud-cost-management
+  @replay-only @skip @team:ddoghq/cloud-cost-management
+  Scenario: Update Google Cloud Usage Cost config CUD metadata returns "OK" response
+    Given new "UpdateCostGCPUsageCostConfig" request
+    And request contains "cloud_account_id" parameter with value 100
+    And body with value {"data": {"attributes": {"cud_metadata_config": {"dataset_id": "billing_cud_metadata", "project_id": "my-cud-project-123", "table_id": "cud_subscriptions_export"}, "is_enabled": true}, "type": "gcp_uc_config_patch_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.cud_metadata_config.table_id" is equal to "cud_subscriptions_export"
+
+  @skip @team:ddoghq/cloud-cost-management
   Scenario: Update Google Cloud Usage Cost config returns "Bad Request" response
     Given new "UpdateCostGCPUsageCostConfig" request
-    And request contains "cloud_account_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"is_enabled": true}, "type": "gcp_uc_config_patch_request"}}
+    And request contains "cloud_account_id" parameter with value 100
+    And body with value {"data": {"attributes": {"cud_metadata_config": {"dataset_id": "billing_cud_metadata", "project_id": "my-cud-project-123", "table_id": "cud_subscriptions_export"}, "is_enabled": false}, "type": "gcp_uc_config_patch_request"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1121,6 +1162,15 @@ Feature: Cloud Cost Management
     Given new "UpdateCostGCPUsageCostConfig" request
     And request contains "cloud_account_id" parameter with value 100
     And body with value {"data": {"attributes": {"is_enabled": true}, "type": "gcp_uc_config_patch_request"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.account_id" is equal to "123456_A123BC_12AB34"
+
+  @replay-only @skip @team:ddoghq/cloud-cost-management
+  Scenario: Update Google Cloud Usage Cost config to turn off CUD metadata returns "OK" response
+    Given new "UpdateCostGCPUsageCostConfig" request
+    And request contains "cloud_account_id" parameter with value 100
+    And body with value {"data": {"attributes": {"cud_metadata_config": {}, "is_enabled": true}, "type": "gcp_uc_config_patch_request"}}
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.account_id" is equal to "123456_A123BC_12AB34"

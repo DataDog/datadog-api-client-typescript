@@ -208,7 +208,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway routing rule returns "Bad Request" response
     Given operation "CreateAiGatewayRoutingRule" enabled
     And new "CreateAiGatewayRoutingRule" request
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "fallback_status_codes": [400], "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -216,7 +216,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway routing rule returns "Conflict" response
     Given operation "CreateAiGatewayRoutingRule" enabled
     And new "CreateAiGatewayRoutingRule" request
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "fallback_status_codes": [400], "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -224,7 +224,7 @@ Feature: AI Gateway
   Scenario: Create an AI Gateway routing rule returns "Created" response
     Given operation "CreateAiGatewayRoutingRule" enabled
     And new "CreateAiGatewayRoutingRule" request
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "fallback_status_codes": [400], "initial_bindings": [{"principals": ["org:11111111-1111-1111-1111-111111111111"], "relation": "viewer"}], "slug": "coding", "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "type": "routing-rules"}}
     When the request is sent
     Then the response status is 201 Created
 
@@ -263,6 +263,33 @@ Feature: AI Gateway
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a model pricing override by canonical ID returns "Bad Request" response
+    Given operation "DeleteAIGatewayModelPricingByCanonical" enabled
+    And new "DeleteAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a model pricing override by canonical ID returns "No Content" response
+    Given operation "DeleteAIGatewayModelPricingByCanonical" enabled
+    And new "DeleteAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a model pricing override by canonical ID returns "Not Found" response
+    Given operation "DeleteAIGatewayModelPricingByCanonical" enabled
+    And new "DeleteAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
   Scenario: Delete a model pricing override returns "Bad Request" response
     Given operation "DeleteAiGatewayModelPricing" enabled
     And new "DeleteAiGatewayModelPricing" request
@@ -284,6 +311,33 @@ Feature: AI Gateway
   Scenario: Delete a model pricing override returns "Not Found" response
     Given operation "DeleteAiGatewayModelPricing" enabled
     And new "DeleteAiGatewayModelPricing" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a provider model by canonical ID returns "Bad Request" response
+    Given operation "DeleteAIGatewayModelByCanonical" enabled
+    And new "DeleteAIGatewayModelByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a provider model by canonical ID returns "No Content" response
+    Given operation "DeleteAIGatewayModelByCanonical" enabled
+    And new "DeleteAIGatewayModelByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Delete a provider model by canonical ID returns "Not Found" response
+    Given operation "DeleteAIGatewayModelByCanonical" enabled
+    And new "DeleteAIGatewayModelByCanonical" request
     And request contains "provider_id" parameter from "REPLACE.ME"
     And request contains "canonical" parameter from "REPLACE.ME"
     When the request is sent
@@ -432,6 +486,33 @@ Feature: AI Gateway
   Scenario: Get AI Gateway rate limit usage returns "OK" response
     Given operation "GetAiGatewayRateLimitUsage" enabled
     And new "GetAiGatewayRateLimitUsage" request
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Get a model pricing override by canonical ID returns "Bad Request" response
+    Given operation "GetAIGatewayModelPricingByCanonical" enabled
+    And new "GetAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Get a model pricing override by canonical ID returns "Not Found" response
+    Given operation "GetAIGatewayModelPricingByCanonical" enabled
+    And new "GetAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Get a model pricing override by canonical ID returns "OK" response
+    Given operation "GetAIGatewayModelPricingByCanonical" enabled
+    And new "GetAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 200 OK
 
@@ -905,6 +986,36 @@ Feature: AI Gateway
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Set a model pricing override by canonical ID returns "Bad Request" response
+    Given operation "UpdateAIGatewayModelPricingByCanonical" enabled
+    And new "UpdateAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"pricing_config": {"rates": {"cache_read_cost_per_mtok": 0.0, "cache_write_cost_per_mtok": 0.0, "non_cached_input_cost_per_mtok": 0.0, "output_cost_per_mtok": 0.0}, "source": {"type": "custom"}, "tiers": [{"context_min_tokens": 200000, "rates": {"cache_read_cost_per_mtok": 0.6, "cache_write_cost_per_mtok": 7.5, "non_cached_input_cost_per_mtok": 6.0, "output_cost_per_mtok": 22.5}, "service_tier": "priority"}], "version": 1}}, "id": "gpt-4o", "type": "model-pricing"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Set a model pricing override by canonical ID returns "Not Found" response
+    Given operation "UpdateAIGatewayModelPricingByCanonical" enabled
+    And new "UpdateAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"pricing_config": {"rates": {"cache_read_cost_per_mtok": 0.0, "cache_write_cost_per_mtok": 0.0, "non_cached_input_cost_per_mtok": 0.0, "output_cost_per_mtok": 0.0}, "source": {"type": "custom"}, "tiers": [{"context_min_tokens": 200000, "rates": {"cache_read_cost_per_mtok": 0.6, "cache_write_cost_per_mtok": 7.5, "non_cached_input_cost_per_mtok": 6.0, "output_cost_per_mtok": 22.5}, "service_tier": "priority"}], "version": 1}}, "id": "gpt-4o", "type": "model-pricing"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Set a model pricing override by canonical ID returns "OK" response
+    Given operation "UpdateAIGatewayModelPricingByCanonical" enabled
+    And new "UpdateAIGatewayModelPricingByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"pricing_config": {"rates": {"cache_read_cost_per_mtok": 0.0, "cache_write_cost_per_mtok": 0.0, "non_cached_input_cost_per_mtok": 0.0, "output_cost_per_mtok": 0.0}, "source": {"type": "custom"}, "tiers": [{"context_min_tokens": 200000, "rates": {"cache_read_cost_per_mtok": 0.6, "cache_write_cost_per_mtok": 7.5, "non_cached_input_cost_per_mtok": 6.0, "output_cost_per_mtok": 22.5}, "service_tier": "priority"}], "version": 1}}, "id": "gpt-4o", "type": "model-pricing"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
   Scenario: Set a model pricing override returns "Bad Request" response
     Given operation "UpdateAiGatewayModelPricing" enabled
     And new "UpdateAiGatewayModelPricing" request
@@ -965,11 +1076,41 @@ Feature: AI Gateway
     Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Update a provider model by canonical ID returns "Bad Request" response
+    Given operation "UpdateAIGatewayModelByCanonical" enabled
+    And new "UpdateAIGatewayModelByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"model_id_wire": "gpt-5.2-codex-20260801", "supported_operations": ["OPENAI_CHAT_COMPLETIONS"]}, "id": "101", "type": "model-catalog-entries"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Update a provider model by canonical ID returns "Not Found" response
+    Given operation "UpdateAIGatewayModelByCanonical" enabled
+    And new "UpdateAIGatewayModelByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"model_id_wire": "gpt-5.2-codex-20260801", "supported_operations": ["OPENAI_CHAT_COMPLETIONS"]}, "id": "101", "type": "model-catalog-entries"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Update a provider model by canonical ID returns "OK" response
+    Given operation "UpdateAIGatewayModelByCanonical" enabled
+    And new "UpdateAIGatewayModelByCanonical" request
+    And request contains "provider_id" parameter from "REPLACE.ME"
+    And request contains "canonical" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"model_id_wire": "gpt-5.2-codex-20260801", "supported_operations": ["OPENAI_CHAT_COMPLETIONS"]}, "id": "101", "type": "model-catalog-entries"}}
+    When the request is sent
+    Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
   Scenario: Update an AI Gateway budget returns "Bad Request" response
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -978,7 +1119,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -987,7 +1128,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayBudget" enabled
     And new "UpdateAiGatewayBudget" request
     And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apply_to_current_period": false, "capacity_microcents": 120000000, "enabled": true, "enforcement": "BLOCK", "name": "Coding agents", "reason": "Temporary capacity increase approved for an incident", "track_existing": false, "warning_threshold": 0.8}, "id": "11111111-1111-1111-1111-111111111111", "type": "budgets"}}
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1104,7 +1245,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRoutingRule" enabled
     And new "UpdateAiGatewayRoutingRule" request
     And request contains "slug" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "fallback_status_codes": [400], "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -1113,7 +1254,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRoutingRule" enabled
     And new "UpdateAiGatewayRoutingRule" request
     And request contains "slug" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "fallback_status_codes": [400], "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
     When the request is sent
     Then the response status is 409 Conflict
 
@@ -1122,7 +1263,7 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRoutingRule" enabled
     And new "UpdateAiGatewayRoutingRule" request
     And request contains "slug" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "fallback_status_codes": [400], "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -1131,6 +1272,15 @@ Feature: AI Gateway
     Given operation "UpdateAiGatewayRoutingRule" enabled
     And new "UpdateAiGatewayRoutingRule" request
     And request contains "slug" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
+    And body with value {"data": {"attributes": {"description": "Routes coding traffic to the fastest available model.", "display_name": "Coding fallback", "expected_updated_at": "2026-08-24T12:00:00Z", "fallback_status_codes": [400], "removed_target_ids": [901], "tiers": [{"classifier": {"confidence_threshold": 0.5, "context": "Requests come from engineers.", "model": "gpt-6-luna", "provider": "openai"}, "ordering": "configured", "targets": [{"default": false, "id": 901, "model": "gpt-5.2-codex", "model_id": 101, "provider": "prod-us", "reasoning_level": "medium", "rubric": "Short factual questions.", "slug": "coding-fallback", "type": "model", "weight": 70}]}]}, "id": "coding", "type": "routing-rules"}}
     When the request is sent
     Then the response status is 200 OK
+
+  @generated @skip @team:ddoghq/frontier-prd-gateway
+  Scenario: Update an AI Gateway budget returns "Conflict" response
+    Given operation "UpdateAiGatewayBudget" enabled
+    And new "UpdateAiGatewayBudget" request
+    And request contains "id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "budgets", "id": "11111111-1111-1111-1111-111111111111", "attributes": {"name": "Coding agents", "selector": [{"dim": "user_id", "values": ["11111111-1111-1111-1111-111111111111", "33333333-3333-3333-3333-333333333333"], "per_value": true}], "capacity_microcents": 120000000, "warning_threshold": 0.8, "enforcement": "BLOCK", "enabled": true, "apply_to_current_period": false, "reason": "Temporary capacity increase approved for an incident", "track_existing": false}}}
+    When the request is sent
+    Then the response status is 409 Conflict

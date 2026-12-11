@@ -3,17 +3,17 @@ Feature: RUM
   Manage your Real User Monitoring (RUM) applications, and search or
   aggregate your RUM events over HTTP. See the [RUM & Session Replay
   page](https://docs.datadoghq.com/real_user_monitoring/) for more
-  information
+  information.
 
   Background:
     Given a valid "apiKeyAuth" key in the system
     And a valid "appKeyAuth" key in the system
     And an instance of "RUM" API
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Aggregate RUM events returns "Bad Request" response
     Given new "AggregateRUMEvents" request
-    And body with value {"compute": [{"aggregation": "pc90", "interval": "5m", "metric": "@view.loading_time", "type": "total"}], "filter": {"from": "now-15m", "query": "@type:session AND @session.type:user", "to": "now"}, "group_by": [{"facet": "@view.name", "histogram": {"interval": 10, "max": 100, "min": 50}, "limit": 10, "sort": {"aggregation": "count", "order": "asc"}, "total": false}], "options": {"timezone": "GMT"}, "page": {"cursor": "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==", "limit": 25}}
+    And body with value {"compute": [{"aggregation": "count", "type": "total"}], "filter": {"from": "invalid_date", "query": "@type:view", "to": "now"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -26,19 +26,39 @@ Feature: RUM
     And the response "meta.status" is equal to "done"
     And the response "data.buckets" has length 0
 
-  @skip @team:ddoghq/rum-backend
-  Scenario: Create a new RUM application returns "Bad Request" response
-    Given new "CreateRUMApplication" request
-    And body with value {"data": {"attributes": {"name": "wrong_rum_application", "type": "wrong_android"}, "type": "wrong_rum_application_type"}}
+  @generated @skip @team:ddoghq/rum-backend
+  Scenario: Aggregate RUM session timeseries returns "Bad Request" response
+    Given new "AggregateRUMTimeseries" request
+    And request contains "session_id" parameter from "REPLACE.ME"
+    And request contains "application_id" parameter from "REPLACE.ME"
+    And request contains "timeseries_name" parameter from "REPLACE.ME"
+    And request contains "from" parameter from "REPLACE.ME"
+    And request contains "to" parameter from "REPLACE.ME"
+    And request contains "aggregations" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
-  Scenario: Create a new RUM application returns "Conflict" response
-    Given new "CreateRUMApplication" request
-    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "create_default_retention_filters": false, "error_tracking_exclusion_filter_enabled": false, "name": "my_new_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "type": "rum_application_create"}}
+  @team:ddoghq/rum-backend
+  Scenario: Aggregate RUM session timeseries returns "Successful response" response
+    Given new "AggregateRUMTimeseries" request
+    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "timeseries_name" parameter with value "cpu"
+    And request contains "from" parameter with value 1785924000000
+    And request contains "to" parameter with value 1785924001000
+    And request contains "aggregations" parameter with value ["min", "max"]
     When the request is sent
-    Then the response status is 409 Conflict
+    Then the response status is 200 Successful response
+    And the response "data.type" is equal to "timeseries_aggregate"
+    And the response "data.attributes.schema" is equal to "object-v2"
+    And the response "data.attributes.count" is equal to 0
+
+  @team:ddoghq/rum-backend
+  Scenario: Create a new RUM application returns "Bad Request" response
+    Given new "CreateRUMApplication" request
+    And body with value {"data": {"attributes": {"name": "test-rum-{{ unique_hash }}", "type": "browser", "rum_event_processing_state": "INVALID_STATE"}, "type": "rum_application_create"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Create a new RUM application returns "Created" response
@@ -95,32 +115,33 @@ Feature: RUM
   @team:ddoghq/rum-backend
   Scenario: Delete a RUM application returns "Not Found" response
     Given new "DeleteRUMApplication" request
-    And request contains "id" parameter with value "abcde-12345"
+    And request contains "id" parameter with value "abcd1234-0000-0000-abcd-1234abcd5678"
     When the request is sent
     Then the response status is 404 Not Found
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "Bad Request" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
-    And request contains "mapkind" parameter from "REPLACE.ME"
-    And request contains "dry_run" parameter from "REPLACE.ME"
+    Given new "DeleteSourcemaps" request
+    And request contains "mapkind" parameter with value "js"
+    And request contains "dry_run" parameter with value true
+    And request contains "symbol_type" parameter with value "sourcemap"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "Not Found" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
-    And request contains "mapkind" parameter from "REPLACE.ME"
-    And request contains "dry_run" parameter from "REPLACE.ME"
+    Given new "DeleteSourcemaps" request
+    And request contains "mapkind" parameter with value "wasm"
+    And request contains "dry_run" parameter with value false
+    And request contains "symbol_type" parameter with value "sourcemap"
+    And request contains "filter[service]" parameter with value ["nonexistent-svc-{{ unique_lower_alnum }}"]
+    And request contains "filter[version]" parameter with value ["0.0.0-none"]
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/rum-backend
   Scenario: Delete source maps returns "OK" response
-    Given operation "DeleteSourcemaps" enabled
-    And new "DeleteSourcemaps" request
+    Given new "DeleteSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -130,25 +151,22 @@ Feature: RUM
     Then the response status is 200 OK
     And the response "data" has length 0
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Bad Request" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "Not Found" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     And request contains "debug_id" parameter with value "00000000-0000-4000-8000-000000000001"
     When the request is sent
     Then the response status is 404 Not Found
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: Get a JavaScript source map returns "OK" response
-    Given operation "GetSourcemaps" enabled
-    And new "GetSourcemaps" request
+    Given new "GetSourcemaps" request
     When the request is sent
     Then the response status is 200 OK
 
@@ -178,9 +196,10 @@ Feature: RUM
     And the response "data.attributes.name" is equal to "test-rum-{{ unique_hash }}"
     And the response "data.attributes" has field "product_scales"
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Get a list of RUM events returns "Bad Request" response
     Given new "ListRUMEvents" request
+    And request contains "filter[from]" parameter with value "invalid_date"
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -200,32 +219,25 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: Get service repository information returns "Bad Request" response
-    Given operation "GetServiceRepositoryInfo" enabled
-    And new "GetServiceRepositoryInfo" request
+    Given new "GetServiceRepositoryInfo" request
     And body with value {"data": {"attributes": {"service": "my-web-service"}, "type": "service_repository_info"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @team:ddoghq/rum-backend
   Scenario: Get service repository information returns "OK" response
-    Given operation "GetServiceRepositoryInfo" enabled
-    And new "GetServiceRepositoryInfo" request
+    Given new "GetServiceRepositoryInfo" request
     And body with value {"data": {"attributes": {"debug_id": "00000000-0000-4000-8000-000000000001"}, "type": "service_repository_info"}}
     When the request is sent
     Then the response status is 200 OK
     And the response "data.id" is equal to "00000000-0000-4000-8000-000000000001"
 
-  @generated @skip @team:ddoghq/rum-backend
+  @skip-ruby @team:ddoghq/rum-backend
   Scenario: List all the RUM applications returns "Bad Request" response
     Given new "GetRUMApplications" request
+    And request contains "filter[rum_event_processing_state]" parameter with value "INVALID_STATE"
     When the request is sent
     Then the response status is 400 Bad Request
-
-  @generated @skip @team:ddoghq/rum-backend
-  Scenario: List all the RUM applications returns "Not Found" response
-    Given new "GetRUMApplications" request
-    When the request is sent
-    Then the response status is 404 Not Found
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: List all the RUM applications returns "OK" response
@@ -239,8 +251,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: List source maps returns "Bad Request" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     And request contains "mapkind" parameter with value "js"
     And request contains "symbol_type" parameter with value "sourcemap"
     When the request is sent
@@ -248,8 +259,7 @@ Feature: RUM
 
   @team:ddoghq/rum-backend
   Scenario: List source maps returns "OK" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "symbol_type" parameter with value "sourcemap"
     And request contains "filter[service]" parameter with value ["my-wasm-app"]
@@ -260,33 +270,58 @@ Feature: RUM
 
   @generated @skip @team:ddoghq/rum-backend
   Scenario: List source maps returns "Request Entity Too Large" response
-    Given operation "ListSourcemaps" enabled
-    And new "ListSourcemaps" request
+    Given new "ListSourcemaps" request
     When the request is sent
     Then the response status is 413 Request Entity Too Large
 
   @generated @skip @team:ddoghq/rum-backend
-  Scenario: Restore source maps returns "Bad Request" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
-    And request contains "mapkind" parameter from "REPLACE.ME"
-    And request contains "dry_run" parameter from "REPLACE.ME"
+  Scenario: Query RUM session timeseries returns "Bad Request" response
+    Given new "QueryRUMTimeseries" request
+    And request contains "session_id" parameter from "REPLACE.ME"
+    And request contains "application_id" parameter from "REPLACE.ME"
+    And request contains "timeseries_name" parameter from "REPLACE.ME"
+    And request contains "from" parameter from "REPLACE.ME"
+    And request contains "to" parameter from "REPLACE.ME"
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
+  Scenario: Query RUM session timeseries returns "Successful response" response
+    Given new "QueryRUMTimeseries" request
+    And request contains "session_id" parameter with value "2e3e5d49-2833-4fdf-944d-dc73cd6676c8"
+    And request contains "application_id" parameter with value "134f6c05-7da5-42bf-93d6-5f8f17166b21"
+    And request contains "timeseries_name" parameter with value "cpu"
+    And request contains "from" parameter with value 1785924000000
+    And request contains "to" parameter with value 1785924001000
+    When the request is sent
+    Then the response status is 200 Successful response
+    And the response "data.type" is equal to "timeseries"
+    And the response "data.attributes.schema" is equal to "object-v2"
+    And the response "data.attributes.data.timestamps" has length 0
+
+  @team:ddoghq/rum-backend
+  Scenario: Restore source maps returns "Bad Request" response
+    Given new "RestoreSourcemaps" request
+    And request contains "mapkind" parameter with value "js"
+    And request contains "dry_run" parameter with value true
+    And request contains "symbol_type" parameter with value "sourcemap"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "Not Found" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
-    And request contains "mapkind" parameter from "REPLACE.ME"
-    And request contains "dry_run" parameter from "REPLACE.ME"
+    Given new "RestoreSourcemaps" request
+    And request contains "mapkind" parameter with value "wasm"
+    And request contains "dry_run" parameter with value false
+    And request contains "symbol_type" parameter with value "sourcemap"
+    And request contains "filter[service]" parameter with value ["nonexistent-svc-{{ unique_lower_alnum }}"]
+    And request contains "filter[version]" parameter with value ["0.0.0-none"]
     When the request is sent
     Then the response status is 404 Not Found
 
   @team:ddoghq/rum-backend
   Scenario: Restore source maps returns "OK" response
-    Given operation "RestoreSourcemaps" enabled
-    And new "RestoreSourcemaps" request
+    Given new "RestoreSourcemaps" request
     And request contains "mapkind" parameter with value "wasm"
     And request contains "dry_run" parameter with value true
     And request contains "symbol_type" parameter with value "sourcemap"
@@ -296,10 +331,10 @@ Feature: RUM
     Then the response status is 200 OK
     And the response "data" has length 0
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Search RUM events returns "Bad Request" response
     Given new "SearchRUMEvents" request
-    And body with value {"filter": {"from": "now-15m", "query": "@type:session AND @session.type:user", "to": "now"}, "options": {"timezone": "GMT"}, "page": {"cursor": "eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==", "limit": 25}, "sort": "timestamp"}
+    And body with value {"filter": {"from": "invalid_date", "query": "@type:session", "to": "now"}, "page": {"limit": 25}, "sort": "timestamp"}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -318,19 +353,20 @@ Feature: RUM
     Then the response status is 200 OK
     And the response has 3 items
 
-  @generated @skip @team:ddoghq/rum-backend
+  @skip-validation @team:ddoghq/rum-backend
   Scenario: Update a RUM application returns "Bad Request" response
-    Given new "UpdateRUMApplication" request
-    And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "error_tracking_exclusion_filter_enabled": false, "name": "updated_name_for_my_existing_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "remote_config_id": "abc12345-1234-5678-abcd-ef1234567890", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
+    Given there is a valid "rum_application" in the system
+    And new "UpdateRUMApplication" request
+    And request contains "id" parameter from "rum_application.data.id"
+    And body with value {"data": {"attributes": {"rum_event_processing_state": "INVALID_STATE"}, "id": "{{ rum_application.data.id }}", "type": "rum_application_update"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
-  @generated @skip @team:ddoghq/rum-backend
+  @team:ddoghq/rum-backend
   Scenario: Update a RUM application returns "Not Found" response
     Given new "UpdateRUMApplication" request
-    And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "error_tracking_exclusion_filter_enabled": false, "name": "updated_name_for_my_existing_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "remote_config_id": "abc12345-1234-5678-abcd-ef1234567890", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
+    And request contains "id" parameter with value "abcd1234-0000-0000-abcd-1234abcd5678"
+    And body with value {"data": {"attributes": {"name": "updated_name_for_my_existing_rum_application"}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -351,22 +387,14 @@ Feature: RUM
     And the response "data.attributes.product_scales.rum_event_processing_scale" has field "last_modified_at"
     And the response "data.attributes.product_scales.product_analytics_retention_scale" has field "last_modified_at"
 
-  @generated @skip @team:ddoghq/rum-backend
-  Scenario: Update a RUM application returns "Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter." response
-    Given new "UpdateRUMApplication" request
-    And request contains "id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"apm_rum_flat_sampling_replay_enabled": true, "apm_rum_flat_sampling_replay_sample_rate": 1, "error_tracking_exclusion_filter_enabled": false, "name": "updated_name_for_my_existing_rum_application", "product_analytics_replay_sample_rate": 100, "product_analytics_retention_state": "MAX", "remote_config_id": "abc12345-1234-5678-abcd-ef1234567890", "rum_event_processing_state": "ALL", "tags": ["team:rum"], "type": "browser"}, "id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
-    When the request is sent
-    Then the response status is 422 Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.
-
   @skip-validation @team:ddoghq/rum-backend
-  Scenario: Update a RUM application returns "Unprocessable Entity." response
+  Scenario: Update a RUM application returns "Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter." response
     Given there is a valid "rum_application" in the system
     And new "UpdateRUMApplication" request
     And request contains "id" parameter from "rum_application.data.id"
-    And body with value {"data": {"id": "this_id_will_not_match", "type": "rum_application_update"}}
+    And body with value {"data": {"id": "abcd1234-0000-0000-abcd-1234abcd5678", "type": "rum_application_update"}}
     When the request is sent
-    Then the response status is 422 Unprocessable Entity.
+    Then the response status is 422 Unprocessable Entity. The `data.id` of the request body does not match the `id` path parameter.
 
   @skip-validation @team:ddoghq/rum-backend
   Scenario: Update a RUM application with Product Scales returns "OK" response
