@@ -18,25 +18,25 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
-import { RumConfigCreateRequest } from "../models/RumConfigCreateRequest";
-import { RumConfigResponse } from "../models/RumConfigResponse";
-import { RumConfigUpdateRequest } from "../models/RumConfigUpdateRequest";
+import { RUMConfigCreateRequest } from "../models/RUMConfigCreateRequest";
+import { RUMConfigResponse } from "../models/RUMConfigResponse";
+import { RUMConfigUpdateRequest } from "../models/RUMConfigUpdateRequest";
 
 export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
-  public async createRumConfig(
-    body: RumConfigCreateRequest,
+  public async createRUMConfig(
+    body: RUMConfigCreateRequest,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createRumConfig'");
-    if (!_config.unstableOperations["v2.createRumConfig"]) {
-      throw new Error("Unstable operation 'createRumConfig' is disabled");
+    logger.warn("Using unstable operation 'createRUMConfig'");
+    if (!_config.unstableOperations["v2.createRUMConfig"]) {
+      throw new Error("Unstable operation 'createRUMConfig' is disabled");
     }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
-      throw new RequiredError("body", "createRumConfig");
+      throw new RequiredError("body", "createRUMConfig");
     }
 
     // Path Params
@@ -44,7 +44,7 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
 
     // Make Request Context
     const requestContext = _config
-      .getServer("v2.RUMConfigApi.createRumConfig")
+      .getServer("v2.RUMConfigApi.createRUMConfig")
       .makeRequestContext(localVarPath, HttpMethod.POST);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -60,7 +60,7 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
     ]);
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
-      ObjectSerializer.serialize(body, "RumConfigCreateRequest", ""),
+      ObjectSerializer.serialize(body, "RUMConfigCreateRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -76,12 +76,12 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
-  public async getRumConfig(_options?: Configuration): Promise<RequestContext> {
+  public async getRUMConfig(_options?: Configuration): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getRumConfig'");
-    if (!_config.unstableOperations["v2.getRumConfig"]) {
-      throw new Error("Unstable operation 'getRumConfig' is disabled");
+    logger.warn("Using unstable operation 'getRUMConfig'");
+    if (!_config.unstableOperations["v2.getRUMConfig"]) {
+      throw new Error("Unstable operation 'getRUMConfig' is disabled");
     }
 
     // Path Params
@@ -89,7 +89,7 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
 
     // Make Request Context
     const requestContext = _config
-      .getServer("v2.RUMConfigApi.getRumConfig")
+      .getServer("v2.RUMConfigApi.getRUMConfig")
       .makeRequestContext(localVarPath, HttpMethod.GET);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -109,20 +109,20 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
-  public async updateRumConfig(
-    body: RumConfigUpdateRequest,
+  public async updateRUMConfig(
+    body: RUMConfigUpdateRequest,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'updateRumConfig'");
-    if (!_config.unstableOperations["v2.updateRumConfig"]) {
-      throw new Error("Unstable operation 'updateRumConfig' is disabled");
+    logger.warn("Using unstable operation 'updateRUMConfig'");
+    if (!_config.unstableOperations["v2.updateRUMConfig"]) {
+      throw new Error("Unstable operation 'updateRUMConfig' is disabled");
     }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
-      throw new RequiredError("body", "updateRumConfig");
+      throw new RequiredError("body", "updateRUMConfig");
     }
 
     // Path Params
@@ -130,7 +130,7 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
 
     // Make Request Context
     const requestContext = _config
-      .getServer("v2.RUMConfigApi.updateRumConfig")
+      .getServer("v2.RUMConfigApi.updateRUMConfig")
       .makeRequestContext(localVarPath, HttpMethod.PATCH);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -146,7 +146,7 @@ export class RUMConfigApiRequestFactory extends BaseAPIRequestFactory {
     ]);
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
-      ObjectSerializer.serialize(body, "RumConfigUpdateRequest", ""),
+      ObjectSerializer.serialize(body, "RUMConfigUpdateRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -174,26 +174,26 @@ export class RUMConfigApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to createRumConfig
+   * @params response Response returned by the server for a request to createRUMConfig
    * @throws ApiException if the response code was not in [200, 299]
    */
-  public async createRumConfig(
+  public async createRUMConfig(
     response: ResponseContext
-  ): Promise<RumConfigResponse> {
+  ): Promise<RUMConfigResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 201) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
     if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
@@ -248,16 +248,16 @@ export class RUMConfigApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
 
@@ -272,26 +272,26 @@ export class RUMConfigApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to getRumConfig
+   * @params response Response returned by the server for a request to getRUMConfig
    * @throws ApiException if the response code was not in [200, 299]
    */
-  public async getRumConfig(
+  public async getRUMConfig(
     response: ResponseContext
-  ): Promise<RumConfigResponse> {
+  ): Promise<RUMConfigResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 200) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
     if (response.httpStatusCode === 403) {
@@ -346,16 +346,16 @@ export class RUMConfigApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
 
@@ -370,26 +370,26 @@ export class RUMConfigApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to updateRumConfig
+   * @params response Response returned by the server for a request to updateRUMConfig
    * @throws ApiException if the response code was not in [200, 299]
    */
-  public async updateRumConfig(
+  public async updateRUMConfig(
     response: ResponseContext
-  ): Promise<RumConfigResponse> {
+  ): Promise<RUMConfigResponse> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
     if (response.httpStatusCode === 200) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
     if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
@@ -444,16 +444,16 @@ export class RUMConfigApiResponseProcessor {
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: RumConfigResponse = ObjectSerializer.deserialize(
+      const body: RUMConfigResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
           contentType,
           this.configuration?.preserveLargeIntegers
         ),
-        "RumConfigResponse",
+        "RUMConfigResponse",
         "",
         this.configuration?.preserveLargeIntegers
-      ) as RumConfigResponse;
+      ) as RUMConfigResponse;
       return body;
     }
 
@@ -465,20 +465,20 @@ export class RUMConfigApiResponseProcessor {
   }
 }
 
-export interface RUMConfigApiCreateRumConfigRequest {
+export interface RUMConfigApiCreateRUMConfigRequest {
   /**
    * The definition of the RUM configuration to create.
-   * @type RumConfigCreateRequest
+   * @type RUMConfigCreateRequest
    */
-  body: RumConfigCreateRequest;
+  body: RUMConfigCreateRequest;
 }
 
-export interface RUMConfigApiUpdateRumConfigRequest {
+export interface RUMConfigApiUpdateRUMConfigRequest {
   /**
    * New definition of the RUM configuration.
-   * @type RumConfigUpdateRequest
+   * @type RUMConfigUpdateRequest
    */
-  body: RumConfigUpdateRequest;
+  body: RUMConfigUpdateRequest;
 }
 
 export class RUMConfigApi {
@@ -503,11 +503,11 @@ export class RUMConfigApi {
    * Returns the RUM configuration object from the request body when the request is successful.
    * @param param The request object
    */
-  public createRumConfig(
-    param: RUMConfigApiCreateRumConfigRequest,
+  public createRUMConfig(
+    param: RUMConfigApiCreateRUMConfigRequest,
     options?: Configuration
-  ): Promise<RumConfigResponse> {
-    const requestContextPromise = this.requestFactory.createRumConfig(
+  ): Promise<RUMConfigResponse> {
+    const requestContextPromise = this.requestFactory.createRUMConfig(
       param.body,
       options
     );
@@ -515,7 +515,7 @@ export class RUMConfigApi {
       return this.configuration.httpApi
         .send(requestContext)
         .then((responseContext) => {
-          return this.responseProcessor.createRumConfig(responseContext);
+          return this.responseProcessor.createRUMConfig(responseContext);
         });
     });
   }
@@ -524,13 +524,13 @@ export class RUMConfigApi {
    * Get the RUM configuration for your organization.
    * @param param The request object
    */
-  public getRumConfig(options?: Configuration): Promise<RumConfigResponse> {
-    const requestContextPromise = this.requestFactory.getRumConfig(options);
+  public getRUMConfig(options?: Configuration): Promise<RUMConfigResponse> {
+    const requestContextPromise = this.requestFactory.getRUMConfig(options);
     return requestContextPromise.then((requestContext) => {
       return this.configuration.httpApi
         .send(requestContext)
         .then((responseContext) => {
-          return this.responseProcessor.getRumConfig(responseContext);
+          return this.responseProcessor.getRUMConfig(responseContext);
         });
     });
   }
@@ -540,11 +540,11 @@ export class RUMConfigApi {
    * Returns the RUM configuration object from the request body when the request is successful.
    * @param param The request object
    */
-  public updateRumConfig(
-    param: RUMConfigApiUpdateRumConfigRequest,
+  public updateRUMConfig(
+    param: RUMConfigApiUpdateRUMConfigRequest,
     options?: Configuration
-  ): Promise<RumConfigResponse> {
-    const requestContextPromise = this.requestFactory.updateRumConfig(
+  ): Promise<RUMConfigResponse> {
+    const requestContextPromise = this.requestFactory.updateRUMConfig(
       param.body,
       options
     );
@@ -552,7 +552,7 @@ export class RUMConfigApi {
       return this.configuration.httpApi
         .send(requestContext)
         .then((responseContext) => {
-          return this.responseProcessor.updateRumConfig(responseContext);
+          return this.responseProcessor.updateRUMConfig(responseContext);
         });
     });
   }
