@@ -3977,6 +3977,7 @@ import { LLMObsSearchSpansRequestData } from "./LLMObsSearchSpansRequestData";
 import { LLMObsSpanAttributes } from "./LLMObsSpanAttributes";
 import { LLMObsSpanData } from "./LLMObsSpanData";
 import { LLMObsSpanEvaluationMetric } from "./LLMObsSpanEvaluationMetric";
+import { LLMObsSpanEvaluationMetricError } from "./LLMObsSpanEvaluationMetricError";
 import { LLMObsSpanFilter } from "./LLMObsSpanFilter";
 import { LLMObsSpanIO } from "./LLMObsSpanIO";
 import { LLMObsSpanMessage } from "./LLMObsSpanMessage";
@@ -17350,6 +17351,7 @@ const typeMap: { [index: string]: any } = {
   LLMObsSpanAttributes: LLMObsSpanAttributes,
   LLMObsSpanData: LLMObsSpanData,
   LLMObsSpanEvaluationMetric: LLMObsSpanEvaluationMetric,
+  LLMObsSpanEvaluationMetricError: LLMObsSpanEvaluationMetricError,
   LLMObsSpanFilter: LLMObsSpanFilter,
   LLMObsSpanIO: LLMObsSpanIO,
   LLMObsSpanMessage: LLMObsSpanMessage,

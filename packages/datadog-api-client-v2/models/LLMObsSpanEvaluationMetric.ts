@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { LLMObsSpanEvaluationMetricError } from "./LLMObsSpanEvaluationMetricError";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -11,13 +12,37 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class LLMObsSpanEvaluationMetric {
   /**
+   * Action taken based on the evaluation result.
+   */
+  "action"?: string;
+  /**
    * Assessment result (e.g., pass or fail).
    */
   "assessment"?: string;
   /**
+   * Error information for an evaluation that failed or was skipped.
+   */
+  "error"?: LLMObsSpanEvaluationMetricError;
+  /**
    * Type of the evaluation metric (e.g., score, categorical, boolean).
    */
   "evalMetricType"?: string;
+  /**
+   * Granularity of the evaluation (e.g., span, trace, session).
+   */
+  "evalScope"?: string;
+  /**
+   * Version of the custom evaluator configuration that produced this result.
+   */
+  "evalVersion"?: string;
+  /**
+   * Raw output from the LLM call used to determine the evaluation result.
+   */
+  "llmOutput"?: string;
+  /**
+   * Arbitrary JSON data associated with the evaluation.
+   */
+  "metadata"?: { [key: string]: any };
   /**
    * Human-readable reasoning for the evaluation result.
    */
@@ -51,13 +76,37 @@ export class LLMObsSpanEvaluationMetric {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    action: {
+      baseName: "action",
+      type: "string",
+    },
     assessment: {
       baseName: "assessment",
       type: "string",
     },
+    error: {
+      baseName: "error",
+      type: "LLMObsSpanEvaluationMetricError",
+    },
     evalMetricType: {
       baseName: "eval_metric_type",
       type: "string",
+    },
+    evalScope: {
+      baseName: "eval_scope",
+      type: "string",
+    },
+    evalVersion: {
+      baseName: "eval_version",
+      type: "string",
+    },
+    llmOutput: {
+      baseName: "llm_output",
+      type: "string",
+    },
+    metadata: {
+      baseName: "metadata",
+      type: "{ [key: string]: any; }",
     },
     reasoning: {
       baseName: "reasoning",

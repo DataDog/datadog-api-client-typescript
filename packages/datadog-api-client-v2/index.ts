@@ -7689,6 +7689,7 @@ export { LLMObsSearchSpansRequestType } from "./models/LLMObsSearchSpansRequestT
 export { LLMObsSpanAttributes } from "./models/LLMObsSpanAttributes";
 export { LLMObsSpanData } from "./models/LLMObsSpanData";
 export { LLMObsSpanEvaluationMetric } from "./models/LLMObsSpanEvaluationMetric";
+export { LLMObsSpanEvaluationMetricError } from "./models/LLMObsSpanEvaluationMetricError";
 export { LLMObsSpanFilter } from "./models/LLMObsSpanFilter";
 export { LLMObsSpanIO } from "./models/LLMObsSpanIO";
 export { LLMObsSpanMessage } from "./models/LLMObsSpanMessage";
