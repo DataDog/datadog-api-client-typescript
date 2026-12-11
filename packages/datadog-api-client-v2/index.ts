@@ -1451,6 +1451,7 @@ export {
   OnCallApiGetOnCallEscalationPolicyRequest,
   OnCallApiGetOnCallPageRequest,
   OnCallApiGetOnCallScheduleRequest,
+  OnCallApiGetOnCallTeamRequest,
   OnCallApiGetOnCallTeamRoutingRulesRequest,
   OnCallApiGetScheduleOnCallRespondersRequest,
   OnCallApiGetScheduleOnCallUserRequest,
@@ -8748,6 +8749,11 @@ export { OnCallPhoneNotificationRuleMethod } from "./models/OnCallPhoneNotificat
 export { OnCallPhoneNotificationRuleSettings } from "./models/OnCallPhoneNotificationRuleSettings";
 export { OnCallShiftChangeTrigger } from "./models/OnCallShiftChangeTrigger";
 export { OnCallShiftChangeTriggerWrapper } from "./models/OnCallShiftChangeTriggerWrapper";
+export { OnCallTeamAttributes } from "./models/OnCallTeamAttributes";
+export { OnCallTeamData } from "./models/OnCallTeamData";
+export { OnCallTeamDataType } from "./models/OnCallTeamDataType";
+export { OnCallTeamResponse } from "./models/OnCallTeamResponse";
+export { OnCallTeamsResponse } from "./models/OnCallTeamsResponse";
 export { OnCallTrigger } from "./models/OnCallTrigger";
 export { OnCallTriggerWrapper } from "./models/OnCallTriggerWrapper";
 export { OnDemandConcurrencyCap } from "./models/OnDemandConcurrencyCap";
