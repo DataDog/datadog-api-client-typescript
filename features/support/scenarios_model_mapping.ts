@@ -22968,6 +22968,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.UpdateAWSCloudAuthIntakeMapping": {
+        "intakeMappingId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "AWSCloudAuthIntakeMappingUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "AWSCloudAuthIntakeMappingResponse",
+    },
     "v2.ListAWSCloudAuthPersonaMappings": {
         "operationResponseType": "AWSCloudAuthPersonaMappingsResponse",
     },
