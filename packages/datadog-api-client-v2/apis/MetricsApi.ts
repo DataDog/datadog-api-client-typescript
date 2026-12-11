@@ -5445,7 +5445,7 @@ export class MetricsApi {
   }
 
   /**
-   * Create a derived metric for the org. The metric name is supplied as the resource `id`,
+   * Create a derived metric for the organization. The metric name is supplied as the resource `id`,
    * and the `definition` sets the formula and the queries the formula is computed from.
    * Requires the `Manage Tags for Metrics` permission.
    * @param param The request object
