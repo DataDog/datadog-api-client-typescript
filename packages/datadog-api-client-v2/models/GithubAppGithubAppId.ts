@@ -8,7 +8,7 @@ import { ActionConnectionAWSSecretsManagerReference } from "./ActionConnectionAW
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The numeric ID of the GitHub App.
+ * The numeric ID of your GitHub App, found on the app settings page.
  */
 
 export type GithubAppGithubAppId =
