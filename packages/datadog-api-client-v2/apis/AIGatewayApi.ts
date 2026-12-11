@@ -3664,7 +3664,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -4323,7 +4323,7 @@ export class AIGatewayApiResponseProcessor {
     if (response.httpStatusCode === 204) {
       return;
     }
-    if (response.httpStatusCode === 404) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -4346,7 +4346,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5208,7 +5208,7 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayBudgetResponse;
       return body;
     }
-    if (response.httpStatusCode === 404) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5231,7 +5231,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5306,7 +5306,7 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayBudgetPeriodResponse;
       return body;
     }
-    if (response.httpStatusCode === 404) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5329,7 +5329,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5405,7 +5405,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayBudgetInstancesSummaryResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5428,7 +5432,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6547,7 +6551,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayBudgetInstanceDimensionListResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6570,7 +6578,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6647,7 +6655,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayBudgetInstanceListResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6670,7 +6682,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6746,7 +6758,30 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayBudgetListResponse;
       return body;
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7632,7 +7667,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayBudgetInstanceResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7655,7 +7694,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7732,7 +7771,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayBudgetInstanceResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7755,7 +7798,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7831,7 +7874,11 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayBudgetResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7854,7 +7901,7 @@ export class AIGatewayApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 429 || response.httpStatusCode === 503) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -9714,6 +9761,8 @@ export class AIGatewayApi {
   /**
    * Create a spend budget. Scope tags may include provider, model, and custom dimensions.
    * Reserved metadata keys are rejected.
+   * Creation uses the existing coarse configuration-write permission and standard unrestricted resource defaults.
+   * Save sharing separately against the acknowledged budget UUID; create and share are not atomic.
    * @param param The request object
    */
   public createAiGatewayBudget(
@@ -9883,6 +9932,9 @@ export class AIGatewayApi {
 
   /**
    * Archive a spend budget by ID while retaining its accounting history.
+   * Requires parent-budget View and Edit in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
    * @param param The request object
    */
   public deleteAiGatewayBudget(
@@ -10145,6 +10197,9 @@ export class AIGatewayApi {
 
   /**
    * Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.
+   * Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    * @param param The request object
    */
   public getAiGatewayBudget(
@@ -10166,6 +10221,9 @@ export class AIGatewayApi {
 
   /**
    * Get the active accounting window, enforced capacity, and current spend.
+   * Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    * @param param The request object
    */
   public getAiGatewayBudgetCurrentPeriod(
@@ -10187,6 +10245,9 @@ export class AIGatewayApi {
 
   /**
    * Aggregate counters for an accounting window, including total spend and the numbers of instances at or above the warning threshold and capacity. Use split_dim to aggregate only counters that match every given dimension value.
+   * Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    * @param param The request object
    */
   public getAiGatewayBudgetInstancesSummary(
@@ -10453,6 +10514,9 @@ export class AIGatewayApi {
 
   /**
    * Search the values that a template budget's split dimensions take across its instance counters in an accounting window. Each dimension returns its top values by spend, with counter counts. Use query or value to narrow results and limit to cap them. The truncated field reports whether more values matched. Each dimension's values are counted under the other dimensions' split_dim filters, so a dimension's own filter does not hide its alternatives. Legacy fixed-scope budgets return an empty list.
+   * Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    * @param param The request object
    */
   public listAiGatewayBudgetInstanceDimensions(
@@ -10483,6 +10547,9 @@ export class AIGatewayApi {
 
   /**
    * List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.
+   * Requires parent-budget View in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503.
    * @param param The request object
    */
   public listAiGatewayBudgetInstances(
@@ -10512,6 +10579,8 @@ export class AIGatewayApi {
 
   /**
    * List spend budgets for the organization, including active-window spend and effective capacity.
+   * Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.
+   * This visible collection must not be used to reconstruct complete organization spend totals.
    * @param param The request object
    */
   public listAiGatewayBudgets(
@@ -10747,6 +10816,9 @@ export class AIGatewayApi {
 
   /**
    * Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+   * Requires parent-budget View and Edit in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
    * @param param The request object
    */
   public overrideAiGatewayBudgetInstanceCapacity(
@@ -10772,6 +10844,9 @@ export class AIGatewayApi {
 
   /**
    * Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+   * Requires parent-budget View and Edit in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
    * @param param The request object
    */
   public resetAiGatewayBudgetInstanceSpend(
@@ -10798,6 +10873,9 @@ export class AIGatewayApi {
   /**
    * Update a budget's mutable definition. Capacity changes apply to future accounting periods
    * unless `apply_to_current_period` is true.
+   * Requires parent-budget View and Edit in addition to the existing coarse permission.
+   * Child counters and historical windows inherit access from the immutable parent budget UUID.
+   * Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
    * @param param The request object
    */
   public updateAiGatewayBudget(
