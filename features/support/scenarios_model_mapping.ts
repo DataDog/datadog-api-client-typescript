@@ -20460,6 +20460,16 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.GetSecurityAgentGlobalKnowledge": {
+        "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentGlobalKnowledge": {
+        "body": {
+            "type": "SecurityAgentGlobalKnowledgeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",
