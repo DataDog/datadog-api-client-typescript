@@ -6055,6 +6055,18 @@ import { SecurityAgentOutreachRuleUpdate } from "./SecurityAgentOutreachRuleUpda
 import { SecurityAgentOutreachRulesUpdateAttributes } from "./SecurityAgentOutreachRulesUpdateAttributes";
 import { SecurityAgentOutreachRulesUpdateRequest } from "./SecurityAgentOutreachRulesUpdateRequest";
 import { SecurityAgentOutreachRulesUpdateRequestData } from "./SecurityAgentOutreachRulesUpdateRequestData";
+import { SecurityAgentProceduralKnowledgeAttributes } from "./SecurityAgentProceduralKnowledgeAttributes";
+import { SecurityAgentProceduralKnowledgeCreateAttributes } from "./SecurityAgentProceduralKnowledgeCreateAttributes";
+import { SecurityAgentProceduralKnowledgeCreateData } from "./SecurityAgentProceduralKnowledgeCreateData";
+import { SecurityAgentProceduralKnowledgeCreateRequest } from "./SecurityAgentProceduralKnowledgeCreateRequest";
+import { SecurityAgentProceduralKnowledgeData } from "./SecurityAgentProceduralKnowledgeData";
+import { SecurityAgentProceduralKnowledgeListMeta } from "./SecurityAgentProceduralKnowledgeListMeta";
+import { SecurityAgentProceduralKnowledgeListPage } from "./SecurityAgentProceduralKnowledgeListPage";
+import { SecurityAgentProceduralKnowledgeListResponse } from "./SecurityAgentProceduralKnowledgeListResponse";
+import { SecurityAgentProceduralKnowledgeResponse } from "./SecurityAgentProceduralKnowledgeResponse";
+import { SecurityAgentProceduralKnowledgeUpdateAttributes } from "./SecurityAgentProceduralKnowledgeUpdateAttributes";
+import { SecurityAgentProceduralKnowledgeUpdateData } from "./SecurityAgentProceduralKnowledgeUpdateData";
+import { SecurityAgentProceduralKnowledgeUpdateRequest } from "./SecurityAgentProceduralKnowledgeUpdateRequest";
 import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
@@ -11397,6 +11409,8 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentProceduralKnowledgeStatus: ["enabled", "disabled"],
+  SecurityAgentProceduralKnowledgeType: ["procedural_knowledge"],
   SecurityEntityRiskScoreAttributesSeverity: [
     "critical",
     "high",
@@ -19956,6 +19970,29 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentOutreachRulesUpdateRequest,
   SecurityAgentOutreachRulesUpdateRequestData:
     SecurityAgentOutreachRulesUpdateRequestData,
+  SecurityAgentProceduralKnowledgeAttributes:
+    SecurityAgentProceduralKnowledgeAttributes,
+  SecurityAgentProceduralKnowledgeCreateAttributes:
+    SecurityAgentProceduralKnowledgeCreateAttributes,
+  SecurityAgentProceduralKnowledgeCreateData:
+    SecurityAgentProceduralKnowledgeCreateData,
+  SecurityAgentProceduralKnowledgeCreateRequest:
+    SecurityAgentProceduralKnowledgeCreateRequest,
+  SecurityAgentProceduralKnowledgeData: SecurityAgentProceduralKnowledgeData,
+  SecurityAgentProceduralKnowledgeListMeta:
+    SecurityAgentProceduralKnowledgeListMeta,
+  SecurityAgentProceduralKnowledgeListPage:
+    SecurityAgentProceduralKnowledgeListPage,
+  SecurityAgentProceduralKnowledgeListResponse:
+    SecurityAgentProceduralKnowledgeListResponse,
+  SecurityAgentProceduralKnowledgeResponse:
+    SecurityAgentProceduralKnowledgeResponse,
+  SecurityAgentProceduralKnowledgeUpdateAttributes:
+    SecurityAgentProceduralKnowledgeUpdateAttributes,
+  SecurityAgentProceduralKnowledgeUpdateData:
+    SecurityAgentProceduralKnowledgeUpdateData,
+  SecurityAgentProceduralKnowledgeUpdateRequest:
+    SecurityAgentProceduralKnowledgeUpdateRequest,
   SecurityAutomationRulesLinks: SecurityAutomationRulesLinks,
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,
