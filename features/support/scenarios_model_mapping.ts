@@ -20619,6 +20619,77 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityAgentOutreachPolicyResponse",
     },
+    "v2.ListSecurityAgentSituationalKnowledge": {
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterStatus": {
+            "type": "SecurityAgentSituationalKnowledgeStatus",
+            "format": "",
+            },
+        "filterId": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterAuthorUuid": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterExpiresBefore": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "filterExpiresAfter": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "sort": {
+            "type": "SecurityAgentSituationalKnowledgeSort",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeListResponse",
+    },
+    "v2.CreateSecurityAgentSituationalKnowledge": {
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.GetSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentSituationalKnowledgeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSituationalKnowledgeResponse",
+    },
+    "v2.DeleteSecurityAgentSituationalKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListScanningGroups": {
         "operationResponseType": "SensitiveDataScannerGetConfigResponse",
     },
