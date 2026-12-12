@@ -7,6 +7,9 @@ import { client, v2 } from "@datadog/datadog-api-client";
 const configuration = client.createConfiguration();
 const apiInstance = new v2.RUMManagedArchivesApi(configuration);
 
+// there is a valid "rum_application" in the system
+const RUM_APPLICATION_DATA_ID = process.env.RUM_APPLICATION_DATA_ID as string;
+
 const params: v2.RUMManagedArchivesApiUpdateRUMArchiveConfigRequest = {
   body: {
     data: {
@@ -14,11 +17,11 @@ const params: v2.RUMManagedArchivesApiUpdateRUMArchiveConfigRequest = {
         enabled: true,
         retentionDays: 90,
       },
-      id: "abcd1234-0000-0000-abcd-1234abcd5678",
+      id: RUM_APPLICATION_DATA_ID,
       type: "rum_archive_config",
     },
   },
-  appId: "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+  appId: RUM_APPLICATION_DATA_ID,
 };
 
 apiInstance
