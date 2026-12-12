@@ -6008,6 +6008,12 @@ import { SecureEmbedUpdateResponse } from "./SecureEmbedUpdateResponse";
 import { SecureEmbedUpdateResponseAttributes } from "./SecureEmbedUpdateResponseAttributes";
 import { SecureEmbedUpdateResponseData } from "./SecureEmbedUpdateResponseData";
 import { SecureEmbedViewingPreferences } from "./SecureEmbedViewingPreferences";
+import { SecurityAgentGlobalKnowledgeAttributes } from "./SecurityAgentGlobalKnowledgeAttributes";
+import { SecurityAgentGlobalKnowledgeData } from "./SecurityAgentGlobalKnowledgeData";
+import { SecurityAgentGlobalKnowledgeResponse } from "./SecurityAgentGlobalKnowledgeResponse";
+import { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./SecurityAgentGlobalKnowledgeUpdateAttributes";
+import { SecurityAgentGlobalKnowledgeUpdateData } from "./SecurityAgentGlobalKnowledgeUpdateData";
+import { SecurityAgentGlobalKnowledgeUpdateRequest } from "./SecurityAgentGlobalKnowledgeUpdateRequest";
 import { SecurityAgentInvestigationAttributes } from "./SecurityAgentInvestigationAttributes";
 import { SecurityAgentInvestigationContextKnowledge } from "./SecurityAgentInvestigationContextKnowledge";
 import { SecurityAgentInvestigationCount } from "./SecurityAgentInvestigationCount";
@@ -11351,6 +11357,7 @@ const enumsMap: { [key: string]: any[] } = {
   SecureEmbedUpdateRequestType: ["secure_embed_update_request"],
   SecureEmbedUpdateResponseType: ["secure_embed_update_response"],
   SecureEmbedViewingPreferencesTheme: ["system", "light", "dark"],
+  SecurityAgentGlobalKnowledgeType: ["global_knowledge"],
   SecurityAgentInvestigationCountField: [
     "verdict",
     "rule_type",
@@ -19887,6 +19894,16 @@ const typeMap: { [index: string]: any } = {
   SecureEmbedUpdateResponseAttributes: SecureEmbedUpdateResponseAttributes,
   SecureEmbedUpdateResponseData: SecureEmbedUpdateResponseData,
   SecureEmbedViewingPreferences: SecureEmbedViewingPreferences,
+  SecurityAgentGlobalKnowledgeAttributes:
+    SecurityAgentGlobalKnowledgeAttributes,
+  SecurityAgentGlobalKnowledgeData: SecurityAgentGlobalKnowledgeData,
+  SecurityAgentGlobalKnowledgeResponse: SecurityAgentGlobalKnowledgeResponse,
+  SecurityAgentGlobalKnowledgeUpdateAttributes:
+    SecurityAgentGlobalKnowledgeUpdateAttributes,
+  SecurityAgentGlobalKnowledgeUpdateData:
+    SecurityAgentGlobalKnowledgeUpdateData,
+  SecurityAgentGlobalKnowledgeUpdateRequest:
+    SecurityAgentGlobalKnowledgeUpdateRequest,
   SecurityAgentInvestigationAttributes: SecurityAgentInvestigationAttributes,
   SecurityAgentInvestigationContextKnowledge:
     SecurityAgentInvestigationContextKnowledge,
