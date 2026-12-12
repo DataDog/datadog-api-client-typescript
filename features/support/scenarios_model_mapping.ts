@@ -20619,6 +20619,53 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityAgentOutreachPolicyResponse",
     },
+    "v2.ListSecurityAgentProceduralKnowledge": {
+        "filterStatus": {
+            "type": "SecurityAgentProceduralKnowledgeStatus",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeListResponse",
+    },
+    "v2.CreateSecurityAgentProceduralKnowledge": {
+        "body": {
+            "type": "SecurityAgentProceduralKnowledgeCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.GetSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.UpdateSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentProceduralKnowledgeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentProceduralKnowledgeResponse",
+    },
+    "v2.DeleteSecurityAgentProceduralKnowledge": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListScanningGroups": {
         "operationResponseType": "SensitiveDataScannerGetConfigResponse",
     },
