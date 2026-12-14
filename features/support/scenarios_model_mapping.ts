@@ -13605,6 +13605,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "NebiusCloudIntegrationAccountResponse",
     },
+    "v2.ListOpenAIAuditLogsIntegrationAccounts": {
+        "operationResponseType": "OpenAIAuditLogsIntegrationAccountsResponse",
+    },
+    "v2.CreateOpenAIAuditLogsIntegrationAccount": {
+        "body": {
+            "type": "OpenAIAuditLogsIntegrationAccountCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIAuditLogsIntegrationAccountResponse",
+    },
+    "v2.GetOpenAIAuditLogsIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIAuditLogsIntegrationAccountResponse",
+    },
+    "v2.DeleteOpenAIAuditLogsIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateOpenAIAuditLogsIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "OpenAIAuditLogsIntegrationAccountUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIAuditLogsIntegrationAccountResponse",
+    },
     "v2.ListOpenAICodexIntegrationAccounts": {
         "operationResponseType": "OpenAICodexIntegrationAccountsResponse",
     },
