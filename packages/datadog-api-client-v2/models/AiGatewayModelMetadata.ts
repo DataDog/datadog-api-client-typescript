@@ -76,6 +76,10 @@ export class AiGatewayModelMetadata {
    */
   "releaseDate"?: string;
   /**
+   * Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+   */
+  "retirementDate"?: string;
+  /**
    * Provenance for model metadata enrichment.
    */
   "source": AiGatewayModelMetadataSource;
@@ -157,6 +161,10 @@ export class AiGatewayModelMetadata {
     },
     releaseDate: {
       baseName: "release_date",
+      type: "string",
+    },
+    retirementDate: {
+      baseName: "retirement_date",
       type: "string",
     },
     source: {
