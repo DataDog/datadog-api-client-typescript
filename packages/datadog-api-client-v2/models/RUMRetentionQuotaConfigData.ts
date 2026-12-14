@@ -50,6 +50,7 @@ export class RUMRetentionQuotaConfigData {
       baseName: "id",
       type: "string",
       required: true,
+      format: "uuid",
     },
     type: {
       baseName: "type",

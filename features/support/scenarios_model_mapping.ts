@@ -19532,7 +19532,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "scopeId": {
             "type": "string",
-            "format": "",
+            "format": "uuid",
             },
         "operationResponseType": "RUMRetentionQuotaConfigResponse",
     },
@@ -19543,7 +19543,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "scopeId": {
             "type": "string",
-            "format": "",
+            "format": "uuid",
             },
         "body": {
             "type": "RUMRetentionQuotaConfigUpdateRequest",
@@ -19558,7 +19558,7 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "scopeId": {
             "type": "string",
-            "format": "",
+            "format": "uuid",
             },
         "operationResponseType": "{}",
     },
