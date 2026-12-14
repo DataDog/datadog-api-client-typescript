@@ -904,6 +904,8 @@ import { CaseCreateRelationships } from "./CaseCreateRelationships";
 import { CaseCreateRequest } from "./CaseCreateRequest";
 import { CaseEmpty } from "./CaseEmpty";
 import { CaseEmptyRequest } from "./CaseEmptyRequest";
+import { CaseIncludedUser } from "./CaseIncludedUser";
+import { CaseIncludedUserAttributes } from "./CaseIncludedUserAttributes";
 import { CaseInsight } from "./CaseInsight";
 import { CaseInsightsAttributes } from "./CaseInsightsAttributes";
 import { CaseInsightsData } from "./CaseInsightsData";
@@ -4032,6 +4034,8 @@ import { LicensesListResponse } from "./LicensesListResponse";
 import { LicensesListResponseData } from "./LicensesListResponseData";
 import { LicensesListResponseDataAttributes } from "./LicensesListResponseDataAttributes";
 import { LicensesListResponseDataAttributesLicensesItems } from "./LicensesListResponseDataAttributesLicensesItems";
+import { LinearIssue } from "./LinearIssue";
+import { LinearIssueResult } from "./LinearIssueResult";
 import { Links } from "./Links";
 import { ListAPIsResponse } from "./ListAPIsResponse";
 import { ListAPIsResponseData } from "./ListAPIsResponseData";
@@ -7290,7 +7294,12 @@ import { TimeRestrictions } from "./TimeRestrictions";
 import { TimelineCell } from "./TimelineCell";
 import { TimelineCellAuthorUser } from "./TimelineCellAuthorUser";
 import { TimelineCellAuthorUserContent } from "./TimelineCellAuthorUserContent";
+import { TimelineCellContentAttributeChange } from "./TimelineCellContentAttributeChange";
+import { TimelineCellContentAttributeUpdate } from "./TimelineCellContentAttributeUpdate";
+import { TimelineCellContentCaseCreated } from "./TimelineCellContentCaseCreated";
 import { TimelineCellContentComment } from "./TimelineCellContentComment";
+import { TimelineCellContentCustomAttributeUpdate } from "./TimelineCellContentCustomAttributeUpdate";
+import { TimelineCellContentLifecycle } from "./TimelineCellContentLifecycle";
 import { TimelineCellResource } from "./TimelineCellResource";
 import { TimelineResponse } from "./TimelineResponse";
 import { TimeseriesAnomalyInvestigationAnomaly } from "./TimeseriesAnomalyInvestigationAnomaly";
@@ -12232,7 +12241,28 @@ const enumsMap: { [key: string]: any[] } = {
   TicketCreationTarget: ["jira", "case_management", "linear"],
   TimelineCellAuthorUserType: ["USER"],
   TimelineCellResourceType: ["timeline_cell"],
-  TimelineCellType: ["COMMENT"],
+  TimelineCellType: [
+    "COMMENT",
+    "ATTRIBUTE_UPDATE",
+    "CASE_LIFECYCLE",
+    "CASE_CREATED",
+    "INTEGRATION",
+    "NOTEBOOK_ADDED",
+    "AUTO_CLOSED",
+    "PROJECT_UPDATED",
+    "EC_SIGNALS_DELETED",
+    "CUSTOM",
+    "RECOMMENDATION_ERROR_TRACKING_FIX",
+    "CASE_LINK_AFFECTED",
+    "CASE_MERGED",
+    "CUSTOM_ATTRIBUTE_UPDATED",
+    "ATTACHMENT",
+    "REVIEW_DECISIONS_REQUESTED",
+    "REVIEW_DECISION_RESOLVED",
+    "REVIEW_DELETED",
+    "REVIEW_UPDATED",
+    "AGENT_SESSION_STARTED",
+  ],
   TimeseriesAnomalyInvestigationAnomalyFindingType: ["anomaly"],
   TimeseriesAnomalyInvestigationAnomalyType: ["spike", "dip"],
   TimeseriesAnomalyInvestigationCompleteStatus: ["complete"],
@@ -13526,6 +13556,8 @@ const typeMap: { [index: string]: any } = {
   CaseCreateRequest: CaseCreateRequest,
   CaseEmpty: CaseEmpty,
   CaseEmptyRequest: CaseEmptyRequest,
+  CaseIncludedUser: CaseIncludedUser,
+  CaseIncludedUserAttributes: CaseIncludedUserAttributes,
   CaseInsight: CaseInsight,
   CaseInsightsAttributes: CaseInsightsAttributes,
   CaseInsightsData: CaseInsightsData,
@@ -17465,6 +17497,8 @@ const typeMap: { [index: string]: any } = {
   LicensesListResponseDataAttributes: LicensesListResponseDataAttributes,
   LicensesListResponseDataAttributesLicensesItems:
     LicensesListResponseDataAttributesLicensesItems,
+  LinearIssue: LinearIssue,
+  LinearIssueResult: LinearIssueResult,
   Links: Links,
   ListAPIsResponse: ListAPIsResponse,
   ListAPIsResponseData: ListAPIsResponseData,
@@ -21717,7 +21751,13 @@ const typeMap: { [index: string]: any } = {
   TimelineCell: TimelineCell,
   TimelineCellAuthorUser: TimelineCellAuthorUser,
   TimelineCellAuthorUserContent: TimelineCellAuthorUserContent,
+  TimelineCellContentAttributeChange: TimelineCellContentAttributeChange,
+  TimelineCellContentAttributeUpdate: TimelineCellContentAttributeUpdate,
+  TimelineCellContentCaseCreated: TimelineCellContentCaseCreated,
   TimelineCellContentComment: TimelineCellContentComment,
+  TimelineCellContentCustomAttributeUpdate:
+    TimelineCellContentCustomAttributeUpdate,
+  TimelineCellContentLifecycle: TimelineCellContentLifecycle,
   TimelineCellResource: TimelineCellResource,
   TimelineResponse: TimelineResponse,
   TimeseriesAnomalyInvestigationAnomaly: TimeseriesAnomalyInvestigationAnomaly,
@@ -23553,7 +23593,13 @@ const oneOfMap: { [index: string]: string[] } = {
     "TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthUpdate",
   ],
   TimelineCellAuthor: ["TimelineCellAuthorUser"],
-  TimelineCellContent: ["TimelineCellContentComment"],
+  TimelineCellContent: [
+    "TimelineCellContentComment",
+    "TimelineCellContentCaseCreated",
+    "TimelineCellContentLifecycle",
+    "TimelineCellContentAttributeUpdate",
+    "TimelineCellContentCustomAttributeUpdate",
+  ],
   TimeseriesAnomalyInvestigationFinding: [
     "TimeseriesAnomalyInvestigationInfluentialTagFinding",
     "TimeseriesAnomalyInvestigationAnomalyFinding",

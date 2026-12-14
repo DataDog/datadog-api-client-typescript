@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { Case } from "./Case";
+import { CaseIncludedUser } from "./CaseIncludedUser";
 import { CasesResponseMeta } from "./CasesResponseMeta";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -16,6 +17,10 @@ export class CasesResponse {
    * Work items response data
    */
   "data"?: Array<Case>;
+  /**
+   * Users referenced by the `assignee`, `created_by` and `modified_by` relationships of the work items, with their name, email and handle.
+   */
+  "included"?: Array<CaseIncludedUser>;
   /**
    * Work items response metadata
    */
@@ -40,6 +45,10 @@ export class CasesResponse {
     data: {
       baseName: "data",
       type: "Array<Case>",
+    },
+    included: {
+      baseName: "included",
+      type: "Array<CaseIncludedUser>",
     },
     meta: {
       baseName: "meta",
