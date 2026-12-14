@@ -28,7 +28,7 @@ export class CustomAttributeConfigAttributesCreate {
    */
   "key": string;
   /**
-   * The data type of the custom attribute, which determines the allowed values and UI input control.
+   * The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
    */
   "type": CustomAttributeType;
 
