@@ -16,12 +16,13 @@ const apiInstance = new v2.CaseManagementApi(configuration);
 const params: v2.CaseManagementApiCreateProjectRequest = {
   body: {
     data: {
-      attributes: {
-        enabledCustomCaseTypes: [],
-        key: "SEC",
-        name: "Security Investigation",
-      },
       type: "project",
+      attributes: {
+        name: "Security Investigation",
+        key: "SEC",
+        enabledCustomCaseTypes: [],
+        defaultWorkTypeId: "00000000-0000-0000-0000-000000000001",
+      },
     },
   },
 };
