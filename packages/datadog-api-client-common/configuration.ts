@@ -863,6 +863,7 @@ export function createConfiguration(
       "v2.queryAggregatedLongTasks": false,
       "v2.queryAggregatedWaterfall": false,
       "v2.createScorecardOutcomesBatch": false,
+      "v2.getEntityRiskContributors": false,
       "v2.getEntityRiskScore": false,
       "v2.listEntityRiskScores": false,
       "v2.createSecurityIaCCustomRule": false,

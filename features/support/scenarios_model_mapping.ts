@@ -20367,6 +20367,37 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityEntityRiskScoreResponse",
     },
+    "v2.GetEntityRiskContributors": {
+        "entityId": {
+            "type": "string",
+            "format": "",
+            },
+        "limit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "sort": {
+            "type": "EntityRiskContributorsSort",
+            "format": "",
+            },
+        "filterType": {
+            "type": "Array<EntityRiskContributorType>",
+            "format": "",
+            },
+        "filterSeverity": {
+            "type": "Array<SecurityEntityRiskScoreAttributesSeverity>",
+            "format": "",
+            },
+        "filterLogSource": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterContributingOnly": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "EntityRiskContributorsResponse",
+    },
     "v2.ListSecurityIaCCustomRules": {
         "pageSize": {
             "type": "number",
