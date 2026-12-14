@@ -7498,14 +7498,9 @@ import { UpsertOAuthScopesRestrictionDataAttributes } from "./UpsertOAuthScopesR
 import { UpsertOAuthScopesRestrictionRequest } from "./UpsertOAuthScopesRestrictionRequest";
 import { UrlParam } from "./UrlParam";
 import { UrlParamUpdate } from "./UrlParamUpdate";
-import { UsageApplicationSecurityMonitoringResponse } from "./UsageApplicationSecurityMonitoringResponse";
-import { UsageAttributesObject } from "./UsageAttributesObject";
 import { UsageAttributionTypesAttributes } from "./UsageAttributionTypesAttributes";
 import { UsageAttributionTypesBody } from "./UsageAttributionTypesBody";
 import { UsageAttributionTypesResponse } from "./UsageAttributionTypesResponse";
-import { UsageDataObject } from "./UsageDataObject";
-import { UsageLambdaTracedInvocationsResponse } from "./UsageLambdaTracedInvocationsResponse";
-import { UsageObservabilityPipelinesResponse } from "./UsageObservabilityPipelinesResponse";
 import { UsageQuotaBulkResultAttributes } from "./UsageQuotaBulkResultAttributes";
 import { UsageQuotaBulkResultData } from "./UsageQuotaBulkResultData";
 import { UsageQuotaCreateAttributes } from "./UsageQuotaCreateAttributes";
@@ -7524,7 +7519,6 @@ import { UsageQuotasResponseMetaPage } from "./UsageQuotasResponseMetaPage";
 import { UsageSummaryAvailableFieldsAttributes } from "./UsageSummaryAvailableFieldsAttributes";
 import { UsageSummaryAvailableFieldsBody } from "./UsageSummaryAvailableFieldsBody";
 import { UsageSummaryAvailableFieldsResponse } from "./UsageSummaryAvailableFieldsResponse";
-import { UsageTimeSeriesObject } from "./UsageTimeSeriesObject";
 import { User } from "./User";
 import { UserAttributes } from "./UserAttributes";
 import { UserAuthorizedClientAttributes } from "./UserAuthorizedClientAttributes";
@@ -9605,11 +9599,6 @@ const enumsMap: { [key: string]: any[] } = {
     "internal_error",
   ],
   HistoricalMetricsConfigurationType: ["historical_metrics_configurations"],
-  HourlyUsageType: [
-    "app_sec_host_count",
-    "observability_pipelines_bytes_processed",
-    "lambda_traced_invocations_count",
-  ],
   IL2CPPSourcemapMapKind: ["il2cpp"],
   IOSSourcemapMapKind: ["ios"],
   IPAllowlistEntryType: ["ip_allowlist_entry"],
@@ -21961,15 +21950,9 @@ const typeMap: { [index: string]: any } = {
   UpsertOAuthScopesRestrictionRequest: UpsertOAuthScopesRestrictionRequest,
   UrlParam: UrlParam,
   UrlParamUpdate: UrlParamUpdate,
-  UsageApplicationSecurityMonitoringResponse:
-    UsageApplicationSecurityMonitoringResponse,
-  UsageAttributesObject: UsageAttributesObject,
   UsageAttributionTypesAttributes: UsageAttributionTypesAttributes,
   UsageAttributionTypesBody: UsageAttributionTypesBody,
   UsageAttributionTypesResponse: UsageAttributionTypesResponse,
-  UsageDataObject: UsageDataObject,
-  UsageLambdaTracedInvocationsResponse: UsageLambdaTracedInvocationsResponse,
-  UsageObservabilityPipelinesResponse: UsageObservabilityPipelinesResponse,
   UsageQuotaBulkResultAttributes: UsageQuotaBulkResultAttributes,
   UsageQuotaBulkResultData: UsageQuotaBulkResultData,
   UsageQuotaCreateAttributes: UsageQuotaCreateAttributes,
@@ -21988,7 +21971,6 @@ const typeMap: { [index: string]: any } = {
   UsageSummaryAvailableFieldsAttributes: UsageSummaryAvailableFieldsAttributes,
   UsageSummaryAvailableFieldsBody: UsageSummaryAvailableFieldsBody,
   UsageSummaryAvailableFieldsResponse: UsageSummaryAvailableFieldsResponse,
-  UsageTimeSeriesObject: UsageTimeSeriesObject,
   User: User,
   UserAttributes: UserAttributes,
   UserAuthorizedClientAttributes: UserAuthorizedClientAttributes,
