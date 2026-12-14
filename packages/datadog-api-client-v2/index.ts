@@ -1929,6 +1929,7 @@ export {
   SecurityMonitoringApiGetIndicatorOfCompromiseRequest,
   SecurityMonitoringApiGetInvestigationLogQueriesMatchingSignalRequest,
   SecurityMonitoringApiGetMatchingSignalsRequest,
+  SecurityMonitoringApiGetRemediationGroupRequest,
   SecurityMonitoringApiGetResourceEvaluationFiltersRequest,
   SecurityMonitoringApiGetRuleVersionHistoryRequest,
   SecurityMonitoringApiGetSBOMRequest,
@@ -6173,6 +6174,7 @@ export { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItems } from
 export { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems } from "./models/GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems";
 export { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems } from "./models/GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems";
 export { GetMultipleRulesetsResponseDataType } from "./models/GetMultipleRulesetsResponseDataType";
+export { GetRemediationGroupResponse } from "./models/GetRemediationGroupResponse";
 export { GetResourceEvaluationFiltersResponse } from "./models/GetResourceEvaluationFiltersResponse";
 export { GetResourceEvaluationFiltersResponseData } from "./models/GetResourceEvaluationFiltersResponseData";
 export { GetRuleVersionHistoryData } from "./models/GetRuleVersionHistoryData";

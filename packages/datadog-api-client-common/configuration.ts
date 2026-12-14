@@ -372,6 +372,7 @@ export function createConfiguration(
       "v2.getHistoricalJob": false,
       "v2.getIndicatorOfCompromise": false,
       "v2.getMatchingSignals": false,
+      "v2.getRemediationGroup": false,
       "v2.getSecretsRules": false,
       "v2.getSecurityFindingsAutomationDefaultInboxRule": false,
       "v2.getSecurityFindingsAutomationDueDateRule": false,
