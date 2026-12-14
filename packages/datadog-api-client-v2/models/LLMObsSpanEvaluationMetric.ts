@@ -36,6 +36,10 @@ export class LLMObsSpanEvaluationMetric {
    */
   "evalVersion"?: string;
   /**
+   * Whether a higher numeric score is better. Absent when the metric has no score direction.
+   */
+  "higherIsBetter"?: boolean;
+  /**
    * Raw output from the LLM call used to determine the evaluation result.
    */
   "llmOutput"?: string;
@@ -99,6 +103,10 @@ export class LLMObsSpanEvaluationMetric {
     evalVersion: {
       baseName: "eval_version",
       type: "string",
+    },
+    higherIsBetter: {
+      baseName: "higher_is_better",
+      type: "boolean",
     },
     llmOutput: {
       baseName: "llm_output",
