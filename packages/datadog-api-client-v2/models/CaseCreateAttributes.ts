@@ -14,6 +14,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class CaseCreateAttributes {
   /**
+   * Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
+   */
+  "attributes"?: { [key: string]: Array<string> };
+  /**
    * Work item custom attributes
    */
   "customAttributes"?: { [key: string]: CustomAttributeValue };
@@ -58,6 +62,10 @@ export class CaseCreateAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    attributes: {
+      baseName: "attributes",
+      type: "{ [key: string]: Array<string>; }",
+    },
     customAttributes: {
       baseName: "custom_attributes",
       type: "{ [key: string]: CustomAttributeValue; }",

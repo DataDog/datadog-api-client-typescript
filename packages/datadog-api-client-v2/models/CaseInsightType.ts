@@ -7,7 +7,7 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
+ * The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
  */
 
 export type CaseInsightType =
@@ -28,6 +28,10 @@ export type CaseInsightType =
   | typeof SCM_URL
   | typeof PROFILING_DOWNSIZING_EXPERIMENT
   | typeof EXTERNAL_URL
+  | typeof GOVERNANCE
+  | typeof DD_DEFAULT
+  | typeof REMEDIATION_GROUP
+  | typeof RUM_RECOMMENDATION
   | UnparsedObject;
 export const SECURITY_SIGNAL = "SECURITY_SIGNAL";
 export const MONITOR = "MONITOR";
@@ -47,3 +51,7 @@ export const SCM_URL = "SCM_URL";
 export const PROFILING_DOWNSIZING_EXPERIMENT =
   "PROFILING_DOWNSIZING_EXPERIMENT";
 export const EXTERNAL_URL = "EXTERNAL_URL";
+export const GOVERNANCE = "GOVERNANCE";
+export const DD_DEFAULT = "DD_DEFAULT";
+export const REMEDIATION_GROUP = "REMEDIATION_GROUP";
+export const RUM_RECOMMENDATION = "RUM_RECOMMENDATION";
