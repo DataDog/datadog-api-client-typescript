@@ -3,7 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
-import { JiraAccountData } from "./JiraAccountData";
+import { JiraAccountReference } from "./JiraAccountReference";
 import { JiraIssueTemplateData } from "./JiraIssueTemplateData";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -17,9 +17,9 @@ export class JiraIssueTemplatesResponse {
    */
   "data": Array<JiraIssueTemplateData>;
   /**
-   * Array of Jira account data objects
+   * Array of Jira account references included in the response
    */
-  "included"?: Array<JiraAccountData>;
+  "included"?: Array<JiraAccountReference>;
 
   /**
    * A container for additional, undeclared properties.
@@ -44,7 +44,7 @@ export class JiraIssueTemplatesResponse {
     },
     included: {
       baseName: "included",
-      type: "Array<JiraAccountData>",
+      type: "Array<JiraAccountReference>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
