@@ -946,6 +946,7 @@ export {
   FeatureFlagsApiApplyFlagSuggestionRequest,
   FeatureFlagsApiApproveFlagSuggestionRequest,
   FeatureFlagsApiArchiveFeatureFlagRequest,
+  FeatureFlagsApiArchiveSavedFilterRequest,
   FeatureFlagsApiCreateAllocationsForFeatureFlagInEnvironmentRequest,
   FeatureFlagsApiCreateFeatureFlagRequest,
   FeatureFlagsApiCreateFeatureFlagsEnvironmentRequest,

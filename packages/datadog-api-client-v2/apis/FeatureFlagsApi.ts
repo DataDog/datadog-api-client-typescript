@@ -209,6 +209,46 @@ export class FeatureFlagsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async archiveSavedFilter(
+    savedFilterId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'savedFilterId' is not null or undefined
+    if (savedFilterId === null || savedFilterId === undefined) {
+      throw new RequiredError("savedFilterId", "archiveSavedFilter");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/feature-flags/saved-filters/{saved_filter_id}/archive".replace(
+        "{saved_filter_id}",
+        encodeURIComponent(String(savedFilterId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FeatureFlagsApi.archiveSavedFilter")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createAllocationsForFeatureFlagInEnvironment(
     featureFlagId: string,
     environmentId: string,
@@ -2471,6 +2511,86 @@ export class FeatureFlagsApiResponseProcessor {
         this.configuration?.preserveLargeIntegers
       ) as FeatureFlagResponse;
       return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to archiveSavedFilter
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async archiveSavedFilter(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
     }
 
     const body = (await response.body.text()) || "";
@@ -5692,6 +5812,14 @@ export interface FeatureFlagsApiArchiveFeatureFlagRequest {
   creationSource?: FeatureFlagCreationSource;
 }
 
+export interface FeatureFlagsApiArchiveSavedFilterRequest {
+  /**
+   * The ID of the saved filter to archive.
+   * @type string
+   */
+  savedFilterId: string;
+}
+
 export interface FeatureFlagsApiCreateAllocationsForFeatureFlagInEnvironmentRequest {
   /**
    * The ID of the feature flag.
@@ -6375,6 +6503,32 @@ export class FeatureFlagsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.archiveFeatureFlag(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Archives a saved filter. Archived saved filters are hidden from the default saved-filter list and cannot be newly referenced by feature flags.
+   * Feature flags that already reference the filter continue to evaluate it. Archived saved filters remain retrievable by ID.
+   *
+   * Archiving an already archived saved filter succeeds without changing its original archive timestamp.
+   * Saved filters that are deleted or belong to another organization return a not found error.
+   * No request body is required. A successful request returns no response body.
+   * @param param The request object
+   */
+  public archiveSavedFilter(
+    param: FeatureFlagsApiArchiveSavedFilterRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.archiveSavedFilter(
+      param.savedFilterId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.archiveSavedFilter(responseContext);
         });
     });
   }
