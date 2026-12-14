@@ -19,6 +19,10 @@ export class APIKeyUpdateAttributes {
    */
   "name": string;
   /**
+   * Whether the API key can enroll a Private Action Runner.
+   */
+  "privateActionRunnerEnrollEnabled"?: boolean;
+  /**
    * The APIKeyUpdateAttributes remote_config_read_enabled.
    */
   "remoteConfigReadEnabled"?: boolean;
@@ -47,6 +51,10 @@ export class APIKeyUpdateAttributes {
       baseName: "name",
       type: "string",
       required: true,
+    },
+    privateActionRunnerEnrollEnabled: {
+      baseName: "private_action_runner_enroll_enabled",
+      type: "boolean",
     },
     remoteConfigReadEnabled: {
       baseName: "remote_config_read_enabled",
