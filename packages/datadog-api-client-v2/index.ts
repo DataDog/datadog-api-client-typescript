@@ -2508,6 +2508,9 @@ export { AgentHealthIssuesResponsePage } from "./models/AgentHealthIssuesRespons
 export { AgentHealthRemediation } from "./models/AgentHealthRemediation";
 export { AgentHealthRemediationScript } from "./models/AgentHealthRemediationScript";
 export { AgentHealthRemediationStep } from "./models/AgentHealthRemediationStep";
+export { AgentTarget } from "./models/AgentTarget";
+export { AgentTargetAttributes } from "./models/AgentTargetAttributes";
+export { AgentTargetType } from "./models/AgentTargetType";
 export { AgentTrigger } from "./models/AgentTrigger";
 export { AgentTriggerWrapper } from "./models/AgentTriggerWrapper";
 export { AggregatedLongTasksByInvokerType } from "./models/AggregatedLongTasksByInvokerType";
@@ -5288,6 +5291,7 @@ export { EscalationPolicies } from "./models/EscalationPolicies";
 export { EscalationPoliciesResponseMeta } from "./models/EscalationPoliciesResponseMeta";
 export { EscalationPoliciesResponseMetaPage } from "./models/EscalationPoliciesResponseMetaPage";
 export { EscalationPolicy } from "./models/EscalationPolicy";
+export { EscalationPolicyAgent } from "./models/EscalationPolicyAgent";
 export { EscalationPolicyCreateRequest } from "./models/EscalationPolicyCreateRequest";
 export { EscalationPolicyCreateRequestData } from "./models/EscalationPolicyCreateRequestData";
 export { EscalationPolicyCreateRequestDataAttributes } from "./models/EscalationPolicyCreateRequestDataAttributes";
