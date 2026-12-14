@@ -18,13 +18,13 @@ const params: v2.CloudAuthenticationApiUpdateAWSCloudAuthIntakeMappingRequest =
   {
     body: {
       data: {
+        id: "c5c758c6-18c2-4484-ae3f-46b84128404a",
+        type: "aws_cloud_auth_intake_mapping",
         attributes: {
           arnPattern:
             "arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*",
-          capabilities: ["par_enrollment"],
+          capabilities: ["par_enrollment", "remote_config"],
         },
-        id: "c5c758c6-18c2-4484-ae3f-46b84128404a",
-        type: "aws_cloud_auth_intake_mapping",
       },
     },
     intakeMappingId: "intake_mapping_id",
