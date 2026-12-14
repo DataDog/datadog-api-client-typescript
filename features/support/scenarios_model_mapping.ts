@@ -11396,6 +11396,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SavedFilterResponse",
     },
+    "v2.ArchiveSavedFilter": {
+        "savedFilterId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.GetFlagSuggestion": {
         "suggestionId": {
             "type": "string",
