@@ -2150,6 +2150,15 @@ import { EntityResponseIncludedRelatedOncallEscalationItem } from "./EntityRespo
 import { EntityResponseIncludedSchema } from "./EntityResponseIncludedSchema";
 import { EntityResponseIncludedSchemaAttributes } from "./EntityResponseIncludedSchemaAttributes";
 import { EntityResponseMeta } from "./EntityResponseMeta";
+import { EntityRiskContributor } from "./EntityRiskContributor";
+import { EntityRiskContributorCustom } from "./EntityRiskContributorCustom";
+import { EntityRiskContributorTypeStats } from "./EntityRiskContributorTypeStats";
+import { EntityRiskContributorsAttributes } from "./EntityRiskContributorsAttributes";
+import { EntityRiskContributorsCustom } from "./EntityRiskContributorsCustom";
+import { EntityRiskContributorsData } from "./EntityRiskContributorsData";
+import { EntityRiskContributorsResponse } from "./EntityRiskContributorsResponse";
+import { EntityRiskScoreContribution } from "./EntityRiskScoreContribution";
+import { EntityRiskScoreModifier } from "./EntityRiskScoreModifier";
 import { EntityToIncidents } from "./EntityToIncidents";
 import { EntityToOncalls } from "./EntityToOncalls";
 import { EntityToRawSchema } from "./EntityToRawSchema";
@@ -8838,6 +8847,26 @@ const enumsMap: { [key: string]: any[] } = {
   EntityResponseIncludedRawSchemaType: ["rawSchema"],
   EntityResponseIncludedRelatedEntityType: ["relatedEntity"],
   EntityResponseIncludedSchemaType: ["schema"],
+  EntityRiskContributorStatsElementType: [
+    "signals",
+    "misconfigurations",
+    "identity_risks",
+  ],
+  EntityRiskContributorType: [
+    "detection_rule",
+    "misconfiguration",
+    "identity_risk",
+  ],
+  EntityRiskContributorsSort: [
+    "score_contribution.score_impact",
+    "-score_contribution.score_impact",
+    "last_seen_at",
+    "-last_seen_at",
+    "severity",
+    "-severity",
+  ],
+  EntityRiskContributorsType: ["entity_risk_contributors"],
+  EntityRiskScoreContributionType: ["points", "multiplier"],
   EntityV3APIKind: ["api"],
   EntityV3APIVersion: ["v3", "v2.2", "v2.1", "v2"],
   EntityV3DatastoreKind: ["datastore"],
@@ -15086,6 +15115,15 @@ const typeMap: { [index: string]: any } = {
   EntityResponseIncludedSchemaAttributes:
     EntityResponseIncludedSchemaAttributes,
   EntityResponseMeta: EntityResponseMeta,
+  EntityRiskContributor: EntityRiskContributor,
+  EntityRiskContributorCustom: EntityRiskContributorCustom,
+  EntityRiskContributorTypeStats: EntityRiskContributorTypeStats,
+  EntityRiskContributorsAttributes: EntityRiskContributorsAttributes,
+  EntityRiskContributorsCustom: EntityRiskContributorsCustom,
+  EntityRiskContributorsData: EntityRiskContributorsData,
+  EntityRiskContributorsResponse: EntityRiskContributorsResponse,
+  EntityRiskScoreContribution: EntityRiskScoreContribution,
+  EntityRiskScoreModifier: EntityRiskScoreModifier,
   EntityToIncidents: EntityToIncidents,
   EntityToOncalls: EntityToOncalls,
   EntityToRawSchema: EntityToRawSchema,

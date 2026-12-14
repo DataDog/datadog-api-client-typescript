@@ -822,6 +822,7 @@ export {
 } from "./apis/EntityIntegrationConfigsApi";
 
 export {
+  EntityRiskScoresApiGetEntityRiskContributorsRequest,
   EntityRiskScoresApiGetEntityRiskScoreRequest,
   EntityRiskScoresApiListEntityRiskScoresRequest,
   EntityRiskScoresApi,
@@ -5222,6 +5223,20 @@ export { EntityResponseIncludedSchema } from "./models/EntityResponseIncludedSch
 export { EntityResponseIncludedSchemaAttributes } from "./models/EntityResponseIncludedSchemaAttributes";
 export { EntityResponseIncludedSchemaType } from "./models/EntityResponseIncludedSchemaType";
 export { EntityResponseMeta } from "./models/EntityResponseMeta";
+export { EntityRiskContributor } from "./models/EntityRiskContributor";
+export { EntityRiskContributorCustom } from "./models/EntityRiskContributorCustom";
+export { EntityRiskContributorsAttributes } from "./models/EntityRiskContributorsAttributes";
+export { EntityRiskContributorsCustom } from "./models/EntityRiskContributorsCustom";
+export { EntityRiskContributorsData } from "./models/EntityRiskContributorsData";
+export { EntityRiskContributorsResponse } from "./models/EntityRiskContributorsResponse";
+export { EntityRiskContributorsSort } from "./models/EntityRiskContributorsSort";
+export { EntityRiskContributorStatsElementType } from "./models/EntityRiskContributorStatsElementType";
+export { EntityRiskContributorsType } from "./models/EntityRiskContributorsType";
+export { EntityRiskContributorType } from "./models/EntityRiskContributorType";
+export { EntityRiskContributorTypeStats } from "./models/EntityRiskContributorTypeStats";
+export { EntityRiskScoreContribution } from "./models/EntityRiskScoreContribution";
+export { EntityRiskScoreContributionType } from "./models/EntityRiskScoreContributionType";
+export { EntityRiskScoreModifier } from "./models/EntityRiskScoreModifier";
 export { EntityToIncidents } from "./models/EntityToIncidents";
 export { EntityToOncalls } from "./models/EntityToOncalls";
 export { EntityToRawSchema } from "./models/EntityToRawSchema";
