@@ -4811,6 +4811,23 @@ import { OnDemandConcurrencyCapAttributes } from "./OnDemandConcurrencyCapAttrib
 import { OnDemandConcurrencyCapResponse } from "./OnDemandConcurrencyCapResponse";
 import { OpenAIAPIKey } from "./OpenAIAPIKey";
 import { OpenAIAPIKeyUpdate } from "./OpenAIAPIKeyUpdate";
+import { OpenAIAuditLogsAuditLogsIntegrationDataflowRequest } from "./OpenAIAuditLogsAuditLogsIntegrationDataflowRequest";
+import { OpenAIAuditLogsAuditLogsIntegrationDataflowResponse } from "./OpenAIAuditLogsAuditLogsIntegrationDataflowResponse";
+import { OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest } from "./OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest";
+import { OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse } from "./OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse";
+import { OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate } from "./OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate";
+import { OpenAIAuditLogsIntegrationAccountCreateAttributes } from "./OpenAIAuditLogsIntegrationAccountCreateAttributes";
+import { OpenAIAuditLogsIntegrationAccountCreateData } from "./OpenAIAuditLogsIntegrationAccountCreateData";
+import { OpenAIAuditLogsIntegrationAccountCreateRequest } from "./OpenAIAuditLogsIntegrationAccountCreateRequest";
+import { OpenAIAuditLogsIntegrationAccountResponse } from "./OpenAIAuditLogsIntegrationAccountResponse";
+import { OpenAIAuditLogsIntegrationAccountResponseAttributes } from "./OpenAIAuditLogsIntegrationAccountResponseAttributes";
+import { OpenAIAuditLogsIntegrationAccountResponseData } from "./OpenAIAuditLogsIntegrationAccountResponseData";
+import { OpenAIAuditLogsIntegrationAccountUpdateAttributes } from "./OpenAIAuditLogsIntegrationAccountUpdateAttributes";
+import { OpenAIAuditLogsIntegrationAccountUpdateData } from "./OpenAIAuditLogsIntegrationAccountUpdateData";
+import { OpenAIAuditLogsIntegrationAccountUpdateRequest } from "./OpenAIAuditLogsIntegrationAccountUpdateRequest";
+import { OpenAIAuditLogsIntegrationAccountsResponse } from "./OpenAIAuditLogsIntegrationAccountsResponse";
+import { OpenAIAuditLogsIntegrationDataflowsRequest } from "./OpenAIAuditLogsIntegrationDataflowsRequest";
+import { OpenAIAuditLogsIntegrationDataflowsResponse } from "./OpenAIAuditLogsIntegrationDataflowsResponse";
 import { OpenAICodexDoraIntegrationDataflowRequest } from "./OpenAICodexDoraIntegrationDataflowRequest";
 import { OpenAICodexDoraIntegrationDataflowResponse } from "./OpenAICodexDoraIntegrationDataflowResponse";
 import { OpenAICodexIntegrationAccountBearerTokenAuthRequest } from "./OpenAICodexIntegrationAccountBearerTokenAuthRequest";
@@ -10671,6 +10688,7 @@ const enumsMap: { [key: string]: any[] } = {
   OnCallTeamDataType: ["teams"],
   OnDemandConcurrencyCapType: ["on_demand_concurrency_cap"],
   OpenAIAPIKeyType: ["OpenAIAPIKey"],
+  OpenAIAuditLogsIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   OpenAICodexIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   OpenAIIntegrationType: ["OpenAI"],
   OpsgenieAccountType: ["opsgenie-account"],
@@ -18487,6 +18505,40 @@ const typeMap: { [index: string]: any } = {
   OnDemandConcurrencyCapResponse: OnDemandConcurrencyCapResponse,
   OpenAIAPIKey: OpenAIAPIKey,
   OpenAIAPIKeyUpdate: OpenAIAPIKeyUpdate,
+  OpenAIAuditLogsAuditLogsIntegrationDataflowRequest:
+    OpenAIAuditLogsAuditLogsIntegrationDataflowRequest,
+  OpenAIAuditLogsAuditLogsIntegrationDataflowResponse:
+    OpenAIAuditLogsAuditLogsIntegrationDataflowResponse,
+  OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest:
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest,
+  OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse:
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse,
+  OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate:
+    OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate,
+  OpenAIAuditLogsIntegrationAccountCreateAttributes:
+    OpenAIAuditLogsIntegrationAccountCreateAttributes,
+  OpenAIAuditLogsIntegrationAccountCreateData:
+    OpenAIAuditLogsIntegrationAccountCreateData,
+  OpenAIAuditLogsIntegrationAccountCreateRequest:
+    OpenAIAuditLogsIntegrationAccountCreateRequest,
+  OpenAIAuditLogsIntegrationAccountResponse:
+    OpenAIAuditLogsIntegrationAccountResponse,
+  OpenAIAuditLogsIntegrationAccountResponseAttributes:
+    OpenAIAuditLogsIntegrationAccountResponseAttributes,
+  OpenAIAuditLogsIntegrationAccountResponseData:
+    OpenAIAuditLogsIntegrationAccountResponseData,
+  OpenAIAuditLogsIntegrationAccountUpdateAttributes:
+    OpenAIAuditLogsIntegrationAccountUpdateAttributes,
+  OpenAIAuditLogsIntegrationAccountUpdateData:
+    OpenAIAuditLogsIntegrationAccountUpdateData,
+  OpenAIAuditLogsIntegrationAccountUpdateRequest:
+    OpenAIAuditLogsIntegrationAccountUpdateRequest,
+  OpenAIAuditLogsIntegrationAccountsResponse:
+    OpenAIAuditLogsIntegrationAccountsResponse,
+  OpenAIAuditLogsIntegrationDataflowsRequest:
+    OpenAIAuditLogsIntegrationDataflowsRequest,
+  OpenAIAuditLogsIntegrationDataflowsResponse:
+    OpenAIAuditLogsIntegrationDataflowsResponse,
   OpenAICodexDoraIntegrationDataflowRequest:
     OpenAICodexDoraIntegrationDataflowRequest,
   OpenAICodexDoraIntegrationDataflowResponse:
@@ -23147,6 +23199,15 @@ const oneOfMap: { [index: string]: string[] } = {
   OpenAIAPIKeyUpdateApiToken: [
     "string",
     "ActionConnectionAWSSecretsManagerReference",
+  ],
+  OpenAIAuditLogsIntegrationAccountAuthenticationRequest: [
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthRequest",
+  ],
+  OpenAIAuditLogsIntegrationAccountAuthenticationResponse: [
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthResponse",
+  ],
+  OpenAIAuditLogsIntegrationAccountAuthenticationUpdate: [
+    "OpenAIAuditLogsIntegrationAccountBearerTokenAuthUpdate",
   ],
   OpenAICodexIntegrationAccountAuthenticationRequest: [
     "OpenAICodexIntegrationAccountBearerTokenAuthRequest",
