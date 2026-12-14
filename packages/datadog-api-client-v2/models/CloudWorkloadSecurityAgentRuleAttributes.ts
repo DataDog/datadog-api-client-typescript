@@ -26,10 +26,6 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
    */
   "agentVersion"?: string;
   /**
-   * The blocking policies that the rule belongs to
-   */
-  "blocking"?: Array<string>;
-  /**
    * The category of the Agent rule
    */
   "category"?: string;
@@ -141,10 +137,6 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
     agentVersion: {
       baseName: "agent_version",
       type: "string",
-    },
-    blocking: {
-      baseName: "blocking",
-      type: "Array<string>",
     },
     category: {
       baseName: "category",
