@@ -8,7 +8,7 @@ import { IntegrationServiceNowSyncConfig139772721534496 } from "./IntegrationSer
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Synchronization configuration for ServiceNow integration.
+ * Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
  */
 export class IntegrationServiceNowSyncConfig {
   /**

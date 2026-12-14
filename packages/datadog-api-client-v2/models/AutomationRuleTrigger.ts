@@ -17,7 +17,7 @@ export class AutomationRuleTrigger {
    */
   "data"?: AutomationRuleTriggerData;
   /**
-   * The work item event that activates the automation rule.
+   * The work item event that activates the automation rule. `CASE_UPDATED` is supported with `ROUTE_TO_INTEGRATION` rules.
    */
   "type": AutomationRuleTriggerType;
 

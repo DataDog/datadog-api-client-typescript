@@ -7,7 +7,7 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Metadata for connecting a Work Management project to a Jira project.
+ * Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
  */
 export class IntegrationJiraMetadata {
   /**

@@ -8,7 +8,7 @@ import { IntegrationJiraSyncProperties } from "./IntegrationJiraSyncProperties";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Synchronization configuration for Jira integration.
+ * Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
  */
 export class IntegrationJiraSync {
   /**

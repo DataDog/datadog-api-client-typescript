@@ -17,7 +17,7 @@ export class AutomationRuleAction {
    */
   "data": AutomationRuleActionData;
   /**
-   * The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item.
+   * The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item; `ROUTE_TO_INTEGRATION` routes the work item to a third-party ticket using an integration template.
    */
   "type": AutomationRuleActionType;
 

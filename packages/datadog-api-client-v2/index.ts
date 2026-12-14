@@ -3249,6 +3249,7 @@ export { AutoCloseInactiveCases } from "./models/AutoCloseInactiveCases";
 export { AutomationRule } from "./models/AutomationRule";
 export { AutomationRuleAction } from "./models/AutomationRuleAction";
 export { AutomationRuleActionData } from "./models/AutomationRuleActionData";
+export { AutomationRuleActionIntegrationType } from "./models/AutomationRuleActionIntegrationType";
 export { AutomationRuleActionType } from "./models/AutomationRuleActionType";
 export { AutomationRuleActorType } from "./models/AutomationRuleActorType";
 export { AutomationRuleAttributes } from "./models/AutomationRuleAttributes";
@@ -6952,6 +6953,7 @@ export { IntegrationIncidentFieldMappingsItems } from "./models/IntegrationIncid
 export { IntegrationIncidentSeverityConfig } from "./models/IntegrationIncidentSeverityConfig";
 export { IntegrationJira } from "./models/IntegrationJira";
 export { IntegrationJiraAutoCreation } from "./models/IntegrationJiraAutoCreation";
+export { IntegrationJiraInboundCreation } from "./models/IntegrationJiraInboundCreation";
 export { IntegrationJiraMetadata } from "./models/IntegrationJiraMetadata";
 export { IntegrationJiraSync } from "./models/IntegrationJiraSync";
 export { IntegrationJiraSyncDueDate } from "./models/IntegrationJiraSyncDueDate";

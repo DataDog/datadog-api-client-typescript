@@ -3491,6 +3491,7 @@ import { IntegrationIncidentFieldMappingsItems } from "./IntegrationIncidentFiel
 import { IntegrationIncidentSeverityConfig } from "./IntegrationIncidentSeverityConfig";
 import { IntegrationJira } from "./IntegrationJira";
 import { IntegrationJiraAutoCreation } from "./IntegrationJiraAutoCreation";
+import { IntegrationJiraInboundCreation } from "./IntegrationJiraInboundCreation";
 import { IntegrationJiraMetadata } from "./IntegrationJiraMetadata";
 import { IntegrationJiraSync } from "./IntegrationJiraSync";
 import { IntegrationJiraSyncDueDate } from "./IntegrationJiraSyncDueDate";
@@ -8319,7 +8320,12 @@ const enumsMap: { [key: string]: any[] } = {
     "-saml_assertion_attribute.attribute_value",
   ],
   AuthNMappingsType: ["authn_mappings"],
-  AutomationRuleActionType: ["EXECUTE_WORKFLOW", "ASSIGN_AGENT"],
+  AutomationRuleActionIntegrationType: ["JIRA", "SERVICENOW", "LINEAR"],
+  AutomationRuleActionType: [
+    "EXECUTE_WORKFLOW",
+    "ASSIGN_AGENT",
+    "ROUTE_TO_INTEGRATION",
+  ],
   AutomationRuleActorType: ["user", "system"],
   AutomationRuleTriggerType: [
     "CASE_CREATED",
@@ -8328,6 +8334,8 @@ const enumsMap: { [key: string]: any[] } = {
     "EVENT_CORRELATION_SIGNAL_CORRELATED",
     "CASE_REVIEW_APPROVED",
     "COMMENT_ADDED",
+    "CASE_MOVED_TO_PROJECT",
+    "CASE_UPDATED",
   ],
   AwsCURConfigPatchRequestType: ["aws_cur_config_patch_request"],
   AwsCURConfigPostRequestType: ["aws_cur_config_post_request"],
@@ -16766,6 +16774,7 @@ const typeMap: { [index: string]: any } = {
   IntegrationIncidentSeverityConfig: IntegrationIncidentSeverityConfig,
   IntegrationJira: IntegrationJira,
   IntegrationJiraAutoCreation: IntegrationJiraAutoCreation,
+  IntegrationJiraInboundCreation: IntegrationJiraInboundCreation,
   IntegrationJiraMetadata: IntegrationJiraMetadata,
   IntegrationJiraSync: IntegrationJiraSync,
   IntegrationJiraSyncDueDate: IntegrationJiraSyncDueDate,

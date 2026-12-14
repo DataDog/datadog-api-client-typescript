@@ -30,6 +30,10 @@ export class AutomationRuleAttributes {
    */
   "name": string;
   /**
+   * Optional Datadog search query that filters which work items trigger the rule.
+   */
+  "query"?: string;
+  /**
    * Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
    */
   "state": CaseAutomationRuleState;
@@ -74,6 +78,10 @@ export class AutomationRuleAttributes {
       baseName: "name",
       type: "string",
       required: true,
+    },
+    query: {
+      baseName: "query",
+      type: "string",
     },
     state: {
       baseName: "state",

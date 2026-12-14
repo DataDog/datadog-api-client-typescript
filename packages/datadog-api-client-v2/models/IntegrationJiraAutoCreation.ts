@@ -7,7 +7,7 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Auto-creation settings for Jira issues from work items.
+ * Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
  */
 export class IntegrationJiraAutoCreation {
   /**

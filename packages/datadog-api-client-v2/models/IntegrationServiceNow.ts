@@ -9,29 +9,33 @@ import { IntegrationServiceNowSyncConfig } from "./IntegrationServiceNowSyncConf
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * ServiceNow integration settings.
+ * ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
  */
 export class IntegrationServiceNow {
   /**
-   * Assignment group.
+   * Deprecated: Assignment group. Use `template_id` and integration templates instead.
    */
   "assignmentGroup"?: string;
   /**
-   * Auto-creation settings for ServiceNow incidents from work items.
+   * Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
    */
   "autoCreation"?: IntegrationServiceNowAutoCreation;
   /**
-   * Whether ServiceNow integration is enabled.
+   * Deprecated: Whether ServiceNow integration is enabled. Use `template_id` and integration templates instead.
    */
   "enabled"?: boolean;
   /**
-   * ServiceNow instance name.
+   * Deprecated: ServiceNow instance name. Use `template_id` and integration templates instead.
    */
   "instanceName"?: string;
   /**
-   * Synchronization configuration for ServiceNow integration.
+   * Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
    */
   "syncConfig"?: IntegrationServiceNowSyncConfig;
+  /**
+   * Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+   */
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -68,6 +72,10 @@ export class IntegrationServiceNow {
     syncConfig: {
       baseName: "sync_config",
       type: "IntegrationServiceNowSyncConfig",
+    },
+    templateId: {
+      baseName: "template_id",
+      type: "string",
     },
     additionalProperties: {
       baseName: "additionalProperties",

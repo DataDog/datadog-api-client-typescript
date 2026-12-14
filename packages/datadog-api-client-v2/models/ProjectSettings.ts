@@ -31,7 +31,7 @@ export class ProjectSettings {
    */
   "integrationIncident"?: IntegrationIncident;
   /**
-   * Jira integration settings.
+   * Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
    */
   "integrationJira"?: IntegrationJira;
   /**
@@ -43,7 +43,7 @@ export class ProjectSettings {
    */
   "integrationOnCall"?: IntegrationOnCall;
   /**
-   * ServiceNow integration settings.
+   * ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
    */
   "integrationServiceNow"?: IntegrationServiceNow;
   /**

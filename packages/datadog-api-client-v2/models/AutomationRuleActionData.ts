@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AutomationRuleActionIntegrationType } from "./AutomationRuleActionIntegrationType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -22,6 +23,14 @@ export class AutomationRuleActionData {
    * The handle of the Datadog workflow to execute. Required when the action type is `EXECUTE_WORKFLOW`.
    */
   "handle"?: string;
+  /**
+   * Target third-party integration type for a `ROUTE_TO_INTEGRATION` action. Derived server-side from the referenced integration template.
+   */
+  "integrationType"?: AutomationRuleActionIntegrationType;
+  /**
+   * Identifier of the integration template to route matching work items to. Required when the action type is `ROUTE_TO_INTEGRATION`.
+   */
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -50,6 +59,15 @@ export class AutomationRuleActionData {
     handle: {
       baseName: "handle",
       type: "string",
+    },
+    integrationType: {
+      baseName: "integration_type",
+      type: "AutomationRuleActionIntegrationType",
+    },
+    templateId: {
+      baseName: "template_id",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",

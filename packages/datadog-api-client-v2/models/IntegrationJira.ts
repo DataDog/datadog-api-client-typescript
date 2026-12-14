@@ -4,31 +4,40 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { IntegrationJiraAutoCreation } from "./IntegrationJiraAutoCreation";
+import { IntegrationJiraInboundCreation } from "./IntegrationJiraInboundCreation";
 import { IntegrationJiraMetadata } from "./IntegrationJiraMetadata";
 import { IntegrationJiraSync } from "./IntegrationJiraSync";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Jira integration settings.
+ * Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
  */
 export class IntegrationJira {
   /**
-   * Auto-creation settings for Jira issues from work items.
+   * Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
    */
   "autoCreation"?: IntegrationJiraAutoCreation;
   /**
-   * Whether Jira integration is enabled.
+   * Deprecated: Whether Jira integration is enabled. Use `template_id` and integration templates instead.
    */
   "enabled"?: boolean;
   /**
-   * Metadata for connecting a Work Management project to a Jira project.
+   * Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+   */
+  "inboundCreation"?: IntegrationJiraInboundCreation;
+  /**
+   * Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
    */
   "metadata"?: IntegrationJiraMetadata;
   /**
-   * Synchronization configuration for Jira integration.
+   * Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
    */
   "sync"?: IntegrationJiraSync;
+  /**
+   * Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+   */
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -54,6 +63,10 @@ export class IntegrationJira {
       baseName: "enabled",
       type: "boolean",
     },
+    inboundCreation: {
+      baseName: "inbound_creation",
+      type: "IntegrationJiraInboundCreation",
+    },
     metadata: {
       baseName: "metadata",
       type: "IntegrationJiraMetadata",
@@ -61,6 +74,10 @@ export class IntegrationJira {
     sync: {
       baseName: "sync",
       type: "IntegrationJiraSync",
+    },
+    templateId: {
+      baseName: "template_id",
+      type: "string",
     },
     additionalProperties: {
       baseName: "additionalProperties",
