@@ -79,489 +79,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IntakePayloadAccepted",
     },
-    "v1.GetDailyCustomReports": {
-        "pageSize": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageNumber": {
-            "type": "number",
-            "format": "int64",
-            },
-        "sortDir": {
-            "type": "UsageSortDirection",
-            "format": "",
-            },
-        "sort": {
-            "type": "UsageSort",
-            "format": "",
-            },
-        "operationResponseType": "UsageCustomReportsResponse",
-    },
-    "v1.GetSpecifiedDailyCustomReports": {
-        "reportId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "UsageSpecifiedCustomReportsResponse",
-    },
-    "v1.GetMonthlyCustomReports": {
-        "pageSize": {
-            "type": "number",
-            "format": "int64",
-            },
-        "pageNumber": {
-            "type": "number",
-            "format": "int64",
-            },
-        "sortDir": {
-            "type": "UsageSortDirection",
-            "format": "",
-            },
-        "sort": {
-            "type": "UsageSort",
-            "format": "",
-            },
-        "operationResponseType": "UsageCustomReportsResponse",
-    },
-    "v1.GetSpecifiedMonthlyCustomReports": {
-        "reportId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "UsageSpecifiedCustomReportsResponse",
-    },
-    "v1.GetUsageAnalyzedLogs": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageAnalyzedLogsResponse",
-    },
-    "v1.GetUsageAuditLogs": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageAuditLogsResponse",
-    },
-    "v1.GetUsageLambda": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageLambdaResponse",
-    },
-    "v1.GetUsageBillableSummary": {
-        "month": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "includeConnectedAccounts": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "UsageBillableSummaryResponse",
-    },
-    "v1.GetUsageCIApp": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageCIVisibilityResponse",
-    },
-    "v1.GetUsageCloudSecurityPostureManagement": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageCloudSecurityPostureManagementResponse",
-    },
-    "v1.GetUsageCWS": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageCWSResponse",
-    },
-    "v1.GetUsageDBM": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageDBMResponse",
-    },
-    "v1.GetUsageFargate": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageFargateResponse",
-    },
-    "v1.GetUsageHosts": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageHostsResponse",
-    },
-    "v1.GetHourlyUsageAttribution": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "usageType": {
-            "type": "HourlyUsageAttributionUsageType",
-            "format": "",
-            },
-        "nextRecordId": {
-            "type": "string",
-            "format": "",
-            },
-        "tagBreakdownKeys": {
-            "type": "string",
-            "format": "",
-            },
-        "includeDescendants": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "HourlyUsageAttributionResponse",
-    },
-    "v1.GetIncidentManagement": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageIncidentManagementResponse",
-    },
-    "v1.GetUsageIndexedSpans": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageIndexedSpansResponse",
-    },
-    "v1.GetIngestedSpans": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageIngestedSpansResponse",
-    },
-    "v1.GetUsageInternetOfThings": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageIoTResponse",
-    },
-    "v1.GetUsageLogs": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageLogsResponse",
-    },
-    "v1.GetUsageLogsByRetention": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageLogsByRetentionResponse",
-    },
-    "v1.GetUsageLogsByIndex": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "indexName": {
-            "type": "Array<string>",
-            "format": "",
-            },
-        "operationResponseType": "UsageLogsByIndexResponse",
-    },
-    "v1.GetMonthlyUsageAttribution": {
-        "startMonth": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endMonth": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "fields": {
-            "type": "MonthlyUsageAttributionSupportedMetrics",
-            "format": "",
-            },
-        "sortDirection": {
-            "type": "UsageSortDirection",
-            "format": "",
-            },
-        "sortName": {
-            "type": "MonthlyUsageAttributionSupportedMetrics",
-            "format": "",
-            },
-        "tagBreakdownKeys": {
-            "type": "string",
-            "format": "",
-            },
-        "nextRecordId": {
-            "type": "string",
-            "format": "",
-            },
-        "includeDescendants": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "MonthlyUsageAttributionResponse",
-    },
-    "v1.GetUsageNetworkFlows": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageNetworkFlowsResponse",
-    },
-    "v1.GetUsageNetworkHosts": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageNetworkHostsResponse",
-    },
-    "v1.GetUsageOnlineArchive": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageOnlineArchiveResponse",
-    },
-    "v1.GetUsageProfiling": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageProfilingResponse",
-    },
-    "v1.GetUsageRumUnits": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageRumUnitsResponse",
-    },
-    "v1.GetUsageRumSessions": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "type": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "UsageRumSessionsResponse",
-    },
-    "v1.GetUsageSDS": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageSDSResponse",
-    },
-    "v1.GetUsageSNMP": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageSNMPResponse",
-    },
-    "v1.GetUsageSummary": {
-        "startMonth": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endMonth": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "includeOrgDetails": {
-            "type": "boolean",
-            "format": "",
-            },
-        "includeConnectedAccounts": {
-            "type": "boolean",
-            "format": "",
-            },
-        "operationResponseType": "UsageSummaryResponse",
-    },
-    "v1.GetUsageSynthetics": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageSyntheticsResponse",
-    },
-    "v1.GetUsageSyntheticsAPI": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageSyntheticsAPIResponse",
-    },
-    "v1.GetUsageSyntheticsBrowser": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageSyntheticsBrowserResponse",
-    },
-    "v1.GetUsageTimeseries": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageTimeseriesResponse",
-    },
-    "v1.GetUsageTopAvgMetrics": {
-        "month": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "day": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "names": {
-            "type": "Array<string>",
-            "format": "",
-            },
-        "limit": {
-            "type": "number",
-            "format": "int32",
-            },
-        "nextRecordId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "UsageTopAvgMetricsResponse",
-    },
     "v1.ListDashboards": {
         "filterShared": {
             "type": "boolean",
@@ -2309,6 +1826,136 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "{}",
+    },
+    "v1.GetUsageBillableSummary": {
+        "month": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "includeConnectedAccounts": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "UsageBillableSummaryResponse",
+    },
+    "v1.GetHourlyUsageAttribution": {
+        "startHr": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "endHr": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "usageType": {
+            "type": "HourlyUsageAttributionUsageType",
+            "format": "",
+            },
+        "nextRecordId": {
+            "type": "string",
+            "format": "",
+            },
+        "tagBreakdownKeys": {
+            "type": "string",
+            "format": "",
+            },
+        "includeDescendants": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "HourlyUsageAttributionResponse",
+    },
+    "v1.GetUsageLogsByIndex": {
+        "startHr": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "endHr": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "indexName": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "operationResponseType": "UsageLogsByIndexResponse",
+    },
+    "v1.GetMonthlyUsageAttribution": {
+        "startMonth": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "endMonth": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "fields": {
+            "type": "MonthlyUsageAttributionSupportedMetrics",
+            "format": "",
+            },
+        "sortDirection": {
+            "type": "UsageSortDirection",
+            "format": "",
+            },
+        "sortName": {
+            "type": "MonthlyUsageAttributionSupportedMetrics",
+            "format": "",
+            },
+        "tagBreakdownKeys": {
+            "type": "string",
+            "format": "",
+            },
+        "nextRecordId": {
+            "type": "string",
+            "format": "",
+            },
+        "includeDescendants": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "MonthlyUsageAttributionResponse",
+    },
+    "v1.GetUsageSummary": {
+        "startMonth": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "endMonth": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "includeOrgDetails": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeConnectedAccounts": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "UsageSummaryResponse",
+    },
+    "v1.GetUsageTopAvgMetrics": {
+        "month": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "day": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "names": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "limit": {
+            "type": "number",
+            "format": "int32",
+            },
+        "nextRecordId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "UsageTopAvgMetricsResponse",
     },
     "v1.ListUsers": {
         "operationResponseType": "UserListResponse",
@@ -8908,17 +8555,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
-    "v2.GetUsageApplicationSecurityMonitoring": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageApplicationSecurityMonitoringResponse",
-    },
     "v2.GetBillingDimensionMapping": {
         "filterMonth": {
             "type": "Date",
@@ -9030,17 +8666,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "HourlyUsageResponse",
     },
-    "v2.GetUsageLambdaTracedInvocations": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageLambdaTracedInvocationsResponse",
-    },
     "v2.GetUsageMonthlyResources": {
         "filterBillingDimension": {
             "type": "string",
@@ -9067,17 +8692,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "MonthlyResourcesResponse",
-    },
-    "v2.GetUsageObservabilityPipelines": {
-        "startHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "endHr": {
-            "type": "Date",
-            "format": "date-time",
-            },
-        "operationResponseType": "UsageObservabilityPipelinesResponse",
     },
     "v2.GetProjectedCost": {
         "view": {

@@ -700,80 +700,16 @@ import { TopologyRequestDataStreams } from "./TopologyRequestDataStreams";
 import { TopologyRequestServiceMap } from "./TopologyRequestServiceMap";
 import { TreeMapWidgetDefinition } from "./TreeMapWidgetDefinition";
 import { TreeMapWidgetRequest } from "./TreeMapWidgetRequest";
-import { UsageAnalyzedLogsHour } from "./UsageAnalyzedLogsHour";
-import { UsageAnalyzedLogsResponse } from "./UsageAnalyzedLogsResponse";
 import { UsageAttributionAggregatesBody } from "./UsageAttributionAggregatesBody";
-import { UsageAuditLogsHour } from "./UsageAuditLogsHour";
-import { UsageAuditLogsResponse } from "./UsageAuditLogsResponse";
 import { UsageBillableSummaryBody } from "./UsageBillableSummaryBody";
 import { UsageBillableSummaryHour } from "./UsageBillableSummaryHour";
 import { UsageBillableSummaryKeys } from "./UsageBillableSummaryKeys";
 import { UsageBillableSummaryResponse } from "./UsageBillableSummaryResponse";
-import { UsageCIVisibilityHour } from "./UsageCIVisibilityHour";
-import { UsageCIVisibilityResponse } from "./UsageCIVisibilityResponse";
-import { UsageCWSHour } from "./UsageCWSHour";
-import { UsageCWSResponse } from "./UsageCWSResponse";
-import { UsageCloudSecurityPostureManagementHour } from "./UsageCloudSecurityPostureManagementHour";
-import { UsageCloudSecurityPostureManagementResponse } from "./UsageCloudSecurityPostureManagementResponse";
-import { UsageCustomReportsAttributes } from "./UsageCustomReportsAttributes";
-import { UsageCustomReportsData } from "./UsageCustomReportsData";
-import { UsageCustomReportsMeta } from "./UsageCustomReportsMeta";
-import { UsageCustomReportsPage } from "./UsageCustomReportsPage";
-import { UsageCustomReportsResponse } from "./UsageCustomReportsResponse";
-import { UsageDBMHour } from "./UsageDBMHour";
-import { UsageDBMResponse } from "./UsageDBMResponse";
-import { UsageFargateHour } from "./UsageFargateHour";
-import { UsageFargateResponse } from "./UsageFargateResponse";
-import { UsageHostHour } from "./UsageHostHour";
-import { UsageHostsResponse } from "./UsageHostsResponse";
-import { UsageIncidentManagementHour } from "./UsageIncidentManagementHour";
-import { UsageIncidentManagementResponse } from "./UsageIncidentManagementResponse";
-import { UsageIndexedSpansHour } from "./UsageIndexedSpansHour";
-import { UsageIndexedSpansResponse } from "./UsageIndexedSpansResponse";
-import { UsageIngestedSpansHour } from "./UsageIngestedSpansHour";
-import { UsageIngestedSpansResponse } from "./UsageIngestedSpansResponse";
-import { UsageIoTHour } from "./UsageIoTHour";
-import { UsageIoTResponse } from "./UsageIoTResponse";
-import { UsageLambdaHour } from "./UsageLambdaHour";
-import { UsageLambdaResponse } from "./UsageLambdaResponse";
 import { UsageLogsByIndexHour } from "./UsageLogsByIndexHour";
 import { UsageLogsByIndexResponse } from "./UsageLogsByIndexResponse";
-import { UsageLogsByRetentionHour } from "./UsageLogsByRetentionHour";
-import { UsageLogsByRetentionResponse } from "./UsageLogsByRetentionResponse";
-import { UsageLogsHour } from "./UsageLogsHour";
-import { UsageLogsResponse } from "./UsageLogsResponse";
-import { UsageNetworkFlowsHour } from "./UsageNetworkFlowsHour";
-import { UsageNetworkFlowsResponse } from "./UsageNetworkFlowsResponse";
-import { UsageNetworkHostsHour } from "./UsageNetworkHostsHour";
-import { UsageNetworkHostsResponse } from "./UsageNetworkHostsResponse";
-import { UsageOnlineArchiveHour } from "./UsageOnlineArchiveHour";
-import { UsageOnlineArchiveResponse } from "./UsageOnlineArchiveResponse";
-import { UsageProfilingHour } from "./UsageProfilingHour";
-import { UsageProfilingResponse } from "./UsageProfilingResponse";
-import { UsageRumSessionsHour } from "./UsageRumSessionsHour";
-import { UsageRumSessionsResponse } from "./UsageRumSessionsResponse";
-import { UsageRumUnitsHour } from "./UsageRumUnitsHour";
-import { UsageRumUnitsResponse } from "./UsageRumUnitsResponse";
-import { UsageSDSHour } from "./UsageSDSHour";
-import { UsageSDSResponse } from "./UsageSDSResponse";
-import { UsageSNMPHour } from "./UsageSNMPHour";
-import { UsageSNMPResponse } from "./UsageSNMPResponse";
-import { UsageSpecifiedCustomReportsAttributes } from "./UsageSpecifiedCustomReportsAttributes";
-import { UsageSpecifiedCustomReportsData } from "./UsageSpecifiedCustomReportsData";
-import { UsageSpecifiedCustomReportsMeta } from "./UsageSpecifiedCustomReportsMeta";
-import { UsageSpecifiedCustomReportsPage } from "./UsageSpecifiedCustomReportsPage";
-import { UsageSpecifiedCustomReportsResponse } from "./UsageSpecifiedCustomReportsResponse";
 import { UsageSummaryDate } from "./UsageSummaryDate";
 import { UsageSummaryDateOrg } from "./UsageSummaryDateOrg";
 import { UsageSummaryResponse } from "./UsageSummaryResponse";
-import { UsageSyntheticsAPIHour } from "./UsageSyntheticsAPIHour";
-import { UsageSyntheticsAPIResponse } from "./UsageSyntheticsAPIResponse";
-import { UsageSyntheticsBrowserHour } from "./UsageSyntheticsBrowserHour";
-import { UsageSyntheticsBrowserResponse } from "./UsageSyntheticsBrowserResponse";
-import { UsageSyntheticsHour } from "./UsageSyntheticsHour";
-import { UsageSyntheticsResponse } from "./UsageSyntheticsResponse";
-import { UsageTimeseriesHour } from "./UsageTimeseriesHour";
-import { UsageTimeseriesResponse } from "./UsageTimeseriesResponse";
 import { UsageTopAvgMetricsHour } from "./UsageTopAvgMetricsHour";
 import { UsageTopAvgMetricsMetadata } from "./UsageTopAvgMetricsMetadata";
 import { UsageTopAvgMetricsPagination } from "./UsageTopAvgMetricsPagination";
@@ -2076,8 +2012,6 @@ const enumsMap: { [key: string]: any[] } = {
   TreeMapSizeBy: ["pct_cpu", "pct_mem"],
   TreeMapWidgetDefinitionType: ["treemap"],
   UsageMetricCategory: ["standard", "custom"],
-  UsageReportsType: ["reports"],
-  UsageSort: ["computed_on", "size", "start_date", "end_date"],
   UsageSortDirection: ["desc", "asc"],
   UserJourneyFormulaComputeMetric: [
     "__dd.conversion",
@@ -2991,82 +2925,16 @@ const typeMap: { [index: string]: any } = {
   TopologyRequestServiceMap: TopologyRequestServiceMap,
   TreeMapWidgetDefinition: TreeMapWidgetDefinition,
   TreeMapWidgetRequest: TreeMapWidgetRequest,
-  UsageAnalyzedLogsHour: UsageAnalyzedLogsHour,
-  UsageAnalyzedLogsResponse: UsageAnalyzedLogsResponse,
   UsageAttributionAggregatesBody: UsageAttributionAggregatesBody,
-  UsageAuditLogsHour: UsageAuditLogsHour,
-  UsageAuditLogsResponse: UsageAuditLogsResponse,
   UsageBillableSummaryBody: UsageBillableSummaryBody,
   UsageBillableSummaryHour: UsageBillableSummaryHour,
   UsageBillableSummaryKeys: UsageBillableSummaryKeys,
   UsageBillableSummaryResponse: UsageBillableSummaryResponse,
-  UsageCIVisibilityHour: UsageCIVisibilityHour,
-  UsageCIVisibilityResponse: UsageCIVisibilityResponse,
-  UsageCWSHour: UsageCWSHour,
-  UsageCWSResponse: UsageCWSResponse,
-  UsageCloudSecurityPostureManagementHour:
-    UsageCloudSecurityPostureManagementHour,
-  UsageCloudSecurityPostureManagementResponse:
-    UsageCloudSecurityPostureManagementResponse,
-  UsageCustomReportsAttributes: UsageCustomReportsAttributes,
-  UsageCustomReportsData: UsageCustomReportsData,
-  UsageCustomReportsMeta: UsageCustomReportsMeta,
-  UsageCustomReportsPage: UsageCustomReportsPage,
-  UsageCustomReportsResponse: UsageCustomReportsResponse,
-  UsageDBMHour: UsageDBMHour,
-  UsageDBMResponse: UsageDBMResponse,
-  UsageFargateHour: UsageFargateHour,
-  UsageFargateResponse: UsageFargateResponse,
-  UsageHostHour: UsageHostHour,
-  UsageHostsResponse: UsageHostsResponse,
-  UsageIncidentManagementHour: UsageIncidentManagementHour,
-  UsageIncidentManagementResponse: UsageIncidentManagementResponse,
-  UsageIndexedSpansHour: UsageIndexedSpansHour,
-  UsageIndexedSpansResponse: UsageIndexedSpansResponse,
-  UsageIngestedSpansHour: UsageIngestedSpansHour,
-  UsageIngestedSpansResponse: UsageIngestedSpansResponse,
-  UsageIoTHour: UsageIoTHour,
-  UsageIoTResponse: UsageIoTResponse,
-  UsageLambdaHour: UsageLambdaHour,
-  UsageLambdaResponse: UsageLambdaResponse,
   UsageLogsByIndexHour: UsageLogsByIndexHour,
   UsageLogsByIndexResponse: UsageLogsByIndexResponse,
-  UsageLogsByRetentionHour: UsageLogsByRetentionHour,
-  UsageLogsByRetentionResponse: UsageLogsByRetentionResponse,
-  UsageLogsHour: UsageLogsHour,
-  UsageLogsResponse: UsageLogsResponse,
-  UsageNetworkFlowsHour: UsageNetworkFlowsHour,
-  UsageNetworkFlowsResponse: UsageNetworkFlowsResponse,
-  UsageNetworkHostsHour: UsageNetworkHostsHour,
-  UsageNetworkHostsResponse: UsageNetworkHostsResponse,
-  UsageOnlineArchiveHour: UsageOnlineArchiveHour,
-  UsageOnlineArchiveResponse: UsageOnlineArchiveResponse,
-  UsageProfilingHour: UsageProfilingHour,
-  UsageProfilingResponse: UsageProfilingResponse,
-  UsageRumSessionsHour: UsageRumSessionsHour,
-  UsageRumSessionsResponse: UsageRumSessionsResponse,
-  UsageRumUnitsHour: UsageRumUnitsHour,
-  UsageRumUnitsResponse: UsageRumUnitsResponse,
-  UsageSDSHour: UsageSDSHour,
-  UsageSDSResponse: UsageSDSResponse,
-  UsageSNMPHour: UsageSNMPHour,
-  UsageSNMPResponse: UsageSNMPResponse,
-  UsageSpecifiedCustomReportsAttributes: UsageSpecifiedCustomReportsAttributes,
-  UsageSpecifiedCustomReportsData: UsageSpecifiedCustomReportsData,
-  UsageSpecifiedCustomReportsMeta: UsageSpecifiedCustomReportsMeta,
-  UsageSpecifiedCustomReportsPage: UsageSpecifiedCustomReportsPage,
-  UsageSpecifiedCustomReportsResponse: UsageSpecifiedCustomReportsResponse,
   UsageSummaryDate: UsageSummaryDate,
   UsageSummaryDateOrg: UsageSummaryDateOrg,
   UsageSummaryResponse: UsageSummaryResponse,
-  UsageSyntheticsAPIHour: UsageSyntheticsAPIHour,
-  UsageSyntheticsAPIResponse: UsageSyntheticsAPIResponse,
-  UsageSyntheticsBrowserHour: UsageSyntheticsBrowserHour,
-  UsageSyntheticsBrowserResponse: UsageSyntheticsBrowserResponse,
-  UsageSyntheticsHour: UsageSyntheticsHour,
-  UsageSyntheticsResponse: UsageSyntheticsResponse,
-  UsageTimeseriesHour: UsageTimeseriesHour,
-  UsageTimeseriesResponse: UsageTimeseriesResponse,
   UsageTopAvgMetricsHour: UsageTopAvgMetricsHour,
   UsageTopAvgMetricsMetadata: UsageTopAvgMetricsMetadata,
   UsageTopAvgMetricsPagination: UsageTopAvgMetricsPagination,

@@ -35,10 +35,7 @@ import { TemporaryGrantRequestDecisionRequest } from "../models/TemporaryGrantRe
 import { TemporaryGrantRequestListResponse } from "../models/TemporaryGrantRequestListResponse";
 import { TemporaryGrantRequestResponse } from "../models/TemporaryGrantRequestResponse";
 import { TemporaryGrantRequestStatus } from "../models/TemporaryGrantRequestStatus";
-import { UsageApplicationSecurityMonitoringResponse } from "../models/UsageApplicationSecurityMonitoringResponse";
 import { UsageAttributionTypesResponse } from "../models/UsageAttributionTypesResponse";
-import { UsageLambdaTracedInvocationsResponse } from "../models/UsageLambdaTracedInvocationsResponse";
-import { UsageObservabilityPipelinesResponse } from "../models/UsageObservabilityPipelinesResponse";
 import { UsageQuotaResponse } from "../models/UsageQuotaResponse";
 import { UsageQuotaResponseData } from "../models/UsageQuotaResponseData";
 import { UsageQuotasBulkResponse } from "../models/UsageQuotasBulkResponse";
@@ -1136,65 +1133,6 @@ export class UsageMeteringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
-  public async getUsageApplicationSecurityMonitoring(
-    startHr: Date,
-    endHr?: Date,
-    _options?: Configuration
-  ): Promise<RequestContext> {
-    const _config = _options || this.configuration;
-
-    // verify required parameter 'startHr' is not null or undefined
-    if (startHr === null || startHr === undefined) {
-      throw new RequiredError(
-        "startHr",
-        "getUsageApplicationSecurityMonitoring"
-      );
-    }
-
-    // Path Params
-    const localVarPath = "/api/v2/usage/application_security";
-
-    // Make Request Context
-    const requestContext = _config
-      .getServer("v2.UsageMeteringApi.getUsageApplicationSecurityMonitoring")
-      .makeRequestContext(localVarPath, HttpMethod.GET);
-    requestContext.setHeaderParam(
-      "Accept",
-      "application/json;datetime-format=rfc3339"
-    );
-    requestContext.setHttpConfig(_config.httpConfig);
-
-    // Set IaC header
-    if (_config.isIaC) {
-      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
-    }
-
-    // Query Params
-    if (startHr !== undefined) {
-      requestContext.setQueryParam(
-        "start_hr",
-        ObjectSerializer.serialize(startHr, "Date", "date-time"),
-        ""
-      );
-    }
-    if (endHr !== undefined) {
-      requestContext.setQueryParam(
-        "end_hr",
-        ObjectSerializer.serialize(endHr, "Date", "date-time"),
-        ""
-      );
-    }
-
-    // Apply auth methods
-    applySecurityAuthentication(_config, requestContext, [
-      "apiKeyAuth",
-      "appKeyAuth",
-      "AuthZ",
-    ]);
-
-    return requestContext;
-  }
-
   public async getUsageAttributionTypes(
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1216,62 +1154,6 @@ export class UsageMeteringApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
-    }
-
-    // Apply auth methods
-    applySecurityAuthentication(_config, requestContext, [
-      "apiKeyAuth",
-      "appKeyAuth",
-      "AuthZ",
-    ]);
-
-    return requestContext;
-  }
-
-  public async getUsageLambdaTracedInvocations(
-    startHr: Date,
-    endHr?: Date,
-    _options?: Configuration
-  ): Promise<RequestContext> {
-    const _config = _options || this.configuration;
-
-    // verify required parameter 'startHr' is not null or undefined
-    if (startHr === null || startHr === undefined) {
-      throw new RequiredError("startHr", "getUsageLambdaTracedInvocations");
-    }
-
-    // Path Params
-    const localVarPath = "/api/v2/usage/lambda_traced_invocations";
-
-    // Make Request Context
-    const requestContext = _config
-      .getServer("v2.UsageMeteringApi.getUsageLambdaTracedInvocations")
-      .makeRequestContext(localVarPath, HttpMethod.GET);
-    requestContext.setHeaderParam(
-      "Accept",
-      "application/json;datetime-format=rfc3339"
-    );
-    requestContext.setHttpConfig(_config.httpConfig);
-
-    // Set IaC header
-    if (_config.isIaC) {
-      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
-    }
-
-    // Query Params
-    if (startHr !== undefined) {
-      requestContext.setQueryParam(
-        "start_hr",
-        ObjectSerializer.serialize(startHr, "Date", "date-time"),
-        ""
-      );
-    }
-    if (endHr !== undefined) {
-      requestContext.setQueryParam(
-        "end_hr",
-        ObjectSerializer.serialize(endHr, "Date", "date-time"),
-        ""
-      );
     }
 
     // Apply auth methods
@@ -1374,62 +1256,6 @@ export class UsageMeteringApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "page[next_record_id]",
         ObjectSerializer.serialize(pageNextRecordId, "string", ""),
-        ""
-      );
-    }
-
-    // Apply auth methods
-    applySecurityAuthentication(_config, requestContext, [
-      "apiKeyAuth",
-      "appKeyAuth",
-      "AuthZ",
-    ]);
-
-    return requestContext;
-  }
-
-  public async getUsageObservabilityPipelines(
-    startHr: Date,
-    endHr?: Date,
-    _options?: Configuration
-  ): Promise<RequestContext> {
-    const _config = _options || this.configuration;
-
-    // verify required parameter 'startHr' is not null or undefined
-    if (startHr === null || startHr === undefined) {
-      throw new RequiredError("startHr", "getUsageObservabilityPipelines");
-    }
-
-    // Path Params
-    const localVarPath = "/api/v2/usage/observability_pipelines";
-
-    // Make Request Context
-    const requestContext = _config
-      .getServer("v2.UsageMeteringApi.getUsageObservabilityPipelines")
-      .makeRequestContext(localVarPath, HttpMethod.GET);
-    requestContext.setHeaderParam(
-      "Accept",
-      "application/json;datetime-format=rfc3339"
-    );
-    requestContext.setHttpConfig(_config.httpConfig);
-
-    // Set IaC header
-    if (_config.isIaC) {
-      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
-    }
-
-    // Query Params
-    if (startHr !== undefined) {
-      requestContext.setQueryParam(
-        "start_hr",
-        ObjectSerializer.serialize(startHr, "Date", "date-time"),
-        ""
-      );
-    }
-    if (endHr !== undefined) {
-      requestContext.setQueryParam(
-        "end_hr",
-        ObjectSerializer.serialize(endHr, "Date", "date-time"),
         ""
       );
     }
@@ -3281,106 +3107,6 @@ export class UsageMeteringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to getUsageApplicationSecurityMonitoring
-   * @throws ApiException if the response code was not in [200, 299]
-   */
-  public async getUsageApplicationSecurityMonitoring(
-    response: ResponseContext
-  ): Promise<UsageApplicationSecurityMonitoringResponse> {
-    const contentType = ObjectSerializer.normalizeMediaType(
-      response.headers["content-type"]
-    );
-    if (response.httpStatusCode === 200) {
-      const body: UsageApplicationSecurityMonitoringResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageApplicationSecurityMonitoringResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageApplicationSecurityMonitoringResponse;
-      return body;
-    }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: JSONAPIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "JSONAPIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as JSONAPIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<JSONAPIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<JSONAPIErrorResponse>(
-        response.httpStatusCode,
-        body
-      );
-    }
-
-    // Work around for missing responses in specification, e.g. for petstore.yaml
-    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: UsageApplicationSecurityMonitoringResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageApplicationSecurityMonitoringResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageApplicationSecurityMonitoringResponse;
-      return body;
-    }
-
-    const body = (await response.body.text()) || "";
-    throw new ApiException<string>(
-      response.httpStatusCode,
-      'Unknown API Status Code!\nBody: "' + body + '"'
-    );
-  }
-
-  /**
-   * Unwraps the actual response sent by the server from the response context and deserializes the response content
-   * to the expected objects
-   *
    * @params response Response returned by the server for a request to getUsageAttributionTypes
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3479,106 +3205,6 @@ export class UsageMeteringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to getUsageLambdaTracedInvocations
-   * @throws ApiException if the response code was not in [200, 299]
-   */
-  public async getUsageLambdaTracedInvocations(
-    response: ResponseContext
-  ): Promise<UsageLambdaTracedInvocationsResponse> {
-    const contentType = ObjectSerializer.normalizeMediaType(
-      response.headers["content-type"]
-    );
-    if (response.httpStatusCode === 200) {
-      const body: UsageLambdaTracedInvocationsResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageLambdaTracedInvocationsResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageLambdaTracedInvocationsResponse;
-      return body;
-    }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: JSONAPIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "JSONAPIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as JSONAPIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<JSONAPIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<JSONAPIErrorResponse>(
-        response.httpStatusCode,
-        body
-      );
-    }
-
-    // Work around for missing responses in specification, e.g. for petstore.yaml
-    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: UsageLambdaTracedInvocationsResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageLambdaTracedInvocationsResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageLambdaTracedInvocationsResponse;
-      return body;
-    }
-
-    const body = (await response.body.text()) || "";
-    throw new ApiException<string>(
-      response.httpStatusCode,
-      'Unknown API Status Code!\nBody: "' + body + '"'
-    );
-  }
-
-  /**
-   * Unwraps the actual response sent by the server from the response context and deserializes the response content
-   * to the expected objects
-   *
    * @params response Response returned by the server for a request to getUsageMonthlyResources
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3644,106 +3270,6 @@ export class UsageMeteringApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as MonthlyResourcesResponse;
-      return body;
-    }
-
-    const body = (await response.body.text()) || "";
-    throw new ApiException<string>(
-      response.httpStatusCode,
-      'Unknown API Status Code!\nBody: "' + body + '"'
-    );
-  }
-
-  /**
-   * Unwraps the actual response sent by the server from the response context and deserializes the response content
-   * to the expected objects
-   *
-   * @params response Response returned by the server for a request to getUsageObservabilityPipelines
-   * @throws ApiException if the response code was not in [200, 299]
-   */
-  public async getUsageObservabilityPipelines(
-    response: ResponseContext
-  ): Promise<UsageObservabilityPipelinesResponse> {
-    const contentType = ObjectSerializer.normalizeMediaType(
-      response.headers["content-type"]
-    );
-    if (response.httpStatusCode === 200) {
-      const body: UsageObservabilityPipelinesResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageObservabilityPipelinesResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageObservabilityPipelinesResponse;
-      return body;
-    }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: APIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "APIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as APIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<APIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
-    }
-    if (response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: JSONAPIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "JSONAPIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as JSONAPIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<JSONAPIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<JSONAPIErrorResponse>(
-        response.httpStatusCode,
-        body
-      );
-    }
-
-    // Work around for missing responses in specification, e.g. for petstore.yaml
-    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: UsageObservabilityPipelinesResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "UsageObservabilityPipelinesResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as UsageObservabilityPipelinesResponse;
       return body;
     }
 
@@ -4588,34 +4114,6 @@ export interface UsageMeteringApiGetTemporaryGrantRequestRequest {
   requestId: string;
 }
 
-export interface UsageMeteringApiGetUsageApplicationSecurityMonitoringRequest {
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour.
-   * @type Date
-   */
-  startHr: Date;
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-   * **before** this hour.
-   * @type Date
-   */
-  endHr?: Date;
-}
-
-export interface UsageMeteringApiGetUsageLambdaTracedInvocationsRequest {
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour.
-   * @type Date
-   */
-  startHr: Date;
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-   * **before** this hour.
-   * @type Date
-   */
-  endHr?: Date;
-}
-
 export interface UsageMeteringApiGetUsageMonthlyResourcesRequest {
   /**
    * Billing dimension to retrieve, such as `infra_host`, `indexed_points`, or `logs_indexed_30day`.
@@ -4652,20 +4150,6 @@ export interface UsageMeteringApiGetUsageMonthlyResourcesRequest {
    * @type string
    */
   pageNextRecordId?: string;
-}
-
-export interface UsageMeteringApiGetUsageObservabilityPipelinesRequest {
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage beginning at this hour.
-   * @type Date
-   */
-  startHr: Date;
-  /**
-   * Datetime in ISO-8601 format, UTC, precise to hour: `[YYYY-MM-DDThh]` for usage ending
-   * **before** this hour.
-   * @type Date
-   */
-  endHr?: Date;
 }
 
 export interface UsageMeteringApiListMyTemporaryGrantRequestsRequest {
@@ -5273,32 +4757,6 @@ export class UsageMeteringApi {
   }
 
   /**
-   * Get hourly usage for application security .
-   * **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-   * @param param The request object
-   */
-  public getUsageApplicationSecurityMonitoring(
-    param: UsageMeteringApiGetUsageApplicationSecurityMonitoringRequest,
-    options?: Configuration
-  ): Promise<UsageApplicationSecurityMonitoringResponse> {
-    const requestContextPromise =
-      this.requestFactory.getUsageApplicationSecurityMonitoring(
-        param.startHr,
-        param.endHr,
-        options
-      );
-    return requestContextPromise.then((requestContext) => {
-      return this.configuration.httpApi
-        .send(requestContext)
-        .then((responseContext) => {
-          return this.responseProcessor.getUsageApplicationSecurityMonitoring(
-            responseContext
-          );
-        });
-    });
-  }
-
-  /**
    * Get usage attribution types.
    * @param param The request object
    */
@@ -5312,32 +4770,6 @@ export class UsageMeteringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getUsageAttributionTypes(
-            responseContext
-          );
-        });
-    });
-  }
-
-  /**
-   * Get hourly usage for Lambda traced invocations.
-   * **Note:** This endpoint has been deprecated.. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-   * @param param The request object
-   */
-  public getUsageLambdaTracedInvocations(
-    param: UsageMeteringApiGetUsageLambdaTracedInvocationsRequest,
-    options?: Configuration
-  ): Promise<UsageLambdaTracedInvocationsResponse> {
-    const requestContextPromise =
-      this.requestFactory.getUsageLambdaTracedInvocations(
-        param.startHr,
-        param.endHr,
-        options
-      );
-    return requestContextPromise.then((requestContext) => {
-      return this.configuration.httpApi
-        .send(requestContext)
-        .then((responseContext) => {
-          return this.responseProcessor.getUsageLambdaTracedInvocations(
             responseContext
           );
         });
@@ -5392,32 +4824,6 @@ export class UsageMeteringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getUsageMonthlyResources(
-            responseContext
-          );
-        });
-    });
-  }
-
-  /**
-   * Get hourly usage for observability pipelines.
-   * **Note:** This endpoint has been deprecated. Hourly usage data for all products is now available in the [Get hourly usage by product family API](https://docs.datadoghq.com/api/latest/usage-metering/#get-hourly-usage-by-product-family)
-   * @param param The request object
-   */
-  public getUsageObservabilityPipelines(
-    param: UsageMeteringApiGetUsageObservabilityPipelinesRequest,
-    options?: Configuration
-  ): Promise<UsageObservabilityPipelinesResponse> {
-    const requestContextPromise =
-      this.requestFactory.getUsageObservabilityPipelines(
-        param.startHr,
-        param.endHr,
-        options
-      );
-    return requestContextPromise.then((requestContext) => {
-      return this.configuration.httpApi
-        .send(requestContext)
-        .then((responseContext) => {
-          return this.responseProcessor.getUsageObservabilityPipelines(
             responseContext
           );
         });
