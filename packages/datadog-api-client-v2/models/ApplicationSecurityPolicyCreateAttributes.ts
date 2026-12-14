@@ -48,7 +48,7 @@ export class ApplicationSecurityPolicyCreateAttributes {
    */
   "scope"?: Array<ApplicationSecurityPolicyScope>;
   /**
-   * Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+   * Version of the WAF ruleset maintained by Datadog used by this policy. `0`, the default, uses the latest release. A negative value returns a `400` error.
    */
   "version"?: Int64;
 

@@ -15,7 +15,7 @@ export class ApplicationSecurityPolicyRulesetOverride {
    */
   "blocking": boolean;
   /**
-   * When false, this ruleset will not match any traffic.
+   * When false, this ruleset will not match any traffic. Responses always return `true`.
    */
   "enabled": boolean;
   /**
