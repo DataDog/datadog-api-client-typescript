@@ -8,7 +8,7 @@ import { ActionConnectionAWSSecretsManagerReference } from "./ActionConnectionAW
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The `OktaAPIToken` `domain`.
+ * [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
  */
 
 export type OktaAPITokenDomain =
