@@ -181,6 +181,8 @@ import { AgentHealthIssuesResponsePage } from "./AgentHealthIssuesResponsePage";
 import { AgentHealthRemediation } from "./AgentHealthRemediation";
 import { AgentHealthRemediationScript } from "./AgentHealthRemediationScript";
 import { AgentHealthRemediationStep } from "./AgentHealthRemediationStep";
+import { AgentTarget } from "./AgentTarget";
+import { AgentTargetAttributes } from "./AgentTargetAttributes";
 import { AgentTrigger } from "./AgentTrigger";
 import { AgentTriggerWrapper } from "./AgentTriggerWrapper";
 import { AggregatedLongTasksByInvokerType } from "./AggregatedLongTasksByInvokerType";
@@ -2205,6 +2207,7 @@ import { EscalationPolicies } from "./EscalationPolicies";
 import { EscalationPoliciesResponseMeta } from "./EscalationPoliciesResponseMeta";
 import { EscalationPoliciesResponseMetaPage } from "./EscalationPoliciesResponseMetaPage";
 import { EscalationPolicy } from "./EscalationPolicy";
+import { EscalationPolicyAgent } from "./EscalationPolicyAgent";
 import { EscalationPolicyCreateRequest } from "./EscalationPolicyCreateRequest";
 import { EscalationPolicyCreateRequestData } from "./EscalationPolicyCreateRequestData";
 import { EscalationPolicyCreateRequestDataAttributes } from "./EscalationPolicyCreateRequestDataAttributes";
@@ -7797,6 +7800,7 @@ const enumsMap: { [key: string]: any[] } = {
   AgentHealthIssueResourceType: ["agent_health_issues"],
   AgentHealthIssueSeverity: ["low", "medium", "high", "unknown"],
   AgentHealthIssuesCountBy: ["issue_type"],
+  AgentTargetType: ["agent"],
   AggregatedLongTasksRequestType: ["aggregated_long_tasks"],
   AggregatedWaterfallPerformanceCriteriaMetric: [
     "loading_time",
@@ -8850,7 +8854,7 @@ const enumsMap: { [key: string]: any[] } = {
   EscalationPolicyDataRelationshipsStepsDataItemsType: ["steps"],
   EscalationPolicyDataType: ["policies"],
   EscalationPolicyStepAttributesAssignment: ["default", "round-robin"],
-  EscalationPolicyStepTargetType: ["users", "schedules", "teams"],
+  EscalationPolicyStepTargetType: ["users", "schedules", "teams", "agent"],
   EscalationPolicyStepType: ["steps"],
   EscalationPolicyUpdateRequestDataType: ["policies"],
   EscalationPolicyUserType: ["users"],
@@ -12609,6 +12613,8 @@ const typeMap: { [index: string]: any } = {
   AgentHealthRemediation: AgentHealthRemediation,
   AgentHealthRemediationScript: AgentHealthRemediationScript,
   AgentHealthRemediationStep: AgentHealthRemediationStep,
+  AgentTarget: AgentTarget,
+  AgentTargetAttributes: AgentTargetAttributes,
   AgentTrigger: AgentTrigger,
   AgentTriggerWrapper: AgentTriggerWrapper,
   AggregatedLongTasksByInvokerType: AggregatedLongTasksByInvokerType,
@@ -15138,6 +15144,7 @@ const typeMap: { [index: string]: any } = {
   EscalationPoliciesResponseMeta: EscalationPoliciesResponseMeta,
   EscalationPoliciesResponseMetaPage: EscalationPoliciesResponseMetaPage,
   EscalationPolicy: EscalationPolicy,
+  EscalationPolicyAgent: EscalationPolicyAgent,
   EscalationPolicyCreateRequest: EscalationPolicyCreateRequest,
   EscalationPolicyCreateRequestData: EscalationPolicyCreateRequestData,
   EscalationPolicyCreateRequestDataAttributes:
@@ -22546,12 +22553,14 @@ const oneOfMap: { [index: string]: string[] } = {
     "ScheduleData",
     "ConfiguredSchedule",
     "TeamReference",
+    "EscalationPolicyAgent",
   ],
   EscalationTarget: [
     "TeamTarget",
     "UserTarget",
     "ScheduleTarget",
     "ConfiguredScheduleTarget",
+    "AgentTarget",
   ],
   EventPayloadAttributes: [
     "ChangeEventCustomAttributes",

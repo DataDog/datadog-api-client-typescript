@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { ConfiguredSchedule } from "./ConfiguredSchedule";
+import { EscalationPolicyAgent } from "./EscalationPolicyAgent";
 import { EscalationPolicyStep } from "./EscalationPolicyStep";
 import { EscalationPolicyUser } from "./EscalationPolicyUser";
 import { ScheduleData } from "./ScheduleData";
@@ -21,4 +22,5 @@ export type EscalationPolicyIncluded =
   | ScheduleData
   | ConfiguredSchedule
   | TeamReference
+  | EscalationPolicyAgent
   | UnparsedObject;
