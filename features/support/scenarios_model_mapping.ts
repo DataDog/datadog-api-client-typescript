@@ -6281,6 +6281,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SearchRemediationGroupsResponse",
     },
+    "v2.GetRemediationGroup": {
+        "remediationGroupId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "GetRemediationGroupResponse",
+    },
     "v2.ListAssetsSBOMs": {
         "pageToken": {
             "type": "string",

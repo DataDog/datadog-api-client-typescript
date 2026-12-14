@@ -69,6 +69,7 @@ import { GetFindingResponse } from "../models/GetFindingResponse";
 import { GetIoCIndicatorResponse } from "../models/GetIoCIndicatorResponse";
 import { GetMultipleRulesetsRequest } from "../models/GetMultipleRulesetsRequest";
 import { GetMultipleRulesetsResponse } from "../models/GetMultipleRulesetsResponse";
+import { GetRemediationGroupResponse } from "../models/GetRemediationGroupResponse";
 import { GetResourceEvaluationFiltersResponse } from "../models/GetResourceEvaluationFiltersResponse";
 import { GetRuleVersionHistoryResponse } from "../models/GetRuleVersionHistoryResponse";
 import { GetSBOMResponse } from "../models/GetSBOMResponse";
@@ -5117,6 +5118,51 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(track, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getRemediationGroup(
+    remediationGroupId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getRemediationGroup'");
+    if (!_config.unstableOperations["v2.getRemediationGroup"]) {
+      throw new Error("Unstable operation 'getRemediationGroup' is disabled");
+    }
+
+    // verify required parameter 'remediationGroupId' is not null or undefined
+    if (remediationGroupId === null || remediationGroupId === undefined) {
+      throw new RequiredError("remediationGroupId", "getRemediationGroup");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/remediation_groups/{remediation_group_id}".replace(
+        "{remediation_group_id}",
+        encodeURIComponent(String(remediationGroupId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.getRemediationGroup")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -20229,6 +20275,108 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getRemediationGroup
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getRemediationGroup(
+    response: ResponseContext
+  ): Promise<GetRemediationGroupResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: GetRemediationGroupResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "GetRemediationGroupResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as GetRemediationGroupResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: GetRemediationGroupResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "GetRemediationGroupResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as GetRemediationGroupResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getResourceEvaluationFilters
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -31432,6 +31580,15 @@ export interface SecurityMonitoringApiGetMatchingSignalsRequest {
   track: string;
 }
 
+export interface SecurityMonitoringApiGetRemediationGroupRequest {
+  /**
+   * ID of the remediation group, the `id` that the search remediation groups endpoint returns in `data[].id`.
+   * Treat it as an opaque string.
+   * @type string
+   */
+  remediationGroupId: string;
+}
+
 export interface SecurityMonitoringApiGetResourceEvaluationFiltersRequest {
   /**
    * Filter resource filters by cloud provider (e.g. aws, gcp, azure).
@@ -35393,6 +35550,39 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getMatchingSignals(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get a remediation group of your organization. A remediation group gathers the security findings that one
+   * change fixes, such as updating a package in a repository or upgrading an image.
+   *
+   * The group has the same attributes as in a search, with these differences:
+   *
+   * - The group's case is always added to `included`.
+   * - Its owner lists list up to 100 owners instead of 5.
+   * - When the group has no open findings left, its counts and its kind object cover its auto-closed findings.
+   * - When the group has no findings left, open or auto-closed, but has a case, it is returned with zero counts.
+   *   Its kind object has zero counts and no `target_version`.
+   * - When the group has neither findings nor a case, the request returns 404.
+   *
+   * This endpoint requires the `cases_read` permission and one of the permissions listed below.
+   * @param param The request object
+   */
+  public getRemediationGroup(
+    param: SecurityMonitoringApiGetRemediationGroupRequest,
+    options?: Configuration
+  ): Promise<GetRemediationGroupResponse> {
+    const requestContextPromise = this.requestFactory.getRemediationGroup(
+      param.remediationGroupId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getRemediationGroup(responseContext);
         });
     });
   }

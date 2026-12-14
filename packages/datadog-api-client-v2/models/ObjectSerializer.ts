@@ -2880,6 +2880,7 @@ import { GetMultipleRulesetsResponseDataAttributesRulesetsItems } from "./GetMul
 import { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItems } from "./GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItems";
 import { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems } from "./GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems";
 import { GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems } from "./GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems";
+import { GetRemediationGroupResponse } from "./GetRemediationGroupResponse";
 import { GetResourceEvaluationFiltersResponse } from "./GetResourceEvaluationFiltersResponse";
 import { GetResourceEvaluationFiltersResponseData } from "./GetResourceEvaluationFiltersResponseData";
 import { GetRuleVersionHistoryData } from "./GetRuleVersionHistoryData";
@@ -16008,6 +16009,7 @@ const typeMap: { [index: string]: any } = {
     GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsArgumentsItems,
   GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems:
     GetMultipleRulesetsResponseDataAttributesRulesetsItemsRulesItemsTestsItems,
+  GetRemediationGroupResponse: GetRemediationGroupResponse,
   GetResourceEvaluationFiltersResponse: GetResourceEvaluationFiltersResponse,
   GetResourceEvaluationFiltersResponseData:
     GetResourceEvaluationFiltersResponseData,
