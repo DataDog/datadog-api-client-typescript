@@ -17017,6 +17017,91 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListOnCallConfigurationPolicies": {
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPoliciesResponse",
+    },
+    "v2.CreateOnCallConfigurationPolicy": {
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ConfigurationPolicyCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPolicyResponse",
+    },
+    "v2.ValidateOnCallConfigurationPolicies": {
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ConfigurationPolicyValidationRequest",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPolicyValidationResponse",
+    },
+    "v2.GetOnCallConfigurationPolicy": {
+        "policyId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPolicyResponse",
+    },
+    "v2.UpdateOnCallConfigurationPolicy": {
+        "policyId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ConfigurationPolicyUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPolicyResponse",
+    },
+    "v2.DeleteOnCallConfigurationPolicy": {
+        "policyId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.ListOnCallConfigurationPolicyViolations": {
+        "policyId": {
+            "type": "string",
+            "format": "",
+            },
+        "groupBy": {
+            "type": "ConfigurationPolicyViolationGroupBy",
+            "format": "",
+            },
+        "filterTeamIds": {
+            "type": "string",
+            "format": "",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "ConfigurationPolicyViolationGroupsResponse",
+    },
     "v2.ListOnCallEscalationPolicies": {
         "pageSize": {
             "type": "number",
@@ -17333,6 +17418,28 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "TeamRoutingRules",
+    },
+    "v2.ListOnCallUserConfigurationPolicies": {
+        "userId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "UserConfigurationPoliciesResponse",
+    },
+    "v2.ListOnCallUserConfigurationPolicyViolations": {
+        "userId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ConfigurationPoliciesResponse",
     },
     "v2.ListUserNotificationChannels": {
         "userId": {

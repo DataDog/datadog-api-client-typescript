@@ -1206,6 +1206,29 @@ import { ConfigCatIntegration } from "./ConfigCatIntegration";
 import { ConfigCatIntegrationUpdate } from "./ConfigCatIntegrationUpdate";
 import { ConfigCatSDKKey } from "./ConfigCatSDKKey";
 import { ConfigCatSDKKeyUpdate } from "./ConfigCatSDKKeyUpdate";
+import { ConfigurationPoliciesResponse } from "./ConfigurationPoliciesResponse";
+import { ConfigurationPolicyAttributes } from "./ConfigurationPolicyAttributes";
+import { ConfigurationPolicyCreateRequest } from "./ConfigurationPolicyCreateRequest";
+import { ConfigurationPolicyCreateRequestData } from "./ConfigurationPolicyCreateRequestData";
+import { ConfigurationPolicyData } from "./ConfigurationPolicyData";
+import { ConfigurationPolicyRelationships } from "./ConfigurationPolicyRelationships";
+import { ConfigurationPolicyRequestAttributes } from "./ConfigurationPolicyRequestAttributes";
+import { ConfigurationPolicyRequestRelationships } from "./ConfigurationPolicyRequestRelationships";
+import { ConfigurationPolicyResponse } from "./ConfigurationPolicyResponse";
+import { ConfigurationPolicyScope } from "./ConfigurationPolicyScope";
+import { ConfigurationPolicyUpdateRequest } from "./ConfigurationPolicyUpdateRequest";
+import { ConfigurationPolicyUpdateRequestData } from "./ConfigurationPolicyUpdateRequestData";
+import { ConfigurationPolicyValidationNotificationRule } from "./ConfigurationPolicyValidationNotificationRule";
+import { ConfigurationPolicyValidationRequest } from "./ConfigurationPolicyValidationRequest";
+import { ConfigurationPolicyValidationRequestAttributes } from "./ConfigurationPolicyValidationRequestAttributes";
+import { ConfigurationPolicyValidationRequestData } from "./ConfigurationPolicyValidationRequestData";
+import { ConfigurationPolicyValidationResponse } from "./ConfigurationPolicyValidationResponse";
+import { ConfigurationPolicyValidationResponseMeta } from "./ConfigurationPolicyValidationResponseMeta";
+import { ConfigurationPolicyViolationGroupAttributes } from "./ConfigurationPolicyViolationGroupAttributes";
+import { ConfigurationPolicyViolationGroupData } from "./ConfigurationPolicyViolationGroupData";
+import { ConfigurationPolicyViolationGroupsResponse } from "./ConfigurationPolicyViolationGroupsResponse";
+import { ConfigurationPolicyViolationGroupsResponseMeta } from "./ConfigurationPolicyViolationGroupsResponseMeta";
+import { ConfigurationPolicyViolationGroupsResponseMetaPage } from "./ConfigurationPolicyViolationGroupsResponseMetaPage";
 import { ConfiguredSchedule } from "./ConfiguredSchedule";
 import { ConfiguredScheduleTarget } from "./ConfiguredScheduleTarget";
 import { ConfiguredScheduleTargetAttributes } from "./ConfiguredScheduleTargetAttributes";
@@ -7555,6 +7578,9 @@ import { UserAuthorizedClientRelationshipUserData } from "./UserAuthorizedClient
 import { UserAuthorizedClientRelationships } from "./UserAuthorizedClientRelationships";
 import { UserAuthorizedClientResponse } from "./UserAuthorizedClientResponse";
 import { UserAuthorizedClientsResponse } from "./UserAuthorizedClientsResponse";
+import { UserConfigurationPoliciesResponse } from "./UserConfigurationPoliciesResponse";
+import { UserConfigurationPolicyAttributes } from "./UserConfigurationPolicyAttributes";
+import { UserConfigurationPolicyData } from "./UserConfigurationPolicyData";
 import { UserCreateAttributes } from "./UserCreateAttributes";
 import { UserCreateData } from "./UserCreateData";
 import { UserCreateRequest } from "./UserCreateRequest";
@@ -8591,6 +8617,16 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   ConfigCatIntegrationType: ["ConfigCat"],
   ConfigCatSDKKeyType: ["ConfigCatSDKKey"],
+  ConfigurationPolicyChannel: ["any", "sms", "email", "push", "voice"],
+  ConfigurationPolicyPolicyType: ["notification_profile"],
+  ConfigurationPolicyType: ["configuration_policies"],
+  ConfigurationPolicyUrgency: ["high", "low"],
+  ConfigurationPolicyValidationChannelType: ["sms", "email", "push", "voice"],
+  ConfigurationPolicyValidationType: ["configuration_policy_validations"],
+  ConfigurationPolicyViolationGroupBy: ["user_id", "team_id"],
+  ConfigurationPolicyViolationGroupType: [
+    "configuration_policy_violation_groups",
+  ],
   ConfiguredScheduleTargetType: ["schedule_target"],
   ConfluentAccountType: ["confluent-cloud-accounts"],
   ConfluentResourceType: ["confluent-cloud-resources"],
@@ -12291,6 +12327,7 @@ const enumsMap: { [key: string]: any[] } = {
   UserAuthorizedClientRelationshipScopeDataType: ["scopes"],
   UserAuthorizedClientRelationshipUserDataType: ["users"],
   UserAuthorizedClientType: ["user_authorized_clients"],
+  UserConfigurationPolicyType: ["user_configuration_policies"],
   UserInvitationsType: ["user_invitations"],
   UserOverrideIdentityProviderDataType: ["identity_providers"],
   UserRelationshipIdentityProviderDataType: ["identity_providers"],
@@ -13930,6 +13967,38 @@ const typeMap: { [index: string]: any } = {
   ConfigCatIntegrationUpdate: ConfigCatIntegrationUpdate,
   ConfigCatSDKKey: ConfigCatSDKKey,
   ConfigCatSDKKeyUpdate: ConfigCatSDKKeyUpdate,
+  ConfigurationPoliciesResponse: ConfigurationPoliciesResponse,
+  ConfigurationPolicyAttributes: ConfigurationPolicyAttributes,
+  ConfigurationPolicyCreateRequest: ConfigurationPolicyCreateRequest,
+  ConfigurationPolicyCreateRequestData: ConfigurationPolicyCreateRequestData,
+  ConfigurationPolicyData: ConfigurationPolicyData,
+  ConfigurationPolicyRelationships: ConfigurationPolicyRelationships,
+  ConfigurationPolicyRequestAttributes: ConfigurationPolicyRequestAttributes,
+  ConfigurationPolicyRequestRelationships:
+    ConfigurationPolicyRequestRelationships,
+  ConfigurationPolicyResponse: ConfigurationPolicyResponse,
+  ConfigurationPolicyScope: ConfigurationPolicyScope,
+  ConfigurationPolicyUpdateRequest: ConfigurationPolicyUpdateRequest,
+  ConfigurationPolicyUpdateRequestData: ConfigurationPolicyUpdateRequestData,
+  ConfigurationPolicyValidationNotificationRule:
+    ConfigurationPolicyValidationNotificationRule,
+  ConfigurationPolicyValidationRequest: ConfigurationPolicyValidationRequest,
+  ConfigurationPolicyValidationRequestAttributes:
+    ConfigurationPolicyValidationRequestAttributes,
+  ConfigurationPolicyValidationRequestData:
+    ConfigurationPolicyValidationRequestData,
+  ConfigurationPolicyValidationResponse: ConfigurationPolicyValidationResponse,
+  ConfigurationPolicyValidationResponseMeta:
+    ConfigurationPolicyValidationResponseMeta,
+  ConfigurationPolicyViolationGroupAttributes:
+    ConfigurationPolicyViolationGroupAttributes,
+  ConfigurationPolicyViolationGroupData: ConfigurationPolicyViolationGroupData,
+  ConfigurationPolicyViolationGroupsResponse:
+    ConfigurationPolicyViolationGroupsResponse,
+  ConfigurationPolicyViolationGroupsResponseMeta:
+    ConfigurationPolicyViolationGroupsResponseMeta,
+  ConfigurationPolicyViolationGroupsResponseMetaPage:
+    ConfigurationPolicyViolationGroupsResponseMetaPage,
   ConfiguredSchedule: ConfiguredSchedule,
   ConfiguredScheduleTarget: ConfiguredScheduleTarget,
   ConfiguredScheduleTargetAttributes: ConfiguredScheduleTargetAttributes,
@@ -22063,6 +22132,9 @@ const typeMap: { [index: string]: any } = {
   UserAuthorizedClientRelationships: UserAuthorizedClientRelationships,
   UserAuthorizedClientResponse: UserAuthorizedClientResponse,
   UserAuthorizedClientsResponse: UserAuthorizedClientsResponse,
+  UserConfigurationPoliciesResponse: UserConfigurationPoliciesResponse,
+  UserConfigurationPolicyAttributes: UserConfigurationPolicyAttributes,
+  UserConfigurationPolicyData: UserConfigurationPolicyData,
   UserCreateAttributes: UserCreateAttributes,
   UserCreateData: UserCreateData,
   UserCreateRequest: UserCreateRequest,
