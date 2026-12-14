@@ -7,7 +7,7 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The data type of the custom attribute, which determines the allowed values and UI input control.
+ * The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
  */
 
 export type CustomAttributeType =
@@ -15,8 +15,10 @@ export type CustomAttributeType =
   | typeof TEXT
   | typeof NUMBER
   | typeof SELECT
+  | typeof USER
   | UnparsedObject;
 export const URL = "URL";
 export const TEXT = "TEXT";
 export const NUMBER = "NUMBER";
 export const SELECT = "SELECT";
+export const USER = "USER";

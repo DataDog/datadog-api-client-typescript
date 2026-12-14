@@ -17,6 +17,10 @@ export class ProjectUpdateAttributes {
    */
   "columnsConfig"?: ProjectColumnsConfig;
   /**
+   * The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Omitting it or sending an empty string leaves the value unchanged; send the Standard type ID to reset it.
+   */
+  "defaultWorkTypeId"?: string;
+  /**
    * List of enabled custom work item type IDs.
    */
   "enabledCustomCaseTypes"?: Array<string>;
@@ -52,6 +56,10 @@ export class ProjectUpdateAttributes {
     columnsConfig: {
       baseName: "columns_config",
       type: "ProjectColumnsConfig",
+    },
+    defaultWorkTypeId: {
+      baseName: "default_work_type_id",
+      type: "string",
     },
     enabledCustomCaseTypes: {
       baseName: "enabled_custom_case_types",
