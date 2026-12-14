@@ -2375,10 +2375,7 @@ export {
   UsageMeteringApiGetProjectedCostRequest,
   UsageMeteringApiGetQuotaRequest,
   UsageMeteringApiGetTemporaryGrantRequestRequest,
-  UsageMeteringApiGetUsageApplicationSecurityMonitoringRequest,
-  UsageMeteringApiGetUsageLambdaTracedInvocationsRequest,
   UsageMeteringApiGetUsageMonthlyResourcesRequest,
-  UsageMeteringApiGetUsageObservabilityPipelinesRequest,
   UsageMeteringApiListMyTemporaryGrantRequestsRequest,
   UsageMeteringApiListQuotasRequest,
   UsageMeteringApiListTemporaryGrantRequestsRequest,
@@ -6565,7 +6562,6 @@ export { HourlyUsageMeasurement } from "./models/HourlyUsageMeasurement";
 export { HourlyUsageMetadata } from "./models/HourlyUsageMetadata";
 export { HourlyUsagePagination } from "./models/HourlyUsagePagination";
 export { HourlyUsageResponse } from "./models/HourlyUsageResponse";
-export { HourlyUsageType } from "./models/HourlyUsageType";
 export { HTTPBody } from "./models/HTTPBody";
 export { HTTPCDGatesBadRequestResponse } from "./models/HTTPCDGatesBadRequestResponse";
 export { HTTPCDGatesNotFoundResponse } from "./models/HTTPCDGatesNotFoundResponse";
@@ -12294,15 +12290,10 @@ export { UpsertOAuthScopesRestrictionType } from "./models/UpsertOAuthScopesRest
 export { Urgency } from "./models/Urgency";
 export { UrlParam } from "./models/UrlParam";
 export { UrlParamUpdate } from "./models/UrlParamUpdate";
-export { UsageApplicationSecurityMonitoringResponse } from "./models/UsageApplicationSecurityMonitoringResponse";
-export { UsageAttributesObject } from "./models/UsageAttributesObject";
 export { UsageAttributionTypesAttributes } from "./models/UsageAttributionTypesAttributes";
 export { UsageAttributionTypesBody } from "./models/UsageAttributionTypesBody";
 export { UsageAttributionTypesResponse } from "./models/UsageAttributionTypesResponse";
 export { UsageAttributionTypesType } from "./models/UsageAttributionTypesType";
-export { UsageDataObject } from "./models/UsageDataObject";
-export { UsageLambdaTracedInvocationsResponse } from "./models/UsageLambdaTracedInvocationsResponse";
-export { UsageObservabilityPipelinesResponse } from "./models/UsageObservabilityPipelinesResponse";
 export { UsageQuotaBulkResultAttributes } from "./models/UsageQuotaBulkResultAttributes";
 export { UsageQuotaBulkResultData } from "./models/UsageQuotaBulkResultData";
 export { UsageQuotaCreateAttributes } from "./models/UsageQuotaCreateAttributes";
@@ -12323,7 +12314,6 @@ export { UsageSummaryAvailableFieldsAttributes } from "./models/UsageSummaryAvai
 export { UsageSummaryAvailableFieldsBody } from "./models/UsageSummaryAvailableFieldsBody";
 export { UsageSummaryAvailableFieldsResponse } from "./models/UsageSummaryAvailableFieldsResponse";
 export { UsageSummaryAvailableFieldsType } from "./models/UsageSummaryAvailableFieldsType";
-export { UsageTimeSeriesObject } from "./models/UsageTimeSeriesObject";
 export { UsageTimeSeriesType } from "./models/UsageTimeSeriesType";
 export { User } from "./models/User";
 export { UserAttributes } from "./models/UserAttributes";
