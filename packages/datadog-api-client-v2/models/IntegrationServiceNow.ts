@@ -3,8 +3,6 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
-import { IntegrationServiceNowAutoCreation } from "./IntegrationServiceNowAutoCreation";
-import { IntegrationServiceNowSyncConfig } from "./IntegrationServiceNowSyncConfig";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -13,25 +11,9 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class IntegrationServiceNow {
   /**
-   * Assignment group.
+   * Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
    */
-  "assignmentGroup"?: string;
-  /**
-   * Auto-creation settings for ServiceNow incidents from work items.
-   */
-  "autoCreation"?: IntegrationServiceNowAutoCreation;
-  /**
-   * Whether ServiceNow integration is enabled.
-   */
-  "enabled"?: boolean;
-  /**
-   * ServiceNow instance name.
-   */
-  "instanceName"?: string;
-  /**
-   * Synchronization configuration for ServiceNow integration.
-   */
-  "syncConfig"?: IntegrationServiceNowSyncConfig;
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -49,25 +31,9 @@ export class IntegrationServiceNow {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    assignmentGroup: {
-      baseName: "assignment_group",
+    templateId: {
+      baseName: "template_id",
       type: "string",
-    },
-    autoCreation: {
-      baseName: "auto_creation",
-      type: "IntegrationServiceNowAutoCreation",
-    },
-    enabled: {
-      baseName: "enabled",
-      type: "boolean",
-    },
-    instanceName: {
-      baseName: "instance_name",
-      type: "string",
-    },
-    syncConfig: {
-      baseName: "sync_config",
-      type: "IntegrationServiceNowSyncConfig",
     },
     additionalProperties: {
       baseName: "additionalProperties",

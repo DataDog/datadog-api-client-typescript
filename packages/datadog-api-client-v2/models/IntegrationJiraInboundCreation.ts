@@ -7,13 +7,17 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Sync property configuration.
+ * Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
  */
-export class SyncProperty {
+export class IntegrationJiraInboundCreation {
   /**
-   * The direction and type of synchronization for this property.
+   * Whether inbound Jira issue creation is enabled for this project.
    */
-  "syncType"?: string;
+  "enabled"?: boolean;
+  /**
+   * Work item type identifier assigned to work items created from Jira issues.
+   */
+  "workTypeId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -31,8 +35,12 @@ export class SyncProperty {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    syncType: {
-      baseName: "sync_type",
+    enabled: {
+      baseName: "enabled",
+      type: "boolean",
+    },
+    workTypeId: {
+      baseName: "work_type_id",
       type: "string",
     },
     additionalProperties: {
@@ -45,7 +53,7 @@ export class SyncProperty {
    * @ignore
    */
   static getAttributeTypeMap(): AttributeTypeMap {
-    return SyncProperty.attributeTypeMap;
+    return IntegrationJiraInboundCreation.attributeTypeMap;
   }
 
   public constructor() {}

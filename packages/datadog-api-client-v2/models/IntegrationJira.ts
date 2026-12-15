@@ -3,9 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
-import { IntegrationJiraAutoCreation } from "./IntegrationJiraAutoCreation";
-import { IntegrationJiraMetadata } from "./IntegrationJiraMetadata";
-import { IntegrationJiraSync } from "./IntegrationJiraSync";
+import { IntegrationJiraInboundCreation } from "./IntegrationJiraInboundCreation";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -14,21 +12,13 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class IntegrationJira {
   /**
-   * Auto-creation settings for Jira issues from work items.
+   * Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
    */
-  "autoCreation"?: IntegrationJiraAutoCreation;
+  "inboundCreation"?: IntegrationJiraInboundCreation;
   /**
-   * Whether Jira integration is enabled.
+   * Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
    */
-  "enabled"?: boolean;
-  /**
-   * Metadata for connecting a Work Management project to a Jira project.
-   */
-  "metadata"?: IntegrationJiraMetadata;
-  /**
-   * Synchronization configuration for Jira integration.
-   */
-  "sync"?: IntegrationJiraSync;
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -46,21 +36,13 @@ export class IntegrationJira {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    autoCreation: {
-      baseName: "auto_creation",
-      type: "IntegrationJiraAutoCreation",
+    inboundCreation: {
+      baseName: "inbound_creation",
+      type: "IntegrationJiraInboundCreation",
     },
-    enabled: {
-      baseName: "enabled",
-      type: "boolean",
-    },
-    metadata: {
-      baseName: "metadata",
-      type: "IntegrationJiraMetadata",
-    },
-    sync: {
-      baseName: "sync",
-      type: "IntegrationJiraSync",
+    templateId: {
+      baseName: "template_id",
+      type: "string",
     },
     additionalProperties: {
       baseName: "additionalProperties",

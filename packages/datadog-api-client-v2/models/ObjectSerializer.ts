@@ -3505,22 +3505,13 @@ import { IntegrationIncident } from "./IntegrationIncident";
 import { IntegrationIncidentFieldMappingsItems } from "./IntegrationIncidentFieldMappingsItems";
 import { IntegrationIncidentSeverityConfig } from "./IntegrationIncidentSeverityConfig";
 import { IntegrationJira } from "./IntegrationJira";
-import { IntegrationJiraAutoCreation } from "./IntegrationJiraAutoCreation";
-import { IntegrationJiraMetadata } from "./IntegrationJiraMetadata";
-import { IntegrationJiraSync } from "./IntegrationJiraSync";
-import { IntegrationJiraSyncDueDate } from "./IntegrationJiraSyncDueDate";
-import { IntegrationJiraSyncProperties } from "./IntegrationJiraSyncProperties";
-import { IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties } from "./IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties";
+import { IntegrationJiraInboundCreation } from "./IntegrationJiraInboundCreation";
 import { IntegrationLinks } from "./IntegrationLinks";
 import { IntegrationMonitor } from "./IntegrationMonitor";
 import { IntegrationOnCall } from "./IntegrationOnCall";
 import { IntegrationOnCallEscalationQueriesItems } from "./IntegrationOnCallEscalationQueriesItems";
 import { IntegrationOnCallEscalationQueriesItemsTarget } from "./IntegrationOnCallEscalationQueriesItemsTarget";
 import { IntegrationServiceNow } from "./IntegrationServiceNow";
-import { IntegrationServiceNowAutoCreation } from "./IntegrationServiceNowAutoCreation";
-import { IntegrationServiceNowSyncConfig } from "./IntegrationServiceNowSyncConfig";
-import { IntegrationServiceNowSyncConfig139772721534496 } from "./IntegrationServiceNowSyncConfig139772721534496";
-import { IntegrationServiceNowSyncConfigPriority } from "./IntegrationServiceNowSyncConfigPriority";
 import { InterfaceAttributes } from "./InterfaceAttributes";
 import { InvestigationConclusion } from "./InvestigationConclusion";
 import { IoCExplorerListResponse } from "./IoCExplorerListResponse";
@@ -6872,8 +6863,6 @@ import { SummarizedSpan } from "./SummarizedSpan";
 import { SummarizedTrace } from "./SummarizedTrace";
 import { SuppressionVersionHistory } from "./SuppressionVersionHistory";
 import { SuppressionVersions } from "./SuppressionVersions";
-import { SyncProperty } from "./SyncProperty";
-import { SyncPropertyWithMapping } from "./SyncPropertyWithMapping";
 import { SyntheticsApiMultistepParentTestAttributes } from "./SyntheticsApiMultistepParentTestAttributes";
 import { SyntheticsApiMultistepParentTestData } from "./SyntheticsApiMultistepParentTestData";
 import { SyntheticsApiMultistepParentTestsResponse } from "./SyntheticsApiMultistepParentTestsResponse";
@@ -8374,7 +8363,12 @@ const enumsMap: { [key: string]: any[] } = {
     "-saml_assertion_attribute.attribute_value",
   ],
   AuthNMappingsType: ["authn_mappings"],
-  AutomationRuleActionType: ["EXECUTE_WORKFLOW", "ASSIGN_AGENT"],
+  AutomationRuleActionIntegrationType: ["JIRA", "SERVICENOW", "LINEAR"],
+  AutomationRuleActionType: [
+    "EXECUTE_WORKFLOW",
+    "ASSIGN_AGENT",
+    "ROUTE_TO_INTEGRATION",
+  ],
   AutomationRuleActorType: ["user", "system"],
   AutomationRuleTriggerType: [
     "CASE_CREATED",
@@ -8383,6 +8377,8 @@ const enumsMap: { [key: string]: any[] } = {
     "EVENT_CORRELATION_SIGNAL_CORRELATED",
     "CASE_REVIEW_APPROVED",
     "COMMENT_ADDED",
+    "CASE_MOVED_TO_PROJECT",
+    "CASE_UPDATED",
   ],
   AwsCURConfigPatchRequestType: ["aws_cur_config_patch_request"],
   AwsCURConfigPostRequestType: ["aws_cur_config_post_request"],
@@ -16877,13 +16873,7 @@ const typeMap: { [index: string]: any } = {
   IntegrationIncidentFieldMappingsItems: IntegrationIncidentFieldMappingsItems,
   IntegrationIncidentSeverityConfig: IntegrationIncidentSeverityConfig,
   IntegrationJira: IntegrationJira,
-  IntegrationJiraAutoCreation: IntegrationJiraAutoCreation,
-  IntegrationJiraMetadata: IntegrationJiraMetadata,
-  IntegrationJiraSync: IntegrationJiraSync,
-  IntegrationJiraSyncDueDate: IntegrationJiraSyncDueDate,
-  IntegrationJiraSyncProperties: IntegrationJiraSyncProperties,
-  IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties:
-    IntegrationJiraSyncPropertiesCustomFieldsAdditionalProperties,
+  IntegrationJiraInboundCreation: IntegrationJiraInboundCreation,
   IntegrationLinks: IntegrationLinks,
   IntegrationMonitor: IntegrationMonitor,
   IntegrationOnCall: IntegrationOnCall,
@@ -16892,12 +16882,6 @@ const typeMap: { [index: string]: any } = {
   IntegrationOnCallEscalationQueriesItemsTarget:
     IntegrationOnCallEscalationQueriesItemsTarget,
   IntegrationServiceNow: IntegrationServiceNow,
-  IntegrationServiceNowAutoCreation: IntegrationServiceNowAutoCreation,
-  IntegrationServiceNowSyncConfig: IntegrationServiceNowSyncConfig,
-  IntegrationServiceNowSyncConfig139772721534496:
-    IntegrationServiceNowSyncConfig139772721534496,
-  IntegrationServiceNowSyncConfigPriority:
-    IntegrationServiceNowSyncConfigPriority,
   InterfaceAttributes: InterfaceAttributes,
   InvestigationConclusion: InvestigationConclusion,
   IoCExplorerListResponse: IoCExplorerListResponse,
@@ -21253,8 +21237,6 @@ const typeMap: { [index: string]: any } = {
   SummarizedTrace: SummarizedTrace,
   SuppressionVersionHistory: SuppressionVersionHistory,
   SuppressionVersions: SuppressionVersions,
-  SyncProperty: SyncProperty,
-  SyncPropertyWithMapping: SyncPropertyWithMapping,
   SyntheticsApiMultistepParentTestAttributes:
     SyntheticsApiMultistepParentTestAttributes,
   SyntheticsApiMultistepParentTestData: SyntheticsApiMultistepParentTestData,
