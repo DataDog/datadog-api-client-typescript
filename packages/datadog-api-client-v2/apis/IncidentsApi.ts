@@ -64,6 +64,10 @@ import { IncidentOnCallPageLinkRequest } from "../models/IncidentOnCallPageLinkR
 import { IncidentOrgSettingsListResponse } from "../models/IncidentOrgSettingsListResponse";
 import { IncidentOrgSettingsResponse } from "../models/IncidentOrgSettingsResponse";
 import { IncidentPageUUIDResponse } from "../models/IncidentPageUUIDResponse";
+import { IncidentPostmortemCreateRequest } from "../models/IncidentPostmortemCreateRequest";
+import { IncidentPostmortemRelatedObject } from "../models/IncidentPostmortemRelatedObject";
+import { IncidentPostmortemResponse } from "../models/IncidentPostmortemResponse";
+import { IncidentPostmortemUpdateRequest } from "../models/IncidentPostmortemUpdateRequest";
 import { IncidentRelatedObject } from "../models/IncidentRelatedObject";
 import { IncidentResponderRelatedObject } from "../models/IncidentResponderRelatedObject";
 import { IncidentResponderRequest } from "../models/IncidentResponderRequest";
@@ -794,6 +798,70 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
         "CreateIncidentNotificationTemplateRequest",
         ""
       ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createIncidentPostmortem(
+    incidentId: string,
+    body: IncidentPostmortemCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createIncidentPostmortem'");
+    if (!_config.unstableOperations["v2.createIncidentPostmortem"]) {
+      throw new Error(
+        "Unstable operation 'createIncidentPostmortem' is disabled"
+      );
+    }
+
+    // verify required parameter 'incidentId' is not null or undefined
+    if (incidentId === null || incidentId === undefined) {
+      throw new RequiredError("incidentId", "createIncidentPostmortem");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createIncidentPostmortem");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/{incident_id}/postmortem".replace(
+      "{incident_id}",
+      encodeURIComponent(String(incidentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.createIncidentPostmortem")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "IncidentPostmortemCreateRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -1961,6 +2029,52 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteIncidentPostmortem(
+    incidentId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteIncidentPostmortem'");
+    if (!_config.unstableOperations["v2.deleteIncidentPostmortem"]) {
+      throw new Error(
+        "Unstable operation 'deleteIncidentPostmortem' is disabled"
+      );
+    }
+
+    // verify required parameter 'incidentId' is not null or undefined
+    if (incidentId === null || incidentId === undefined) {
+      throw new RequiredError("incidentId", "deleteIncidentPostmortem");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/{incident_id}/postmortem".replace(
+      "{incident_id}",
+      encodeURIComponent(String(incidentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.deleteIncidentPostmortem")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteIncidentPostmortemTemplate(
     templateId: string,
     _options?: Configuration
@@ -2642,6 +2756,125 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
         "include",
         ObjectSerializer.serialize(include, "string", ""),
         ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getIncidentPostmortem(
+    incidentId: string,
+    include?: Array<IncidentPostmortemRelatedObject>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getIncidentPostmortem'");
+    if (!_config.unstableOperations["v2.getIncidentPostmortem"]) {
+      throw new Error("Unstable operation 'getIncidentPostmortem' is disabled");
+    }
+
+    // verify required parameter 'incidentId' is not null or undefined
+    if (incidentId === null || incidentId === undefined) {
+      throw new RequiredError("incidentId", "getIncidentPostmortem");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/{incident_id}/postmortem".replace(
+      "{incident_id}",
+      encodeURIComponent(String(incidentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.getIncidentPostmortem")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(
+          include,
+          "Array<IncidentPostmortemRelatedObject>",
+          ""
+        ),
+        "csv"
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getIncidentPostmortemByID(
+    postmortemId: string,
+    include?: Array<IncidentPostmortemRelatedObject>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getIncidentPostmortemByID'");
+    if (!_config.unstableOperations["v2.getIncidentPostmortemByID"]) {
+      throw new Error(
+        "Unstable operation 'getIncidentPostmortemByID' is disabled"
+      );
+    }
+
+    // verify required parameter 'postmortemId' is not null or undefined
+    if (postmortemId === null || postmortemId === undefined) {
+      throw new RequiredError("postmortemId", "getIncidentPostmortemByID");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/incidents/postmortems/{postmortem_id}".replace(
+        "{postmortem_id}",
+        encodeURIComponent(String(postmortemId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.getIncidentPostmortemByID")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(
+          include,
+          "Array<IncidentPostmortemRelatedObject>",
+          ""
+        ),
+        "csv"
       );
     }
 
@@ -5085,6 +5318,84 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateIncidentPostmortem(
+    incidentId: string,
+    body: IncidentPostmortemUpdateRequest,
+    include?: Array<IncidentPostmortemRelatedObject>,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateIncidentPostmortem'");
+    if (!_config.unstableOperations["v2.updateIncidentPostmortem"]) {
+      throw new Error(
+        "Unstable operation 'updateIncidentPostmortem' is disabled"
+      );
+    }
+
+    // verify required parameter 'incidentId' is not null or undefined
+    if (incidentId === null || incidentId === undefined) {
+      throw new RequiredError("incidentId", "updateIncidentPostmortem");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateIncidentPostmortem");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/{incident_id}/postmortem".replace(
+      "{incident_id}",
+      encodeURIComponent(String(incidentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.updateIncidentPostmortem")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(
+          include,
+          "Array<IncidentPostmortemRelatedObject>",
+          ""
+        ),
+        "csv"
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "IncidentPostmortemUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateIncidentPostmortemTemplate(
     templateId: string,
     body: PostmortemTemplateRequest,
@@ -6676,6 +6987,109 @@ export class IncidentsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as IncidentNotificationTemplate;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createIncidentPostmortem
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createIncidentPostmortem(
+    response: ResponseContext
+  ): Promise<IncidentPostmortemResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
       return body;
     }
 
@@ -8486,6 +8900,88 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteIncidentPostmortem
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteIncidentPostmortem(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteIncidentPostmortemTemplate
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -9673,6 +10169,210 @@ export class IncidentsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as IncidentNotificationTemplate;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getIncidentPostmortem
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getIncidentPostmortem(
+    response: ResponseContext
+  ): Promise<IncidentPostmortemResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getIncidentPostmortemByID
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getIncidentPostmortemByID(
+    response: ResponseContext
+  ): Promise<IncidentPostmortemResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
       return body;
     }
 
@@ -13623,6 +14323,108 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateIncidentPostmortem
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateIncidentPostmortem(
+    response: ResponseContext
+  ): Promise<IncidentPostmortemResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentPostmortemResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentPostmortemResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentPostmortemResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateIncidentPostmortemTemplate
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -14417,6 +15219,18 @@ export interface IncidentsApiCreateIncidentNotificationTemplateRequest {
   body: CreateIncidentNotificationTemplateRequest;
 }
 
+export interface IncidentsApiCreateIncidentPostmortemRequest {
+  /**
+   * The UUID of the incident.
+   * @type string
+   */
+  incidentId: string;
+  /**
+   * @type IncidentPostmortemCreateRequest
+   */
+  body: IncidentPostmortemCreateRequest;
+}
+
 export interface IncidentsApiCreateIncidentPostmortemAttachmentRequest {
   /**
    * The ID of the incident
@@ -14636,6 +15450,14 @@ export interface IncidentsApiDeleteIncidentNotificationTemplateRequest {
   include?: string;
 }
 
+export interface IncidentsApiDeleteIncidentPostmortemRequest {
+  /**
+   * The UUID of the incident.
+   * @type string
+   */
+  incidentId: string;
+}
+
 export interface IncidentsApiDeleteIncidentPostmortemTemplateRequest {
   /**
    * The ID of the postmortem template.
@@ -14773,6 +15595,32 @@ export interface IncidentsApiGetIncidentNotificationTemplateRequest {
    * @type string
    */
   include?: string;
+}
+
+export interface IncidentsApiGetIncidentPostmortemRequest {
+  /**
+   * The UUID of the incident.
+   * @type string
+   */
+  incidentId: string;
+  /**
+   * Comma-separated list of related resources to include in the response.
+   * @type Array<IncidentPostmortemRelatedObject>
+   */
+  include?: Array<IncidentPostmortemRelatedObject>;
+}
+
+export interface IncidentsApiGetIncidentPostmortemByIDRequest {
+  /**
+   * The ID of the incident postmortem.
+   * @type string
+   */
+  postmortemId: string;
+  /**
+   * Comma-separated list of related resources to include in the response.
+   * @type Array<IncidentPostmortemRelatedObject>
+   */
+  include?: Array<IncidentPostmortemRelatedObject>;
 }
 
 export interface IncidentsApiGetIncidentPostmortemTemplateRequest {
@@ -15334,6 +16182,23 @@ export interface IncidentsApiUpdateIncidentNotificationTemplateRequest {
   include?: string;
 }
 
+export interface IncidentsApiUpdateIncidentPostmortemRequest {
+  /**
+   * The UUID of the incident.
+   * @type string
+   */
+  incidentId: string;
+  /**
+   * @type IncidentPostmortemUpdateRequest
+   */
+  body: IncidentPostmortemUpdateRequest;
+  /**
+   * Comma-separated list of related resources to include in the response.
+   * @type Array<IncidentPostmortemRelatedObject>
+   */
+  include?: Array<IncidentPostmortemRelatedObject>;
+}
+
 export interface IncidentsApiUpdateIncidentPostmortemTemplateRequest {
   /**
    * The ID of the postmortem template.
@@ -15713,6 +16578,35 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.createIncidentNotificationTemplate(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create the postmortem of an incident. An incident has at most one postmortem.
+   *
+   * To link an existing document, send `title` and `document_url`. To generate a document
+   * from a postmortem template, send `postmortem_template_id`. For a template stored in
+   * Confluence, Google Docs, or Notion, send the postmortem as Markdown in `content`. For a
+   * template stored in Datadog Notebooks, send the postmortem as `cells`.
+   * @param param The request object
+   */
+  public createIncidentPostmortem(
+    param: IncidentsApiCreateIncidentPostmortemRequest,
+    options?: Configuration
+  ): Promise<IncidentPostmortemResponse> {
+    const requestContextPromise = this.requestFactory.createIncidentPostmortem(
+      param.incidentId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createIncidentPostmortem(
             responseContext
           );
         });
@@ -16189,6 +17083,29 @@ export class IncidentsApi {
   }
 
   /**
+   * Delete the postmortem of an incident. The linked document is not deleted.
+   * @param param The request object
+   */
+  public deleteIncidentPostmortem(
+    param: IncidentsApiDeleteIncidentPostmortemRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteIncidentPostmortem(
+      param.incidentId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteIncidentPostmortem(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete a postmortem template.
    * @param param The request object
    */
@@ -16500,6 +17417,53 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getIncidentNotificationTemplate(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the postmortem of an incident, including its review status
+   * (`draft`, `in_review`, or `completed`) and the linked document.
+   * @param param The request object
+   */
+  public getIncidentPostmortem(
+    param: IncidentsApiGetIncidentPostmortemRequest,
+    options?: Configuration
+  ): Promise<IncidentPostmortemResponse> {
+    const requestContextPromise = this.requestFactory.getIncidentPostmortem(
+      param.incidentId,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getIncidentPostmortem(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get an incident postmortem by its own ID.
+   * @param param The request object
+   */
+  public getIncidentPostmortemByID(
+    param: IncidentsApiGetIncidentPostmortemByIDRequest,
+    options?: Configuration
+  ): Promise<IncidentPostmortemResponse> {
+    const requestContextPromise = this.requestFactory.getIncidentPostmortemByID(
+      param.postmortemId,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getIncidentPostmortemByID(
             responseContext
           );
         });
@@ -17544,6 +18508,31 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateIncidentNotificationTemplate(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Update the review status of the postmortem of an incident.
+   * @param param The request object
+   */
+  public updateIncidentPostmortem(
+    param: IncidentsApiUpdateIncidentPostmortemRequest,
+    options?: Configuration
+  ): Promise<IncidentPostmortemResponse> {
+    const requestContextPromise = this.requestFactory.updateIncidentPostmortem(
+      param.incidentId,
+      param.body,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateIncidentPostmortem(
             responseContext
           );
         });

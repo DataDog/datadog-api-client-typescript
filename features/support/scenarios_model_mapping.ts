@@ -12490,6 +12490,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IncidentImportResponse",
     },
+    "v2.GetIncidentPostmortemByID": {
+        "postmortemId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "Array<IncidentPostmortemRelatedObject>",
+            "format": "",
+            },
+        "operationResponseType": "IncidentPostmortemResponse",
+    },
     "v2.SearchIncidents": {
         "include": {
             "type": "IncidentRelatedObject",
@@ -12734,6 +12745,50 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "IncidentIntegrationMetadataResponse",
+    },
+    "v2.GetIncidentPostmortem": {
+        "incidentId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "Array<IncidentPostmortemRelatedObject>",
+            "format": "",
+            },
+        "operationResponseType": "IncidentPostmortemResponse",
+    },
+    "v2.CreateIncidentPostmortem": {
+        "incidentId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "IncidentPostmortemCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentPostmortemResponse",
+    },
+    "v2.DeleteIncidentPostmortem": {
+        "incidentId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateIncidentPostmortem": {
+        "incidentId": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "Array<IncidentPostmortemRelatedObject>",
+            "format": "",
+            },
+        "body": {
+            "type": "IncidentPostmortemUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentPostmortemResponse",
     },
     "v2.ListIncidentIntegrations": {
         "incidentId": {
