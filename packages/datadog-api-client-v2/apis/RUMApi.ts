@@ -29,6 +29,8 @@ import { RUMApplicationUpdateRequest } from "../models/RUMApplicationUpdateReque
 import { RUMEvent } from "../models/RUMEvent";
 import { RUMEventProcessingState } from "../models/RUMEventProcessingState";
 import { RUMEventsResponse } from "../models/RUMEventsResponse";
+import { RUMGeoIPProcessingResponse } from "../models/RUMGeoIPProcessingResponse";
+import { RUMGeoIPProcessingUpdateRequest } from "../models/RUMGeoIPProcessingUpdateRequest";
 import { RUMProductAnalyticsRetentionState } from "../models/RUMProductAnalyticsRetentionState";
 import { RUMQueryPageOptions } from "../models/RUMQueryPageOptions";
 import { RUMSearchEventsRequest } from "../models/RUMSearchEventsRequest";
@@ -628,6 +630,46 @@ export class RUMApiRequestFactory extends BaseAPIRequestFactory {
         ),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getRUMGeoIPProcessing(
+    appId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'appId' is not null or undefined
+    if (appId === null || appId === undefined) {
+      throw new RequiredError("appId", "getRUMGeoIPProcessing");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/rum/applications/{app_id}/geoip_processing".replace(
+        "{app_id}",
+        encodeURIComponent(String(appId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.RUMApi.getRUMGeoIPProcessing")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -1467,6 +1509,64 @@ export class RUMApiRequestFactory extends BaseAPIRequestFactory {
 
     return requestContext;
   }
+
+  public async updateRUMGeoIPProcessing(
+    appId: string,
+    body: RUMGeoIPProcessingUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'appId' is not null or undefined
+    if (appId === null || appId === undefined) {
+      throw new RequiredError("appId", "updateRUMGeoIPProcessing");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateRUMGeoIPProcessing");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/rum/applications/{app_id}/geoip_processing".replace(
+        "{app_id}",
+        encodeURIComponent(String(appId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.RUMApi.updateRUMGeoIPProcessing")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "RUMGeoIPProcessingUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
 }
 
 export class RUMApiResponseProcessor {
@@ -2017,6 +2117,108 @@ export class RUMApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as RUMApplicationsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getRUMGeoIPProcessing
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getRUMGeoIPProcessing(
+    response: ResponseContext
+  ): Promise<RUMGeoIPProcessingResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RUMGeoIPProcessingResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMGeoIPProcessingResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMGeoIPProcessingResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RUMGeoIPProcessingResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMGeoIPProcessingResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMGeoIPProcessingResponse;
       return body;
     }
 
@@ -2703,6 +2905,109 @@ export class RUMApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateRUMGeoIPProcessing
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateRUMGeoIPProcessing(
+    response: ResponseContext
+  ): Promise<RUMGeoIPProcessingResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RUMGeoIPProcessingResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMGeoIPProcessingResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMGeoIPProcessingResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RUMGeoIPProcessingResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "RUMGeoIPProcessingResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as RUMGeoIPProcessingResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
 }
 
 export interface RUMApiAggregateRUMEventsRequest {
@@ -2919,6 +3224,14 @@ export interface RUMApiGetRUMApplicationsRequest {
    * @type RUMProductAnalyticsRetentionState
    */
   filterProductAnalyticsRetentionState?: RUMProductAnalyticsRetentionState;
+}
+
+export interface RUMApiGetRUMGeoIPProcessingRequest {
+  /**
+   * RUM application ID.
+   * @type string
+   */
+  appId: string;
 }
 
 export interface RUMApiGetServiceRepositoryInfoRequest {
@@ -3296,6 +3609,19 @@ export interface RUMApiUpdateRUMApplicationRequest {
   body: RUMApplicationUpdateRequest;
 }
 
+export interface RUMApiUpdateRUMGeoIPProcessingRequest {
+  /**
+   * RUM application ID.
+   * @type string
+   */
+  appId: string;
+  /**
+   * The new GeoIP processing configuration.
+   * @type RUMGeoIPProcessingUpdateRequest
+   */
+  body: RUMGeoIPProcessingUpdateRequest;
+}
+
 export class RUMApi {
   private requestFactory: RUMApiRequestFactory;
   private responseProcessor: RUMApiResponseProcessor;
@@ -3505,6 +3831,27 @@ export class RUMApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getRUMApplications(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get the GeoIP processing configuration of a RUM application, which controls whether the client IP and the geolocation attributes derived from it are removed from collected events.
+   * @param param The request object
+   */
+  public getRUMGeoIPProcessing(
+    param: RUMApiGetRUMGeoIPProcessingRequest,
+    options?: Configuration
+  ): Promise<RUMGeoIPProcessingResponse> {
+    const requestContextPromise = this.requestFactory.getRUMGeoIPProcessing(
+      param.appId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getRUMGeoIPProcessing(responseContext);
         });
     });
   }
@@ -3981,6 +4328,31 @@ export class RUMApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateRUMApplication(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Update the GeoIP processing configuration of a RUM application.
+   * This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.
+   * @param param The request object
+   */
+  public updateRUMGeoIPProcessing(
+    param: RUMApiUpdateRUMGeoIPProcessingRequest,
+    options?: Configuration
+  ): Promise<RUMGeoIPProcessingResponse> {
+    const requestContextPromise = this.requestFactory.updateRUMGeoIPProcessing(
+      param.appId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateRUMGeoIPProcessing(
+            responseContext
+          );
         });
     });
   }

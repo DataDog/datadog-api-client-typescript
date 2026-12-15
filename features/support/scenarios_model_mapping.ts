@@ -18511,6 +18511,24 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "RUMApplicationResponse",
     },
+    "v2.GetRUMGeoIPProcessing": {
+        "appId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "RUMGeoIPProcessingResponse",
+    },
+    "v2.UpdateRUMGeoIPProcessing": {
+        "appId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "RUMGeoIPProcessingUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "RUMGeoIPProcessingResponse",
+    },
     "v2.GetRUMApplication": {
         "id": {
             "type": "string",
