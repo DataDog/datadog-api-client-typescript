@@ -303,6 +303,14 @@ export {
 } from "./apis/AuthNMappingsApi";
 
 export {
+  AzureOpenAIIntegrationApiCreateAzureOpenAIIntegrationAccountRequest,
+  AzureOpenAIIntegrationApiDeleteAzureOpenAIIntegrationAccountRequest,
+  AzureOpenAIIntegrationApiGetAzureOpenAIIntegrationAccountRequest,
+  AzureOpenAIIntegrationApiUpdateAzureOpenAIIntegrationAccountRequest,
+  AzureOpenAIIntegrationApi,
+} from "./apis/AzureOpenAIIntegrationApi";
+
+export {
   BitsAIApiGetInvestigationRequest,
   BitsAIApiListInvestigationsRequest,
   BitsAIApiTriggerInvestigationRequest,
@@ -3473,6 +3481,26 @@ export { AzureCredentialsUpdate } from "./models/AzureCredentialsUpdate";
 export { AzureIntegration } from "./models/AzureIntegration";
 export { AzureIntegrationType } from "./models/AzureIntegrationType";
 export { AzureIntegrationUpdate } from "./models/AzureIntegrationUpdate";
+export { AzureOpenAIIntegrationAccountAuthenticationRequest } from "./models/AzureOpenAIIntegrationAccountAuthenticationRequest";
+export { AzureOpenAIIntegrationAccountAuthenticationResponse } from "./models/AzureOpenAIIntegrationAccountAuthenticationResponse";
+export { AzureOpenAIIntegrationAccountAuthenticationUpdate } from "./models/AzureOpenAIIntegrationAccountAuthenticationUpdate";
+export { AzureOpenAIIntegrationAccountBearerTokenAuthRequest } from "./models/AzureOpenAIIntegrationAccountBearerTokenAuthRequest";
+export { AzureOpenAIIntegrationAccountBearerTokenAuthResponse } from "./models/AzureOpenAIIntegrationAccountBearerTokenAuthResponse";
+export { AzureOpenAIIntegrationAccountBearerTokenAuthType } from "./models/AzureOpenAIIntegrationAccountBearerTokenAuthType";
+export { AzureOpenAIIntegrationAccountBearerTokenAuthUpdate } from "./models/AzureOpenAIIntegrationAccountBearerTokenAuthUpdate";
+export { AzureOpenAIIntegrationAccountCreateAttributes } from "./models/AzureOpenAIIntegrationAccountCreateAttributes";
+export { AzureOpenAIIntegrationAccountCreateData } from "./models/AzureOpenAIIntegrationAccountCreateData";
+export { AzureOpenAIIntegrationAccountCreateRequest } from "./models/AzureOpenAIIntegrationAccountCreateRequest";
+export { AzureOpenAIIntegrationAccountResponse } from "./models/AzureOpenAIIntegrationAccountResponse";
+export { AzureOpenAIIntegrationAccountResponseAttributes } from "./models/AzureOpenAIIntegrationAccountResponseAttributes";
+export { AzureOpenAIIntegrationAccountResponseData } from "./models/AzureOpenAIIntegrationAccountResponseData";
+export { AzureOpenAIIntegrationAccountSettingsRequest } from "./models/AzureOpenAIIntegrationAccountSettingsRequest";
+export { AzureOpenAIIntegrationAccountSettingsResponse } from "./models/AzureOpenAIIntegrationAccountSettingsResponse";
+export { AzureOpenAIIntegrationAccountSettingsUpdate } from "./models/AzureOpenAIIntegrationAccountSettingsUpdate";
+export { AzureOpenAIIntegrationAccountsResponse } from "./models/AzureOpenAIIntegrationAccountsResponse";
+export { AzureOpenAIIntegrationAccountUpdateAttributes } from "./models/AzureOpenAIIntegrationAccountUpdateAttributes";
+export { AzureOpenAIIntegrationAccountUpdateData } from "./models/AzureOpenAIIntegrationAccountUpdateData";
+export { AzureOpenAIIntegrationAccountUpdateRequest } from "./models/AzureOpenAIIntegrationAccountUpdateRequest";
 export { AzureScanOptions } from "./models/AzureScanOptions";
 export { AzureScanOptionsArray } from "./models/AzureScanOptionsArray";
 export { AzureScanOptionsData } from "./models/AzureScanOptionsData";

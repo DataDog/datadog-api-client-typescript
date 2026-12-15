@@ -743,6 +743,22 @@ import { AwsScanOptionsUpdateData } from "./AwsScanOptionsUpdateData";
 import { AwsScanOptionsUpdateRequest } from "./AwsScanOptionsUpdateRequest";
 import { AzureIntegration } from "./AzureIntegration";
 import { AzureIntegrationUpdate } from "./AzureIntegrationUpdate";
+import { AzureOpenAIIntegrationAccountBearerTokenAuthRequest } from "./AzureOpenAIIntegrationAccountBearerTokenAuthRequest";
+import { AzureOpenAIIntegrationAccountBearerTokenAuthResponse } from "./AzureOpenAIIntegrationAccountBearerTokenAuthResponse";
+import { AzureOpenAIIntegrationAccountBearerTokenAuthUpdate } from "./AzureOpenAIIntegrationAccountBearerTokenAuthUpdate";
+import { AzureOpenAIIntegrationAccountCreateAttributes } from "./AzureOpenAIIntegrationAccountCreateAttributes";
+import { AzureOpenAIIntegrationAccountCreateData } from "./AzureOpenAIIntegrationAccountCreateData";
+import { AzureOpenAIIntegrationAccountCreateRequest } from "./AzureOpenAIIntegrationAccountCreateRequest";
+import { AzureOpenAIIntegrationAccountResponse } from "./AzureOpenAIIntegrationAccountResponse";
+import { AzureOpenAIIntegrationAccountResponseAttributes } from "./AzureOpenAIIntegrationAccountResponseAttributes";
+import { AzureOpenAIIntegrationAccountResponseData } from "./AzureOpenAIIntegrationAccountResponseData";
+import { AzureOpenAIIntegrationAccountSettingsRequest } from "./AzureOpenAIIntegrationAccountSettingsRequest";
+import { AzureOpenAIIntegrationAccountSettingsResponse } from "./AzureOpenAIIntegrationAccountSettingsResponse";
+import { AzureOpenAIIntegrationAccountSettingsUpdate } from "./AzureOpenAIIntegrationAccountSettingsUpdate";
+import { AzureOpenAIIntegrationAccountUpdateAttributes } from "./AzureOpenAIIntegrationAccountUpdateAttributes";
+import { AzureOpenAIIntegrationAccountUpdateData } from "./AzureOpenAIIntegrationAccountUpdateData";
+import { AzureOpenAIIntegrationAccountUpdateRequest } from "./AzureOpenAIIntegrationAccountUpdateRequest";
+import { AzureOpenAIIntegrationAccountsResponse } from "./AzureOpenAIIntegrationAccountsResponse";
 import { AzureScanOptions } from "./AzureScanOptions";
 import { AzureScanOptionsArray } from "./AzureScanOptionsArray";
 import { AzureScanOptionsData } from "./AzureScanOptionsData";
@@ -8420,6 +8436,7 @@ const enumsMap: { [key: string]: any[] } = {
   AwsOnDemandType: ["aws_resource"],
   AwsScanOptionsType: ["aws_scan_options"],
   AzureIntegrationType: ["Azure"],
+  AzureOpenAIIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   AzureScanOptionsDataType: ["azure_scan_options"],
   AzureScanOptionsInputUpdateDataType: ["azure_scan_options"],
   AzureStorageDestinationType: ["azure_storage"],
@@ -13437,6 +13454,37 @@ const typeMap: { [index: string]: any } = {
   AwsScanOptionsUpdateRequest: AwsScanOptionsUpdateRequest,
   AzureIntegration: AzureIntegration,
   AzureIntegrationUpdate: AzureIntegrationUpdate,
+  AzureOpenAIIntegrationAccountBearerTokenAuthRequest:
+    AzureOpenAIIntegrationAccountBearerTokenAuthRequest,
+  AzureOpenAIIntegrationAccountBearerTokenAuthResponse:
+    AzureOpenAIIntegrationAccountBearerTokenAuthResponse,
+  AzureOpenAIIntegrationAccountBearerTokenAuthUpdate:
+    AzureOpenAIIntegrationAccountBearerTokenAuthUpdate,
+  AzureOpenAIIntegrationAccountCreateAttributes:
+    AzureOpenAIIntegrationAccountCreateAttributes,
+  AzureOpenAIIntegrationAccountCreateData:
+    AzureOpenAIIntegrationAccountCreateData,
+  AzureOpenAIIntegrationAccountCreateRequest:
+    AzureOpenAIIntegrationAccountCreateRequest,
+  AzureOpenAIIntegrationAccountResponse: AzureOpenAIIntegrationAccountResponse,
+  AzureOpenAIIntegrationAccountResponseAttributes:
+    AzureOpenAIIntegrationAccountResponseAttributes,
+  AzureOpenAIIntegrationAccountResponseData:
+    AzureOpenAIIntegrationAccountResponseData,
+  AzureOpenAIIntegrationAccountSettingsRequest:
+    AzureOpenAIIntegrationAccountSettingsRequest,
+  AzureOpenAIIntegrationAccountSettingsResponse:
+    AzureOpenAIIntegrationAccountSettingsResponse,
+  AzureOpenAIIntegrationAccountSettingsUpdate:
+    AzureOpenAIIntegrationAccountSettingsUpdate,
+  AzureOpenAIIntegrationAccountUpdateAttributes:
+    AzureOpenAIIntegrationAccountUpdateAttributes,
+  AzureOpenAIIntegrationAccountUpdateData:
+    AzureOpenAIIntegrationAccountUpdateData,
+  AzureOpenAIIntegrationAccountUpdateRequest:
+    AzureOpenAIIntegrationAccountUpdateRequest,
+  AzureOpenAIIntegrationAccountsResponse:
+    AzureOpenAIIntegrationAccountsResponse,
   AzureScanOptions: AzureScanOptions,
   AzureScanOptionsArray: AzureScanOptionsArray,
   AzureScanOptionsData: AzureScanOptionsData,
@@ -22536,6 +22584,15 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   AzureCredentials: ["AzureTenant"],
   AzureCredentialsUpdate: ["AzureTenantUpdate"],
+  AzureOpenAIIntegrationAccountAuthenticationRequest: [
+    "AzureOpenAIIntegrationAccountBearerTokenAuthRequest",
+  ],
+  AzureOpenAIIntegrationAccountAuthenticationResponse: [
+    "AzureOpenAIIntegrationAccountBearerTokenAuthResponse",
+  ],
+  AzureOpenAIIntegrationAccountAuthenticationUpdate: [
+    "AzureOpenAIIntegrationAccountBearerTokenAuthUpdate",
+  ],
   BatchUpsertRowsRequestDataAttributesValue: ["string", "number"],
   CIAppAggregateBucketValue: [
     "string",

@@ -12979,6 +12979,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "AnthropicUsageAndCostsIntegrationAccountResponse",
     },
+    "v2.ListAzureOpenAIIntegrationAccounts": {
+        "operationResponseType": "AzureOpenAIIntegrationAccountsResponse",
+    },
+    "v2.CreateAzureOpenAIIntegrationAccount": {
+        "body": {
+            "type": "AzureOpenAIIntegrationAccountCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "AzureOpenAIIntegrationAccountResponse",
+    },
+    "v2.GetAzureOpenAIIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "AzureOpenAIIntegrationAccountResponse",
+    },
+    "v2.DeleteAzureOpenAIIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateAzureOpenAIIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "AzureOpenAIIntegrationAccountUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "AzureOpenAIIntegrationAccountResponse",
+    },
     "v2.ListChatGPTEnterpriseIntegrationAccounts": {
         "operationResponseType": "ChatGPTEnterpriseIntegrationAccountsResponse",
     },
