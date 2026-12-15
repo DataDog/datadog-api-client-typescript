@@ -8,6 +8,27 @@ Feature: Error Tracking
     And a valid "appKeyAuth" key in the system
     And an instance of "ErrorTracking" API
 
+  @skip @team:ddoghq/error-tracking
+  Scenario: Get the Error Tracking ingestion summary returns "Bad Request" response
+    Given operation "GetErrorTrackingIngestionSummary" enabled
+    And new "GetErrorTrackingIngestionSummary" request
+    And request contains "filter[from]" parameter with value {{ timestamp("now") }}000
+    And request contains "filter[to]" parameter with value {{ timestamp("now - 1h") }}000
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Get the Error Tracking ingestion summary returns "OK" response
+    Given operation "GetErrorTrackingIngestionSummary" enabled
+    And new "GetErrorTrackingIngestionSummary" request
+    And request contains "filter[from]" parameter with value {{ timestamp("now - 1h") }}000
+    And request contains "filter[to]" parameter with value {{ timestamp("now") }}000
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.type" is equal to "error_tracking_ingestion_summary"
+    And the response "data.attributes" has field "tracked_errors"
+    And the response "data.attributes" has field "skipped_errors"
+
   @team:ddoghq/error-tracking
   Scenario: Get the details of an error tracking issue returns "Bad Request" response
     Given new "GetIssue" request
@@ -40,6 +61,17 @@ Feature: Error Tracking
     And request contains "filter[samples.biases]" parameter with value ["latest"]
     When the request is sent
     Then the response status is 400 Bad Request
+
+  @team:ddoghq/error-tracking
+  Scenario: Get the details of an error tracking issue with lifecycle returns "OK" response
+    Given new "GetIssue" request
+    And there is a valid "issue" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And request contains "include" parameter with value ["lifecycle"]
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ issue.id }}"
+    And the response "data.relationships" has field "lifecycle"
 
   @replay-only @team:ddoghq/error-tracking
   Scenario: Get the details of an error tracking issue with samples returns "OK" response
@@ -87,6 +119,22 @@ Feature: Error Tracking
     And the response "data.id" is equal to "{{ issue.id }}"
     And the response "data.type" is equal to "error_tracking_issue_impact"
     And the response "data.attributes" has field "error_counts"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: List Error Tracking skip reasons returns "Bad Request" response
+    Given operation "ListErrorTrackingSkipReasons" enabled
+    And new "ListErrorTrackingSkipReasons" request
+    And request contains "filter[source]" parameter with value ["invalid-source"]
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: List Error Tracking skip reasons returns "OK" response
+    Given operation "ListErrorTrackingSkipReasons" enabled
+    And new "ListErrorTrackingSkipReasons" request
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data[0].type" is equal to "error_tracking_skip_reason"
 
   @generated @skip @team:ddoghq/error-tracking
   Scenario: Remove the assignee of an issue returns "Bad Request" response
@@ -208,3 +256,69 @@ Feature: Error Tracking
     When the request is sent
     Then the response status is 200 OK
     And the response "data.attributes.state" is equal to "RESOLVED"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "Bad Request" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And body with value {"data": {"id": "67d80aa3-36ff-44b9-a694-c501a7591737", "type": "team"}}
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "Not Found" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
+    And body with value {"data": {"id": "{{ dd_team.data.id }}", "type": "team"}}
+    When the request is sent
+    Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Add a team owner to an issue returns "OK" response
+    Given operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "AddErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And body with value {"data": {"id": "{{ dd_team.data.id }}", "type": "team"}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.id" is equal to "{{ issue.id }}"
+    And the response "data.relationships.team_owners.data" has item with field "id" with value "{{ dd_team.data.id }}"
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "Bad Request" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And request contains "team_id" parameter with value "invalid-id"
+    When the request is sent
+    Then the response status is 400 Bad Request
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "No Content" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And operation "AddErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "issue" in the system
+    And there is a valid "dd_team" in the system
+    And there is a valid "issue_team_owner" in the system
+    And request contains "issue_id" parameter from "issue.id"
+    And request contains "team_id" parameter from "dd_team.data.id"
+    When the request is sent
+    Then the response status is 204 No Content
+
+  @skip @team:ddoghq/error-tracking
+  Scenario: Remove a team owner from an issue returns "Not Found" response
+    Given operation "RemoveErrorTrackingIssueTeamOwner" enabled
+    And new "RemoveErrorTrackingIssueTeamOwner" request
+    And there is a valid "dd_team" in the system
+    And request contains "issue_id" parameter with value "67d80aa3-36ff-44b9-a694-c501a7591737"
+    And request contains "team_id" parameter from "dd_team.data.id"
+    When the request is sent
+    Then the response status is 404 Not Found

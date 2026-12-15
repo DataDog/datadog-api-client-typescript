@@ -14,7 +14,7 @@ Feature: Case Management
   Scenario: Add insights to a case returns "Bad Request" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -22,7 +22,7 @@ Feature: Case Management
   Scenario: Add insights to a case returns "Not Found" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -30,7 +30,7 @@ Feature: Case Management
   Scenario: Add insights to a case returns "OK" response
     Given new "AddCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -242,6 +242,17 @@ Feature: Case Management
     When the request is sent
     Then the response status is 404 Not Found
 
+  @skip-validation @team:ddoghq/case-management
+  Scenario: Create a case with insights returns "CREATED" response
+    Given new "CreateCase" request
+    And body with value {"data": {"attributes": {"priority": "NOT_DEFINED", "title": "Case with insights in {{ unique_hash }}", "type_id": "00000000-0000-0000-0000-000000000001", "insights": [{"type": "SECURITY_SIGNAL", "ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId"}, {"type": "ERROR_TRACKING", "ref": "/error-tracking/issue/2841440d-e780-4fe2-96cd-6a8c1d194da5", "resource_id": "2841440d-e780-4fe2-96cd-6a8c1d194da5"}]}, "relationships": {"project": {"data": {"id": "d4bbe1af-f36e-42f1-87c1-493ca35c320e", "type": "project"}}}, "type": "case"}}
+    When the request is sent
+    Then the response status is 201 CREATED
+    And the response "data.attributes.insights[0].type" is equal to "SECURITY_SIGNAL"
+    And the response "data.attributes.insights[0].resource_id" is equal to "AQAAAYvzExampleSignalId"
+    And the response "data.attributes.insights[1].type" is equal to "ERROR_TRACKING"
+    And the response "data.attributes.insights[1].resource_id" is equal to "2841440d-e780-4fe2-96cd-6a8c1d194da5"
+
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a maintenance window returns "Bad Request" response
     Given new "CreateMaintenanceWindow" request
@@ -290,21 +301,21 @@ Feature: Case Management
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "Bad Request" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 400 Bad Request
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "CREATED" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 201 CREATED
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Create a project returns "Not Found" response
     Given new "CreateProject" request
-    And body with value {"data": {"attributes": {"enabled_custom_case_types": [], "key": "SEC", "name": "Security Investigation"}, "type": "project"}}
+    And body with value {"data": {"type": "project", "attributes": {"name": "Security Investigation", "key": "SEC", "enabled_custom_case_types": [], "default_work_type_id": "00000000-0000-0000-0000-000000000001"}}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -331,6 +342,14 @@ Feature: Case Management
     And body with value {"data": {"attributes": {"action": {"data": {"handle": "workflow-handle-123"}, "type": "EXECUTE_WORKFLOW"}, "name": "Auto-assign workflow", "state": "ENABLED", "trigger": {"data": {}, "type": "CASE_CREATED"}}, "type": "rule"}}
     When the request is sent
     Then the response status is 404 Not Found
+
+  @skip @team:ddoghq/case-management
+  Scenario: Create an automation rule with integration template routing returns "Created" response
+    Given new "CreateCaseAutomationRule" request
+    And request contains "project_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"attributes": {"action": {"data": {"template_id": "8c6a4d6e-3f2b-4c1a-9e7d-2b5f0a1c9d84"}, "type": "ROUTE_TO_INTEGRATION"}, "name": "Route critical work items to Jira", "query": "priority:P1", "state": "ENABLED", "trigger": {"data": {}, "type": "CASE_UPDATED"}}, "type": "rule"}}
+    When the request is sent
+    Then the response status is 201 Created
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Delete a case link returns "Bad Request" response
@@ -887,7 +906,7 @@ Feature: Case Management
   Scenario: Remove insights from a case returns "Bad Request" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 400 Bad Request
 
@@ -895,7 +914,7 @@ Feature: Case Management
   Scenario: Remove insights from a case returns "Not Found" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 404 Not Found
 
@@ -903,7 +922,7 @@ Feature: Case Management
   Scenario: Remove insights from a case returns "OK" response
     Given new "RemoveCaseInsights" request
     And request contains "case_id" parameter from "REPLACE.ME"
-    And body with value {"data": {"attributes": {"insights": [{"ref": "/monitors/12345?q=total", "resource_id": "12345", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
+    And body with value {"data": {"attributes": {"insights": [{"ref": "/security/signals?event=AQAAAYvzExampleSignalId", "resource_id": "AQAAAYvzExampleSignalId", "type": "SECURITY_SIGNAL"}]}, "type": "case"}}
     When the request is sent
     Then the response status is 200 OK
 
@@ -1131,6 +1150,25 @@ Feature: Case Management
     Then the response status is 200 OK
     And the response "data" has field "id"
     And the response "data.attributes.name" is equal to "Updated Project Name {{ unique }}"
+
+  @team:ddoghq/case-management
+  Scenario: Update a project with a custom default work type returns "OK" response
+    Given there is a valid "case_type" in the system
+    And there is a valid "project" with a custom "case_type" in the system
+    And new "UpdateProject" request
+    And request contains "project_id" parameter from "project_with_type.data.id"
+    And body with value {"data": {"type": "project", "attributes": {"default_work_type_id": "{{ case_type.id }}"}}}
+    When the request is sent
+    Then the response status is 200 OK
+    And the response "data.attributes.default_work_type_id" is equal to "{{ case_type.id }}"
+
+  @skip @team:ddoghq/case-management
+  Scenario: Update a project with pinned Jira integration template returns "OK" response
+    Given new "UpdateProject" request
+    And request contains "project_id" parameter from "REPLACE.ME"
+    And body with value {"data": {"type": "project", "attributes": {"settings": {"integration_jira": {"template_id": "8c6a4d6e-3f2b-4c1a-9e7d-2b5f0a1c9d84", "inbound_creation": {"enabled": true, "work_type_id": "00000000-0000-0000-0000-000000000001"}}}}}}
+    When the request is sent
+    Then the response status is 200 OK
 
   @generated @skip @team:ddoghq/case-management
   Scenario: Update an automation rule returns "Bad Request" response

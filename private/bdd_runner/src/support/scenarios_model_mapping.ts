@@ -89,489 +89,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "IntakePayloadAccepted",
   },
-  "UsageMeteringApi.V1.GetDailyCustomReports": {
-    pageSize: {
-      type: "number",
-      format: "int64",
-    },
-    pageNumber: {
-      type: "number",
-      format: "int64",
-    },
-    sortDir: {
-      type: "UsageSortDirection",
-      format: "",
-    },
-    sort: {
-      type: "UsageSort",
-      format: "",
-    },
-    operationResponseType: "UsageCustomReportsResponse",
-  },
-  "UsageMeteringApi.V1.GetSpecifiedDailyCustomReports": {
-    reportId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "UsageSpecifiedCustomReportsResponse",
-  },
-  "UsageMeteringApi.V1.GetMonthlyCustomReports": {
-    pageSize: {
-      type: "number",
-      format: "int64",
-    },
-    pageNumber: {
-      type: "number",
-      format: "int64",
-    },
-    sortDir: {
-      type: "UsageSortDirection",
-      format: "",
-    },
-    sort: {
-      type: "UsageSort",
-      format: "",
-    },
-    operationResponseType: "UsageCustomReportsResponse",
-  },
-  "UsageMeteringApi.V1.GetSpecifiedMonthlyCustomReports": {
-    reportId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "UsageSpecifiedCustomReportsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageAnalyzedLogs": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageAnalyzedLogsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageAuditLogs": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageAuditLogsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageLambda": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageLambdaResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageBillableSummary": {
-    month: {
-      type: "Date",
-      format: "date-time",
-    },
-    includeConnectedAccounts: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "UsageBillableSummaryResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageCIApp": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageCIVisibilityResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageCloudSecurityPostureManagement": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageCloudSecurityPostureManagementResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageCWS": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageCWSResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageDBM": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageDBMResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageFargate": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageFargateResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageHosts": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageHostsResponse",
-  },
-  "UsageMeteringApi.V1.GetHourlyUsageAttribution": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    usageType: {
-      type: "HourlyUsageAttributionUsageType",
-      format: "",
-    },
-    nextRecordId: {
-      type: "string",
-      format: "",
-    },
-    tagBreakdownKeys: {
-      type: "string",
-      format: "",
-    },
-    includeDescendants: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "HourlyUsageAttributionResponse",
-  },
-  "UsageMeteringApi.V1.GetIncidentManagement": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageIncidentManagementResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageIndexedSpans": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageIndexedSpansResponse",
-  },
-  "UsageMeteringApi.V1.GetIngestedSpans": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageIngestedSpansResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageInternetOfThings": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageIoTResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageLogs": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageLogsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageLogsByRetention": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageLogsByRetentionResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageLogsByIndex": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    indexName: {
-      type: "Array<string>",
-      format: "",
-    },
-    operationResponseType: "UsageLogsByIndexResponse",
-  },
-  "UsageMeteringApi.V1.GetMonthlyUsageAttribution": {
-    startMonth: {
-      type: "Date",
-      format: "date-time",
-    },
-    endMonth: {
-      type: "Date",
-      format: "date-time",
-    },
-    fields: {
-      type: "MonthlyUsageAttributionSupportedMetrics",
-      format: "",
-    },
-    sortDirection: {
-      type: "UsageSortDirection",
-      format: "",
-    },
-    sortName: {
-      type: "MonthlyUsageAttributionSupportedMetrics",
-      format: "",
-    },
-    tagBreakdownKeys: {
-      type: "string",
-      format: "",
-    },
-    nextRecordId: {
-      type: "string",
-      format: "",
-    },
-    includeDescendants: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "MonthlyUsageAttributionResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageNetworkFlows": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageNetworkFlowsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageNetworkHosts": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageNetworkHostsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageOnlineArchive": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageOnlineArchiveResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageProfiling": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageProfilingResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageRumUnits": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageRumUnitsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageRumSessions": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    type: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "UsageRumSessionsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSDS": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageSDSResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSNMP": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageSNMPResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSummary": {
-    startMonth: {
-      type: "Date",
-      format: "date-time",
-    },
-    endMonth: {
-      type: "Date",
-      format: "date-time",
-    },
-    includeOrgDetails: {
-      type: "boolean",
-      format: "",
-    },
-    includeConnectedAccounts: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "UsageSummaryResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSynthetics": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageSyntheticsResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSyntheticsAPI": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageSyntheticsAPIResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageSyntheticsBrowser": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageSyntheticsBrowserResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageTimeseries": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageTimeseriesResponse",
-  },
-  "UsageMeteringApi.V1.GetUsageTopAvgMetrics": {
-    month: {
-      type: "Date",
-      format: "date-time",
-    },
-    day: {
-      type: "Date",
-      format: "date-time",
-    },
-    names: {
-      type: "Array<string>",
-      format: "",
-    },
-    limit: {
-      type: "number",
-      format: "int32",
-    },
-    nextRecordId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "UsageTopAvgMetricsResponse",
-  },
   "DashboardsApi.V1.ListDashboards": {
     filterShared: {
       type: "boolean",
@@ -2320,6 +1837,136 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
+  "UsageMeteringApi.V1.GetUsageBillableSummary": {
+    month: {
+      type: "Date",
+      format: "date-time",
+    },
+    includeConnectedAccounts: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "UsageBillableSummaryResponse",
+  },
+  "UsageMeteringApi.V1.GetHourlyUsageAttribution": {
+    startHr: {
+      type: "Date",
+      format: "date-time",
+    },
+    endHr: {
+      type: "Date",
+      format: "date-time",
+    },
+    usageType: {
+      type: "HourlyUsageAttributionUsageType",
+      format: "",
+    },
+    nextRecordId: {
+      type: "string",
+      format: "",
+    },
+    tagBreakdownKeys: {
+      type: "string",
+      format: "",
+    },
+    includeDescendants: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "HourlyUsageAttributionResponse",
+  },
+  "UsageMeteringApi.V1.GetUsageLogsByIndex": {
+    startHr: {
+      type: "Date",
+      format: "date-time",
+    },
+    endHr: {
+      type: "Date",
+      format: "date-time",
+    },
+    indexName: {
+      type: "Array<string>",
+      format: "",
+    },
+    operationResponseType: "UsageLogsByIndexResponse",
+  },
+  "UsageMeteringApi.V1.GetMonthlyUsageAttribution": {
+    startMonth: {
+      type: "Date",
+      format: "date-time",
+    },
+    endMonth: {
+      type: "Date",
+      format: "date-time",
+    },
+    fields: {
+      type: "MonthlyUsageAttributionSupportedMetrics",
+      format: "",
+    },
+    sortDirection: {
+      type: "UsageSortDirection",
+      format: "",
+    },
+    sortName: {
+      type: "MonthlyUsageAttributionSupportedMetrics",
+      format: "",
+    },
+    tagBreakdownKeys: {
+      type: "string",
+      format: "",
+    },
+    nextRecordId: {
+      type: "string",
+      format: "",
+    },
+    includeDescendants: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "MonthlyUsageAttributionResponse",
+  },
+  "UsageMeteringApi.V1.GetUsageSummary": {
+    startMonth: {
+      type: "Date",
+      format: "date-time",
+    },
+    endMonth: {
+      type: "Date",
+      format: "date-time",
+    },
+    includeOrgDetails: {
+      type: "boolean",
+      format: "",
+    },
+    includeConnectedAccounts: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "UsageSummaryResponse",
+  },
+  "UsageMeteringApi.V1.GetUsageTopAvgMetrics": {
+    month: {
+      type: "Date",
+      format: "date-time",
+    },
+    day: {
+      type: "Date",
+      format: "date-time",
+    },
+    names: {
+      type: "Array<string>",
+      format: "",
+    },
+    limit: {
+      type: "number",
+      format: "int32",
+    },
+    nextRecordId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "UsageTopAvgMetricsResponse",
+  },
   "UsersApi.V1.ListUsers": {
     operationResponseType: "UserListResponse",
   },
@@ -2537,884 +2184,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "FleetScheduleV2Response",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsCustomEvalConfigs": {
-    operationResponseType: "LLMObsCustomEvalConfigListResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsCustomEvalConfig": {
-    evalName: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsCustomEvalConfigResponse",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsCustomEvalConfig": {
-    evalName: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsCustomEvalConfigUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsCustomEvalConfig": {
-    evalName: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteractionsByTraceIDs": {
-    contentIds: {
-      type: "Array<string>",
-      format: "",
-    },
-    offset: {
-      type: "number",
-      format: "int32",
-    },
-    limit: {
-      type: "number",
-      format: "int32",
-    },
-    operationResponseType: "LLMObsAnnotatedInteractionsByTraceResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsAnnotationQueues": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    queueIds: {
-      type: "Array<string>",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueuesResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsAnnotationQueue": {
-    body: {
-      type: "LLMObsAnnotationQueueRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueueResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsAnnotationQueue": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsAnnotationQueue": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsAnnotationQueueUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueueResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteractions": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotatedInteractionsResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteraction": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    interactionId: {
-      type: "string",
-      format: "",
-    },
-    limit: {
-      type: "number",
-      format: "int32",
-    },
-    cursor: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotatedInteractionResponse",
-  },
-  "AgentObservabilityApi.V2.UpsertLLMObsAnnotations": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsAnnotationsRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationsResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsAnnotations": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDeleteAnnotationsRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDeleteAnnotationsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsAnnotationQueueInteractions": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsAnnotationQueueInteractionsRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueueInteractionsResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsAnnotationQueueInteractions": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDeleteAnnotationQueueInteractionsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsAnnotationQueueLabelSchema": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueueLabelSchemaResponse",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsAnnotationQueueLabelSchema": {
-    queueId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsAnnotationQueueLabelSchemaResponse",
-  },
-  "AgentObservabilityApi.V2.AggregateLLMObsExperimentation": {
-    body: {
-      type: "LLMObsExperimentationAnalyticsRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentationAnalyticsResponse",
-  },
-  "AgentObservabilityApi.V2.SearchLLMObsExperimentation": {
-    body: {
-      type: "LLMObsExperimentationSearchRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentationSearchResponse",
-  },
-  "AgentObservabilityApi.V2.SimpleSearchLLMObsExperimentation": {
-    body: {
-      type: "LLMObsExperimentationSimpleSearchRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentationSimpleSearchResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsExperiments": {
-    filterProjectId: {
-      type: "string",
-      format: "",
-    },
-    filterDatasetId: {
-      type: "string",
-      format: "",
-    },
-    filterId: {
-      type: "string",
-      format: "",
-    },
-    filterName: {
-      type: "string",
-      format: "",
-    },
-    filterExperiment: {
-      type: "string",
-      format: "",
-    },
-    filterMetadata: {
-      type: "string",
-      format: "",
-    },
-    filterParentExperimentId: {
-      type: "string",
-      format: "",
-    },
-    filterIsDeleted: {
-      type: "boolean",
-      format: "",
-    },
-    includeUserData: {
-      type: "boolean",
-      format: "",
-    },
-    includeDatasetNames: {
-      type: "boolean",
-      format: "",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "LLMObsExperimentsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsExperiment": {
-    body: {
-      type: "LLMObsExperimentRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsExperiments": {
-    body: {
-      type: "LLMObsDeleteExperimentsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsExperiment": {
-    experimentId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsExperimentUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsExperimentEventsV1": {
-    experimentId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentSpansResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsExperimentEvents": {
-    experimentId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsExperimentEventsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsIntegrationAccounts": {
-    integration: {
-      type: "LLMObsIntegrationName",
-      format: "",
-    },
-    operationResponseType: "Array<LLMObsIntegrationAccount>",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsIntegrationInference": {
-    integration: {
-      type: "LLMObsIntegrationName",
-      format: "",
-    },
-    accountId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsIntegrationInferenceRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsIntegrationInferenceResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsIntegrationModels": {
-    integration: {
-      type: "LLMObsIntegrationName",
-      format: "",
-    },
-    accountId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "Array<LLMObsIntegrationModel>",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsProjects": {
-    filterId: {
-      type: "string",
-      format: "",
-    },
-    filterName: {
-      type: "string",
-      format: "",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "LLMObsProjectsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsProject": {
-    body: {
-      type: "LLMObsProjectRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsProjectResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsProjects": {
-    body: {
-      type: "LLMObsDeleteProjectsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsProject": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsProjectUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsProjectResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPrompts": {
-    filterPromptId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsPrompt": {
-    body: {
-      type: "LLMObsCreatePromptRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsCreatePromptResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsPrompt": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    label: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptSDKResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsPrompt": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsDeletedPromptResponse",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsPrompt": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsUpdatePromptRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPromptVersions": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptVersionsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsPromptVersion": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsCreatePromptVersionRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptVersionResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsPromptVersion": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    version: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "LLMObsPromptVersionResponse",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsPromptVersion": {
-    promptId: {
-      type: "string",
-      format: "",
-    },
-    version: {
-      type: "number",
-      format: "int64",
-    },
-    body: {
-      type: "LLMObsUpdatePromptVersionRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsPromptVersionResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsSpans": {
-    filterFrom: {
-      type: "string",
-      format: "",
-    },
-    filterTo: {
-      type: "string",
-      format: "",
-    },
-    filterQuery: {
-      type: "string",
-      format: "",
-    },
-    filterSpanId: {
-      type: "string",
-      format: "",
-    },
-    filterTraceId: {
-      type: "string",
-      format: "",
-    },
-    filterSpanKind: {
-      type: "string",
-      format: "",
-    },
-    filterSpanName: {
-      type: "string",
-      format: "",
-    },
-    filterMlApp: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    sort: {
-      type: "string",
-      format: "",
-    },
-    includeAttachments: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "LLMObsSpansResponse",
-  },
-  "AgentObservabilityApi.V2.SearchLLMObsSpans": {
-    body: {
-      type: "LLMObsSearchSpansRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsSpansResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsClusteredPoints": {
-    topicId: {
-      type: "string",
-      format: "",
-    },
-    pageSize: {
-      type: "number",
-      format: "int64",
-    },
-    pageToken: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsClusteredPointsResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsConfigs": {
-    operationResponseType: "LLMObsPatternsConfigsResponse",
-  },
-  "AgentObservabilityApi.V2.UpsertLLMObsPatternsConfig": {
-    body: {
-      type: "LLMObsPatternsConfigUpsertRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsConfigResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsPatternsConfig": {
-    operationResponseType: "LLMObsPatternsConfigResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsPatternsConfig": {
-    configId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsRuns": {
-    configId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsRunsResponse",
-  },
-  "AgentObservabilityApi.V2.TriggerLLMObsPatterns": {
-    body: {
-      type: "LLMObsPatternsTriggerRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsTriggerResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsPatternsRunStatus": {
-    configId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsRunStatusResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsTemplates": {
-    operationResponseType: "LLMObsPatternsTemplatesResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsTopics": {
-    configId: {
-      type: "string",
-      format: "",
-    },
-    runId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsTopicsResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsPatternsTopicsWithClusteredPoints": {
-    configId: {
-      type: "string",
-      format: "",
-    },
-    runId: {
-      type: "string",
-      format: "",
-    },
-    includeMetrics: {
-      type: "boolean",
-      format: "",
-    },
-    operationResponseType: "LLMObsPatternsTopicsWithClusteredPointsResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsDatasets": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    filterName: {
-      type: "string",
-      format: "",
-    },
-    filterId: {
-      type: "string",
-      format: "",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "LLMObsDatasetsResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsDataset": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsDatasets": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDeleteDatasetsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsDataset": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetResponse",
-  },
-  "AgentObservabilityApi.V2.BatchUpdateLLMObsDataset": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetBatchUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
-  },
-  "AgentObservabilityApi.V2.CloneLLMObsDataset": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetCloneRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetResponse",
-  },
-  "AgentObservabilityApi.V2.GetLLMObsDatasetDraftState": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetDraftStateResponse",
-  },
-  "AgentObservabilityApi.V2.LockLLMObsDatasetDraftState": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetDraftStateResponse",
-  },
-  "AgentObservabilityApi.V2.UnlockLLMObsDatasetDraftState": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.ExportLLMObsDataset": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    format: {
-      type: "LLMObsDatasetExportFormat",
-      format: "",
-    },
-    version: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "string",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsDatasetRecords": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    filterVersion: {
-      type: "number",
-      format: "int64",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    operationResponseType: "LLMObsDatasetRecordsListResponse",
-  },
-  "AgentObservabilityApi.V2.CreateLLMObsDatasetRecords": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetRecordsRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
-  },
-  "AgentObservabilityApi.V2.UpdateLLMObsDatasetRecords": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetRecordsUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
-  },
-  "AgentObservabilityApi.V2.DeleteLLMObsDatasetRecords": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDeleteDatasetRecordsRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.RestoreLLMObsDatasetVersion": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "LLMObsDatasetRestoreVersionRequest",
-      format: "",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsDatasetVersions": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsDatasetVersionsResponse",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsExperimentEventsV2": {
-    experimentId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentEventsV2Response",
-  },
-  "AgentObservabilityApi.V2.UploadLLMObsDatasetRecordsFile": {
-    projectId: {
-      type: "string",
-      format: "",
-    },
-    datasetId: {
-      type: "string",
-      format: "",
-    },
-    deduplicate: {
-      type: "boolean",
-      format: "",
-    },
-    overwrite: {
-      type: "boolean",
-      format: "",
-    },
-    tags: {
-      type: "Array<string>",
-      format: "",
-    },
-    includeUserData: {
-      type: "boolean",
-      format: "",
-    },
-    file: {
-      type: "HttpFile",
-      format: "binary",
-    },
-    operationResponseType: "{}",
-  },
-  "AgentObservabilityApi.V2.ListLLMObsExperimentEvents": {
-    experimentId: {
-      type: "string",
-      format: "",
-    },
-    pageLimit: {
-      type: "number",
-      format: "int64",
-    },
-    pageCursor: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "LLMObsExperimentEventsV2Response",
   },
   "ActionsDatastoresApi.V2.ListDatastores": {
     operationResponseType: "DatastoreArray",
@@ -3668,6 +2437,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     countBy: {
       type: "AgentHealthIssuesCountBy",
       format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    pageOffset: {
+      type: "number",
+      format: "int64",
     },
     filterSeverity: {
       type: "string",
@@ -5193,6 +3970,69 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "AiGatewayProviderResponse",
   },
+  "AIGatewayApi.V2.DeleteAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelCatalogEntryResponse",
+  },
+  "AIGatewayApi.V2.GetAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.UpdateAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AiGatewayModelPricingRequest",
+      format: "",
+    },
+    operationResponseType: "AiGatewayModelPricingResponse",
+  },
+  "AIGatewayApi.V2.DeleteAIGatewayModelPricingByCanonical": {
+    providerId: {
+      type: "number",
+      format: "int64",
+    },
+    canonical: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
   "AIGatewayApi.V2.ListAiGatewayModels": {
     providerId: {
       type: "number",
@@ -6264,68 +5104,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "ListRelationCatalogResponse",
   },
-  "ChangeManagementApi.V2.CreateChangeRequest": {
-    body: {
-      type: "ChangeRequestCreateRequest",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
-  "ChangeManagementApi.V2.GetChangeRequest": {
-    changeRequestId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
-  "ChangeManagementApi.V2.UpdateChangeRequest": {
-    changeRequestId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "ChangeRequestUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
-  "ChangeManagementApi.V2.CreateChangeRequestBranch": {
-    changeRequestId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "ChangeRequestBranchCreateRequest",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
-  "ChangeManagementApi.V2.DeleteChangeRequestDecision": {
-    changeRequestId: {
-      type: "string",
-      format: "",
-    },
-    decisionId: {
-      type: "string",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
-  "ChangeManagementApi.V2.UpdateChangeRequestDecision": {
-    changeRequestId: {
-      type: "string",
-      format: "",
-    },
-    decisionId: {
-      type: "string",
-      format: "",
-    },
-    body: {
-      type: "ChangeRequestDecisionUpdateRequest",
-      format: "",
-    },
-    operationResponseType: "ChangeRequestResponse",
-  },
   "CIVisibilityGitHubAccountsApi.V2.ListCIAppGitHubAccounts": {
     operationResponseType: "CIAppGitHubAccountsResponse",
   },
@@ -6999,6 +5777,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "MuteFindingsResponse",
   },
+  "SecurityMonitoringApi.V2.ListSecurityFindingsNotificationRules": {
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "FindingNotificationRuleListResponse",
+  },
+  "SecurityMonitoringApi.V2.CreateSecurityFindingsNotificationRule": {
+    body: {
+      type: "CreateFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.SendSecurityFindingsNotificationPreview": {
+    body: {
+      type: "PreviewFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationPreviewResponse",
+  },
+  "SecurityMonitoringApi.V2.GetSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.UpdateSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "UpdateFindingNotificationRuleRequest",
+      format: "",
+    },
+    operationResponseType: "FindingNotificationRuleResponse",
+  },
+  "SecurityMonitoringApi.V2.DeleteSecurityFindingsNotificationRule": {
+    notificationRuleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
   "SecurityMonitoringApi.V2.SearchSecurityFindings": {
     body: {
       type: "SecurityFindingsSearchRequest",
@@ -7036,6 +5864,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       type: "string",
       format: "",
     },
+    filterStatus: {
+      type: "Array<RemediationGroupStatus>",
+      format: "",
+    },
+    filterAssigneeId: {
+      type: "Array<string>",
+      format: "",
+    },
     sort: {
       type: "string",
       format: "",
@@ -7053,6 +5889,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "SearchRemediationGroupsResponse",
+  },
+  "SecurityMonitoringApi.V2.GetRemediationGroup": {
+    remediationGroupId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "GetRemediationGroupResponse",
   },
   "SecurityMonitoringApi.V2.ListAssetsSBOMs": {
     pageToken: {
@@ -7701,6 +6544,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "SecurityMonitoringIntegrationConfigResponse",
+  },
+  "SecurityMonitoringApi.V2.GetAWSIdentityCenterAWSAccounts": {
+    operationResponseType:
+      "SecurityMonitoringAWSIdentityCenterAWSAccountsResponse",
   },
   "SecurityMonitoringApi.V2.GetEntraIdAzureAppRegistrations": {
     operationResponseType:
@@ -9324,6 +8171,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "CostRecommendationArray",
   },
+  "CloudCostManagementApi.V2.AggregateCostRecommendations": {
+    body: {
+      type: "RecommendationsAggregateRequest",
+      format: "",
+    },
+    operationResponseType: "RecommendationsAggregateResponse",
+  },
   "CloudCostManagementApi.V2.ListCostTagDescriptions": {
     filterCloud: {
       type: "string",
@@ -9667,17 +8521,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "UsageMeteringApi.V2.GetUsageApplicationSecurityMonitoring": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageApplicationSecurityMonitoringResponse",
-  },
   "UsageMeteringApi.V2.GetBillingDimensionMapping": {
     filterMonth: {
       type: "Date",
@@ -9789,17 +8632,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "HourlyUsageResponse",
   },
-  "UsageMeteringApi.V2.GetUsageLambdaTracedInvocations": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageLambdaTracedInvocationsResponse",
-  },
   "UsageMeteringApi.V2.GetUsageMonthlyResources": {
     filterBillingDimension: {
       type: "string",
@@ -9826,17 +8658,6 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "MonthlyResourcesResponse",
-  },
-  "UsageMeteringApi.V2.GetUsageObservabilityPipelines": {
-    startHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    endHr: {
-      type: "Date",
-      format: "date-time",
-    },
-    operationResponseType: "UsageObservabilityPipelinesResponse",
   },
   "UsageMeteringApi.V2.GetProjectedCost": {
     view: {
@@ -10906,6 +9727,36 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "MonitorDowntimeMatchResponse",
   },
+  "ErrorTrackingApi.V2.ListErrorTrackingSkipReasons": {
+    filterId: {
+      type: "Array<string>",
+      format: "",
+    },
+    filterSource: {
+      type: "Array<ErrorTrackingIngestionSource>",
+      format: "",
+    },
+    operationResponseType: "ErrorTrackingSkipReasonsResponse",
+  },
+  "ErrorTrackingApi.V2.GetErrorTrackingIngestionSummary": {
+    filterFrom: {
+      type: "number",
+      format: "int64",
+    },
+    filterTo: {
+      type: "number",
+      format: "int64",
+    },
+    filterQuery: {
+      type: "string",
+      format: "",
+    },
+    filterSource: {
+      type: "Array<ErrorTrackingIngestionSource>",
+      format: "",
+    },
+    operationResponseType: "ErrorTrackingIngestionSummaryResponse",
+  },
   "ErrorTrackingApi.V2.SearchIssues": {
     include: {
       type: "Array<SearchIssuesIncludeQueryParameterItem>",
@@ -10986,6 +9837,28 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "IssueResponse",
+  },
+  "ErrorTrackingApi.V2.AddErrorTrackingIssueTeamOwner": {
+    issueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "IssueAddTeamOwnerRequest",
+      format: "",
+    },
+    operationResponseType: "IssueResponse",
+  },
+  "ErrorTrackingApi.V2.RemoveErrorTrackingIssueTeamOwner": {
+    issueId: {
+      type: "string",
+      format: "",
+    },
+    teamId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
   },
   "EndUserDeviceMonitoringApi.V2.GetEUDMDevices": {
     bssid: {
@@ -11925,6 +10798,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "ListFeatureFlagsResponse",
   },
   "FeatureFlagsApi.V2.CreateFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     body: {
       type: "CreateFeatureFlagRequest",
       format: "",
@@ -12084,6 +10961,32 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "string",
   },
+  "FeatureFlagsApi.V2.ListSavedFilters": {
+    search: {
+      type: "string",
+      format: "",
+    },
+    offset: {
+      type: "number",
+      format: "int64",
+    },
+    includeArchived: {
+      type: "boolean",
+      format: "",
+    },
+    includeRules: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "SavedFiltersListResponse",
+  },
+  "FeatureFlagsApi.V2.CreateSavedFilter": {
+    body: {
+      type: "CreateSavedFilterRequest",
+      format: "",
+    },
+    operationResponseType: "SavedFilterResponse",
+  },
   "FeatureFlagsApi.V2.GetSavedFilter": {
     savedFilterId: {
       type: "string",
@@ -12102,6 +11005,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "SavedFilterResponse",
   },
+  "FeatureFlagsApi.V2.ArchiveSavedFilter": {
+    savedFilterId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "{}",
+  },
+  "FeatureFlagsApi.V2.GetFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.DeleteFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "{}",
+  },
+  "FeatureFlagsApi.V2.ApplyFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.ApproveFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "ApproveFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
+  "FeatureFlagsApi.V2.RejectFlagSuggestion": {
+    suggestionId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "RejectFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
   "FeatureFlagsApi.V2.GetFeatureFlag": {
     featureFlagId: {
       type: "string",
@@ -12110,6 +11063,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.UpdateFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12121,6 +11078,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.ArchiveFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12135,6 +11096,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     environmentId: {
       type: "string",
       format: "uuid",
+    },
+    defaultVariantKey: {
+      type: "string",
+      format: "",
     },
     body: {
       type: "OverwriteAllocationsRequest",
@@ -12179,7 +11144,33 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
+  "FeatureFlagsApi.V2.UpdateFeatureFlagApprovals": {
+    featureFlagId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "UpdateFeatureFlagApprovalsRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagResponse",
+  },
+  "FeatureFlagsApi.V2.CreateFlagSuggestion": {
+    featureFlagId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "CreateFlagSuggestionRequest",
+      format: "",
+    },
+    operationResponseType: "FeatureFlagSuggestionResponse",
+  },
   "FeatureFlagsApi.V2.UnarchiveFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12187,6 +11178,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "FeatureFlagResponse",
   },
   "FeatureFlagsApi.V2.CreateVariantForFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12198,6 +11193,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "VariantResponse",
   },
   "FeatureFlagsApi.V2.UpdateVariantForFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -12213,6 +11212,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "{}",
   },
   "FeatureFlagsApi.V2.DeleteVariantFromFeatureFlag": {
+    creationSource: {
+      type: "FeatureFlagCreationSource",
+      format: "",
+    },
     featureFlagId: {
       type: "string",
       format: "uuid",
@@ -13960,6 +12963,41 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "NebiusCloudIntegrationAccountResponse",
   },
+  "OpenAIAuditLogsIntegrationApi.V2.ListOpenAIAuditLogsIntegrationAccounts": {
+    operationResponseType: "OpenAIAuditLogsIntegrationAccountsResponse",
+  },
+  "OpenAIAuditLogsIntegrationApi.V2.CreateOpenAIAuditLogsIntegrationAccount": {
+    body: {
+      type: "OpenAIAuditLogsIntegrationAccountCreateRequest",
+      format: "",
+    },
+    operationResponseType: "OpenAIAuditLogsIntegrationAccountResponse",
+  },
+  "OpenAIAuditLogsIntegrationApi.V2.GetOpenAIAuditLogsIntegrationAccount": {
+    accountId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "OpenAIAuditLogsIntegrationAccountResponse",
+  },
+  "OpenAIAuditLogsIntegrationApi.V2.DeleteOpenAIAuditLogsIntegrationAccount": {
+    accountId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "OpenAIAuditLogsIntegrationApi.V2.UpdateOpenAIAuditLogsIntegrationAccount": {
+    accountId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "OpenAIAuditLogsIntegrationAccountUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "OpenAIAuditLogsIntegrationAccountResponse",
+  },
   "OpenAICodexIntegrationApi.V2.ListOpenAICodexIntegrationAccounts": {
     operationResponseType: "OpenAICodexIntegrationAccountsResponse",
   },
@@ -14240,6 +13278,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "AWSCcmConfigValidationResponse",
+  },
+  "AWSIntegrationApi.V2.ValidateAWSManagedPolicy": {
+    body: {
+      type: "AWSManagedPolicyValidationRequest",
+      format: "",
+    },
+    operationResponseType: "AWSManagedPolicyValidationResponse",
   },
   "AWSLogsIntegrationApi.V2.ListAWSLogsServices": {
     operationResponseType: "AWSLogsServicesResponse",
@@ -15104,6 +14149,895 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "IPAllowlistResponse",
   },
+  "OrchestrationApi.V2.GetClusterAutoscalingPeriodicRecommendations": {
+    clusterName: {
+      type: "string",
+      format: "",
+    },
+    filterClusterId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "ClusterAutoscalingRecommendationsResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteractionsByTraceIDs": {
+    contentIds: {
+      type: "Array<string>",
+      format: "",
+    },
+    offset: {
+      type: "number",
+      format: "int32",
+    },
+    limit: {
+      type: "number",
+      format: "int32",
+    },
+    operationResponseType: "LLMObsAnnotatedInteractionsByTraceResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsAnnotationQueues": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    queueIds: {
+      type: "Array<string>",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueuesResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsAnnotationQueue": {
+    body: {
+      type: "LLMObsAnnotationQueueRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueueResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsAnnotationQueue": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsAnnotationQueue": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsAnnotationQueueUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueueResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteractions": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotatedInteractionsResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsAnnotatedInteraction": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    interactionId: {
+      type: "string",
+      format: "",
+    },
+    limit: {
+      type: "number",
+      format: "int32",
+    },
+    cursor: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotatedInteractionResponse",
+  },
+  "AgentObservabilityApi.V2.UpsertLLMObsAnnotations": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsAnnotationsRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationsResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsAnnotations": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDeleteAnnotationsRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDeleteAnnotationsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsAnnotationQueueInteractions": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsAnnotationQueueInteractionsRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueueInteractionsResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsAnnotationQueueInteractions": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDeleteAnnotationQueueInteractionsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsAnnotationQueueLabelSchema": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueueLabelSchemaResponse",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsAnnotationQueueLabelSchema": {
+    queueId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsAnnotationQueueLabelSchemaUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsAnnotationQueueLabelSchemaResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsCustomEvalConfigs": {
+    operationResponseType: "LLMObsCustomEvalConfigListResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsCustomEvalConfig": {
+    evalName: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsCustomEvalConfigResponse",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsCustomEvalConfig": {
+    evalName: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsCustomEvalConfigUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsCustomEvalConfig": {
+    evalName: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.AggregateLLMObsExperimentation": {
+    body: {
+      type: "LLMObsExperimentationAnalyticsRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentationAnalyticsResponse",
+  },
+  "AgentObservabilityApi.V2.SearchLLMObsExperimentation": {
+    body: {
+      type: "LLMObsExperimentationSearchRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentationSearchResponse",
+  },
+  "AgentObservabilityApi.V2.SimpleSearchLLMObsExperimentation": {
+    body: {
+      type: "LLMObsExperimentationSimpleSearchRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentationSimpleSearchResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsExperiments": {
+    filterProjectId: {
+      type: "string",
+      format: "",
+    },
+    filterDatasetId: {
+      type: "string",
+      format: "",
+    },
+    filterId: {
+      type: "string",
+      format: "",
+    },
+    filterName: {
+      type: "string",
+      format: "",
+    },
+    filterExperiment: {
+      type: "string",
+      format: "",
+    },
+    filterMetadata: {
+      type: "string",
+      format: "",
+    },
+    filterParentExperimentId: {
+      type: "string",
+      format: "",
+    },
+    filterIsDeleted: {
+      type: "boolean",
+      format: "",
+    },
+    includeUserData: {
+      type: "boolean",
+      format: "",
+    },
+    includeDatasetNames: {
+      type: "boolean",
+      format: "",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "LLMObsExperimentsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsExperiment": {
+    body: {
+      type: "LLMObsExperimentRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsExperiments": {
+    body: {
+      type: "LLMObsDeleteExperimentsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsExperiment": {
+    experimentId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsExperimentUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsExperimentEventsV1": {
+    experimentId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentSpansResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsExperimentEvents": {
+    experimentId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsExperimentEventsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsIntegrationAccounts": {
+    integration: {
+      type: "LLMObsIntegrationName",
+      format: "",
+    },
+    operationResponseType: "Array<LLMObsIntegrationAccount>",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsIntegrationInference": {
+    integration: {
+      type: "LLMObsIntegrationName",
+      format: "",
+    },
+    accountId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsIntegrationInferenceRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsIntegrationInferenceResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsIntegrationModels": {
+    integration: {
+      type: "LLMObsIntegrationName",
+      format: "",
+    },
+    accountId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "Array<LLMObsIntegrationModel>",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsProjects": {
+    filterId: {
+      type: "string",
+      format: "",
+    },
+    filterName: {
+      type: "string",
+      format: "",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "LLMObsProjectsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsProject": {
+    body: {
+      type: "LLMObsProjectRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsProjectResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsProjects": {
+    body: {
+      type: "LLMObsDeleteProjectsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsProject": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsProjectUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsProjectResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPrompts": {
+    filterPromptId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsPrompt": {
+    body: {
+      type: "LLMObsCreatePromptRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsCreatePromptResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsPrompt": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    label: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptSDKResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsPrompt": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsDeletedPromptResponse",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsPrompt": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsUpdatePromptRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPromptVersions": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptVersionsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsPromptVersion": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsCreatePromptVersionRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptVersionResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsPromptVersion": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    version: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "LLMObsPromptVersionResponse",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsPromptVersion": {
+    promptId: {
+      type: "string",
+      format: "",
+    },
+    version: {
+      type: "number",
+      format: "int64",
+    },
+    body: {
+      type: "LLMObsUpdatePromptVersionRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsPromptVersionResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsSpans": {
+    filterFrom: {
+      type: "string",
+      format: "",
+    },
+    filterTo: {
+      type: "string",
+      format: "",
+    },
+    filterQuery: {
+      type: "string",
+      format: "",
+    },
+    filterSpanId: {
+      type: "string",
+      format: "",
+    },
+    filterTraceId: {
+      type: "string",
+      format: "",
+    },
+    filterSpanKind: {
+      type: "string",
+      format: "",
+    },
+    filterSpanName: {
+      type: "string",
+      format: "",
+    },
+    filterMlApp: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    sort: {
+      type: "string",
+      format: "",
+    },
+    includeAttachments: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "LLMObsSpansResponse",
+  },
+  "AgentObservabilityApi.V2.SearchLLMObsSpans": {
+    body: {
+      type: "LLMObsSearchSpansRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsSpansResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsClusteredPoints": {
+    topicId: {
+      type: "string",
+      format: "",
+    },
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageToken: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsClusteredPointsResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsConfigs": {
+    operationResponseType: "LLMObsPatternsConfigsResponse",
+  },
+  "AgentObservabilityApi.V2.UpsertLLMObsPatternsConfig": {
+    body: {
+      type: "LLMObsPatternsConfigUpsertRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsConfigResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsPatternsConfig": {
+    operationResponseType: "LLMObsPatternsConfigResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsPatternsConfig": {
+    configId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsRuns": {
+    configId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsRunsResponse",
+  },
+  "AgentObservabilityApi.V2.TriggerLLMObsPatterns": {
+    body: {
+      type: "LLMObsPatternsTriggerRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsTriggerResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsPatternsRunStatus": {
+    configId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsRunStatusResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsTemplates": {
+    operationResponseType: "LLMObsPatternsTemplatesResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsTopics": {
+    configId: {
+      type: "string",
+      format: "",
+    },
+    runId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsTopicsResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsPatternsTopicsWithClusteredPoints": {
+    configId: {
+      type: "string",
+      format: "",
+    },
+    runId: {
+      type: "string",
+      format: "",
+    },
+    includeMetrics: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "LLMObsPatternsTopicsWithClusteredPointsResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsDatasets": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    filterName: {
+      type: "string",
+      format: "",
+    },
+    filterId: {
+      type: "string",
+      format: "",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "LLMObsDatasetsResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsDataset": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsDatasets": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDeleteDatasetsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsDataset": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetResponse",
+  },
+  "AgentObservabilityApi.V2.BatchUpdateLLMObsDataset": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetBatchUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
+  },
+  "AgentObservabilityApi.V2.CloneLLMObsDataset": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetCloneRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetResponse",
+  },
+  "AgentObservabilityApi.V2.GetLLMObsDatasetDraftState": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetDraftStateResponse",
+  },
+  "AgentObservabilityApi.V2.LockLLMObsDatasetDraftState": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetDraftStateResponse",
+  },
+  "AgentObservabilityApi.V2.UnlockLLMObsDatasetDraftState": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.ExportLLMObsDataset": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    format: {
+      type: "LLMObsDatasetExportFormat",
+      format: "",
+    },
+    version: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "string",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsDatasetRecords": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    filterVersion: {
+      type: "number",
+      format: "int64",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "LLMObsDatasetRecordsListResponse",
+  },
+  "AgentObservabilityApi.V2.CreateLLMObsDatasetRecords": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetRecordsRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
+  },
+  "AgentObservabilityApi.V2.UpdateLLMObsDatasetRecords": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetRecordsUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetRecordsMutationResponse",
+  },
+  "AgentObservabilityApi.V2.DeleteLLMObsDatasetRecords": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDeleteDatasetRecordsRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.RestoreLLMObsDatasetVersion": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "LLMObsDatasetRestoreVersionRequest",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsDatasetVersions": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsDatasetVersionsResponse",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsExperimentEventsV2": {
+    experimentId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentEventsV2Response",
+  },
+  "AgentObservabilityApi.V2.UploadLLMObsDatasetRecordsFile": {
+    projectId: {
+      type: "string",
+      format: "",
+    },
+    datasetId: {
+      type: "string",
+      format: "",
+    },
+    deduplicate: {
+      type: "boolean",
+      format: "",
+    },
+    overwrite: {
+      type: "boolean",
+      format: "",
+    },
+    tags: {
+      type: "Array<string>",
+      format: "",
+    },
+    includeUserData: {
+      type: "boolean",
+      format: "",
+    },
+    file: {
+      type: "HttpFile",
+      format: "binary",
+    },
+    operationResponseType: "{}",
+  },
+  "AgentObservabilityApi.V2.ListLLMObsExperimentEvents": {
+    experimentId: {
+      type: "string",
+      format: "",
+    },
+    pageLimit: {
+      type: "number",
+      format: "int64",
+    },
+    pageCursor: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "LLMObsExperimentEventsV2Response",
+  },
   "LogsApi.V2.SubmitLog": {
     contentEncoding: {
       type: "ContentEncoding",
@@ -15598,6 +15532,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "TagIndexingRuleExemptionsResponse",
+  },
+  "MetricsApi.V2.ListMetricMetadata": {
+    filterMetricName: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "MetricMetadataListResponse",
   },
   "MetricsApi.V2.ListTagIndexingRules": {
     pageLimit: {
@@ -16713,6 +16654,16 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "ScheduleOnCallResponders",
   },
+  "OnCallApi.V2.ListOnCallTeams": {
+    operationResponseType: "OnCallTeamsResponse",
+  },
+  "OnCallApi.V2.GetOnCallTeam": {
+    teamId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "OnCallTeamResponse",
+  },
   "OnCallApi.V2.GetTeamOnCallUsers": {
     include: {
       type: "string",
@@ -17631,56 +17582,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "ProductAnalyticsSankeyResponse",
   },
-  "RumAudienceManagementApi.V2.GetAccountFacetInfo": {
+  "RUMAudienceManagementApi.V2.GetAccountFacetInfo": {
     body: {
       type: "FacetInfoRequest",
       format: "",
     },
     operationResponseType: "FacetInfoResponse",
   },
-  "RumAudienceManagementApi.V2.QueryAccounts": {
+  "RUMAudienceManagementApi.V2.QueryAccounts": {
     body: {
       type: "QueryAccountRequest",
       format: "",
     },
     operationResponseType: "QueryResponse",
   },
-  "RumAudienceManagementApi.V2.QueryEventFilteredUsers": {
+  "RUMAudienceManagementApi.V2.QueryEventFilteredUsers": {
     body: {
       type: "QueryEventFilteredUsersRequest",
       format: "",
     },
     operationResponseType: "QueryResponse",
   },
-  "RumAudienceManagementApi.V2.GetUserFacetInfo": {
+  "RUMAudienceManagementApi.V2.GetUserFacetInfo": {
     body: {
       type: "FacetInfoRequest",
       format: "",
     },
     operationResponseType: "FacetInfoResponse",
   },
-  "RumAudienceManagementApi.V2.QueryUsers": {
+  "RUMAudienceManagementApi.V2.QueryUsers": {
     body: {
       type: "QueryUsersRequest",
       format: "",
     },
     operationResponseType: "QueryResponse",
   },
-  "RumAudienceManagementApi.V2.DeleteUserProfile": {
+  "RUMAudienceManagementApi.V2.DeleteUserProfile": {
     userId: {
       type: "string",
       format: "",
     },
     operationResponseType: "{}",
   },
-  "RumAudienceManagementApi.V2.GetMapping": {
+  "RUMAudienceManagementApi.V2.GetMapping": {
     entity: {
       type: "string",
       format: "",
     },
     operationResponseType: "GetMappingResponse",
   },
-  "RumAudienceManagementApi.V2.UpdateConnection": {
+  "RUMAudienceManagementApi.V2.UpdateConnection": {
     entity: {
       type: "string",
       format: "",
@@ -17691,7 +17642,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumAudienceManagementApi.V2.CreateConnection": {
+  "RUMAudienceManagementApi.V2.CreateConnection": {
     entity: {
       type: "string",
       format: "",
@@ -17702,7 +17653,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumAudienceManagementApi.V2.DeleteConnection": {
+  "RUMAudienceManagementApi.V2.DeleteConnection": {
     id: {
       type: "string",
       format: "",
@@ -17713,7 +17664,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumAudienceManagementApi.V2.ListConnections": {
+  "RUMAudienceManagementApi.V2.ListConnections": {
     entity: {
       type: "string",
       format: "",
@@ -17969,6 +17920,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     operationResponseType: "{}",
   },
   "ApplicationSecurityApi.V2.ListApplicationSecurityWAFPolicies": {
+    filterEnv: {
+      type: "string",
+      format: "",
+    },
+    filterService: {
+      type: "string",
+      format: "",
+    },
     operationResponseType: "ApplicationSecurityPolicyListResponse",
   },
   "ApplicationSecurityApi.V2.CreateApplicationSecurityWafPolicy": {
@@ -18109,25 +18068,25 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "CloudWorkloadSecurityAgentRuleResponse",
   },
-  "RUMRemoteConfigApi.V2.GetRumSdkConfig": {
+  "RUMRemoteConfigApi.V2.GetRUMSdkConfig": {
     configId: {
       type: "string",
       format: "",
     },
-    operationResponseType: "RumSdkConfigResponse",
+    operationResponseType: "RUMSdkConfigResponse",
   },
-  "RUMRemoteConfigApi.V2.UpdateRumSdkConfig": {
+  "RUMRemoteConfigApi.V2.UpdateRUMSdkConfig": {
     configId: {
       type: "string",
       format: "",
     },
     body: {
-      type: "RumSdkConfigUpdateRequest",
+      type: "RUMSdkConfigUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumSdkConfigResponse",
+    operationResponseType: "RUMSdkConfigResponse",
   },
-  "RumReplayHeatmapsApi.V2.ListReplayHeatmapSnapshots": {
+  "RUMReplayHeatmapsApi.V2.ListReplayHeatmapSnapshots": {
     filterDeviceType: {
       type: "string",
       format: "",
@@ -18142,25 +18101,25 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     filterApplicationId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "SnapshotArray",
   },
-  "RumReplayHeatmapsApi.V2.CreateReplayHeatmapSnapshot": {
+  "RUMReplayHeatmapsApi.V2.CreateReplayHeatmapSnapshot": {
     body: {
       type: "SnapshotCreateRequest",
       format: "",
     },
     operationResponseType: "Snapshot",
   },
-  "RumReplayHeatmapsApi.V2.DeleteReplayHeatmapSnapshot": {
+  "RUMReplayHeatmapsApi.V2.DeleteReplayHeatmapSnapshot": {
     snapshotId: {
       type: "string",
       format: "",
     },
     operationResponseType: "{}",
   },
-  "RumReplayHeatmapsApi.V2.UpdateReplayHeatmapSnapshot": {
+  "RUMReplayHeatmapsApi.V2.UpdateReplayHeatmapSnapshot": {
     snapshotId: {
       type: "string",
       format: "",
@@ -18332,24 +18291,42 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "RUMApplicationResponse",
   },
+  "RUMApi.V2.GetRUMGeoIPProcessing": {
+    appId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "RUMGeoIPProcessingResponse",
+  },
+  "RUMApi.V2.UpdateRUMGeoIPProcessing": {
+    appId: {
+      type: "string",
+      format: "uuid",
+    },
+    body: {
+      type: "RUMGeoIPProcessingUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "RUMGeoIPProcessingResponse",
+  },
   "RUMApi.V2.GetRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "RUMApplicationResponse",
   },
   "RUMApi.V2.DeleteRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },
   "RUMApi.V2.UpdateRUMApplication": {
     id: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
       type: "RUMApplicationUpdateRequest",
@@ -18390,6 +18367,56 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "",
     },
     operationResponseType: "RUMEventsResponse",
+  },
+  "RUMApi.V2.QueryRUMTimeseries": {
+    sessionId: {
+      type: "string",
+      format: "uuid",
+    },
+    applicationId: {
+      type: "string",
+      format: "uuid",
+    },
+    timeseriesName: {
+      type: "RUMTimeseriesName",
+      format: "",
+    },
+    from: {
+      type: "number",
+      format: "int64",
+    },
+    to: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "RUMTimeseriesResponse",
+  },
+  "RUMApi.V2.AggregateRUMTimeseries": {
+    sessionId: {
+      type: "string",
+      format: "uuid",
+    },
+    applicationId: {
+      type: "string",
+      format: "uuid",
+    },
+    timeseriesName: {
+      type: "RUMTimeseriesName",
+      format: "",
+    },
+    from: {
+      type: "number",
+      format: "int64",
+    },
+    to: {
+      type: "number",
+      format: "int64",
+    },
+    aggregations: {
+      type: "Array<RUMTimeseriesAggregation>",
+      format: "",
+    },
+    operationResponseType: "RUMTimeseriesAggregateResponse",
   },
   "RUMApi.V2.GetSourcemaps": {
     debugId: {
@@ -18690,68 +18717,68 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "ServiceRepositoryInfoResponse",
   },
-  "RumRetentionFiltersApi.V2.OrderRetentionFilters": {
+  "RUMRetentionFiltersApi.V2.OrderRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
-      type: "RumRetentionFiltersOrderRequest",
+      type: "RUMRetentionFiltersOrderRequest",
       format: "",
     },
-    operationResponseType: "RumRetentionFiltersOrderResponse",
+    operationResponseType: "RUMRetentionFiltersOrderResponse",
   },
-  "RumRetentionFiltersApi.V2.ListRetentionFilters": {
+  "RUMRetentionFiltersApi.V2.ListRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
-    operationResponseType: "RumRetentionFiltersResponse",
+    operationResponseType: "RUMRetentionFiltersResponse",
   },
-  "RumRetentionFiltersApi.V2.CreateRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.CreateRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
-      type: "RumRetentionFilterCreateRequest",
+      type: "RUMRetentionFilterCreateRequest",
       format: "",
     },
-    operationResponseType: "RumRetentionFilterResponse",
+    operationResponseType: "RUMRetentionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.ListExclusionFilters": {
+  "RUMRetentionFiltersApi.V2.ListExclusionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
-    operationResponseType: "RumExclusionFiltersResponse",
+    operationResponseType: "RUMExclusionFiltersResponse",
   },
-  "RumRetentionFiltersApi.V2.CreateExclusionFilter": {
+  "RUMRetentionFiltersApi.V2.CreateExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
-      type: "RumExclusionFilterCreateRequest",
+      type: "RUMExclusionFilterCreateRequest",
       format: "",
     },
-    operationResponseType: "RumExclusionFilterResponse",
+    operationResponseType: "RUMExclusionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.GetExclusionFilter": {
+  "RUMRetentionFiltersApi.V2.GetExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
       format: "",
     },
-    operationResponseType: "RumExclusionFilterResponse",
+    operationResponseType: "RUMExclusionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.DeleteExclusionFilter": {
+  "RUMRetentionFiltersApi.V2.DeleteExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
@@ -18759,69 +18786,69 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumRetentionFiltersApi.V2.UpdateExclusionFilter": {
+  "RUMRetentionFiltersApi.V2.UpdateExclusionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     efId: {
       type: "string",
       format: "",
     },
     body: {
-      type: "RumExclusionFilterUpdateRequest",
+      type: "RUMExclusionFilterUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumExclusionFilterResponse",
+    operationResponseType: "RUMExclusionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.ListPermanentRetentionFilters": {
+  "RUMRetentionFiltersApi.V2.ListPermanentRetentionFilters": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
-    operationResponseType: "RumPermanentRetentionFiltersResponse",
+    operationResponseType: "RUMPermanentRetentionFiltersResponse",
   },
-  "RumRetentionFiltersApi.V2.GetPermanentRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.GetPermanentRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     permanentRfId: {
-      type: "RumPermanentRetentionFilterID",
+      type: "RUMPermanentRetentionFilterID",
       format: "",
     },
-    operationResponseType: "RumPermanentRetentionFilterResponse",
+    operationResponseType: "RUMPermanentRetentionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.UpdatePermanentRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.UpdatePermanentRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     permanentRfId: {
-      type: "RumPermanentRetentionFilterID",
+      type: "RUMPermanentRetentionFilterID",
       format: "",
     },
     body: {
-      type: "RumPermanentRetentionFilterUpdateRequest",
+      type: "RUMPermanentRetentionFilterUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumPermanentRetentionFilterResponse",
+    operationResponseType: "RUMPermanentRetentionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.GetRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.GetRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
       format: "",
     },
-    operationResponseType: "RumRetentionFilterResponse",
+    operationResponseType: "RUMRetentionFilterResponse",
   },
-  "RumRetentionFiltersApi.V2.DeleteRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.DeleteRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
@@ -18829,37 +18856,37 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumRetentionFiltersApi.V2.UpdateRetentionFilter": {
+  "RUMRetentionFiltersApi.V2.UpdateRetentionFilter": {
     appId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     rfId: {
       type: "string",
       format: "",
     },
     body: {
-      type: "RumRetentionFilterUpdateRequest",
+      type: "RUMRetentionFilterUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumRetentionFilterResponse",
+    operationResponseType: "RUMRetentionFilterResponse",
   },
-  "RUMConfigApi.V2.GetRumConfig": {
-    operationResponseType: "RumConfigResponse",
+  "RUMConfigApi.V2.GetRUMConfig": {
+    operationResponseType: "RUMConfigResponse",
   },
-  "RUMConfigApi.V2.CreateRumConfig": {
+  "RUMConfigApi.V2.CreateRUMConfig": {
     body: {
-      type: "RumConfigCreateRequest",
+      type: "RUMConfigCreateRequest",
       format: "",
     },
-    operationResponseType: "RumConfigResponse",
+    operationResponseType: "RUMConfigResponse",
   },
-  "RUMConfigApi.V2.UpdateRumConfig": {
+  "RUMConfigApi.V2.UpdateRUMConfig": {
     body: {
-      type: "RumConfigUpdateRequest",
+      type: "RUMConfigUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumConfigResponse",
+    operationResponseType: "RUMConfigResponse",
   },
   "RUMManagedArchivesApi.V2.ListRUMArchiveConfigs": {
     pageNumber: {
@@ -18870,14 +18897,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       type: "number",
       format: "int32",
     },
-    operationResponseType: "RumArchiveConfigListResponse",
+    operationResponseType: "RUMArchiveConfigListResponse",
   },
   "RUMManagedArchivesApi.V2.GetRUMArchiveConfig": {
     appId: {
       type: "string",
       format: "uuid",
     },
-    operationResponseType: "RumArchiveConfigResponse",
+    operationResponseType: "RUMArchiveConfigResponse",
   },
   "RUMManagedArchivesApi.V2.UpdateRUMArchiveConfig": {
     appId: {
@@ -18885,10 +18912,10 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "uuid",
     },
     body: {
-      type: "RumArchiveConfigUpsertRequest",
+      type: "RUMArchiveConfigUpsertRequest",
       format: "",
     },
-    operationResponseType: "RumArchiveConfigResponse",
+    operationResponseType: "RUMArchiveConfigResponse",
   },
   "RUMManagedArchivesApi.V2.DeleteRUMArchiveConfig": {
     appId: {
@@ -18897,79 +18924,79 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumMetricsApi.V2.ListRumMetrics": {
-    operationResponseType: "RumMetricsResponse",
+  "RUMMetricsApi.V2.ListRUMMetrics": {
+    operationResponseType: "RUMMetricsResponse",
   },
-  "RumMetricsApi.V2.CreateRumMetric": {
+  "RUMMetricsApi.V2.CreateRUMMetric": {
     body: {
-      type: "RumMetricCreateRequest",
+      type: "RUMMetricCreateRequest",
       format: "",
     },
-    operationResponseType: "RumMetricResponse",
+    operationResponseType: "RUMMetricResponse",
   },
-  "RumMetricsApi.V2.GetRumMetric": {
+  "RUMMetricsApi.V2.GetRUMMetric": {
     metricId: {
       type: "string",
       format: "",
     },
-    operationResponseType: "RumMetricResponse",
+    operationResponseType: "RUMMetricResponse",
   },
-  "RumMetricsApi.V2.DeleteRumMetric": {
+  "RUMMetricsApi.V2.DeleteRUMMetric": {
     metricId: {
       type: "string",
       format: "",
     },
     operationResponseType: "{}",
   },
-  "RumMetricsApi.V2.UpdateRumMetric": {
+  "RUMMetricsApi.V2.UpdateRUMMetric": {
     metricId: {
       type: "string",
       format: "",
     },
     body: {
-      type: "RumMetricUpdateRequest",
+      type: "RUMMetricUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumMetricResponse",
+    operationResponseType: "RUMMetricResponse",
   },
-  "RUMRetentionQuotasApi.V2.GetRumQuotaConfig": {
+  "RUMRetentionQuotasApi.V2.GetRUMQuotaConfig": {
     scopeType: {
-      type: "RumRetentionQuotaScopeType",
+      type: "RUMRetentionQuotaScopeType",
       format: "",
     },
     scopeId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
-    operationResponseType: "RumRetentionQuotaConfigResponse",
+    operationResponseType: "RUMRetentionQuotaConfigResponse",
   },
-  "RUMRetentionQuotasApi.V2.UpsertRumQuotaConfig": {
+  "RUMRetentionQuotasApi.V2.UpsertRUMQuotaConfig": {
     scopeType: {
-      type: "RumRetentionQuotaScopeType",
+      type: "RUMRetentionQuotaScopeType",
       format: "",
     },
     scopeId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     body: {
-      type: "RumRetentionQuotaConfigUpdateRequest",
+      type: "RUMRetentionQuotaConfigUpdateRequest",
       format: "",
     },
-    operationResponseType: "RumRetentionQuotaConfigResponse",
+    operationResponseType: "RUMRetentionQuotaConfigResponse",
   },
-  "RUMRetentionQuotasApi.V2.DeleteRumQuotaConfig": {
+  "RUMRetentionQuotasApi.V2.DeleteRUMQuotaConfig": {
     scopeType: {
-      type: "RumRetentionQuotaScopeType",
+      type: "RUMRetentionQuotaScopeType",
       format: "",
     },
     scopeId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },
-  "RumTeamsOwnershipApi.V2.ListTeamsOwnershipMappings": {
+  "RUMTeamsOwnershipApi.V2.ListTeamsOwnershipMappings": {
     filterViewName: {
       type: "Array<string>",
       format: "",
@@ -18988,35 +19015,35 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "TeamsOwnershipMappingsResponse",
   },
-  "RumTeamsOwnershipApi.V2.CreateTeamsOwnershipMapping": {
+  "RUMTeamsOwnershipApi.V2.CreateTeamsOwnershipMapping": {
     body: {
       type: "TeamsOwnershipMappingCreateRequest",
       format: "",
     },
     operationResponseType: "TeamsOwnershipMappingResponse",
   },
-  "RumTeamsOwnershipApi.V2.CreateTeamsOwnershipMappingsBatch": {
+  "RUMTeamsOwnershipApi.V2.CreateTeamsOwnershipMappingsBatch": {
     body: {
       type: "TeamsOwnershipMappingBatchRequest",
       format: "",
     },
     operationResponseType: "TeamsOwnershipMappingBatchResponse",
   },
-  "RumTeamsOwnershipApi.V2.GetTeamsOwnershipMapping": {
+  "RUMTeamsOwnershipApi.V2.GetTeamsOwnershipMapping": {
     id: {
       type: "string",
       format: "",
     },
     operationResponseType: "TeamsOwnershipMappingResponse",
   },
-  "RumTeamsOwnershipApi.V2.DeleteTeamsOwnershipMapping": {
+  "RUMTeamsOwnershipApi.V2.DeleteTeamsOwnershipMapping": {
     id: {
       type: "string",
       format: "",
     },
     operationResponseType: "{}",
   },
-  "RumTeamsOwnershipApi.V2.ListTeamsOwnershipRules": {
+  "RUMTeamsOwnershipApi.V2.ListTeamsOwnershipRules": {
     filterViewName: {
       type: "Array<string>",
       format: "",
@@ -19173,14 +19200,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
   },
   "RUMRecoveryApi.V2.GetRUMRecoverySessionCount": {
     body: {
-      type: "RumRecoveryCountRequest",
+      type: "RUMRecoveryCountRequest",
       format: "",
     },
-    operationResponseType: "RumRecoveryCountResponse",
+    operationResponseType: "RUMRecoveryCountResponse",
   },
   "RUMRecoveryApi.V2.ListRUMRecoveryBatchRequests": {
     type: {
-      type: "RumRecoveryBatchRequestType",
+      type: "RUMRecoveryBatchRequestType",
       format: "",
     },
     limit: {
@@ -19203,21 +19230,21 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       type: "string",
       format: "",
     },
-    operationResponseType: "RumRecoveryBatchListResponse",
+    operationResponseType: "RUMRecoveryBatchListResponse",
   },
   "RUMRecoveryApi.V2.CreateRUMRecoveryRequest": {
     body: {
-      type: "RumRecoveryCreateRequest",
+      type: "RUMRecoveryCreateRequest",
       format: "",
     },
-    operationResponseType: "RumRecoveryCreateResponse",
+    operationResponseType: "RUMRecoveryCreateResponse",
   },
   "RUMRecoveryApi.V2.GetRUMRecoveryRequest": {
     requestId: {
       type: "string",
       format: "uuid",
     },
-    operationResponseType: "RumRecoveryRequestResponse",
+    operationResponseType: "RUMRecoveryRequestResponse",
   },
   "RUMRecoveryApi.V2.UpdateRUMRecoveryBatchRequest": {
     requestId: {
@@ -19225,19 +19252,19 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "uuid",
     },
     body: {
-      type: "RumRecoveryCancelRequest",
+      type: "RUMRecoveryCancelRequest",
       format: "",
     },
-    operationResponseType: "RumRecoveryCancelResponse",
+    operationResponseType: "RUMRecoveryCancelResponse",
   },
   "RUMRecoveryApi.V2.SearchRUMArchiveSessions": {
     body: {
-      type: "RumArchiveSessionsSearchRequest",
+      type: "RUMArchiveSessionsSearchRequest",
       format: "",
     },
-    operationResponseType: "RumArchiveSessionsResponse",
+    operationResponseType: "RUMArchiveSessionsResponse",
   },
-  "RumReplayPlaylistsApi.V2.ListRumReplayPlaylists": {
+  "RUMReplayPlaylistsApi.V2.ListRUMReplayPlaylists": {
     filterCreatedByUuid: {
       type: "string",
       format: "",
@@ -19256,21 +19283,21 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "PlaylistArray",
   },
-  "RumReplayPlaylistsApi.V2.CreateRumReplayPlaylist": {
+  "RUMReplayPlaylistsApi.V2.CreateRUMReplayPlaylist": {
     body: {
       type: "Playlist",
       format: "",
     },
     operationResponseType: "Playlist",
   },
-  "RumReplayPlaylistsApi.V2.GetRumReplayPlaylist": {
+  "RUMReplayPlaylistsApi.V2.GetRUMReplayPlaylist": {
     playlistId: {
       type: "number",
       format: "int64",
     },
     operationResponseType: "Playlist",
   },
-  "RumReplayPlaylistsApi.V2.UpdateRumReplayPlaylist": {
+  "RUMReplayPlaylistsApi.V2.UpdateRUMReplayPlaylist": {
     playlistId: {
       type: "number",
       format: "int64",
@@ -19281,14 +19308,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "Playlist",
   },
-  "RumReplayPlaylistsApi.V2.DeleteRumReplayPlaylist": {
+  "RUMReplayPlaylistsApi.V2.DeleteRUMReplayPlaylist": {
     playlistId: {
       type: "number",
       format: "int64",
     },
     operationResponseType: "{}",
   },
-  "RumReplayPlaylistsApi.V2.ListRumReplayPlaylistSessions": {
+  "RUMReplayPlaylistsApi.V2.ListRUMReplayPlaylistSessions": {
     playlistId: {
       type: "number",
       format: "int64",
@@ -19303,7 +19330,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "PlaylistsSessionArray",
   },
-  "RumReplayPlaylistsApi.V2.BulkRemoveRumReplayPlaylistSessions": {
+  "RUMReplayPlaylistsApi.V2.BulkRemoveRUMReplayPlaylistSessions": {
     playlistId: {
       type: "number",
       format: "int64",
@@ -19314,7 +19341,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumReplayPlaylistsApi.V2.AddRumReplaySessionToPlaylist": {
+  "RUMReplayPlaylistsApi.V2.AddRUMReplaySessionToPlaylist": {
     dataSource: {
       type: "string",
       format: "",
@@ -19333,7 +19360,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "PlaylistsSession",
   },
-  "RumReplayPlaylistsApi.V2.RemoveRumReplaySessionFromPlaylist": {
+  "RUMReplayPlaylistsApi.V2.RemoveRUMReplaySessionFromPlaylist": {
     playlistId: {
       type: "number",
       format: "int64",
@@ -19344,7 +19371,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumReplaySessionsApi.V2.GetSegments": {
+  "RUMReplaySessionsApi.V2.GetSegments": {
     viewId: {
       type: "string",
       format: "",
@@ -19371,7 +19398,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
-  "RumReplayViewershipApi.V2.ListRumReplaySessionWatchers": {
+  "RUMReplayViewershipApi.V2.ListRUMReplaySessionWatchers": {
     pageSize: {
       type: "number",
       format: "int64",
@@ -19386,7 +19413,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "WatcherArray",
   },
-  "RumReplayViewershipApi.V2.CreateRumReplaySessionWatch": {
+  "RUMReplayViewershipApi.V2.CreateRUMReplaySessionWatch": {
     sessionId: {
       type: "string",
       format: "",
@@ -19397,14 +19424,14 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "Watch",
   },
-  "RumReplayViewershipApi.V2.DeleteRumReplaySessionWatch": {
+  "RUMReplayViewershipApi.V2.DeleteRUMReplaySessionWatch": {
     sessionId: {
       type: "string",
       format: "",
     },
     operationResponseType: "{}",
   },
-  "RumReplayViewershipApi.V2.ListRumReplayViewershipHistorySessions": {
+  "RUMReplayViewershipApi.V2.ListRUMReplayViewershipHistorySessions": {
     filterWatchedAtStart: {
       type: "number",
       format: "int64",
@@ -19431,7 +19458,7 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     filterApplicationId: {
       type: "string",
-      format: "",
+      format: "uuid",
     },
     operationResponseType: "ViewershipHistorySessionArray",
   },
@@ -19760,6 +19787,129 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "SecurityEntityRiskScoreResponse",
   },
+  "EntityRiskScoresApi.V2.GetEntityRiskContributors": {
+    entityId: {
+      type: "string",
+      format: "",
+    },
+    limit: {
+      type: "number",
+      format: "int64",
+    },
+    sort: {
+      type: "EntityRiskContributorsSort",
+      format: "",
+    },
+    filterType: {
+      type: "Array<EntityRiskContributorType>",
+      format: "",
+    },
+    filterSeverity: {
+      type: "Array<SecurityEntityRiskScoreAttributesSeverity>",
+      format: "",
+    },
+    filterLogSource: {
+      type: "Array<string>",
+      format: "",
+    },
+    filterContributingOnly: {
+      type: "boolean",
+      format: "",
+    },
+    operationResponseType: "EntityRiskContributorsResponse",
+  },
+  "CodeSecurityApi.V2.ListSecurityIaCCustomRules": {
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    filterPlatform: {
+      type: "SecurityIaCCustomRulePlatform",
+      format: "",
+    },
+    filterProvider: {
+      type: "string",
+      format: "",
+    },
+    filterIsPublished: {
+      type: "boolean",
+      format: "",
+    },
+    filterQuery: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRulesResponse",
+  },
+  "CodeSecurityApi.V2.CreateSecurityIaCCustomRule": {
+    body: {
+      type: "SecurityIaCCustomRuleCreateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.ValidateSecurityIaCCustomRule": {
+    body: {
+      type: "SecurityIaCCustomRuleValidationRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleValidationResponse",
+  },
+  "CodeSecurityApi.V2.GetSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.DeleteSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "CodeSecurityApi.V2.UpdateSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "SecurityIaCCustomRuleUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.PublishSecurityIaCCustomRule": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "SecurityIaCCustomRulePublishRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityIaCCustomRuleResponse",
+  },
+  "CodeSecurityApi.V2.ListSecurityIaCCustomRuleRevisions": {
+    ruleId: {
+      type: "string",
+      format: "",
+    },
+    pageSize: {
+      type: "number",
+      format: "int64",
+    },
+    pageNumber: {
+      type: "number",
+      format: "int64",
+    },
+    operationResponseType: "SecurityIaCCustomRuleRevisionsResponse",
+  },
   "ThreatIntelligenceApi.V2.AddSTIXThreatIntel": {
     tiVendor: {
       type: "string",
@@ -19837,6 +19987,13 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
       format: "int64",
     },
     operationResponseType: "SecurityAgentInvestigationsListResponse",
+  },
+  "BitsSecurityAnalystApi.V2.CreateSecurityAgentInvestigation": {
+    body: {
+      type: "SecurityAgentInvestigationCreateRequest",
+      format: "",
+    },
+    operationResponseType: "SecurityAgentInvestigationResponse",
   },
   "BitsSecurityAnalystApi.V2.CountSecurityAgentInvestigations": {
     field: {
@@ -22277,6 +22434,17 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     },
     operationResponseType: "{}",
   },
+  "CloudAuthenticationApi.V2.UpdateAWSCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "",
+    },
+    body: {
+      type: "AWSCloudAuthIntakeMappingUpdateRequest",
+      format: "",
+    },
+    operationResponseType: "AWSCloudAuthIntakeMappingResponse",
+  },
   "CloudAuthenticationApi.V2.ListAWSCloudAuthPersonaMappings": {
     operationResponseType: "AWSCloudAuthPersonaMappingsResponse",
   },
@@ -22346,6 +22514,30 @@ export const ScenariosModelMappings: { [key: string]: OperationMapping } = {
     personaMappingId: {
       type: "string",
       format: "",
+    },
+    operationResponseType: "{}",
+  },
+  "CloudAuthenticationApi.V2.ListOIDCCloudAuthIntakeMappings": {
+    operationResponseType: "OIDCCloudAuthIntakeMappingsResponse",
+  },
+  "CloudAuthenticationApi.V2.CreateOIDCCloudAuthIntakeMapping": {
+    body: {
+      type: "OIDCCloudAuthIntakeMappingCreateRequest",
+      format: "",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.GetOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
+    },
+    operationResponseType: "OIDCCloudAuthIntakeMappingResponse",
+  },
+  "CloudAuthenticationApi.V2.DeleteOIDCCloudAuthIntakeMapping": {
+    intakeMappingId: {
+      type: "string",
+      format: "uuid",
     },
     operationResponseType: "{}",
   },

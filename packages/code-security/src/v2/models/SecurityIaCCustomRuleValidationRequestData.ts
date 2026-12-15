@@ -1,0 +1,57 @@
+import { AttributeTypeMap } from "@datadog/datadog-api-client-core";
+
+import { SecurityIaCCustomRuleValidationRequestAttributes } from "./SecurityIaCCustomRuleValidationRequestAttributes";
+import { SecurityIaCCustomRuleValidationRequestType } from "./SecurityIaCCustomRuleValidationRequestType";
+
+/**
+ * The rule to validate.
+ */
+export class SecurityIaCCustomRuleValidationRequestData {
+  /**
+   * The rule to validate.
+   */
+  "attributes": SecurityIaCCustomRuleValidationRequestAttributes;
+  /**
+   * The type of the request. The value is always `iac_custom_rule_validation_request`.
+   */
+  "type": SecurityIaCCustomRuleValidationRequestType;
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  "additionalProperties"?: { [key: string]: any };
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    attributes: {
+      baseName: "attributes",
+      type: "SecurityIaCCustomRuleValidationRequestAttributes",
+      required: true,
+    },
+    type: {
+      baseName: "type",
+      type: "SecurityIaCCustomRuleValidationRequestType",
+      required: true,
+    },
+    additionalProperties: {
+      baseName: "additionalProperties",
+      type: "{ [key: string]: any; }",
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return SecurityIaCCustomRuleValidationRequestData.attributeTypeMap;
+  }
+
+  public constructor() {}
+}
