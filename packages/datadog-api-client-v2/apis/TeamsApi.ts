@@ -1325,13 +1325,6 @@ export class TeamsApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listTeamHierarchyMembers'");
-    if (!_config.unstableOperations["v2.listTeamHierarchyMembers"]) {
-      throw new Error(
-        "Unstable operation 'listTeamHierarchyMembers' is disabled"
-      );
-    }
-
     // verify required parameter 'teamId' is not null or undefined
     if (teamId === null || teamId === undefined) {
       throw new RequiredError("teamId", "listTeamHierarchyMembers");

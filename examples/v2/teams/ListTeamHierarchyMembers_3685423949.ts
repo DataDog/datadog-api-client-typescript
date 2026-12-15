@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.listTeamHierarchyMembers"] = true;
 const apiInstance = new v2.TeamsApi(configuration);
 
 // there is a valid "dd_team" in the system
