@@ -2580,6 +2580,8 @@ export { AiGatewayBudgetCreateAttributes } from "./models/AiGatewayBudgetCreateA
 export { AiGatewayBudgetCreateData } from "./models/AiGatewayBudgetCreateData";
 export { AiGatewayBudgetCreateRequest } from "./models/AiGatewayBudgetCreateRequest";
 export { AiGatewayBudgetEnforcement } from "./models/AiGatewayBudgetEnforcement";
+export { AiGatewayBudgetInitialBinding } from "./models/AiGatewayBudgetInitialBinding";
+export { AiGatewayBudgetInitialRelation } from "./models/AiGatewayBudgetInitialRelation";
 export { AiGatewayBudgetInstanceAttributes } from "./models/AiGatewayBudgetInstanceAttributes";
 export { AiGatewayBudgetInstanceCapacityOverrideAttributes } from "./models/AiGatewayBudgetInstanceCapacityOverrideAttributes";
 export { AiGatewayBudgetInstanceCapacityOverrideData } from "./models/AiGatewayBudgetInstanceCapacityOverrideData";

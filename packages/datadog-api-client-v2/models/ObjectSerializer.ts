@@ -230,6 +230,7 @@ import { AiGatewayBudgetAttributes } from "./AiGatewayBudgetAttributes";
 import { AiGatewayBudgetCreateAttributes } from "./AiGatewayBudgetCreateAttributes";
 import { AiGatewayBudgetCreateData } from "./AiGatewayBudgetCreateData";
 import { AiGatewayBudgetCreateRequest } from "./AiGatewayBudgetCreateRequest";
+import { AiGatewayBudgetInitialBinding } from "./AiGatewayBudgetInitialBinding";
 import { AiGatewayBudgetInstanceAttributes } from "./AiGatewayBudgetInstanceAttributes";
 import { AiGatewayBudgetInstanceCapacityOverrideAttributes } from "./AiGatewayBudgetInstanceCapacityOverrideAttributes";
 import { AiGatewayBudgetInstanceCapacityOverrideData } from "./AiGatewayBudgetInstanceCapacityOverrideData";
@@ -7856,6 +7857,7 @@ const enumsMap: { [key: string]: any[] } = {
   AiCustomRuleRevisionExecutionMode: ["auto", "manual", "always"],
   AiCustomRulesetDataType: ["ai_ruleset"],
   AiGatewayBudgetEnforcement: ["BLOCK", "NOTIFY"],
+  AiGatewayBudgetInitialRelation: ["viewer", "editor"],
   AiGatewayBudgetInstanceDimensionType: ["budget-instance-dimensions"],
   AiGatewayBudgetInstanceSort: ["spend_desc", "spend_asc", "key_asc"],
   AiGatewayBudgetInstanceType: ["budget-instances"],
@@ -12745,6 +12747,7 @@ const typeMap: { [index: string]: any } = {
   AiGatewayBudgetCreateAttributes: AiGatewayBudgetCreateAttributes,
   AiGatewayBudgetCreateData: AiGatewayBudgetCreateData,
   AiGatewayBudgetCreateRequest: AiGatewayBudgetCreateRequest,
+  AiGatewayBudgetInitialBinding: AiGatewayBudgetInitialBinding,
   AiGatewayBudgetInstanceAttributes: AiGatewayBudgetInstanceAttributes,
   AiGatewayBudgetInstanceCapacityOverrideAttributes:
     AiGatewayBudgetInstanceCapacityOverrideAttributes,
