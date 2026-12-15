@@ -15,7 +15,7 @@ export class MonitorThresholds {
    */
   "critical"?: number;
   /**
-   * Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+   * Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
    */
   "criticalQuery"?: string;
   /**
@@ -23,7 +23,7 @@ export class MonitorThresholds {
    */
   "criticalRecovery"?: number;
   /**
-   * Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+   * Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
    */
   "criticalRecoveryQuery"?: string;
   /**
