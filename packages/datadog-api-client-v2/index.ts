@@ -8548,6 +8548,7 @@ export { ObservabilityPipelineOpenSearchDestinationType } from "./models/Observa
 export { ObservabilityPipelineOpentelemetryDestination } from "./models/ObservabilityPipelineOpentelemetryDestination";
 export { ObservabilityPipelineOpentelemetryDestinationType } from "./models/ObservabilityPipelineOpentelemetryDestinationType";
 export { ObservabilityPipelineOpentelemetrySource } from "./models/ObservabilityPipelineOpentelemetrySource";
+export { ObservabilityPipelineOpentelemetrySourceHttp } from "./models/ObservabilityPipelineOpentelemetrySourceHttp";
 export { ObservabilityPipelineOpentelemetrySourceType } from "./models/ObservabilityPipelineOpentelemetrySourceType";
 export { ObservabilityPipelineParseGrokProcessor } from "./models/ObservabilityPipelineParseGrokProcessor";
 export { ObservabilityPipelineParseGrokProcessorIncludeRule } from "./models/ObservabilityPipelineParseGrokProcessorIncludeRule";
