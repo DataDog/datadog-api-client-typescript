@@ -20,6 +20,12 @@ export class AiGatewayModelGroupUpdateAttributes {
    */
   "expectedRevision"?: Int64;
   /**
+   * Time when the model group stops granting access. Stored in UTC at whole-second precision. Null removes the
+   * expiry. A time in the past expires the model group immediately. Omit to leave the expiry unchanged. The
+   * default model group cannot expire, so only null is accepted for it.
+   */
+  "expiresAt"?: Date;
+  /**
    * Maximum reasoning level permitted by a model group.
    */
   "maxReasoningLevel"?: AiGatewayNullableMaxReasoningLevel;
@@ -64,6 +70,11 @@ export class AiGatewayModelGroupUpdateAttributes {
       baseName: "expected_revision",
       type: "number",
       format: "int64",
+    },
+    expiresAt: {
+      baseName: "expires_at",
+      type: "Date",
+      format: "date-time",
     },
     maxReasoningLevel: {
       baseName: "max_reasoning_level",

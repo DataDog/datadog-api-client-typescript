@@ -23,6 +23,16 @@ export class AiGatewayModelGroupAttributes {
    */
   "createdAt": Date;
   /**
+   * Whether `expires_at` has passed. An expired model group grants no access until its expiry is moved or
+   * removed; its members fall back to their other model groups or the default model group.
+   */
+  "expired"?: boolean;
+  /**
+   * Time when the model group stops granting access, for a time-limited trial. Null means the model group never
+   * expires. Always null for the default model group.
+   */
+  "expiresAt"?: Date;
+  /**
    * Maximum reasoning level permitted by a model group.
    */
   "maxReasoningLevel": AiGatewayNullableMaxReasoningLevel | null;
@@ -95,6 +105,15 @@ export class AiGatewayModelGroupAttributes {
       baseName: "created_at",
       type: "Date",
       required: true,
+      format: "date-time",
+    },
+    expired: {
+      baseName: "expired",
+      type: "boolean",
+    },
+    expiresAt: {
+      baseName: "expires_at",
+      type: "Date",
       format: "date-time",
     },
     maxReasoningLevel: {

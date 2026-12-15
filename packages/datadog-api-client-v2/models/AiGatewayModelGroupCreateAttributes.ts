@@ -21,6 +21,11 @@ export class AiGatewayModelGroupCreateAttributes {
    */
   "bindings"?: Array<AiGatewayModelGroupBinding>;
   /**
+   * Optional time when the model group stops granting access, for a time-limited trial. Must be in the
+   * future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+   */
+  "expiresAt"?: Date;
+  /**
    * Maximum reasoning level permitted by a model group.
    */
   "maxReasoningLevel"?: AiGatewayMaxReasoningLevel;
@@ -64,6 +69,11 @@ export class AiGatewayModelGroupCreateAttributes {
     bindings: {
       baseName: "bindings",
       type: "Array<AiGatewayModelGroupBinding>",
+    },
+    expiresAt: {
+      baseName: "expires_at",
+      type: "Date",
+      format: "date-time",
     },
     maxReasoningLevel: {
       baseName: "max_reasoning_level",
