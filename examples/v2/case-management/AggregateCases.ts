@@ -21,11 +21,13 @@ const params: v2.CaseManagementApiAggregateCasesRequest = {
           groups: ["status"],
           limit: 14,
         },
-        queryFilter: "service:case-api",
+        queryFilter: "status:OPEN",
       },
       type: "aggregate",
     },
   },
+  from: 1636625471000,
+  to: 1636629071000,
 };
 
 apiInstance
