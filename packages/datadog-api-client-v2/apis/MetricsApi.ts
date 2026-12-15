@@ -33,6 +33,12 @@ import { MetricPayload } from "../models/MetricPayload";
 import { MetricsAndMetricTagConfigurations } from "../models/MetricsAndMetricTagConfigurations";
 import { MetricsAndMetricTagConfigurationsResponse } from "../models/MetricsAndMetricTagConfigurationsResponse";
 import { MetricSuggestedTagsAndAggregationsResponse } from "../models/MetricSuggestedTagsAndAggregationsResponse";
+import { MetricTagAggregationEstimateListResponse } from "../models/MetricTagAggregationEstimateListResponse";
+import { MetricTagAggregationRuleCreateRequest } from "../models/MetricTagAggregationRuleCreateRequest";
+import { MetricTagAggregationRuleListResponse } from "../models/MetricTagAggregationRuleListResponse";
+import { MetricTagAggregationRuleMutationResponse } from "../models/MetricTagAggregationRuleMutationResponse";
+import { MetricTagAggregationRuleResponse } from "../models/MetricTagAggregationRuleResponse";
+import { MetricTagAggregationRuleUpdateRequest } from "../models/MetricTagAggregationRuleUpdateRequest";
 import { MetricTagCardinalitiesResponse } from "../models/MetricTagCardinalitiesResponse";
 import { MetricTagConfigurationCreateRequest } from "../models/MetricTagConfigurationCreateRequest";
 import { MetricTagConfigurationMetricTypeCategory } from "../models/MetricTagConfigurationMetricTypeCategory";
@@ -139,6 +145,65 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "HistoricalMetricsConfigurationCreateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createTagAggregationRule(
+    body: MetricTagAggregationRuleCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createTagAggregationRule'");
+    if (!_config.unstableOperations["v2.createTagAggregationRule"]) {
+      throw new Error(
+        "Unstable operation 'createTagAggregationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createTagAggregationRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.createTagAggregationRule")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "MetricTagAggregationRuleCreateRequest",
         ""
       ),
       contentType,
@@ -398,6 +463,52 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     // Make Request Context
     const requestContext = _config
       .getServer("v2.MetricsApi.deleteHistoricalMetricsConfiguration")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteTagAggregationRule(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteTagAggregationRule'");
+    if (!_config.unstableOperations["v2.deleteTagAggregationRule"]) {
+      throw new Error(
+        "Unstable operation 'deleteTagAggregationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "deleteTagAggregationRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-rules/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.deleteTagAggregationRule")
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -754,6 +865,76 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getTagAggregationRule(
+    id: string,
+    pageOffset?: Int64Input,
+    pageLimit?: Int64Input,
+    filterSearch?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getTagAggregationRule'");
+    if (!_config.unstableOperations["v2.getTagAggregationRule"]) {
+      throw new Error("Unstable operation 'getTagAggregationRule' is disabled");
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "getTagAggregationRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-rules/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.getTagAggregationRule")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageOffset !== undefined) {
+      requestContext.setQueryParam(
+        "page[offset]",
+        ObjectSerializer.serialize(pageOffset, "number", "int64"),
+        ""
+      );
+    }
+    if (pageLimit !== undefined) {
+      requestContext.setQueryParam(
+        "page[limit]",
+        ObjectSerializer.serialize(pageLimit, "number", "int64"),
+        ""
+      );
+    }
+    if (filterSearch !== undefined) {
+      requestContext.setQueryParam(
+        "filter[search]",
+        ObjectSerializer.serialize(filterSearch, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getTagIndexingRule(
     id: string,
     _options?: Configuration
@@ -967,6 +1148,98 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(filterMetricName, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listMetricTagAggregationEstimates(
+    filterMetricName: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listMetricTagAggregationEstimates'");
+    if (!_config.unstableOperations["v2.listMetricTagAggregationEstimates"]) {
+      throw new Error(
+        "Unstable operation 'listMetricTagAggregationEstimates' is disabled"
+      );
+    }
+
+    // verify required parameter 'filterMetricName' is not null or undefined
+    if (filterMetricName === null || filterMetricName === undefined) {
+      throw new RequiredError(
+        "filterMetricName",
+        "listMetricTagAggregationEstimates"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-estimates";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.listMetricTagAggregationEstimates")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterMetricName !== undefined) {
+      requestContext.setQueryParam(
+        "filter[metric_name]",
+        ObjectSerializer.serialize(filterMetricName, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listTagAggregationRules(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listTagAggregationRules'");
+    if (!_config.unstableOperations["v2.listTagAggregationRules"]) {
+      throw new Error(
+        "Unstable operation 'listTagAggregationRules' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.listTagAggregationRules")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -1762,6 +2035,74 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateTagAggregationRule(
+    id: string,
+    body: MetricTagAggregationRuleUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateTagAggregationRule'");
+    if (!_config.unstableOperations["v2.updateTagAggregationRule"]) {
+      throw new Error(
+        "Unstable operation 'updateTagAggregationRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "updateTagAggregationRule");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateTagAggregationRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/metrics/tag-aggregation-rules/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.updateTagAggregationRule")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "MetricTagAggregationRuleUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateTagConfiguration(
     metricName: string,
     body: MetricTagConfigurationUpdateRequest,
@@ -2145,6 +2486,106 @@ export class MetricsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createTagAggregationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createTagAggregationRule(
+    response: ResponseContext
+  ): Promise<MetricTagAggregationRuleMutationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: MetricTagAggregationRuleMutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleMutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleMutationResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricTagAggregationRuleMutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleMutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleMutationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createTagConfiguration
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2496,6 +2937,88 @@ export class MetricsApiResponseProcessor {
       return;
     }
     if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteTagAggregationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteTagAggregationRule(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -3093,6 +3616,110 @@ export class MetricsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getTagAggregationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getTagAggregationRule(
+    response: ResponseContext
+  ): Promise<MetricTagAggregationRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricTagAggregationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricTagAggregationRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getTagIndexingRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3526,6 +4153,206 @@ export class MetricsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as MetricMetadataListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listMetricTagAggregationEstimates
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listMetricTagAggregationEstimates(
+    response: ResponseContext
+  ): Promise<MetricTagAggregationEstimateListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricTagAggregationEstimateListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationEstimateListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationEstimateListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricTagAggregationEstimateListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationEstimateListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationEstimateListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listTagAggregationRules
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listTagAggregationRules(
+    response: ResponseContext
+  ): Promise<MetricTagAggregationRuleListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricTagAggregationRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricTagAggregationRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleListResponse;
       return body;
     }
 
@@ -4650,6 +5477,110 @@ export class MetricsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateTagAggregationRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateTagAggregationRule(
+    response: ResponseContext
+  ): Promise<MetricTagAggregationRuleMutationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricTagAggregationRuleMutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleMutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleMutationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 409 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricTagAggregationRuleMutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricTagAggregationRuleMutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricTagAggregationRuleMutationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateTagConfiguration
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4926,6 +5857,13 @@ export interface MetricsApiCreateHistoricalMetricsConfigurationRequest {
   body: HistoricalMetricsConfigurationCreateRequest;
 }
 
+export interface MetricsApiCreateTagAggregationRuleRequest {
+  /**
+   * @type MetricTagAggregationRuleCreateRequest
+   */
+  body: MetricTagAggregationRuleCreateRequest;
+}
+
 export interface MetricsApiCreateTagConfigurationRequest {
   /**
    * The name of the metric.
@@ -4971,6 +5909,14 @@ export interface MetricsApiDeleteHistoricalMetricsConfigurationRequest {
    * @type string
    */
   metricName: string;
+}
+
+export interface MetricsApiDeleteTagAggregationRuleRequest {
+  /**
+   * Tag aggregation rule ID.
+   * @type string
+   */
+  id: string;
 }
 
 export interface MetricsApiDeleteTagConfigurationRequest {
@@ -5061,6 +6007,32 @@ export interface MetricsApiGetMetricTagCardinalityDetailsRequest {
   metricName: string;
 }
 
+export interface MetricsApiGetTagAggregationRuleRequest {
+  /**
+   * Tag aggregation rule ID.
+   * @type string
+   */
+  id: string;
+  /**
+   * Offset of the first metric to return.
+   * @type Int64Input
+   */
+  pageOffset?: Int64Input;
+  /**
+   * Maximum number of metrics to return.
+   * @type Int64Input
+   */
+  pageLimit?: Int64Input;
+  /**
+   * Search on the metric name. Use `*` as a wildcard:
+   * - `foo*` matches names that start with `foo`.
+   * - `*foo` matches names that end with `foo`.
+   * - `foo` or `*foo*` matches names that contain `foo`.
+   * @type string
+   */
+  filterSearch?: string;
+}
+
 export interface MetricsApiGetTagIndexingRuleRequest {
   /**
    * ID of the tag indexing rule.
@@ -5106,6 +6078,14 @@ export interface MetricsApiListMetricMetadataRequest {
    * 17,549 characters in total. Duplicate names are removed before counting, and results keep the order of each
    * name's first occurrence. A name that isn't a valid metric name is treated like any other metric that doesn't
    * exist: it's left out of `data` rather than failing the request.
+   * @type string
+   */
+  filterMetricName: string;
+}
+
+export interface MetricsApiListMetricTagAggregationEstimatesRequest {
+  /**
+   * Comma-separated list of metric names to estimate, at most 10 distinct names.
    * @type string
    */
   filterMetricName: string;
@@ -5389,6 +6369,18 @@ export interface MetricsApiUpdateDerivedMetricRequest {
   body: DerivedMetricCreateRequest;
 }
 
+export interface MetricsApiUpdateTagAggregationRuleRequest {
+  /**
+   * Tag aggregation rule ID.
+   * @type string
+   */
+  id: string;
+  /**
+   * @type MetricTagAggregationRuleUpdateRequest
+   */
+  body: MetricTagAggregationRuleUpdateRequest;
+}
+
 export interface MetricsApiUpdateTagConfigurationRequest {
   /**
    * The name of the metric.
@@ -5486,6 +6478,30 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.createHistoricalMetricsConfiguration(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.
+   * Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.
+   * @param param The request object
+   */
+  public createTagAggregationRule(
+    param: MetricsApiCreateTagAggregationRuleRequest,
+    options?: Configuration
+  ): Promise<MetricTagAggregationRuleMutationResponse> {
+    const requestContextPromise = this.requestFactory.createTagAggregationRule(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createTagAggregationRule(
             responseContext
           );
         });
@@ -5622,6 +6638,29 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteHistoricalMetricsConfiguration(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete one tag aggregation rule.
+   * @param param The request object
+   */
+  public deleteTagAggregationRule(
+    param: MetricsApiDeleteTagAggregationRuleRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteTagAggregationRule(
+      param.id,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteTagAggregationRule(
             responseContext
           );
         });
@@ -5811,6 +6850,30 @@ export class MetricsApi {
   }
 
   /**
+   * Get one tag aggregation rule: a page of its metrics, with the rule in meta.
+   * @param param The request object
+   */
+  public getTagAggregationRule(
+    param: MetricsApiGetTagAggregationRuleRequest,
+    options?: Configuration
+  ): Promise<MetricTagAggregationRuleResponse> {
+    const requestContextPromise = this.requestFactory.getTagAggregationRule(
+      param.id,
+      param.pageOffset,
+      param.pageLimit,
+      param.filterSearch,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getTagAggregationRule(responseContext);
+        });
+    });
+  }
+
+  /**
    * Get a single tag indexing rule by its UUID.
    * @param param The request object
    */
@@ -5929,6 +6992,52 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listMetricMetadata(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.
+   * The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.
+   * A metric that can't be estimated gets a non-`ok` status instead of failing the request.
+   * @param param The request object
+   */
+  public listMetricTagAggregationEstimates(
+    param: MetricsApiListMetricTagAggregationEstimatesRequest,
+    options?: Configuration
+  ): Promise<MetricTagAggregationEstimateListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listMetricTagAggregationEstimates(
+        param.filterMetricName,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listMetricTagAggregationEstimates(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List tag aggregation rule summaries, newest updated first, then by rule name.
+   * @param param The request object
+   */
+  public listTagAggregationRules(
+    options?: Configuration
+  ): Promise<MetricTagAggregationRuleListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listTagAggregationRules(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listTagAggregationRules(
+            responseContext
+          );
         });
     });
   }
@@ -6442,6 +7551,32 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateDerivedMetric(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Rename a tag aggregation rule, or add or remove its metrics.
+   * Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped
+   * and counted in the response, as on create.
+   * @param param The request object
+   */
+  public updateTagAggregationRule(
+    param: MetricsApiUpdateTagAggregationRuleRequest,
+    options?: Configuration
+  ): Promise<MetricTagAggregationRuleMutationResponse> {
+    const requestContextPromise = this.requestFactory.updateTagAggregationRule(
+      param.id,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateTagAggregationRule(
+            responseContext
+          );
         });
     });
   }

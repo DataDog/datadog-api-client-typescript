@@ -15870,6 +15870,60 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "MetricMetadataListResponse",
     },
+    "v2.ListMetricTagAggregationEstimates": {
+        "filterMetricName": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "MetricTagAggregationEstimateListResponse",
+    },
+    "v2.ListTagAggregationRules": {
+        "operationResponseType": "MetricTagAggregationRuleListResponse",
+    },
+    "v2.CreateTagAggregationRule": {
+        "body": {
+            "type": "MetricTagAggregationRuleCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricTagAggregationRuleMutationResponse",
+    },
+    "v2.GetTagAggregationRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "MetricTagAggregationRuleResponse",
+    },
+    "v2.DeleteTagAggregationRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateTagAggregationRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricTagAggregationRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricTagAggregationRuleMutationResponse",
+    },
     "v2.ListTagIndexingRules": {
         "pageLimit": {
             "type": "number",

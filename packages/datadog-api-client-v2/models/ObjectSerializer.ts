@@ -4288,6 +4288,27 @@ import { MetricSeries } from "./MetricSeries";
 import { MetricSuggestedTagsAndAggregations } from "./MetricSuggestedTagsAndAggregations";
 import { MetricSuggestedTagsAndAggregationsResponse } from "./MetricSuggestedTagsAndAggregationsResponse";
 import { MetricSuggestedTagsAttributes } from "./MetricSuggestedTagsAttributes";
+import { MetricTagAggregationEstimate } from "./MetricTagAggregationEstimate";
+import { MetricTagAggregationEstimateAttributes } from "./MetricTagAggregationEstimateAttributes";
+import { MetricTagAggregationEstimateListResponse } from "./MetricTagAggregationEstimateListResponse";
+import { MetricTagAggregationRuleCreateAttributes } from "./MetricTagAggregationRuleCreateAttributes";
+import { MetricTagAggregationRuleCreateData } from "./MetricTagAggregationRuleCreateData";
+import { MetricTagAggregationRuleCreateRequest } from "./MetricTagAggregationRuleCreateRequest";
+import { MetricTagAggregationRuleDeploymentFailure } from "./MetricTagAggregationRuleDeploymentFailure";
+import { MetricTagAggregationRuleListResponse } from "./MetricTagAggregationRuleListResponse";
+import { MetricTagAggregationRuleMeta } from "./MetricTagAggregationRuleMeta";
+import { MetricTagAggregationRuleMetric } from "./MetricTagAggregationRuleMetric";
+import { MetricTagAggregationRuleMetricAttributes } from "./MetricTagAggregationRuleMetricAttributes";
+import { MetricTagAggregationRuleMutationMeta } from "./MetricTagAggregationRuleMutationMeta";
+import { MetricTagAggregationRuleMutationResponse } from "./MetricTagAggregationRuleMutationResponse";
+import { MetricTagAggregationRulePageLinks } from "./MetricTagAggregationRulePageLinks";
+import { MetricTagAggregationRulePagination } from "./MetricTagAggregationRulePagination";
+import { MetricTagAggregationRuleResponse } from "./MetricTagAggregationRuleResponse";
+import { MetricTagAggregationRuleSummary } from "./MetricTagAggregationRuleSummary";
+import { MetricTagAggregationRuleSummaryAttributes } from "./MetricTagAggregationRuleSummaryAttributes";
+import { MetricTagAggregationRuleUpdateAttributes } from "./MetricTagAggregationRuleUpdateAttributes";
+import { MetricTagAggregationRuleUpdateData } from "./MetricTagAggregationRuleUpdateData";
+import { MetricTagAggregationRuleUpdateRequest } from "./MetricTagAggregationRuleUpdateRequest";
 import { MetricTagCardinalitiesMeta } from "./MetricTagCardinalitiesMeta";
 import { MetricTagCardinalitiesResponse } from "./MetricTagCardinalitiesResponse";
 import { MetricTagCardinality } from "./MetricTagCardinality";
@@ -10180,6 +10201,25 @@ const enumsMap: { [key: string]: any[] } = {
   MetricMonitorType: ["monitors"],
   MetricNotebookType: ["notebooks"],
   MetricSLOType: ["slos"],
+  MetricTagAggregationEstimateStatus: [
+    "ok",
+    "unsupported_metric_type",
+    "no_tag_configuration",
+    "recently_configured",
+    "no_ingested_volume",
+    "no_cardinality_data",
+    "metric_not_found",
+    "error",
+  ],
+  MetricTagAggregationEstimateType: ["metric_tag_aggregation_estimates"],
+  MetricTagAggregationRuleDeploymentStatus: [
+    "deployed",
+    "in_progress",
+    "partially_deployed",
+    "unknown",
+  ],
+  MetricTagAggregationRuleMetricType: ["metric_tag_aggregation_rule_metrics"],
+  MetricTagAggregationRuleType: ["metric_tag_aggregation_rules"],
   MetricTagConfigurationMetricTypeCategory: [
     "non_distribution",
     "distribution",
@@ -17838,6 +17878,35 @@ const typeMap: { [index: string]: any } = {
   MetricSuggestedTagsAndAggregationsResponse:
     MetricSuggestedTagsAndAggregationsResponse,
   MetricSuggestedTagsAttributes: MetricSuggestedTagsAttributes,
+  MetricTagAggregationEstimate: MetricTagAggregationEstimate,
+  MetricTagAggregationEstimateAttributes:
+    MetricTagAggregationEstimateAttributes,
+  MetricTagAggregationEstimateListResponse:
+    MetricTagAggregationEstimateListResponse,
+  MetricTagAggregationRuleCreateAttributes:
+    MetricTagAggregationRuleCreateAttributes,
+  MetricTagAggregationRuleCreateData: MetricTagAggregationRuleCreateData,
+  MetricTagAggregationRuleCreateRequest: MetricTagAggregationRuleCreateRequest,
+  MetricTagAggregationRuleDeploymentFailure:
+    MetricTagAggregationRuleDeploymentFailure,
+  MetricTagAggregationRuleListResponse: MetricTagAggregationRuleListResponse,
+  MetricTagAggregationRuleMeta: MetricTagAggregationRuleMeta,
+  MetricTagAggregationRuleMetric: MetricTagAggregationRuleMetric,
+  MetricTagAggregationRuleMetricAttributes:
+    MetricTagAggregationRuleMetricAttributes,
+  MetricTagAggregationRuleMutationMeta: MetricTagAggregationRuleMutationMeta,
+  MetricTagAggregationRuleMutationResponse:
+    MetricTagAggregationRuleMutationResponse,
+  MetricTagAggregationRulePageLinks: MetricTagAggregationRulePageLinks,
+  MetricTagAggregationRulePagination: MetricTagAggregationRulePagination,
+  MetricTagAggregationRuleResponse: MetricTagAggregationRuleResponse,
+  MetricTagAggregationRuleSummary: MetricTagAggregationRuleSummary,
+  MetricTagAggregationRuleSummaryAttributes:
+    MetricTagAggregationRuleSummaryAttributes,
+  MetricTagAggregationRuleUpdateAttributes:
+    MetricTagAggregationRuleUpdateAttributes,
+  MetricTagAggregationRuleUpdateData: MetricTagAggregationRuleUpdateData,
+  MetricTagAggregationRuleUpdateRequest: MetricTagAggregationRuleUpdateRequest,
   MetricTagCardinalitiesMeta: MetricTagCardinalitiesMeta,
   MetricTagCardinalitiesResponse: MetricTagCardinalitiesResponse,
   MetricTagCardinality: MetricTagCardinality,

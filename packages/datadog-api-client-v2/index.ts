@@ -1296,11 +1296,13 @@ export {
 export {
   MetricsApiCreateDerivedMetricRequest,
   MetricsApiCreateHistoricalMetricsConfigurationRequest,
+  MetricsApiCreateTagAggregationRuleRequest,
   MetricsApiCreateTagConfigurationRequest,
   MetricsApiCreateTagIndexingRuleRequest,
   MetricsApiCreateTagIndexingRuleExemptionRequest,
   MetricsApiDeleteDerivedMetricRequest,
   MetricsApiDeleteHistoricalMetricsConfigurationRequest,
+  MetricsApiDeleteTagAggregationRuleRequest,
   MetricsApiDeleteTagConfigurationRequest,
   MetricsApiDeleteTagIndexingRuleRequest,
   MetricsApiDeleteTagIndexingRuleExemptionRequest,
@@ -1308,11 +1310,13 @@ export {
   MetricsApiGetDerivedMetricRequest,
   MetricsApiGetHistoricalMetricsConfigurationRequest,
   MetricsApiGetMetricTagCardinalityDetailsRequest,
+  MetricsApiGetTagAggregationRuleRequest,
   MetricsApiGetTagIndexingRuleRequest,
   MetricsApiGetTagIndexingRuleExemptionRequest,
   MetricsApiListActiveMetricConfigurationsRequest,
   MetricsApiListMetricAssetsRequest,
   MetricsApiListMetricMetadataRequest,
+  MetricsApiListMetricTagAggregationEstimatesRequest,
   MetricsApiListTagConfigurationByNameRequest,
   MetricsApiListTagConfigurationsRequest,
   MetricsApiListTagIndexingRuleExemptionsRequest,
@@ -1325,6 +1329,7 @@ export {
   MetricsApiReorderTagIndexingRulesRequest,
   MetricsApiSubmitMetricsRequest,
   MetricsApiUpdateDerivedMetricRequest,
+  MetricsApiUpdateTagAggregationRuleRequest,
   MetricsApiUpdateTagConfigurationRequest,
   MetricsApiUpdateTagIndexingRuleRequest,
   MetricsApiUpdateTagIndexingRuleExemptionRequest,
@@ -7998,6 +8003,32 @@ export { MetricsTimeseriesQuery } from "./models/MetricsTimeseriesQuery";
 export { MetricSuggestedTagsAndAggregations } from "./models/MetricSuggestedTagsAndAggregations";
 export { MetricSuggestedTagsAndAggregationsResponse } from "./models/MetricSuggestedTagsAndAggregationsResponse";
 export { MetricSuggestedTagsAttributes } from "./models/MetricSuggestedTagsAttributes";
+export { MetricTagAggregationEstimate } from "./models/MetricTagAggregationEstimate";
+export { MetricTagAggregationEstimateAttributes } from "./models/MetricTagAggregationEstimateAttributes";
+export { MetricTagAggregationEstimateListResponse } from "./models/MetricTagAggregationEstimateListResponse";
+export { MetricTagAggregationEstimateStatus } from "./models/MetricTagAggregationEstimateStatus";
+export { MetricTagAggregationEstimateType } from "./models/MetricTagAggregationEstimateType";
+export { MetricTagAggregationRuleCreateAttributes } from "./models/MetricTagAggregationRuleCreateAttributes";
+export { MetricTagAggregationRuleCreateData } from "./models/MetricTagAggregationRuleCreateData";
+export { MetricTagAggregationRuleCreateRequest } from "./models/MetricTagAggregationRuleCreateRequest";
+export { MetricTagAggregationRuleDeploymentFailure } from "./models/MetricTagAggregationRuleDeploymentFailure";
+export { MetricTagAggregationRuleDeploymentStatus } from "./models/MetricTagAggregationRuleDeploymentStatus";
+export { MetricTagAggregationRuleListResponse } from "./models/MetricTagAggregationRuleListResponse";
+export { MetricTagAggregationRuleMeta } from "./models/MetricTagAggregationRuleMeta";
+export { MetricTagAggregationRuleMetric } from "./models/MetricTagAggregationRuleMetric";
+export { MetricTagAggregationRuleMetricAttributes } from "./models/MetricTagAggregationRuleMetricAttributes";
+export { MetricTagAggregationRuleMetricType } from "./models/MetricTagAggregationRuleMetricType";
+export { MetricTagAggregationRuleMutationMeta } from "./models/MetricTagAggregationRuleMutationMeta";
+export { MetricTagAggregationRuleMutationResponse } from "./models/MetricTagAggregationRuleMutationResponse";
+export { MetricTagAggregationRulePageLinks } from "./models/MetricTagAggregationRulePageLinks";
+export { MetricTagAggregationRulePagination } from "./models/MetricTagAggregationRulePagination";
+export { MetricTagAggregationRuleResponse } from "./models/MetricTagAggregationRuleResponse";
+export { MetricTagAggregationRuleSummary } from "./models/MetricTagAggregationRuleSummary";
+export { MetricTagAggregationRuleSummaryAttributes } from "./models/MetricTagAggregationRuleSummaryAttributes";
+export { MetricTagAggregationRuleType } from "./models/MetricTagAggregationRuleType";
+export { MetricTagAggregationRuleUpdateAttributes } from "./models/MetricTagAggregationRuleUpdateAttributes";
+export { MetricTagAggregationRuleUpdateData } from "./models/MetricTagAggregationRuleUpdateData";
+export { MetricTagAggregationRuleUpdateRequest } from "./models/MetricTagAggregationRuleUpdateRequest";
 export { MetricTagCardinalitiesMeta } from "./models/MetricTagCardinalitiesMeta";
 export { MetricTagCardinalitiesResponse } from "./models/MetricTagCardinalitiesResponse";
 export { MetricTagCardinality } from "./models/MetricTagCardinality";
