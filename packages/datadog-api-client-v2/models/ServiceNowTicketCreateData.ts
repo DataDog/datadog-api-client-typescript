@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class ServiceNowTicketCreateData {
   /**
-   * ServiceNow ticket creation attributes
+   * ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
    */
   "attributes": ServiceNowTicketCreateAttributes;
   /**

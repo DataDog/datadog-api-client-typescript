@@ -16,11 +16,11 @@ const apiInstance = new v2.CaseManagementApi(configuration);
 const params: v2.CaseManagementApiCreateCaseServiceNowTicketRequest = {
   body: {
     data: {
-      attributes: {
-        assignmentGroup: "IT Support",
-        instanceName: "my-instance",
-      },
       type: "tickets",
+      attributes: {
+        instanceName: "my-instance",
+        assignmentGroup: "IT Support",
+      },
     },
   },
   caseId: "case_id",
