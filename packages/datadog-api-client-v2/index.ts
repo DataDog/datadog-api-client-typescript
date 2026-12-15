@@ -324,6 +324,7 @@ export {
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
   BitsSecurityAnalystApi,
@@ -10519,6 +10520,13 @@ export { SecureEmbedUpdateResponseData } from "./models/SecureEmbedUpdateRespons
 export { SecureEmbedUpdateResponseType } from "./models/SecureEmbedUpdateResponseType";
 export { SecureEmbedViewingPreferences } from "./models/SecureEmbedViewingPreferences";
 export { SecureEmbedViewingPreferencesTheme } from "./models/SecureEmbedViewingPreferencesTheme";
+export { SecurityAgentGlobalKnowledgeAttributes } from "./models/SecurityAgentGlobalKnowledgeAttributes";
+export { SecurityAgentGlobalKnowledgeData } from "./models/SecurityAgentGlobalKnowledgeData";
+export { SecurityAgentGlobalKnowledgeResponse } from "./models/SecurityAgentGlobalKnowledgeResponse";
+export { SecurityAgentGlobalKnowledgeType } from "./models/SecurityAgentGlobalKnowledgeType";
+export { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./models/SecurityAgentGlobalKnowledgeUpdateAttributes";
+export { SecurityAgentGlobalKnowledgeUpdateData } from "./models/SecurityAgentGlobalKnowledgeUpdateData";
+export { SecurityAgentGlobalKnowledgeUpdateRequest } from "./models/SecurityAgentGlobalKnowledgeUpdateRequest";
 export { SecurityAgentInvestigationAttributes } from "./models/SecurityAgentInvestigationAttributes";
 export { SecurityAgentInvestigationContextKnowledge } from "./models/SecurityAgentInvestigationContextKnowledge";
 export { SecurityAgentInvestigationCount } from "./models/SecurityAgentInvestigationCount";
