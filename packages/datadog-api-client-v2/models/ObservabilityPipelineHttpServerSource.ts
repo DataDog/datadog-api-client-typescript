@@ -34,6 +34,16 @@ export class ObservabilityPipelineHttpServerSource {
    */
   "decoding": ObservabilityPipelineDecoding;
   /**
+   * Exact HTTP request header names whose values are copied onto each log event, as top-level fields
+   * named after the header. Names are matched case-insensitively. A field that already exists on the
+   * event is kept, and a header missing from the request sets its field to `null`.
+   *
+   * Header values become event data: they are sent to downstream destinations and appear in Live
+   * Capture samples. Credential headers, such as `Authorization` and the source's own token headers,
+   * are rejected.
+   */
+  "headers"?: Array<string>;
+  /**
    * Unique ID for the HTTP server source.
    */
   "id": string;
@@ -93,6 +103,10 @@ export class ObservabilityPipelineHttpServerSource {
       baseName: "decoding",
       type: "ObservabilityPipelineDecoding",
       required: true,
+    },
+    headers: {
+      baseName: "headers",
+      type: "Array<string>",
     },
     id: {
       baseName: "id",

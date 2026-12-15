@@ -4646,6 +4646,7 @@ import { ObservabilityPipelineOpenSearchDestination } from "./ObservabilityPipel
 import { ObservabilityPipelineOpenSearchDestinationDataStream } from "./ObservabilityPipelineOpenSearchDestinationDataStream";
 import { ObservabilityPipelineOpentelemetryDestination } from "./ObservabilityPipelineOpentelemetryDestination";
 import { ObservabilityPipelineOpentelemetrySource } from "./ObservabilityPipelineOpentelemetrySource";
+import { ObservabilityPipelineOpentelemetrySourceHttp } from "./ObservabilityPipelineOpentelemetrySourceHttp";
 import { ObservabilityPipelineParseGrokProcessor } from "./ObservabilityPipelineParseGrokProcessor";
 import { ObservabilityPipelineParseGrokProcessorIncludeRule } from "./ObservabilityPipelineParseGrokProcessorIncludeRule";
 import { ObservabilityPipelineParseGrokProcessorRule } from "./ObservabilityPipelineParseGrokProcessorRule";
@@ -18332,6 +18333,8 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineOpentelemetryDestination,
   ObservabilityPipelineOpentelemetrySource:
     ObservabilityPipelineOpentelemetrySource,
+  ObservabilityPipelineOpentelemetrySourceHttp:
+    ObservabilityPipelineOpentelemetrySourceHttp,
   ObservabilityPipelineParseGrokProcessor:
     ObservabilityPipelineParseGrokProcessor,
   ObservabilityPipelineParseGrokProcessorIncludeRule:

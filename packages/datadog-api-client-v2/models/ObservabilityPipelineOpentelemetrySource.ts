@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { ObservabilityPipelineMtlsServerTls } from "./ObservabilityPipelineMtlsServerTls";
+import { ObservabilityPipelineOpentelemetrySourceHttp } from "./ObservabilityPipelineOpentelemetrySourceHttp";
 import { ObservabilityPipelineOpentelemetrySourceType } from "./ObservabilityPipelineOpentelemetrySourceType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -18,6 +19,11 @@ export class ObservabilityPipelineOpentelemetrySource {
    * Environment variable name containing the gRPC server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
    */
   "grpcAddressKey"?: string;
+  /**
+   * Settings for the HTTP listener of the `opentelemetry` source. Only supported in logs pipelines;
+   * does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or later.
+   */
+  "http"?: ObservabilityPipelineOpentelemetrySourceHttp;
   /**
    * Environment variable name containing the HTTP server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
    */
@@ -54,6 +60,10 @@ export class ObservabilityPipelineOpentelemetrySource {
     grpcAddressKey: {
       baseName: "grpc_address_key",
       type: "string",
+    },
+    http: {
+      baseName: "http",
+      type: "ObservabilityPipelineOpentelemetrySourceHttp",
     },
     httpAddressKey: {
       baseName: "http_address_key",
