@@ -17,7 +17,7 @@ export class APIKeyUpdateAttributes {
   /**
    * Name of the API key.
    */
-  "name": string;
+  "name"?: string;
   /**
    * Whether the API key can enroll a Private Action Runner.
    */
@@ -50,7 +50,6 @@ export class APIKeyUpdateAttributes {
     name: {
       baseName: "name",
       type: "string",
-      required: true,
     },
     privateActionRunnerEnrollEnabled: {
       baseName: "private_action_runner_enroll_enabled",
