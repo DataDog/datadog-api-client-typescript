@@ -4330,6 +4330,7 @@ export class CaseManagementApiResponseProcessor {
       response.httpStatusCode === 401 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -4553,6 +4554,7 @@ export class CaseManagementApiResponseProcessor {
       response.httpStatusCode === 401 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -10582,7 +10584,7 @@ export class CaseManagementApi {
   }
 
   /**
-   * Create a new Jira issue and link it to a work item
+   * Create a new Jira issue and link it to a work item. Set `template_id` to create the issue from a Jira integration template instead of passing the Jira account, project, and issue type. A creation from a template returns `409` when the work item already syncs with another ticket, or when a ticket is still being created for it.
    * @param param The request object
    */
   public createCaseJiraIssue(
@@ -10647,7 +10649,7 @@ export class CaseManagementApi {
   }
 
   /**
-   * Create a new ServiceNow incident ticket and link it to a work item
+   * Create a new ServiceNow incident ticket and link it to a work item. Set `template_id` to create the ticket from a ServiceNow integration template instead of passing the instance. A creation from a template returns `409` when the work item already syncs with another ticket, or when a ticket is still being created for it.
    * @param param The request object
    */
   public createCaseServiceNowTicket(

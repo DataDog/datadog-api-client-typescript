@@ -16,13 +16,13 @@ const apiInstance = new v2.CaseManagementApi(configuration);
 const params: v2.CaseManagementApiCreateCaseJiraIssueRequest = {
   body: {
     data: {
+      type: "issues",
       attributes: {
-        fields: {},
-        issueTypeId: "10001",
         jiraAccountId: "1234",
         projectId: "5678",
+        issueTypeId: "10001",
+        fields: {},
       },
-      type: "issues",
     },
   },
   caseId: "case_id",

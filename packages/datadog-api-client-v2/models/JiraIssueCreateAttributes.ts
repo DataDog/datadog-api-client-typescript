@@ -7,25 +7,29 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Jira issue creation attributes
+ * Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
  */
 export class JiraIssueCreateAttributes {
   /**
-   * Additional Jira fields
+   * Additional Jira fields. When `template_id` is set, these fields override the fields the template fills in.
    */
   "fields"?: { [key: string]: any };
   /**
-   * Jira issue type ID
+   * Jira issue type ID. Required unless `template_id` is set. Ignored when `template_id` is set.
    */
-  "issueTypeId": string;
+  "issueTypeId"?: string;
   /**
-   * Jira account ID
+   * Jira account ID. Required unless `template_id` is set. Ignored when `template_id` is set.
    */
-  "jiraAccountId": string;
+  "jiraAccountId"?: string;
   /**
-   * Jira project ID
+   * Jira project ID. Required unless `template_id` is set. Ignored when `template_id` is set.
    */
-  "projectId": string;
+  "projectId"?: string;
+  /**
+   * ID of the Jira integration template to create the issue from. The template supplies the Jira account, project, issue type, and fields. It must be a Jira template for cases, and the work item must be a case that doesn't already sync with another ticket.
+   */
+  "templateId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -50,17 +54,19 @@ export class JiraIssueCreateAttributes {
     issueTypeId: {
       baseName: "issue_type_id",
       type: "string",
-      required: true,
     },
     jiraAccountId: {
       baseName: "jira_account_id",
       type: "string",
-      required: true,
     },
     projectId: {
       baseName: "project_id",
       type: "string",
-      required: true,
+    },
+    templateId: {
+      baseName: "template_id",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",

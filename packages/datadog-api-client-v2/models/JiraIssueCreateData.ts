@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class JiraIssueCreateData {
   /**
-   * Jira issue creation attributes
+   * Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
    */
   "attributes": JiraIssueCreateAttributes;
   /**
