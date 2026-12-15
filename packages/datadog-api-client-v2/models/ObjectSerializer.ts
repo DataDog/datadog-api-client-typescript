@@ -5476,6 +5476,12 @@ import { RUMExclusionFilterUpdateAttributes } from "./RUMExclusionFilterUpdateAt
 import { RUMExclusionFilterUpdateData } from "./RUMExclusionFilterUpdateData";
 import { RUMExclusionFilterUpdateRequest } from "./RUMExclusionFilterUpdateRequest";
 import { RUMExclusionFiltersResponse } from "./RUMExclusionFiltersResponse";
+import { RUMGeoIPProcessingAttributes } from "./RUMGeoIPProcessingAttributes";
+import { RUMGeoIPProcessingData } from "./RUMGeoIPProcessingData";
+import { RUMGeoIPProcessingResponse } from "./RUMGeoIPProcessingResponse";
+import { RUMGeoIPProcessingUpdateAttributes } from "./RUMGeoIPProcessingUpdateAttributes";
+import { RUMGeoIPProcessingUpdateData } from "./RUMGeoIPProcessingUpdateData";
+import { RUMGeoIPProcessingUpdateRequest } from "./RUMGeoIPProcessingUpdateRequest";
 import { RUMGroupBy } from "./RUMGroupBy";
 import { RUMGroupByHistogram } from "./RUMGroupByHistogram";
 import { RUMManagedArchiveErrorResponse } from "./RUMManagedArchiveErrorResponse";
@@ -11027,6 +11033,7 @@ const enumsMap: { [key: string]: any[] } = {
     "vital",
   ],
   RUMExclusionFilterType: ["exclusion_filters"],
+  RUMGeoIPProcessingType: ["rum_geoip_processing"],
   RUMMetricComputeAggregationType: ["count", "distribution"],
   RUMMetricEventType: [
     "session",
@@ -19414,6 +19421,12 @@ const typeMap: { [index: string]: any } = {
   RUMExclusionFilterUpdateData: RUMExclusionFilterUpdateData,
   RUMExclusionFilterUpdateRequest: RUMExclusionFilterUpdateRequest,
   RUMExclusionFiltersResponse: RUMExclusionFiltersResponse,
+  RUMGeoIPProcessingAttributes: RUMGeoIPProcessingAttributes,
+  RUMGeoIPProcessingData: RUMGeoIPProcessingData,
+  RUMGeoIPProcessingResponse: RUMGeoIPProcessingResponse,
+  RUMGeoIPProcessingUpdateAttributes: RUMGeoIPProcessingUpdateAttributes,
+  RUMGeoIPProcessingUpdateData: RUMGeoIPProcessingUpdateData,
+  RUMGeoIPProcessingUpdateRequest: RUMGeoIPProcessingUpdateRequest,
   RUMGroupBy: RUMGroupBy,
   RUMGroupByHistogram: RUMGroupByHistogram,
   RUMManagedArchiveErrorResponse: RUMManagedArchiveErrorResponse,

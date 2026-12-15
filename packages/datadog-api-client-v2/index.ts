@@ -1625,6 +1625,7 @@ export {
   RUMApiDeleteSourcemapsRequest,
   RUMApiGetRUMApplicationRequest,
   RUMApiGetRUMApplicationsRequest,
+  RUMApiGetRUMGeoIPProcessingRequest,
   RUMApiGetServiceRepositoryInfoRequest,
   RUMApiGetSourcemapsRequest,
   RUMApiListRUMEventsRequest,
@@ -1633,6 +1634,7 @@ export {
   RUMApiRestoreSourcemapsRequest,
   RUMApiSearchRUMEventsRequest,
   RUMApiUpdateRUMApplicationRequest,
+  RUMApiUpdateRUMGeoIPProcessingRequest,
   RUMApi,
 } from "./apis/RUMApi";
 
@@ -9972,6 +9974,13 @@ export { RUMExclusionFilterType } from "./models/RUMExclusionFilterType";
 export { RUMExclusionFilterUpdateAttributes } from "./models/RUMExclusionFilterUpdateAttributes";
 export { RUMExclusionFilterUpdateData } from "./models/RUMExclusionFilterUpdateData";
 export { RUMExclusionFilterUpdateRequest } from "./models/RUMExclusionFilterUpdateRequest";
+export { RUMGeoIPProcessingAttributes } from "./models/RUMGeoIPProcessingAttributes";
+export { RUMGeoIPProcessingData } from "./models/RUMGeoIPProcessingData";
+export { RUMGeoIPProcessingResponse } from "./models/RUMGeoIPProcessingResponse";
+export { RUMGeoIPProcessingType } from "./models/RUMGeoIPProcessingType";
+export { RUMGeoIPProcessingUpdateAttributes } from "./models/RUMGeoIPProcessingUpdateAttributes";
+export { RUMGeoIPProcessingUpdateData } from "./models/RUMGeoIPProcessingUpdateData";
+export { RUMGeoIPProcessingUpdateRequest } from "./models/RUMGeoIPProcessingUpdateRequest";
 export { RUMGroupBy } from "./models/RUMGroupBy";
 export { RUMGroupByHistogram } from "./models/RUMGroupByHistogram";
 export { RUMGroupByMissing } from "./models/RUMGroupByMissing";
