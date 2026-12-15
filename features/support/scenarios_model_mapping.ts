@@ -9810,6 +9810,28 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IssueResponse",
     },
+    "v2.AddErrorTrackingIssueTeamOwner": {
+        "issueId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "IssueAddTeamOwnerRequest",
+            "format": "",
+            },
+        "operationResponseType": "IssueResponse",
+    },
+    "v2.RemoveErrorTrackingIssueTeamOwner": {
+        "issueId": {
+            "type": "string",
+            "format": "",
+            },
+        "teamId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.GetEUDMDevices": {
         "bssid": {
             "type": "Array<string>",

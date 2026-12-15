@@ -12,7 +12,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class IssueTeamOwnersRelationship {
   /**
-   * Array of teams that are owners of the issue.
+   * Array of teams that own the issue. The team that owns the issue's `service` is not listed; look it up in the
+   * Software Catalog.
    */
   "data": Array<IssueTeamReference>;
 
