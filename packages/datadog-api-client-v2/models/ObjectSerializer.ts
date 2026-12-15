@@ -25,6 +25,8 @@ import { APIErrorResponse } from "./APIErrorResponse";
 import { APIKeyCreateAttributes } from "./APIKeyCreateAttributes";
 import { APIKeyCreateData } from "./APIKeyCreateData";
 import { APIKeyCreateRequest } from "./APIKeyCreateRequest";
+import { APIKeyIncludedHost } from "./APIKeyIncludedHost";
+import { APIKeyIncludedHostAttributes } from "./APIKeyIncludedHostAttributes";
 import { APIKeyRelationships } from "./APIKeyRelationships";
 import { APIKeyResponse } from "./APIKeyResponse";
 import { APIKeyUpdateAttributes } from "./APIKeyUpdateAttributes";
@@ -7796,6 +7798,7 @@ const enumsMap: { [key: string]: any[] } = {
   AIGuardScfwOutcome: ["ALLOW", "WARN", "BLOCK"],
   AIGuardToolPolicyAction: ["PASS", "BLOCK", "EVALUATE"],
   AIImpactUserActivityType: ["ai_impact_user_activity"],
+  APIKeyIncludedHostType: ["hosts"],
   APIKeysSort: [
     "created_at",
     "-created_at",
@@ -12577,6 +12580,8 @@ const typeMap: { [index: string]: any } = {
   APIKeyCreateAttributes: APIKeyCreateAttributes,
   APIKeyCreateData: APIKeyCreateData,
   APIKeyCreateRequest: APIKeyCreateRequest,
+  APIKeyIncludedHost: APIKeyIncludedHost,
+  APIKeyIncludedHostAttributes: APIKeyIncludedHostAttributes,
   APIKeyRelationships: APIKeyRelationships,
   APIKeyResponse: APIKeyResponse,
   APIKeyUpdateAttributes: APIKeyUpdateAttributes,
@@ -22406,7 +22411,7 @@ const typeMap: { [index: string]: any } = {
 const oneOfMap: { [index: string]: string[] } = {
   AIGuardConfidenceThresholdOverride: ["number", "AIGuardConfidenceThreshold"],
   AIGuardMessageContent: ["string", "Array<AIGuardContentPart>"],
-  APIKeyResponseIncludedItem: ["User", "LeakedKey"],
+  APIKeyResponseIncludedItem: ["User", "LeakedKey", "APIKeyIncludedHost"],
   AWSAuthConfig: ["AWSAuthConfigKeys", "AWSAuthConfigRole"],
   AWSCredentials: ["AWSAssumeRole"],
   AWSCredentialsUpdate: ["AWSAssumeRoleUpdate"],
