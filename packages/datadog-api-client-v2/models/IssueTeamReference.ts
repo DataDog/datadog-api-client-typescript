@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { IssueTeamReferenceMeta } from "./IssueTeamReferenceMeta";
 import { IssueTeamType } from "./IssueTeamType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -15,6 +16,10 @@ export class IssueTeamReference {
    * Team identifier.
    */
   "id": string;
+  /**
+   * Details of the team's ownership of the issue.
+   */
+  "meta"?: IssueTeamReferenceMeta;
   /**
    * Type of the object.
    */
@@ -40,6 +45,10 @@ export class IssueTeamReference {
       baseName: "id",
       type: "string",
       required: true,
+    },
+    meta: {
+      baseName: "meta",
+      type: "IssueTeamReferenceMeta",
     },
     type: {
       baseName: "type",

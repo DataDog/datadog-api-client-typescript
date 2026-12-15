@@ -3503,6 +3503,8 @@ import { IoCTriageWriteResponse } from "./IoCTriageWriteResponse";
 import { IoCTriageWriteResponseAttributes } from "./IoCTriageWriteResponseAttributes";
 import { IoCTriageWriteResponseData } from "./IoCTriageWriteResponseData";
 import { Issue } from "./Issue";
+import { IssueAddTeamOwnerRequest } from "./IssueAddTeamOwnerRequest";
+import { IssueAddTeamOwnerRequestData } from "./IssueAddTeamOwnerRequestData";
 import { IssueAssigneeRelationship } from "./IssueAssigneeRelationship";
 import { IssueAttributes } from "./IssueAttributes";
 import { IssueBitsInvestigationReference } from "./IssueBitsInvestigationReference";
@@ -3578,6 +3580,7 @@ import { IssueTeam } from "./IssueTeam";
 import { IssueTeamAttributes } from "./IssueTeamAttributes";
 import { IssueTeamOwnersRelationship } from "./IssueTeamOwnersRelationship";
 import { IssueTeamReference } from "./IssueTeamReference";
+import { IssueTeamReferenceMeta } from "./IssueTeamReferenceMeta";
 import { IssueUpdateAssigneeRequest } from "./IssueUpdateAssigneeRequest";
 import { IssueUpdateAssigneeRequestData } from "./IssueUpdateAssigneeRequestData";
 import { IssueUpdateStateRequest } from "./IssueUpdateStateRequest";
@@ -9876,6 +9879,7 @@ const enumsMap: { [key: string]: any[] } = {
     "CARDINALITY",
     "ELAPSED_TIME",
   ],
+  IssueTeamOwnershipReason: ["manual", "codeowners", "attribute"],
   IssueTeamType: ["team"],
   IssueType: ["issue"],
   IssueUpdateAssigneeRequestDataType: ["assignee"],
@@ -16865,6 +16869,8 @@ const typeMap: { [index: string]: any } = {
   IoCTriageWriteResponseAttributes: IoCTriageWriteResponseAttributes,
   IoCTriageWriteResponseData: IoCTriageWriteResponseData,
   Issue: Issue,
+  IssueAddTeamOwnerRequest: IssueAddTeamOwnerRequest,
+  IssueAddTeamOwnerRequestData: IssueAddTeamOwnerRequestData,
   IssueAssigneeRelationship: IssueAssigneeRelationship,
   IssueAttributes: IssueAttributes,
   IssueBitsInvestigationReference: IssueBitsInvestigationReference,
@@ -16950,6 +16956,7 @@ const typeMap: { [index: string]: any } = {
   IssueTeamAttributes: IssueTeamAttributes,
   IssueTeamOwnersRelationship: IssueTeamOwnersRelationship,
   IssueTeamReference: IssueTeamReference,
+  IssueTeamReferenceMeta: IssueTeamReferenceMeta,
   IssueUpdateAssigneeRequest: IssueUpdateAssigneeRequest,
   IssueUpdateAssigneeRequestData: IssueUpdateAssigneeRequestData,
   IssueUpdateStateRequest: IssueUpdateStateRequest,

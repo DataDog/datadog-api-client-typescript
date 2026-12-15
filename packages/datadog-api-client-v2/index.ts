@@ -819,11 +819,13 @@ export {
 } from "./apis/EntityRiskScoresApi";
 
 export {
+  ErrorTrackingApiAddErrorTrackingIssueTeamOwnerRequest,
   ErrorTrackingApiDeleteIssueAssigneeRequest,
   ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest,
   ErrorTrackingApiGetIssueRequest,
   ErrorTrackingApiGetIssueImpactRequest,
   ErrorTrackingApiListErrorTrackingSkipReasonsRequest,
+  ErrorTrackingApiRemoveErrorTrackingIssueTeamOwnerRequest,
   ErrorTrackingApiSearchIssuesRequest,
   ErrorTrackingApiSnoozeIssueRequest,
   ErrorTrackingApiUpdateIssueAssigneeRequest,
@@ -6997,6 +6999,8 @@ export { IPAllowlistResponse } from "./models/IPAllowlistResponse";
 export { IPAllowlistType } from "./models/IPAllowlistType";
 export { IPAllowlistUpdateRequest } from "./models/IPAllowlistUpdateRequest";
 export { Issue } from "./models/Issue";
+export { IssueAddTeamOwnerRequest } from "./models/IssueAddTeamOwnerRequest";
+export { IssueAddTeamOwnerRequestData } from "./models/IssueAddTeamOwnerRequestData";
 export { IssueAssigneeRelationship } from "./models/IssueAssigneeRelationship";
 export { IssueAttributes } from "./models/IssueAttributes";
 export { IssueBitsInvestigationReference } from "./models/IssueBitsInvestigationReference";
@@ -7116,8 +7120,10 @@ export { IssueStateChangeWatchCondition } from "./models/IssueStateChangeWatchCo
 export { IssueStateChangeWatchConditionKind } from "./models/IssueStateChangeWatchConditionKind";
 export { IssueTeam } from "./models/IssueTeam";
 export { IssueTeamAttributes } from "./models/IssueTeamAttributes";
+export { IssueTeamOwnershipReason } from "./models/IssueTeamOwnershipReason";
 export { IssueTeamOwnersRelationship } from "./models/IssueTeamOwnersRelationship";
 export { IssueTeamReference } from "./models/IssueTeamReference";
+export { IssueTeamReferenceMeta } from "./models/IssueTeamReferenceMeta";
 export { IssueTeamType } from "./models/IssueTeamType";
 export { IssueType } from "./models/IssueType";
 export { IssueUpdateAssigneeRequest } from "./models/IssueUpdateAssigneeRequest";

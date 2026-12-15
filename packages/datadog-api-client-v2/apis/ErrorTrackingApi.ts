@@ -22,6 +22,7 @@ import { ErrorTrackingIngestionSource } from "../models/ErrorTrackingIngestionSo
 import { ErrorTrackingIngestionSummaryResponse } from "../models/ErrorTrackingIngestionSummaryResponse";
 import { ErrorTrackingSkipReasonsResponse } from "../models/ErrorTrackingSkipReasonsResponse";
 import { GetIssueIncludeQueryParameterItem } from "../models/GetIssueIncludeQueryParameterItem";
+import { IssueAddTeamOwnerRequest } from "../models/IssueAddTeamOwnerRequest";
 import { IssueImpactResponse } from "../models/IssueImpactResponse";
 import { IssueResponse } from "../models/IssueResponse";
 import { IssueSampleBias } from "../models/IssueSampleBias";
@@ -34,6 +35,71 @@ import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 import { SearchIssuesIncludeQueryParameterItem } from "../models/SearchIssuesIncludeQueryParameterItem";
 
 export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
+  public async addErrorTrackingIssueTeamOwner(
+    issueId: string,
+    body: IssueAddTeamOwnerRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'addErrorTrackingIssueTeamOwner'");
+    if (!_config.unstableOperations["v2.addErrorTrackingIssueTeamOwner"]) {
+      throw new Error(
+        "Unstable operation 'addErrorTrackingIssueTeamOwner' is disabled"
+      );
+    }
+
+    // verify required parameter 'issueId' is not null or undefined
+    if (issueId === null || issueId === undefined) {
+      throw new RequiredError("issueId", "addErrorTrackingIssueTeamOwner");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "addErrorTrackingIssueTeamOwner");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/error-tracking/issues/{issue_id}/team_owners".replace(
+        "{issue_id}",
+        encodeURIComponent(String(issueId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.addErrorTrackingIssueTeamOwner")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "IssueAddTeamOwnerRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteIssueAssignee(
     issueId: string,
     _options?: Configuration
@@ -356,6 +422,58 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async removeErrorTrackingIssueTeamOwner(
+    issueId: string,
+    teamId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'removeErrorTrackingIssueTeamOwner'");
+    if (!_config.unstableOperations["v2.removeErrorTrackingIssueTeamOwner"]) {
+      throw new Error(
+        "Unstable operation 'removeErrorTrackingIssueTeamOwner' is disabled"
+      );
+    }
+
+    // verify required parameter 'issueId' is not null or undefined
+    if (issueId === null || issueId === undefined) {
+      throw new RequiredError("issueId", "removeErrorTrackingIssueTeamOwner");
+    }
+
+    // verify required parameter 'teamId' is not null or undefined
+    if (teamId === null || teamId === undefined) {
+      throw new RequiredError("teamId", "removeErrorTrackingIssueTeamOwner");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/error-tracking/issues/{issue_id}/team_owners/{team_id}"
+        .replace("{issue_id}", encodeURIComponent(String(issueId)))
+        .replace("{team_id}", encodeURIComponent(String(teamId)));
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.removeErrorTrackingIssueTeamOwner")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async searchIssues(
     body: IssuesSearchRequest,
     include?: Array<SearchIssuesIncludeQueryParameterItem>,
@@ -603,6 +721,109 @@ export class ErrorTrackingApiResponseProcessor {
 
   public constructor(configuration?: Configuration) {
     this.configuration = configuration;
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to addErrorTrackingIssueTeamOwner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async addErrorTrackingIssueTeamOwner(
+    response: ResponseContext
+  ): Promise<IssueResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IssueResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IssueResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
   }
 
   /**
@@ -1102,6 +1323,89 @@ export class ErrorTrackingApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to removeErrorTrackingIssueTeamOwner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async removeErrorTrackingIssueTeamOwner(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to searchIssues
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1508,6 +1812,19 @@ export class ErrorTrackingApiResponseProcessor {
   }
 }
 
+export interface ErrorTrackingApiAddErrorTrackingIssueTeamOwnerRequest {
+  /**
+   * The identifier of the issue.
+   * @type string
+   */
+  issueId: string;
+  /**
+   * Team to add as an owner of the issue.
+   * @type IssueAddTeamOwnerRequest
+   */
+  body: IssueAddTeamOwnerRequest;
+}
+
 export interface ErrorTrackingApiDeleteIssueAssigneeRequest {
   /**
    * The identifier of the issue.
@@ -1596,6 +1913,19 @@ export interface ErrorTrackingApiListErrorTrackingSkipReasonsRequest {
   filterSource?: Array<ErrorTrackingIngestionSource>;
 }
 
+export interface ErrorTrackingApiRemoveErrorTrackingIssueTeamOwnerRequest {
+  /**
+   * The identifier of the issue.
+   * @type string
+   */
+  issueId: string;
+  /**
+   * ID of the team to remove from the issue's owners.
+   * @type string
+   */
+  teamId: string;
+}
+
 export interface ErrorTrackingApiSearchIssuesRequest {
   /**
    * Search issues request payload.
@@ -1666,6 +1996,32 @@ export class ErrorTrackingApi {
       requestFactory || new ErrorTrackingApiRequestFactory(configuration);
     this.responseProcessor =
       responseProcessor || new ErrorTrackingApiResponseProcessor(configuration);
+  }
+
+  /**
+   * Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the
+   * issue keeps its current reason. The response includes the issue's team owners.
+   * @param param The request object
+   */
+  public addErrorTrackingIssueTeamOwner(
+    param: ErrorTrackingApiAddErrorTrackingIssueTeamOwnerRequest,
+    options?: Configuration
+  ): Promise<IssueResponse> {
+    const requestContextPromise =
+      this.requestFactory.addErrorTrackingIssueTeamOwner(
+        param.issueId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.addErrorTrackingIssueTeamOwner(
+            responseContext
+          );
+        });
+    });
   }
 
   /**
@@ -1788,6 +2144,32 @@ export class ErrorTrackingApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listErrorTrackingSkipReasons(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic
+   * ownership does not add the team back. Removing a team that does not own the issue succeeds.
+   * @param param The request object
+   */
+  public removeErrorTrackingIssueTeamOwner(
+    param: ErrorTrackingApiRemoveErrorTrackingIssueTeamOwnerRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.removeErrorTrackingIssueTeamOwner(
+        param.issueId,
+        param.teamId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.removeErrorTrackingIssueTeamOwner(
             responseContext
           );
         });
