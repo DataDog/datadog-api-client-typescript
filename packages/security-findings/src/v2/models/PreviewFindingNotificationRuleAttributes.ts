@@ -1,0 +1,75 @@
+import { AttributeTypeMap } from "@datadog/datadog-api-client-core";
+
+import { FindingNotificationRuleAggregation } from "./FindingNotificationRuleAggregation";
+import { FindingNotificationRuleRouting } from "./FindingNotificationRuleRouting";
+import { FindingNotificationRuleScope } from "./FindingNotificationRuleScope";
+
+/**
+ * The attributes of the notification rule preview request.
+ */
+export class PreviewFindingNotificationRuleAttributes {
+  /**
+   * How the rule groups notifications. When the window is not `0`, all new findings within the window are sent as one notification.
+   */
+  "aggregation": FindingNotificationRuleAggregation;
+  /**
+   * The name used for the test notification. When omitted or blank, a name is generated.
+   */
+  "name"?: string;
+  /**
+   * The routing configuration for the notification rule: either manual routing with the targets to notify, or dynamic routing with a fallback target.
+   */
+  "routing": FindingNotificationRuleRouting;
+  /**
+   * The findings the rule sends notifications for, by finding types and an optional search query.
+   */
+  "rule": FindingNotificationRuleScope;
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  "additionalProperties"?: { [key: string]: any };
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    aggregation: {
+      baseName: "aggregation",
+      type: "FindingNotificationRuleAggregation",
+      required: true,
+    },
+    name: {
+      baseName: "name",
+      type: "string",
+    },
+    routing: {
+      baseName: "routing",
+      type: "FindingNotificationRuleRouting",
+      required: true,
+    },
+    rule: {
+      baseName: "rule",
+      type: "FindingNotificationRuleScope",
+      required: true,
+    },
+    additionalProperties: {
+      baseName: "additionalProperties",
+      type: "{ [key: string]: any; }",
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return PreviewFindingNotificationRuleAttributes.attributeTypeMap;
+  }
+
+  public constructor() {}
+}

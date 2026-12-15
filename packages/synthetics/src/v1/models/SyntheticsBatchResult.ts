@@ -1,0 +1,123 @@
+import { AttributeTypeMap } from "@datadog/datadog-api-client-core";
+
+import { SyntheticsBatchStatus } from "./SyntheticsBatchStatus";
+import { SyntheticsTestDetailsType } from "./SyntheticsTestDetailsType";
+import { SyntheticsTestExecutionRule } from "./SyntheticsTestExecutionRule";
+
+/**
+ * Object with the results of a Synthetic batch.
+ */
+export class SyntheticsBatchResult {
+  /**
+   * The device ID.
+   */
+  "device"?: string;
+  /**
+   * Total duration in millisecond of the test.
+   */
+  "duration"?: number;
+  /**
+   * Execution rule for a Synthetic test.
+   */
+  "executionRule"?: SyntheticsTestExecutionRule;
+  /**
+   * Name of the location.
+   */
+  "location"?: string;
+  /**
+   * The ID of the result to get.
+   */
+  "resultId"?: string;
+  /**
+   * Number of times this result has been retried.
+   */
+  "retries"?: number;
+  /**
+   * Status of a CI batch or an individual run. A batch status is `in_progress`,
+   * `passed`, or `failed`. An individual run status can also be `skipped`.
+   */
+  "status"?: SyntheticsBatchStatus;
+  /**
+   * Name of the test.
+   */
+  "testName"?: string;
+  /**
+   * The public ID of the Synthetic test.
+   */
+  "testPublicId"?: string;
+  /**
+   * Type of the Synthetic test.
+   */
+  "testType"?: SyntheticsTestDetailsType;
+  /**
+   * A container for additional, undeclared properties.
+   * This is a holder for any undeclared properties as specified with
+   * the 'additionalProperties' keyword in the OAS document.
+   */
+  "additionalProperties"?: { [key: string]: any };
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    device: {
+      baseName: "device",
+      type: "string",
+    },
+    duration: {
+      baseName: "duration",
+      type: "number",
+      format: "double",
+    },
+    executionRule: {
+      baseName: "execution_rule",
+      type: "SyntheticsTestExecutionRule",
+    },
+    location: {
+      baseName: "location",
+      type: "string",
+    },
+    resultId: {
+      baseName: "result_id",
+      type: "string",
+    },
+    retries: {
+      baseName: "retries",
+      type: "number",
+      format: "double",
+    },
+    status: {
+      baseName: "status",
+      type: "SyntheticsBatchStatus",
+    },
+    testName: {
+      baseName: "test_name",
+      type: "string",
+    },
+    testPublicId: {
+      baseName: "test_public_id",
+      type: "string",
+    },
+    testType: {
+      baseName: "test_type",
+      type: "SyntheticsTestDetailsType",
+    },
+    additionalProperties: {
+      baseName: "additionalProperties",
+      type: "{ [key: string]: any; }",
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return SyntheticsBatchResult.attributeTypeMap;
+  }
+
+  public constructor() {}
+}
