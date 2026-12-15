@@ -134,6 +134,8 @@ export class CaseManagementApiRequestFactory extends BaseAPIRequestFactory {
 
   public async aggregateCases(
     body: CaseAggregateRequest,
+    from?: Int64Input,
+    to?: Int64Input,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -156,6 +158,22 @@ export class CaseManagementApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (from !== undefined) {
+      requestContext.setQueryParam(
+        "from",
+        ObjectSerializer.serialize(from, "number", "int64"),
+        ""
+      );
+    }
+    if (to !== undefined) {
+      requestContext.setQueryParam(
+        "to",
+        ObjectSerializer.serialize(to, "number", "int64"),
+        ""
+      );
     }
 
     // Body Params
@@ -9613,6 +9631,16 @@ export interface CaseManagementApiAggregateCasesRequest {
    * @type CaseAggregateRequest
    */
   body: CaseAggregateRequest;
+  /**
+   * Start of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+   * @type Int64Input
+   */
+  from?: Int64Input;
+  /**
+   * End of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error.
+   * @type Int64Input
+   */
+  to?: Int64Input;
 }
 
 export interface CaseManagementApiArchiveCaseRequest {
@@ -10417,6 +10445,8 @@ export class CaseManagementApi {
   ): Promise<CaseAggregateResponse> {
     const requestContextPromise = this.requestFactory.aggregateCases(
       param.body,
+      param.from,
+      param.to,
       options
     );
     return requestContextPromise.then((requestContext) => {

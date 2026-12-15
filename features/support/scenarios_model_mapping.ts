@@ -4260,6 +4260,14 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "CaseResponse",
     },
     "v2.AggregateCases": {
+        "from": {
+            "type": "number",
+            "format": "int64",
+            },
+        "to": {
+            "type": "number",
+            "format": "int64",
+            },
         "body": {
             "type": "CaseAggregateRequest",
             "format": "",
