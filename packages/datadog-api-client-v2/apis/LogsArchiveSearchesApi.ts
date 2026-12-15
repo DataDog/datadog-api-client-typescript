@@ -29,11 +29,6 @@ export class LogsArchiveSearchesApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'cancelArchiveSearch'");
-    if (!_config.unstableOperations["v2.cancelArchiveSearch"]) {
-      throw new Error("Unstable operation 'cancelArchiveSearch' is disabled");
-    }
-
     // verify required parameter 'archiveSearchId' is not null or undefined
     if (archiveSearchId === null || archiveSearchId === undefined) {
       throw new RequiredError("archiveSearchId", "cancelArchiveSearch");
@@ -73,11 +68,6 @@ export class LogsArchiveSearchesApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createArchiveSearch'");
-    if (!_config.unstableOperations["v2.createArchiveSearch"]) {
-      throw new Error("Unstable operation 'createArchiveSearch' is disabled");
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -127,11 +117,6 @@ export class LogsArchiveSearchesApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getArchiveSearch'");
-    if (!_config.unstableOperations["v2.getArchiveSearch"]) {
-      throw new Error("Unstable operation 'getArchiveSearch' is disabled");
-    }
-
     // verify required parameter 'archiveSearchId' is not null or undefined
     if (archiveSearchId === null || archiveSearchId === undefined) {
       throw new RequiredError("archiveSearchId", "getArchiveSearch");
@@ -171,11 +156,6 @@ export class LogsArchiveSearchesApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'listArchiveSearches'");
-    if (!_config.unstableOperations["v2.listArchiveSearches"]) {
-      throw new Error("Unstable operation 'listArchiveSearches' is disabled");
-    }
-
     // Path Params
     const localVarPath = "/api/v2/logs/archive_searches";
 
@@ -207,13 +187,6 @@ export class LogsArchiveSearchesApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'rehydrateArchiveSearch'");
-    if (!_config.unstableOperations["v2.rehydrateArchiveSearch"]) {
-      throw new Error(
-        "Unstable operation 'rehydrateArchiveSearch' is disabled"
-      );
-    }
 
     // verify required parameter 'archiveSearchId' is not null or undefined
     if (archiveSearchId === null || archiveSearchId === undefined) {
@@ -384,6 +357,7 @@ export class LogsArchiveSearchesApiResponseProcessor {
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
+      response.httpStatusCode === 412 ||
       response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -756,6 +730,9 @@ export class LogsArchiveSearchesApi {
    * The public API does not provide a scan-size estimate before creating an Archive Search.
    * After the search completes, use the [Get an Archive Search][1]
    * endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
+   *
+   * The request returns `412 Precondition Failed` when the organization has reached the maximum number of running
+   * Archive Searches, or when the requested rehydration tier is not available for it.
    *
    * [1]: https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/
    * @param param The request object
