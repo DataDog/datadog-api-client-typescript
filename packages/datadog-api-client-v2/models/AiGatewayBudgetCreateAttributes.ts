@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { AiGatewayBudgetEnforcement } from "./AiGatewayBudgetEnforcement";
+import { AiGatewayBudgetInitialBinding } from "./AiGatewayBudgetInitialBinding";
 import { AiGatewayBudgetSelectorEntry } from "./AiGatewayBudgetSelectorEntry";
 import { AiGatewayBudgetWindowPolicy } from "./AiGatewayBudgetWindowPolicy";
 
@@ -13,6 +14,12 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  * Attributes used to create an AI Gateway budget.
  */
 export class AiGatewayBudgetCreateAttributes {
+  /**
+   * Optional initial View/Edit grants, saved before the budget is created. A failed policy write creates
+   * no budget. Omit or send an empty list to use default access. The caller must retain Edit access.
+   * Each relation may appear only once.
+   */
+  "bindings"?: Array<AiGatewayBudgetInitialBinding>;
   /**
    * Budget capacity in microcents.
    */
@@ -72,6 +79,10 @@ export class AiGatewayBudgetCreateAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    bindings: {
+      baseName: "bindings",
+      type: "Array<AiGatewayBudgetInitialBinding>",
+    },
     capacityMicrocents: {
       baseName: "capacity_microcents",
       type: "number",

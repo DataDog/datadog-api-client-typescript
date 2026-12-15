@@ -14,13 +14,21 @@ const configuration = client.createConfiguration({
 configuration.unstableOperations["v2.createAiGatewayBudget"] = true;
 const apiInstance = new v2.AIGatewayApi(configuration);
 
+// there is a valid "current_user" in the system
+
 const params: v2.AIGatewayApiCreateAiGatewayBudgetRequest = {
   body: {
     data: {
       attributes: {
+        bindings: [
+          {
+            principals: ["user:string"],
+            relation: "editor",
+          },
+        ],
         capacityMicrocents: 100000000,
         enforcement: "BLOCK",
-        name: "Coding agents",
+        name: "Example-AI-Gateway",
         selector: [
           {
             dim: "user_id",
