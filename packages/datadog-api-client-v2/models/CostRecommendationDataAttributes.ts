@@ -6,6 +6,7 @@
 import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
 import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
+import { CostRecommendationWorkItem } from "./CostRecommendationWorkItem";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -93,6 +94,11 @@ export class CostRecommendationDataAttributes {
    * request over several days returns one row per recommendation per generation.
    */
   "timestamp"?: Date;
+  /**
+   * The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
+   * has no work item. Use its `key` with the Case Management API to read or update the work item.
+   */
+  "workItem"?: CostRecommendationWorkItem;
 
   /**
    * A container for additional, undeclared properties.
@@ -174,6 +180,10 @@ export class CostRecommendationDataAttributes {
       baseName: "timestamp",
       type: "Date",
       format: "date-time",
+    },
+    workItem: {
+      baseName: "work_item",
+      type: "CostRecommendationWorkItem",
     },
     additionalProperties: {
       baseName: "additionalProperties",
