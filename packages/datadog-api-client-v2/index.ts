@@ -1455,17 +1455,20 @@ export {
 } from "./apis/OktaIntegrationApi";
 
 export {
+  OnCallApiCreateOnCallConfigurationPolicyRequest,
   OnCallApiCreateOnCallEscalationPolicyRequest,
   OnCallApiCreateOnCallPageCommentRequest,
   OnCallApiCreateOnCallScheduleRequest,
   OnCallApiCreateScheduleOverridesRequest,
   OnCallApiCreateUserNotificationChannelRequest,
   OnCallApiCreateUserNotificationRuleRequest,
+  OnCallApiDeleteOnCallConfigurationPolicyRequest,
   OnCallApiDeleteOnCallEscalationPolicyRequest,
   OnCallApiDeleteOnCallScheduleRequest,
   OnCallApiDeleteScheduleOverrideRequest,
   OnCallApiDeleteUserNotificationChannelRequest,
   OnCallApiDeleteUserNotificationRuleRequest,
+  OnCallApiGetOnCallConfigurationPolicyRequest,
   OnCallApiGetOnCallEscalationPolicyRequest,
   OnCallApiGetOnCallPageRequest,
   OnCallApiGetOnCallScheduleRequest,
@@ -1476,16 +1479,22 @@ export {
   OnCallApiGetTeamOnCallUsersRequest,
   OnCallApiGetUserNotificationChannelRequest,
   OnCallApiGetUserNotificationRuleRequest,
+  OnCallApiListOnCallConfigurationPoliciesRequest,
+  OnCallApiListOnCallConfigurationPolicyViolationsRequest,
   OnCallApiListOnCallEscalationPoliciesRequest,
   OnCallApiListOnCallPagesRequest,
   OnCallApiListOnCallSchedulesRequest,
+  OnCallApiListOnCallUserConfigurationPoliciesRequest,
+  OnCallApiListOnCallUserConfigurationPolicyViolationsRequest,
   OnCallApiListScheduleOverridesRequest,
   OnCallApiListUserNotificationChannelsRequest,
   OnCallApiListUserNotificationRulesRequest,
   OnCallApiSetOnCallTeamRoutingRulesRequest,
+  OnCallApiUpdateOnCallConfigurationPolicyRequest,
   OnCallApiUpdateOnCallEscalationPolicyRequest,
   OnCallApiUpdateOnCallScheduleRequest,
   OnCallApiUpdateUserNotificationRuleRequest,
+  OnCallApiValidateOnCallConfigurationPoliciesRequest,
   OnCallApi,
 } from "./apis/OnCallApi";
 
@@ -4089,6 +4098,37 @@ export { ConfigCatSDKKeyUpdate } from "./models/ConfigCatSDKKeyUpdate";
 export { ConfigCatSDKKeyUpdateApiPassword } from "./models/ConfigCatSDKKeyUpdateApiPassword";
 export { ConfigCatSDKKeyUpdateApiUsername } from "./models/ConfigCatSDKKeyUpdateApiUsername";
 export { ConfigCatSDKKeyUpdateSdkKey } from "./models/ConfigCatSDKKeyUpdateSdkKey";
+export { ConfigurationPoliciesResponse } from "./models/ConfigurationPoliciesResponse";
+export { ConfigurationPolicyAttributes } from "./models/ConfigurationPolicyAttributes";
+export { ConfigurationPolicyChannel } from "./models/ConfigurationPolicyChannel";
+export { ConfigurationPolicyCreateRequest } from "./models/ConfigurationPolicyCreateRequest";
+export { ConfigurationPolicyCreateRequestData } from "./models/ConfigurationPolicyCreateRequestData";
+export { ConfigurationPolicyData } from "./models/ConfigurationPolicyData";
+export { ConfigurationPolicyPolicyType } from "./models/ConfigurationPolicyPolicyType";
+export { ConfigurationPolicyRelationships } from "./models/ConfigurationPolicyRelationships";
+export { ConfigurationPolicyRequestAttributes } from "./models/ConfigurationPolicyRequestAttributes";
+export { ConfigurationPolicyRequestRelationships } from "./models/ConfigurationPolicyRequestRelationships";
+export { ConfigurationPolicyResponse } from "./models/ConfigurationPolicyResponse";
+export { ConfigurationPolicyScope } from "./models/ConfigurationPolicyScope";
+export { ConfigurationPolicyType } from "./models/ConfigurationPolicyType";
+export { ConfigurationPolicyUpdateRequest } from "./models/ConfigurationPolicyUpdateRequest";
+export { ConfigurationPolicyUpdateRequestData } from "./models/ConfigurationPolicyUpdateRequestData";
+export { ConfigurationPolicyUrgency } from "./models/ConfigurationPolicyUrgency";
+export { ConfigurationPolicyValidationChannelType } from "./models/ConfigurationPolicyValidationChannelType";
+export { ConfigurationPolicyValidationNotificationRule } from "./models/ConfigurationPolicyValidationNotificationRule";
+export { ConfigurationPolicyValidationRequest } from "./models/ConfigurationPolicyValidationRequest";
+export { ConfigurationPolicyValidationRequestAttributes } from "./models/ConfigurationPolicyValidationRequestAttributes";
+export { ConfigurationPolicyValidationRequestData } from "./models/ConfigurationPolicyValidationRequestData";
+export { ConfigurationPolicyValidationResponse } from "./models/ConfigurationPolicyValidationResponse";
+export { ConfigurationPolicyValidationResponseMeta } from "./models/ConfigurationPolicyValidationResponseMeta";
+export { ConfigurationPolicyValidationType } from "./models/ConfigurationPolicyValidationType";
+export { ConfigurationPolicyViolationGroupAttributes } from "./models/ConfigurationPolicyViolationGroupAttributes";
+export { ConfigurationPolicyViolationGroupBy } from "./models/ConfigurationPolicyViolationGroupBy";
+export { ConfigurationPolicyViolationGroupData } from "./models/ConfigurationPolicyViolationGroupData";
+export { ConfigurationPolicyViolationGroupsResponse } from "./models/ConfigurationPolicyViolationGroupsResponse";
+export { ConfigurationPolicyViolationGroupsResponseMeta } from "./models/ConfigurationPolicyViolationGroupsResponseMeta";
+export { ConfigurationPolicyViolationGroupsResponseMetaPage } from "./models/ConfigurationPolicyViolationGroupsResponseMetaPage";
+export { ConfigurationPolicyViolationGroupType } from "./models/ConfigurationPolicyViolationGroupType";
 export { ConfiguredSchedule } from "./models/ConfiguredSchedule";
 export { ConfiguredScheduleTarget } from "./models/ConfiguredScheduleTarget";
 export { ConfiguredScheduleTargetAttributes } from "./models/ConfiguredScheduleTargetAttributes";
@@ -12487,6 +12527,10 @@ export { UserAuthorizedClientRelationshipUserDataType } from "./models/UserAutho
 export { UserAuthorizedClientResponse } from "./models/UserAuthorizedClientResponse";
 export { UserAuthorizedClientsResponse } from "./models/UserAuthorizedClientsResponse";
 export { UserAuthorizedClientType } from "./models/UserAuthorizedClientType";
+export { UserConfigurationPoliciesResponse } from "./models/UserConfigurationPoliciesResponse";
+export { UserConfigurationPolicyAttributes } from "./models/UserConfigurationPolicyAttributes";
+export { UserConfigurationPolicyData } from "./models/UserConfigurationPolicyData";
+export { UserConfigurationPolicyType } from "./models/UserConfigurationPolicyType";
 export { UserCreateAttributes } from "./models/UserCreateAttributes";
 export { UserCreateData } from "./models/UserCreateData";
 export { UserCreateRequest } from "./models/UserCreateRequest";
