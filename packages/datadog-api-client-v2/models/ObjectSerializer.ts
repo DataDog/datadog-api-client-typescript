@@ -11336,6 +11336,7 @@ const enumsMap: { [key: string]: any[] } = {
     "spans-sampling-processor",
     "spans-errors-sampling-processor",
     "spans-appsec-sampling-processor",
+    "spans-aiguard-sampling-processor",
   ],
   RetentionFilterType: ["spans-sampling-processor"],
   RetryStrategyKind: ["RETRY_STRATEGY_LINEAR"],
