@@ -20654,6 +20654,53 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListSecurityAgentSkills": {
+        "filterStatus": {
+            "type": "SecurityAgentSkillStatus",
+            "format": "",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentSkillListResponse",
+    },
+    "v2.CreateSecurityAgentSkill": {
+        "body": {
+            "type": "SecurityAgentSkillCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSkillResponse",
+    },
+    "v2.GetSecurityAgentSkill": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSkillResponse",
+    },
+    "v2.UpdateSecurityAgentSkill": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentSkillUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSkillResponse",
+    },
+    "v2.DeleteSecurityAgentSkill": {
+        "knowledgeId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListScanningGroups": {
         "operationResponseType": "SensitiveDataScannerGetConfigResponse",
     },
