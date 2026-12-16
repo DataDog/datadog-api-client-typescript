@@ -4448,6 +4448,7 @@ import { MonitorNotificationRuleConditionalRecipients } from "./MonitorNotificat
 import { MonitorNotificationRuleCreateRequest } from "./MonitorNotificationRuleCreateRequest";
 import { MonitorNotificationRuleCreateRequestData } from "./MonitorNotificationRuleCreateRequestData";
 import { MonitorNotificationRuleData } from "./MonitorNotificationRuleData";
+import { MonitorNotificationRuleDynamicRecipients } from "./MonitorNotificationRuleDynamicRecipients";
 import { MonitorNotificationRuleFilterScope } from "./MonitorNotificationRuleFilterScope";
 import { MonitorNotificationRuleFilterTags } from "./MonitorNotificationRuleFilterTags";
 import { MonitorNotificationRuleListResponse } from "./MonitorNotificationRuleListResponse";
@@ -10356,6 +10357,15 @@ const enumsMap: { [key: string]: any[] } = {
   MonitorConfigPolicyResourceType: ["monitor-config-policy"],
   MonitorConfigPolicyType: ["tag", "downtime"],
   MonitorDowntimeMatchResourceType: ["downtime_match"],
+  MonitorNotificationRuleDynamicRecipientsChannelType: [
+    "slack",
+    "email",
+    "microsoft-teams",
+    "pagerduty",
+    "servicenow",
+    "oncall",
+  ],
+  MonitorNotificationRuleDynamicRecipientsType: ["team", "service"],
   MonitorNotificationRuleResourceType: ["monitor-notification-rule"],
   MonitorUserTemplateResourceType: ["monitor-user-template"],
   MonthlyResourceType: ["monthly_resource"],
@@ -18213,6 +18223,8 @@ const typeMap: { [index: string]: any } = {
   MonitorNotificationRuleCreateRequestData:
     MonitorNotificationRuleCreateRequestData,
   MonitorNotificationRuleData: MonitorNotificationRuleData,
+  MonitorNotificationRuleDynamicRecipients:
+    MonitorNotificationRuleDynamicRecipients,
   MonitorNotificationRuleFilterScope: MonitorNotificationRuleFilterScope,
   MonitorNotificationRuleFilterTags: MonitorNotificationRuleFilterTags,
   MonitorNotificationRuleListResponse: MonitorNotificationRuleListResponse,
