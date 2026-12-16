@@ -11572,6 +11572,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "GovernanceNotificationSettingsResponse",
     },
+    "v2.ListTelemetryQuotas": {
+        "operationResponseType": "TelemetryQuotasResponse",
+    },
+    "v2.CreateTelemetryQuota": {
+        "body": {
+            "type": "TelemetryQuotaCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "TelemetryQuotaResponse",
+    },
+    "v2.GetTelemetryQuota": {
+        "quotaId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "TelemetryQuotaResponse",
+    },
+    "v2.DeleteTelemetryQuota": {
+        "quotaId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateTelemetryQuota": {
+        "quotaId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "TelemetryQuotaUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "TelemetryQuotaResponse",
+    },
     "v2.ListTagRules": {
         "includeDisabled": {
             "type": "boolean",

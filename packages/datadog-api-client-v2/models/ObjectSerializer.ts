@@ -7322,6 +7322,17 @@ import { TeamsResponse } from "./TeamsResponse";
 import { TeamsResponseLinks } from "./TeamsResponseLinks";
 import { TeamsResponseMeta } from "./TeamsResponseMeta";
 import { TeamsResponseMetaPagination } from "./TeamsResponseMetaPagination";
+import { TelemetryQuotaAttributes } from "./TelemetryQuotaAttributes";
+import { TelemetryQuotaCreateAttributes } from "./TelemetryQuotaCreateAttributes";
+import { TelemetryQuotaCreateData } from "./TelemetryQuotaCreateData";
+import { TelemetryQuotaCreateRequest } from "./TelemetryQuotaCreateRequest";
+import { TelemetryQuotaData } from "./TelemetryQuotaData";
+import { TelemetryQuotaNotificationThreshold } from "./TelemetryQuotaNotificationThreshold";
+import { TelemetryQuotaResponse } from "./TelemetryQuotaResponse";
+import { TelemetryQuotaUpdateAttributes } from "./TelemetryQuotaUpdateAttributes";
+import { TelemetryQuotaUpdateData } from "./TelemetryQuotaUpdateData";
+import { TelemetryQuotaUpdateRequest } from "./TelemetryQuotaUpdateRequest";
+import { TelemetryQuotasResponse } from "./TelemetryQuotasResponse";
 import { TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthRequest } from "./TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthRequest";
 import { TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse } from "./TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse";
 import { TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthUpdate } from "./TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthUpdate";
@@ -12392,6 +12403,17 @@ const enumsMap: { [key: string]: any[] } = {
   TeamsOwnershipMappingType: ["teams_ownership_mappings"],
   TeamsOwnershipMatchType: ["exact", "prefix"],
   TeamsOwnershipRuleType: ["teams_ownership_grouped_mappings"],
+  TelemetryQuotaGranularity: ["daily", "monthly"],
+  TelemetryQuotaOrigin: ["logs", "spans", "metrics"],
+  TelemetryQuotaStatus: [
+    "ok",
+    "notified",
+    "quota_met",
+    "sampling",
+    "dropping",
+    "disabled",
+  ],
+  TelemetryQuotaType: ["telemetry_quota"],
   TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthType: [
     "bearer_token",
   ],
@@ -21990,6 +22012,17 @@ const typeMap: { [index: string]: any } = {
   TeamsResponseLinks: TeamsResponseLinks,
   TeamsResponseMeta: TeamsResponseMeta,
   TeamsResponseMetaPagination: TeamsResponseMetaPagination,
+  TelemetryQuotaAttributes: TelemetryQuotaAttributes,
+  TelemetryQuotaCreateAttributes: TelemetryQuotaCreateAttributes,
+  TelemetryQuotaCreateData: TelemetryQuotaCreateData,
+  TelemetryQuotaCreateRequest: TelemetryQuotaCreateRequest,
+  TelemetryQuotaData: TelemetryQuotaData,
+  TelemetryQuotaNotificationThreshold: TelemetryQuotaNotificationThreshold,
+  TelemetryQuotaResponse: TelemetryQuotaResponse,
+  TelemetryQuotaUpdateAttributes: TelemetryQuotaUpdateAttributes,
+  TelemetryQuotaUpdateData: TelemetryQuotaUpdateData,
+  TelemetryQuotaUpdateRequest: TelemetryQuotaUpdateRequest,
+  TelemetryQuotasResponse: TelemetryQuotasResponse,
   TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthRequest:
     TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthRequest,
   TemporalCloudOpenMetricsIntegrationAccountBearerTokenAuthResponse:

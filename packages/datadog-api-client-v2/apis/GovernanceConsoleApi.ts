@@ -31,8 +31,110 @@ import { GovernanceMitigationRequest } from "../models/GovernanceMitigationReque
 import { GovernanceNotificationSettingsResponse } from "../models/GovernanceNotificationSettingsResponse";
 import { GovernanceNotificationSettingsUpdateRequest } from "../models/GovernanceNotificationSettingsUpdateRequest";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
+import { TelemetryQuotaCreateRequest } from "../models/TelemetryQuotaCreateRequest";
+import { TelemetryQuotaResponse } from "../models/TelemetryQuotaResponse";
+import { TelemetryQuotasResponse } from "../models/TelemetryQuotasResponse";
+import { TelemetryQuotaUpdateRequest } from "../models/TelemetryQuotaUpdateRequest";
 
 export class GovernanceConsoleApiRequestFactory extends BaseAPIRequestFactory {
+  public async createTelemetryQuota(
+    body: TelemetryQuotaCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createTelemetryQuota'");
+    if (!_config.unstableOperations["v2.createTelemetryQuota"]) {
+      throw new Error("Unstable operation 'createTelemetryQuota' is disabled");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createTelemetryQuota");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GovernanceConsoleApi.createTelemetryQuota")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "TelemetryQuotaCreateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteTelemetryQuota(
+    quotaId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteTelemetryQuota'");
+    if (!_config.unstableOperations["v2.deleteTelemetryQuota"]) {
+      throw new Error("Unstable operation 'deleteTelemetryQuota' is disabled");
+    }
+
+    // verify required parameter 'quotaId' is not null or undefined
+    if (quotaId === null || quotaId === undefined) {
+      throw new RequiredError("quotaId", "deleteTelemetryQuota");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/governance/telemetry_quotas/{quota_id}".replace(
+        "{quota_id}",
+        encodeURIComponent(String(quotaId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GovernanceConsoleApi.deleteTelemetryQuota")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getGovernanceConfig(
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -251,6 +353,51 @@ export class GovernanceConsoleApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getTelemetryQuota(
+    quotaId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getTelemetryQuota'");
+    if (!_config.unstableOperations["v2.getTelemetryQuota"]) {
+      throw new Error("Unstable operation 'getTelemetryQuota' is disabled");
+    }
+
+    // verify required parameter 'quotaId' is not null or undefined
+    if (quotaId === null || quotaId === undefined) {
+      throw new RequiredError("quotaId", "getTelemetryQuota");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/governance/telemetry_quotas/{quota_id}".replace(
+        "{quota_id}",
+        encodeURIComponent(String(quotaId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GovernanceConsoleApi.getTelemetryQuota")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listGovernanceControlDetections(
     detectionType: string,
     filterState?: string,
@@ -415,6 +562,41 @@ export class GovernanceConsoleApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(filterProduct, "Array<string>", ""),
         "multi"
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listTelemetryQuotas(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listTelemetryQuotas'");
+    if (!_config.unstableOperations["v2.listTelemetryQuotas"]) {
+      throw new Error("Unstable operation 'listTelemetryQuotas' is disabled");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/governance/telemetry_quotas";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GovernanceConsoleApi.listTelemetryQuotas")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -759,6 +941,69 @@ export class GovernanceConsoleApiRequestFactory extends BaseAPIRequestFactory {
 
     return requestContext;
   }
+
+  public async updateTelemetryQuota(
+    quotaId: string,
+    body: TelemetryQuotaUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateTelemetryQuota'");
+    if (!_config.unstableOperations["v2.updateTelemetryQuota"]) {
+      throw new Error("Unstable operation 'updateTelemetryQuota' is disabled");
+    }
+
+    // verify required parameter 'quotaId' is not null or undefined
+    if (quotaId === null || quotaId === undefined) {
+      throw new RequiredError("quotaId", "updateTelemetryQuota");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateTelemetryQuota");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/governance/telemetry_quotas/{quota_id}".replace(
+        "{quota_id}",
+        encodeURIComponent(String(quotaId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GovernanceConsoleApi.updateTelemetryQuota")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "TelemetryQuotaUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
 }
 
 export class GovernanceConsoleApiResponseProcessor {
@@ -766,6 +1011,148 @@ export class GovernanceConsoleApiResponseProcessor {
 
   public constructor(configuration?: Configuration) {
     this.configuration = configuration;
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createTelemetryQuota
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createTelemetryQuota(
+    response: ResponseContext
+  ): Promise<TelemetryQuotaResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteTelemetryQuota
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteTelemetryQuota(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
   }
 
   /**
@@ -1180,6 +1567,87 @@ export class GovernanceConsoleApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getTelemetryQuota
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getTelemetryQuota(
+    response: ResponseContext
+  ): Promise<TelemetryQuotaResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listGovernanceControlDetections
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1408,6 +1876,86 @@ export class GovernanceConsoleApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as GovernanceInsightsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listTelemetryQuotas
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listTelemetryQuotas(
+    response: ResponseContext
+  ): Promise<TelemetryQuotasResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: TelemetryQuotasResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotasResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotasResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: TelemetryQuotasResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotasResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotasResponse;
       return body;
     }
 
@@ -1805,6 +2353,103 @@ export class GovernanceConsoleApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateTelemetryQuota
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateTelemetryQuota(
+    response: ResponseContext
+  ): Promise<TelemetryQuotaResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: TelemetryQuotaResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "TelemetryQuotaResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as TelemetryQuotaResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+}
+
+export interface GovernanceConsoleApiCreateTelemetryQuotaRequest {
+  /**
+   * @type TelemetryQuotaCreateRequest
+   */
+  body: TelemetryQuotaCreateRequest;
+}
+
+export interface GovernanceConsoleApiDeleteTelemetryQuotaRequest {
+  /**
+   * The unique identifier (UUID) of the telemetry quota.
+   * @type string
+   */
+  quotaId: string;
 }
 
 export interface GovernanceConsoleApiGetGovernanceControlRequest {
@@ -1829,6 +2474,14 @@ export interface GovernanceConsoleApiGetGovernanceDetectionRequest {
    * @type string
    */
   detectionId: string;
+}
+
+export interface GovernanceConsoleApiGetTelemetryQuotaRequest {
+  /**
+   * The unique identifier (UUID) of the telemetry quota.
+   * @type string
+   */
+  quotaId: string;
 }
 
 export interface GovernanceConsoleApiListGovernanceControlDetectionsRequest {
@@ -1928,6 +2581,18 @@ export interface GovernanceConsoleApiUpdateGovernanceNotificationSettingsRequest
   body: GovernanceNotificationSettingsUpdateRequest;
 }
 
+export interface GovernanceConsoleApiUpdateTelemetryQuotaRequest {
+  /**
+   * The unique identifier (UUID) of the telemetry quota.
+   * @type string
+   */
+  quotaId: string;
+  /**
+   * @type TelemetryQuotaUpdateRequest
+   */
+  body: TelemetryQuotaUpdateRequest;
+}
+
 export class GovernanceConsoleApi {
   private requestFactory: GovernanceConsoleApiRequestFactory;
   private responseProcessor: GovernanceConsoleApiResponseProcessor;
@@ -1944,6 +2609,58 @@ export class GovernanceConsoleApi {
     this.responseProcessor =
       responseProcessor ||
       new GovernanceConsoleApiResponseProcessor(configuration);
+  }
+
+  /**
+   * Create a telemetry quota that caps how many events of one telemetry origin the
+   * organization ingests in each daily or monthly window. Once usage passes the configured
+   * thresholds, the quota can send notifications, sample events, or drop events.
+   *
+   * An organization can have one quota for each combination of origin and granularity; creating
+   * another returns `409 Conflict`. An organization can have at most 100 quotas.
+   *
+   * Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events
+   * (with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the
+   * `telemetry_quotas_enforce` permission.
+   * @param param The request object
+   */
+  public createTelemetryQuota(
+    param: GovernanceConsoleApiCreateTelemetryQuotaRequest,
+    options?: Configuration
+  ): Promise<TelemetryQuotaResponse> {
+    const requestContextPromise = this.requestFactory.createTelemetryQuota(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createTelemetryQuota(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Delete a telemetry quota. The quota stops being enforced. Requires the
+   * `telemetry_quota_write` permission.
+   * @param param The request object
+   */
+  public deleteTelemetryQuota(
+    param: GovernanceConsoleApiDeleteTelemetryQuotaRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteTelemetryQuota(
+      param.quotaId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteTelemetryQuota(responseContext);
+        });
+    });
   }
 
   /**
@@ -2057,6 +2774,28 @@ export class GovernanceConsoleApi {
   }
 
   /**
+   * Retrieve a single telemetry quota by its unique identifier, with its current enforcement
+   * status. Requires the `telemetry_quota_read` permission.
+   * @param param The request object
+   */
+  public getTelemetryQuota(
+    param: GovernanceConsoleApiGetTelemetryQuotaRequest,
+    options?: Configuration
+  ): Promise<TelemetryQuotaResponse> {
+    const requestContextPromise = this.requestFactory.getTelemetryQuota(
+      param.quotaId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getTelemetryQuota(responseContext);
+        });
+    });
+  }
+
+  /**
    * Retrieve the detections produced by the governance control with the given detection type.
    * Results can be filtered by state and free-text query, sorted, and paginated.
    * @param param The request object
@@ -2125,6 +2864,25 @@ export class GovernanceConsoleApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listGovernanceInsights(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Retrieve all telemetry quotas configured for the organization, with the current
+   * enforcement status of each quota. Requires the `telemetry_quota_read` permission.
+   * @param param The request object
+   */
+  public listTelemetryQuotas(
+    options?: Configuration
+  ): Promise<TelemetryQuotasResponse> {
+    const requestContextPromise =
+      this.requestFactory.listTelemetryQuotas(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listTelemetryQuotas(responseContext);
         });
     });
   }
@@ -2252,6 +3010,36 @@ export class GovernanceConsoleApi {
           return this.responseProcessor.updateGovernanceNotificationSettings(
             responseContext
           );
+        });
+    });
+  }
+
+  /**
+   * Update a telemetry quota. Only the attributes present in the request are changed. The
+   * `origin` and `granularity` of a quota can't be changed; requests that include them are
+   * rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or
+   * `0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the
+   * whole list.
+   *
+   * Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or
+   * re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`
+   * permission.
+   * @param param The request object
+   */
+  public updateTelemetryQuota(
+    param: GovernanceConsoleApiUpdateTelemetryQuotaRequest,
+    options?: Configuration
+  ): Promise<TelemetryQuotaResponse> {
+    const requestContextPromise = this.requestFactory.updateTelemetryQuota(
+      param.quotaId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateTelemetryQuota(responseContext);
         });
     });
   }
