@@ -2715,6 +2715,23 @@ import { FleetAgentVersionsV2ResponseMeta } from "./FleetAgentVersionsV2Response
 import { FleetAgentsV2Page } from "./FleetAgentsV2Page";
 import { FleetAgentsV2Response } from "./FleetAgentsV2Response";
 import { FleetAgentsV2ResponseMeta } from "./FleetAgentsV2ResponseMeta";
+import { FleetConfigPoliciesV2Page } from "./FleetConfigPoliciesV2Page";
+import { FleetConfigPoliciesV2Response } from "./FleetConfigPoliciesV2Response";
+import { FleetConfigPoliciesV2ResponseMeta } from "./FleetConfigPoliciesV2ResponseMeta";
+import { FleetConfigPolicyV2 } from "./FleetConfigPolicyV2";
+import { FleetConfigPolicyV2Attributes } from "./FleetConfigPolicyV2Attributes";
+import { FleetConfigPolicyV2CreateAttributes } from "./FleetConfigPolicyV2CreateAttributes";
+import { FleetConfigPolicyV2CreateData } from "./FleetConfigPolicyV2CreateData";
+import { FleetConfigPolicyV2CreateRequest } from "./FleetConfigPolicyV2CreateRequest";
+import { FleetConfigPolicyV2ReconciliationSummary } from "./FleetConfigPolicyV2ReconciliationSummary";
+import { FleetConfigPolicyV2Response } from "./FleetConfigPolicyV2Response";
+import { FleetConfigPolicyV2TargetPackage } from "./FleetConfigPolicyV2TargetPackage";
+import { FleetConfigPolicyV2UpdateAttributes } from "./FleetConfigPolicyV2UpdateAttributes";
+import { FleetConfigPolicyV2UpdateData } from "./FleetConfigPolicyV2UpdateData";
+import { FleetConfigPolicyV2UpdateRequest } from "./FleetConfigPolicyV2UpdateRequest";
+import { FleetConfigPolicyV2Write } from "./FleetConfigPolicyV2Write";
+import { FleetConfigPolicyV2WriteAttributes } from "./FleetConfigPolicyV2WriteAttributes";
+import { FleetConfigPolicyV2WriteResponse } from "./FleetConfigPolicyV2WriteResponse";
 import { FleetConfigurationFileV2 } from "./FleetConfigurationFileV2";
 import { FleetConfigurationLayer } from "./FleetConfigurationLayer";
 import { FleetDeployment } from "./FleetDeployment";
@@ -9542,6 +9559,8 @@ const enumsMap: { [key: string]: any[] } = {
   FleetAgentV2AttributesInstrumentationStatus: ["success", "failure"],
   FleetAgentV2ResourceType: ["agent"],
   FleetAgentVersionV2ResourceType: ["agent_version"],
+  FleetConfigPolicyV2ResourceType: ["config_policy"],
+  FleetConfigPolicyV2Status: ["active", "inactive"],
   FleetDeploymentFileOp: ["merge-patch", "delete"],
   FleetDeploymentResourceType: ["deployment"],
   FleetScheduleResourceType: ["schedule"],
@@ -16044,6 +16063,24 @@ const typeMap: { [index: string]: any } = {
   FleetAgentsV2Page: FleetAgentsV2Page,
   FleetAgentsV2Response: FleetAgentsV2Response,
   FleetAgentsV2ResponseMeta: FleetAgentsV2ResponseMeta,
+  FleetConfigPoliciesV2Page: FleetConfigPoliciesV2Page,
+  FleetConfigPoliciesV2Response: FleetConfigPoliciesV2Response,
+  FleetConfigPoliciesV2ResponseMeta: FleetConfigPoliciesV2ResponseMeta,
+  FleetConfigPolicyV2: FleetConfigPolicyV2,
+  FleetConfigPolicyV2Attributes: FleetConfigPolicyV2Attributes,
+  FleetConfigPolicyV2CreateAttributes: FleetConfigPolicyV2CreateAttributes,
+  FleetConfigPolicyV2CreateData: FleetConfigPolicyV2CreateData,
+  FleetConfigPolicyV2CreateRequest: FleetConfigPolicyV2CreateRequest,
+  FleetConfigPolicyV2ReconciliationSummary:
+    FleetConfigPolicyV2ReconciliationSummary,
+  FleetConfigPolicyV2Response: FleetConfigPolicyV2Response,
+  FleetConfigPolicyV2TargetPackage: FleetConfigPolicyV2TargetPackage,
+  FleetConfigPolicyV2UpdateAttributes: FleetConfigPolicyV2UpdateAttributes,
+  FleetConfigPolicyV2UpdateData: FleetConfigPolicyV2UpdateData,
+  FleetConfigPolicyV2UpdateRequest: FleetConfigPolicyV2UpdateRequest,
+  FleetConfigPolicyV2Write: FleetConfigPolicyV2Write,
+  FleetConfigPolicyV2WriteAttributes: FleetConfigPolicyV2WriteAttributes,
+  FleetConfigPolicyV2WriteResponse: FleetConfigPolicyV2WriteResponse,
   FleetConfigurationFileV2: FleetConfigurationFileV2,
   FleetConfigurationLayer: FleetConfigurationLayer,
   FleetDeployment: FleetDeployment,
