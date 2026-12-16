@@ -5572,7 +5572,9 @@ export class SyntheticsApi {
   }
 
   /**
-   * Fetch uptime for multiple Synthetic tests by ID.
+   * Return uptime for one or more Synthetic test public IDs. The start must
+   * be within the last 460 days and earlier than the end. The end cannot
+   * fall on a future UTC date. Each request can span up to 365 days.
    * @param param The request object
    */
   public fetchUptimes(
