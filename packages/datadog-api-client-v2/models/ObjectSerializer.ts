@@ -8061,6 +8061,7 @@ const enumsMap: { [key: string]: any[] } = {
     "input_size_by_role",
     "available_tools",
     "generation_settings",
+    "turn_classification",
   ],
   AiGatewayModelCatalogEntryType: ["model-catalog-entries"],
   AiGatewayModelGroupBindingRelation: ["viewer", "runner", "editor"],
