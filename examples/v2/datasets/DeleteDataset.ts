@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.deleteDataset"] = true;
 const apiInstance = new v2.DatasetsApi(configuration);
 
 // there is a valid "dataset" in the system

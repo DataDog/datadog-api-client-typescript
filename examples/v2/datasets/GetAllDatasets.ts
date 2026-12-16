@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.getAllDatasets"] = true;
 const apiInstance = new v2.DatasetsApi(configuration);
 
 apiInstance
