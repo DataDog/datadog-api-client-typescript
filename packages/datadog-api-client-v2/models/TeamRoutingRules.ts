@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class TeamRoutingRules {
   /**
-   * Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+   * Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
    */
   "data"?: TeamRoutingRulesData;
   /**

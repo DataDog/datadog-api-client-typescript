@@ -3,15 +3,20 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { TeamRoutingRulesDataAttributes } from "./TeamRoutingRulesDataAttributes";
 import { TeamRoutingRulesDataRelationships } from "./TeamRoutingRulesDataRelationships";
 import { TeamRoutingRulesDataType } from "./TeamRoutingRulesDataType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+ * Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
  */
 export class TeamRoutingRulesData {
+  /**
+   * Attributes for the team routing-rules entry-point rule.
+   */
+  "attributes"?: TeamRoutingRulesDataAttributes;
   /**
    * Specifies the unique identifier of this team routing rules record.
    */
@@ -41,6 +46,10 @@ export class TeamRoutingRulesData {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    attributes: {
+      baseName: "attributes",
+      type: "TeamRoutingRulesDataAttributes",
+    },
     id: {
       baseName: "id",
       type: "string",

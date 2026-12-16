@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { RoutingRuleTransformation } from "./RoutingRuleTransformation";
 import { TeamRoutingRulesRequestRule } from "./TeamRoutingRulesRequestRule";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -15,6 +16,10 @@ export class TeamRoutingRulesRequestDataAttributes {
    * A list of routing rule items that define how incoming Pages should be handled.
    */
   "rules"?: Array<TeamRoutingRulesRequestRule>;
+  /**
+   * Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule.
+   */
+  "transformations"?: Array<RoutingRuleTransformation>;
 
   /**
    * A container for additional, undeclared properties.
@@ -35,6 +40,10 @@ export class TeamRoutingRulesRequestDataAttributes {
     rules: {
       baseName: "rules",
       type: "Array<TeamRoutingRulesRequestRule>",
+    },
+    transformations: {
+      baseName: "transformations",
+      type: "Array<RoutingRuleTransformation>",
     },
     additionalProperties: {
       baseName: "additionalProperties",

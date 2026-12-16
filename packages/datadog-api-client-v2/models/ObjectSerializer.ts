@@ -5919,13 +5919,19 @@ import { RolesResponse } from "./RolesResponse";
 import { RolloutOptions } from "./RolloutOptions";
 import { RolloutOptionsRequest } from "./RolloutOptionsRequest";
 import { RoutingRule } from "./RoutingRule";
+import { RoutingRuleAddTagsTransformation } from "./RoutingRuleAddTagsTransformation";
+import { RoutingRuleAppendTransformation } from "./RoutingRuleAppendTransformation";
 import { RoutingRuleAttributes } from "./RoutingRuleAttributes";
 import { RoutingRuleEscalationPolicyAction } from "./RoutingRuleEscalationPolicyAction";
 import { RoutingRuleEscalationPolicyActionSupportHours } from "./RoutingRuleEscalationPolicyActionSupportHours";
+import { RoutingRuleLowercaseTransformation } from "./RoutingRuleLowercaseTransformation";
+import { RoutingRulePrependTransformation } from "./RoutingRulePrependTransformation";
 import { RoutingRuleRelationships } from "./RoutingRuleRelationships";
 import { RoutingRuleRelationshipsPolicy } from "./RoutingRuleRelationshipsPolicy";
 import { RoutingRuleRelationshipsPolicyData } from "./RoutingRuleRelationshipsPolicyData";
+import { RoutingRuleReplaceTransformation } from "./RoutingRuleReplaceTransformation";
 import { RoutingRuleRerouteToTeamAction } from "./RoutingRuleRerouteToTeamAction";
+import { RoutingRuleUppercaseTransformation } from "./RoutingRuleUppercaseTransformation";
 import { RuleAttributes } from "./RuleAttributes";
 import { RuleAttributesRequest } from "./RuleAttributesRequest";
 import { RuleBasedViewAttributes } from "./RuleBasedViewAttributes";
@@ -7257,6 +7263,7 @@ import { TeamRelationshipsLinks } from "./TeamRelationshipsLinks";
 import { TeamResponse } from "./TeamResponse";
 import { TeamRoutingRules } from "./TeamRoutingRules";
 import { TeamRoutingRulesData } from "./TeamRoutingRulesData";
+import { TeamRoutingRulesDataAttributes } from "./TeamRoutingRulesDataAttributes";
 import { TeamRoutingRulesDataRelationships } from "./TeamRoutingRulesDataRelationships";
 import { TeamRoutingRulesDataRelationshipsRules } from "./TeamRoutingRulesDataRelationshipsRules";
 import { TeamRoutingRulesDataRelationshipsRulesDataItems } from "./TeamRoutingRulesDataRelationshipsRulesDataItems";
@@ -11380,10 +11387,17 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   RolesType: ["roles"],
   RolloutStrategy: ["UNIFORM_INTERVALS", "NO_ROLLOUT"],
+  RoutingRuleAddTagsTransformationType: ["add_tags"],
+  RoutingRuleAppendTransformationType: ["append"],
   RoutingRuleEscalationPolicyActionType: ["escalation_policy"],
+  RoutingRuleLowercaseTransformationType: ["lowercase"],
+  RoutingRulePrependTransformationType: ["prepend"],
   RoutingRuleRelationshipsPolicyDataType: ["policies"],
+  RoutingRuleReplaceTransformationType: ["replace"],
   RoutingRuleRerouteToTeamActionType: ["reroute_to_team"],
+  RoutingRuleTransformationField: ["title", "description"],
   RoutingRuleType: ["team_routing_rules"],
+  RoutingRuleUppercaseTransformationType: ["uppercase"],
   RuleBasedViewRuleCategory: [
     "cloud_configuration",
     "infrastructure_configuration",
@@ -20065,14 +20079,20 @@ const typeMap: { [index: string]: any } = {
   RolloutOptions: RolloutOptions,
   RolloutOptionsRequest: RolloutOptionsRequest,
   RoutingRule: RoutingRule,
+  RoutingRuleAddTagsTransformation: RoutingRuleAddTagsTransformation,
+  RoutingRuleAppendTransformation: RoutingRuleAppendTransformation,
   RoutingRuleAttributes: RoutingRuleAttributes,
   RoutingRuleEscalationPolicyAction: RoutingRuleEscalationPolicyAction,
   RoutingRuleEscalationPolicyActionSupportHours:
     RoutingRuleEscalationPolicyActionSupportHours,
+  RoutingRuleLowercaseTransformation: RoutingRuleLowercaseTransformation,
+  RoutingRulePrependTransformation: RoutingRulePrependTransformation,
   RoutingRuleRelationships: RoutingRuleRelationships,
   RoutingRuleRelationshipsPolicy: RoutingRuleRelationshipsPolicy,
   RoutingRuleRelationshipsPolicyData: RoutingRuleRelationshipsPolicyData,
+  RoutingRuleReplaceTransformation: RoutingRuleReplaceTransformation,
   RoutingRuleRerouteToTeamAction: RoutingRuleRerouteToTeamAction,
+  RoutingRuleUppercaseTransformation: RoutingRuleUppercaseTransformation,
   RuleAttributes: RuleAttributes,
   RuleAttributesRequest: RuleAttributesRequest,
   RuleBasedViewAttributes: RuleBasedViewAttributes,
@@ -21866,6 +21886,7 @@ const typeMap: { [index: string]: any } = {
   TeamResponse: TeamResponse,
   TeamRoutingRules: TeamRoutingRules,
   TeamRoutingRulesData: TeamRoutingRulesData,
+  TeamRoutingRulesDataAttributes: TeamRoutingRulesDataAttributes,
   TeamRoutingRulesDataRelationships: TeamRoutingRulesDataRelationships,
   TeamRoutingRulesDataRelationshipsRules:
     TeamRoutingRulesDataRelationshipsRules,
@@ -23719,6 +23740,14 @@ const oneOfMap: { [index: string]: string[] } = {
     "TriggerWorkflowAutomationAction",
     "RoutingRuleEscalationPolicyAction",
     "RoutingRuleRerouteToTeamAction",
+  ],
+  RoutingRuleTransformation: [
+    "RoutingRuleAddTagsTransformation",
+    "RoutingRuleLowercaseTransformation",
+    "RoutingRuleUppercaseTransformation",
+    "RoutingRulePrependTransformation",
+    "RoutingRuleReplaceTransformation",
+    "RoutingRuleAppendTransformation",
   ],
   ScalarColumn: ["GroupScalarColumn", "DataScalarColumn"],
   ScalarQuery: [
