@@ -1096,9 +1096,12 @@ export {
 } from "./apis/GoogleChatIntegrationApi";
 
 export {
+  GovernanceConsoleApiCreateTelemetryQuotaRequest,
+  GovernanceConsoleApiDeleteTelemetryQuotaRequest,
   GovernanceConsoleApiGetGovernanceControlRequest,
   GovernanceConsoleApiGetGovernanceControlNotificationSettingsRequest,
   GovernanceConsoleApiGetGovernanceDetectionRequest,
+  GovernanceConsoleApiGetTelemetryQuotaRequest,
   GovernanceConsoleApiListGovernanceControlDetectionsRequest,
   GovernanceConsoleApiListGovernanceInsightsRequest,
   GovernanceConsoleApiMitigateGovernanceDetectionsRequest,
@@ -1106,6 +1109,7 @@ export {
   GovernanceConsoleApiUpdateGovernanceControlNotificationSettingsRequest,
   GovernanceConsoleApiUpdateGovernanceDetectionRequest,
   GovernanceConsoleApiUpdateGovernanceNotificationSettingsRequest,
+  GovernanceConsoleApiUpdateTelemetryQuotaRequest,
   GovernanceConsoleApi,
 } from "./apis/GovernanceConsoleApi";
 
@@ -12112,6 +12116,21 @@ export { TeamUpdate } from "./models/TeamUpdate";
 export { TeamUpdateAttributes } from "./models/TeamUpdateAttributes";
 export { TeamUpdateRelationships } from "./models/TeamUpdateRelationships";
 export { TeamUpdateRequest } from "./models/TeamUpdateRequest";
+export { TelemetryQuotaAttributes } from "./models/TelemetryQuotaAttributes";
+export { TelemetryQuotaCreateAttributes } from "./models/TelemetryQuotaCreateAttributes";
+export { TelemetryQuotaCreateData } from "./models/TelemetryQuotaCreateData";
+export { TelemetryQuotaCreateRequest } from "./models/TelemetryQuotaCreateRequest";
+export { TelemetryQuotaData } from "./models/TelemetryQuotaData";
+export { TelemetryQuotaGranularity } from "./models/TelemetryQuotaGranularity";
+export { TelemetryQuotaNotificationThreshold } from "./models/TelemetryQuotaNotificationThreshold";
+export { TelemetryQuotaOrigin } from "./models/TelemetryQuotaOrigin";
+export { TelemetryQuotaResponse } from "./models/TelemetryQuotaResponse";
+export { TelemetryQuotasResponse } from "./models/TelemetryQuotasResponse";
+export { TelemetryQuotaStatus } from "./models/TelemetryQuotaStatus";
+export { TelemetryQuotaType } from "./models/TelemetryQuotaType";
+export { TelemetryQuotaUpdateAttributes } from "./models/TelemetryQuotaUpdateAttributes";
+export { TelemetryQuotaUpdateData } from "./models/TelemetryQuotaUpdateData";
+export { TelemetryQuotaUpdateRequest } from "./models/TelemetryQuotaUpdateRequest";
 export { TemporalCloudOpenMetricsIntegrationAccountAuthenticationRequest } from "./models/TemporalCloudOpenMetricsIntegrationAccountAuthenticationRequest";
 export { TemporalCloudOpenMetricsIntegrationAccountAuthenticationResponse } from "./models/TemporalCloudOpenMetricsIntegrationAccountAuthenticationResponse";
 export { TemporalCloudOpenMetricsIntegrationAccountAuthenticationUpdate } from "./models/TemporalCloudOpenMetricsIntegrationAccountAuthenticationUpdate";
