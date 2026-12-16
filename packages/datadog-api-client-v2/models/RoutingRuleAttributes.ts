@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { RoutingRuleAction } from "./RoutingRuleAction";
+import { RoutingRuleTransformation } from "./RoutingRuleTransformation";
 import { TimeRestrictions } from "./TimeRestrictions";
 import { Urgency } from "./Urgency";
 
@@ -25,6 +26,10 @@ export class RoutingRuleAttributes {
    * Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
    */
   "timeRestriction"?: TimeRestrictions;
+  /**
+   * Transformations to apply when this routing rule matches. A rule can include up to five transformations.
+   */
+  "transformations"?: Array<RoutingRuleTransformation>;
   /**
    * Specifies the level of urgency for a routing rule (low, high, or dynamic).
    */
@@ -57,6 +62,10 @@ export class RoutingRuleAttributes {
     timeRestriction: {
       baseName: "time_restriction",
       type: "TimeRestrictions",
+    },
+    transformations: {
+      baseName: "transformations",
+      type: "Array<RoutingRuleTransformation>",
     },
     urgency: {
       baseName: "urgency",
