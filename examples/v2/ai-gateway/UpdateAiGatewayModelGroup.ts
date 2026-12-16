@@ -19,6 +19,7 @@ const params: v2.AIGatewayApiUpdateAiGatewayModelGroupRequest = {
     data: {
       attributes: {
         allowFastMode: true,
+        expiresAt: undefined,
         maxReasoningLevel: "high",
         modelIds: [101],
         name: "Coding models",
