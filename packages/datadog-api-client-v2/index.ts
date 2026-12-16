@@ -8219,6 +8219,9 @@ export { MonitorNotificationRuleConditionalRecipients } from "./models/MonitorNo
 export { MonitorNotificationRuleCreateRequest } from "./models/MonitorNotificationRuleCreateRequest";
 export { MonitorNotificationRuleCreateRequestData } from "./models/MonitorNotificationRuleCreateRequestData";
 export { MonitorNotificationRuleData } from "./models/MonitorNotificationRuleData";
+export { MonitorNotificationRuleDynamicRecipients } from "./models/MonitorNotificationRuleDynamicRecipients";
+export { MonitorNotificationRuleDynamicRecipientsChannelType } from "./models/MonitorNotificationRuleDynamicRecipientsChannelType";
+export { MonitorNotificationRuleDynamicRecipientsType } from "./models/MonitorNotificationRuleDynamicRecipientsType";
 export { MonitorNotificationRuleFilter } from "./models/MonitorNotificationRuleFilter";
 export { MonitorNotificationRuleFilterScope } from "./models/MonitorNotificationRuleFilterScope";
 export { MonitorNotificationRuleFilterTags } from "./models/MonitorNotificationRuleFilterTags";

@@ -8,7 +8,7 @@ import { MonitorNotificationRuleCondition } from "./MonitorNotificationRuleCondi
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+ * Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`.
  */
 export class MonitorNotificationRuleConditionalRecipients {
   /**
@@ -16,7 +16,7 @@ export class MonitorNotificationRuleConditionalRecipients {
    */
   "conditions": Array<MonitorNotificationRuleCondition>;
   /**
-   * A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+   * A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
    */
   "fallbackRecipients"?: Array<string>;
 
