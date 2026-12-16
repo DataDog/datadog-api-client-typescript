@@ -10656,6 +10656,7 @@ export { SecurityAutomationRulesLinks } from "./models/SecurityAutomationRulesLi
 export { SecurityAutomationRulesMeta } from "./models/SecurityAutomationRulesMeta";
 export { SecurityAutomationRulesPageInfo } from "./models/SecurityAutomationRulesPageInfo";
 export { SecurityEntityConfigRisks } from "./models/SecurityEntityConfigRisks";
+export { SecurityEntityIdentityAttributes } from "./models/SecurityEntityIdentityAttributes";
 export { SecurityEntityMetadata } from "./models/SecurityEntityMetadata";
 export { SecurityEntityRiskScore } from "./models/SecurityEntityRiskScore";
 export { SecurityEntityRiskScoreAttributes } from "./models/SecurityEntityRiskScoreAttributes";
