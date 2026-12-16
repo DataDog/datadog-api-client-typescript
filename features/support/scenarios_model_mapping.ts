@@ -2114,6 +2114,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "FleetAgentDetailV2Response",
     },
+    "v2.ListFleetConfigPoliciesV2": {
+        "operationResponseType": "FleetConfigPoliciesV2Response",
+    },
+    "v2.CreateFleetConfigPolicyV2": {
+        "body": {
+            "type": "FleetConfigPolicyV2CreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FleetConfigPolicyV2WriteResponse",
+    },
+    "v2.GetFleetConfigPolicyV2": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "FleetConfigPolicyV2Response",
+    },
+    "v2.UpdateFleetConfigPolicyV2": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "FleetConfigPolicyV2UpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FleetConfigPolicyV2WriteResponse",
+    },
+    "v2.DeleteFleetConfigPolicyV2": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListFleetDeploymentsV2": {
         "pageSize": {
             "type": "number",

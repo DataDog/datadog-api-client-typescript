@@ -21,6 +21,11 @@ import { APIErrorResponse } from "../models/APIErrorResponse";
 import { FleetAgentDetailV2Response } from "../models/FleetAgentDetailV2Response";
 import { FleetAgentsV2Response } from "../models/FleetAgentsV2Response";
 import { FleetAgentVersionsV2Response } from "../models/FleetAgentVersionsV2Response";
+import { FleetConfigPoliciesV2Response } from "../models/FleetConfigPoliciesV2Response";
+import { FleetConfigPolicyV2CreateRequest } from "../models/FleetConfigPolicyV2CreateRequest";
+import { FleetConfigPolicyV2Response } from "../models/FleetConfigPolicyV2Response";
+import { FleetConfigPolicyV2UpdateRequest } from "../models/FleetConfigPolicyV2UpdateRequest";
+import { FleetConfigPolicyV2WriteResponse } from "../models/FleetConfigPolicyV2WriteResponse";
 import { FleetDeploymentConfigureV2CreateRequest } from "../models/FleetDeploymentConfigureV2CreateRequest";
 import { FleetDeploymentConfigureV2DryRunResponse } from "../models/FleetDeploymentConfigureV2DryRunResponse";
 import { FleetDeploymentPackageUpgradeV2CreateRequest } from "../models/FleetDeploymentPackageUpgradeV2CreateRequest";
@@ -67,6 +72,61 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createFleetConfigPolicyV2(
+    body: FleetConfigPolicyV2CreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createFleetConfigPolicyV2'");
+    if (!_config.unstableOperations["v2.createFleetConfigPolicyV2"]) {
+      throw new Error(
+        "Unstable operation 'createFleetConfigPolicyV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createFleetConfigPolicyV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/config_policies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.createFleetConfigPolicyV2")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "FleetConfigPolicyV2CreateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -235,6 +295,52 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteFleetConfigPolicyV2(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteFleetConfigPolicyV2'");
+    if (!_config.unstableOperations["v2.deleteFleetConfigPolicyV2"]) {
+      throw new Error(
+        "Unstable operation 'deleteFleetConfigPolicyV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "deleteFleetConfigPolicyV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/config_policies/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.deleteFleetConfigPolicyV2")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteFleetSchedule(
     id: string,
     _options?: Configuration
@@ -316,6 +422,52 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(include, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getFleetConfigPolicyV2(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getFleetConfigPolicyV2'");
+    if (!_config.unstableOperations["v2.getFleetConfigPolicyV2"]) {
+      throw new Error(
+        "Unstable operation 'getFleetConfigPolicyV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "getFleetConfigPolicyV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/config_policies/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.getFleetConfigPolicyV2")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -595,6 +747,43 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listFleetConfigPoliciesV2(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listFleetConfigPoliciesV2'");
+    if (!_config.unstableOperations["v2.listFleetConfigPoliciesV2"]) {
+      throw new Error(
+        "Unstable operation 'listFleetConfigPoliciesV2' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/config_policies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.listFleetConfigPoliciesV2")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listFleetDeploymentsV2(
     pageSize?: Int64Input,
     pageNumber?: Int64Input,
@@ -818,6 +1007,70 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateFleetConfigPolicyV2(
+    id: string,
+    body: FleetConfigPolicyV2UpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateFleetConfigPolicyV2'");
+    if (!_config.unstableOperations["v2.updateFleetConfigPolicyV2"]) {
+      throw new Error(
+        "Unstable operation 'updateFleetConfigPolicyV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "updateFleetConfigPolicyV2");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateFleetConfigPolicyV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/config_policies/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.updateFleetConfigPolicyV2")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "FleetConfigPolicyV2UpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateFleetSchedule(
     id: string,
     body: FleetSchedulePatchRequest,
@@ -983,6 +1236,106 @@ export class FleetAutomationApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as FleetDeploymentV2CancelResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createFleetConfigPolicyV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createFleetConfigPolicyV2(
+    response: ResponseContext
+  ): Promise<FleetConfigPolicyV2WriteResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: FleetConfigPolicyV2WriteResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FleetConfigPolicyV2WriteResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FleetConfigPolicyV2WriteResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetConfigPolicyV2WriteResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FleetConfigPolicyV2WriteResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FleetConfigPolicyV2WriteResponse;
       return body;
     }
 
@@ -1324,6 +1677,84 @@ export class FleetAutomationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteFleetConfigPolicyV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteFleetConfigPolicyV2(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 404 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteFleetSchedule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1494,6 +1925,104 @@ export class FleetAutomationApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as FleetAgentDetailV2Response;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getFleetConfigPolicyV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getFleetConfigPolicyV2(
+    response: ResponseContext
+  ): Promise<FleetConfigPolicyV2Response> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetConfigPolicyV2Response = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetConfigPolicyV2Response",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetConfigPolicyV2Response;
+      return body;
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 404 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetConfigPolicyV2Response = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetConfigPolicyV2Response",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetConfigPolicyV2Response;
       return body;
     }
 
@@ -2023,6 +2552,104 @@ export class FleetAutomationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listFleetConfigPoliciesV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listFleetConfigPoliciesV2(
+    response: ResponseContext
+  ): Promise<FleetConfigPoliciesV2Response> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetConfigPoliciesV2Response = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetConfigPoliciesV2Response",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetConfigPoliciesV2Response;
+      return body;
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetConfigPoliciesV2Response = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetConfigPoliciesV2Response",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetConfigPoliciesV2Response;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listFleetDeploymentsV2
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2433,6 +3060,111 @@ export class FleetAutomationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateFleetConfigPolicyV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateFleetConfigPolicyV2(
+    response: ResponseContext
+  ): Promise<FleetConfigPolicyV2WriteResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetConfigPolicyV2WriteResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FleetConfigPolicyV2WriteResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FleetConfigPolicyV2WriteResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetConfigPolicyV2WriteResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "FleetConfigPolicyV2WriteResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as FleetConfigPolicyV2WriteResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateFleetSchedule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2541,6 +3273,14 @@ export interface FleetAutomationApiCancelFleetDeploymentV2Request {
   deploymentId: string;
 }
 
+export interface FleetAutomationApiCreateFleetConfigPolicyV2Request {
+  /**
+   * Configuration policy payload to create.
+   * @type FleetConfigPolicyV2CreateRequest
+   */
+  body: FleetConfigPolicyV2CreateRequest;
+}
+
 export interface FleetAutomationApiCreateFleetDeploymentConfigureV2Request {
   /**
    * Request payload containing the deployment details.
@@ -2565,6 +3305,14 @@ export interface FleetAutomationApiCreateFleetScheduleRequest {
   body: FleetScheduleCreateRequest;
 }
 
+export interface FleetAutomationApiDeleteFleetConfigPolicyV2Request {
+  /**
+   * Configuration policy ID in the authenticated organization.
+   * @type string
+   */
+  id: string;
+}
+
 export interface FleetAutomationApiDeleteFleetScheduleRequest {
   /**
    * The unique identifier of the schedule to delete.
@@ -2584,6 +3332,14 @@ export interface FleetAutomationApiGetFleetAgentDetailV2Request {
    * @type string
    */
   include?: string;
+}
+
+export interface FleetAutomationApiGetFleetConfigPolicyV2Request {
+  /**
+   * Configuration policy ID in the authenticated organization.
+   * @type string
+   */
+  id: string;
 }
 
 export interface FleetAutomationApiGetFleetDeploymentV2Request {
@@ -2733,6 +3489,19 @@ export interface FleetAutomationApiTriggerFleetScheduleRequest {
   id: string;
 }
 
+export interface FleetAutomationApiUpdateFleetConfigPolicyV2Request {
+  /**
+   * Configuration policy ID in the authenticated organization.
+   * @type string
+   */
+  id: string;
+  /**
+   * Full replacement payload for the configuration policy.
+   * @type FleetConfigPolicyV2UpdateRequest
+   */
+  body: FleetConfigPolicyV2UpdateRequest;
+}
+
 export interface FleetAutomationApiUpdateFleetScheduleRequest {
   /**
    * The unique identifier of the schedule to update.
@@ -2790,6 +3559,33 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.cancelFleetDeploymentV2(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create a reusable host query and set of configuration operations in the authenticated
+   * organization. The server assigns the policy ID and version `1`; supplying a non-empty
+   * `data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use
+   * defaults (`active` status, empty description and query, empty packages and tags). Creating a
+   * policy does not deploy configuration to hosts.
+   * @param param The request object
+   */
+  public createFleetConfigPolicyV2(
+    param: FleetAutomationApiCreateFleetConfigPolicyV2Request,
+    options?: Configuration
+  ): Promise<FleetConfigPolicyV2WriteResponse> {
+    const requestContextPromise = this.requestFactory.createFleetConfigPolicyV2(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createFleetConfigPolicyV2(
             responseContext
           );
         });
@@ -2898,6 +3694,31 @@ export class FleetAutomationApi {
   }
 
   /**
+   * Delete a configuration policy in the authenticated organization. Historical deployment
+   * records and immutable secret snapshots are retained. Deleting a missing policy or one in
+   * another organization returns `404`.
+   * @param param The request object
+   */
+  public deleteFleetConfigPolicyV2(
+    param: FleetAutomationApiDeleteFleetConfigPolicyV2Request,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteFleetConfigPolicyV2(
+      param.id,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteFleetConfigPolicyV2(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete a schedule permanently.
    *
    * When you delete a schedule:
@@ -2947,6 +3768,29 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getFleetAgentDetailV2(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Retrieve a single configuration policy and its latest reconciliation summary in the
+   * authenticated organization. Missing IDs and IDs belonging to another organization return
+   * `404`. Secret values are returned as `SEC[uuid]` references, never plain text.
+   * @param param The request object
+   */
+  public getFleetConfigPolicyV2(
+    param: FleetAutomationApiGetFleetConfigPolicyV2Request,
+    options?: Configuration
+  ): Promise<FleetConfigPolicyV2Response> {
+    const requestContextPromise = this.requestFactory.getFleetConfigPolicyV2(
+      param.id,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getFleetConfigPolicyV2(responseContext);
         });
     });
   }
@@ -3079,6 +3923,28 @@ export class FleetAutomationApi {
   }
 
   /**
+   * Retrieve all configuration policies in the authenticated organization, ordered by most
+   * recent update. This endpoint does not support pagination or filtering. Secret values are
+   * always returned as `SEC[uuid]` references, never plain text.
+   * @param param The request object
+   */
+  public listFleetConfigPoliciesV2(
+    options?: Configuration
+  ): Promise<FleetConfigPoliciesV2Response> {
+    const requestContextPromise =
+      this.requestFactory.listFleetConfigPoliciesV2(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listFleetConfigPoliciesV2(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Retrieve a paginated list of all deployments for fleet automation.
    * @param param The request object
    */
@@ -3186,6 +4052,37 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.triggerFleetSchedule(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Replace all mutable fields of a configuration policy while preserving creation metadata and
+   * increasing the version. Omitted optional fields reset to their defaults (`active` status,
+   * empty description and query, empty packages and tags). Supply `version` for optimistic
+   * concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC[uuid]`
+   * references reuses the existing secret revision; modifying managed secrets while retaining
+   * existing `SEC[uuid]` references requires organization-matching secret access and returns
+   * `403` without saving if denied. Replacing a
+   * policy does not deploy configuration to hosts.
+   * @param param The request object
+   */
+  public updateFleetConfigPolicyV2(
+    param: FleetAutomationApiUpdateFleetConfigPolicyV2Request,
+    options?: Configuration
+  ): Promise<FleetConfigPolicyV2WriteResponse> {
+    const requestContextPromise = this.requestFactory.updateFleetConfigPolicyV2(
+      param.id,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateFleetConfigPolicyV2(
+            responseContext
+          );
         });
     });
   }

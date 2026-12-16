@@ -995,11 +995,14 @@ export {
 
 export {
   FleetAutomationApiCancelFleetDeploymentV2Request,
+  FleetAutomationApiCreateFleetConfigPolicyV2Request,
   FleetAutomationApiCreateFleetDeploymentConfigureV2Request,
   FleetAutomationApiCreateFleetDeploymentUpgradeV2Request,
   FleetAutomationApiCreateFleetScheduleRequest,
+  FleetAutomationApiDeleteFleetConfigPolicyV2Request,
   FleetAutomationApiDeleteFleetScheduleRequest,
   FleetAutomationApiGetFleetAgentDetailV2Request,
+  FleetAutomationApiGetFleetConfigPolicyV2Request,
   FleetAutomationApiGetFleetDeploymentV2Request,
   FleetAutomationApiGetFleetScheduleV2Request,
   FleetAutomationApiListFleetAgentTracersRequest,
@@ -1007,6 +1010,7 @@ export {
   FleetAutomationApiListFleetDeploymentsV2Request,
   FleetAutomationApiListFleetTracersRequest,
   FleetAutomationApiTriggerFleetScheduleRequest,
+  FleetAutomationApiUpdateFleetConfigPolicyV2Request,
   FleetAutomationApiUpdateFleetScheduleRequest,
   FleetAutomationApi,
 } from "./apis/FleetAutomationApi";
@@ -6015,6 +6019,25 @@ export { FleetAgentVersionsV2ResponseMeta } from "./models/FleetAgentVersionsV2R
 export { FleetAgentVersionV2 } from "./models/FleetAgentVersionV2";
 export { FleetAgentVersionV2Attributes } from "./models/FleetAgentVersionV2Attributes";
 export { FleetAgentVersionV2ResourceType } from "./models/FleetAgentVersionV2ResourceType";
+export { FleetConfigPoliciesV2Page } from "./models/FleetConfigPoliciesV2Page";
+export { FleetConfigPoliciesV2Response } from "./models/FleetConfigPoliciesV2Response";
+export { FleetConfigPoliciesV2ResponseMeta } from "./models/FleetConfigPoliciesV2ResponseMeta";
+export { FleetConfigPolicyV2 } from "./models/FleetConfigPolicyV2";
+export { FleetConfigPolicyV2Attributes } from "./models/FleetConfigPolicyV2Attributes";
+export { FleetConfigPolicyV2CreateAttributes } from "./models/FleetConfigPolicyV2CreateAttributes";
+export { FleetConfigPolicyV2CreateData } from "./models/FleetConfigPolicyV2CreateData";
+export { FleetConfigPolicyV2CreateRequest } from "./models/FleetConfigPolicyV2CreateRequest";
+export { FleetConfigPolicyV2ReconciliationSummary } from "./models/FleetConfigPolicyV2ReconciliationSummary";
+export { FleetConfigPolicyV2ResourceType } from "./models/FleetConfigPolicyV2ResourceType";
+export { FleetConfigPolicyV2Response } from "./models/FleetConfigPolicyV2Response";
+export { FleetConfigPolicyV2Status } from "./models/FleetConfigPolicyV2Status";
+export { FleetConfigPolicyV2TargetPackage } from "./models/FleetConfigPolicyV2TargetPackage";
+export { FleetConfigPolicyV2UpdateAttributes } from "./models/FleetConfigPolicyV2UpdateAttributes";
+export { FleetConfigPolicyV2UpdateData } from "./models/FleetConfigPolicyV2UpdateData";
+export { FleetConfigPolicyV2UpdateRequest } from "./models/FleetConfigPolicyV2UpdateRequest";
+export { FleetConfigPolicyV2Write } from "./models/FleetConfigPolicyV2Write";
+export { FleetConfigPolicyV2WriteAttributes } from "./models/FleetConfigPolicyV2WriteAttributes";
+export { FleetConfigPolicyV2WriteResponse } from "./models/FleetConfigPolicyV2WriteResponse";
 export { FleetConfigurationFileV2 } from "./models/FleetConfigurationFileV2";
 export { FleetConfigurationLayer } from "./models/FleetConfigurationLayer";
 export { FleetDeployment } from "./models/FleetDeployment";
