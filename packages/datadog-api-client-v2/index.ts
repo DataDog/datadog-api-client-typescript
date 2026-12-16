@@ -322,16 +322,21 @@ export {
   BitsSecurityAnalystApiCountSecurityAgentInvestigationsRequest,
   BitsSecurityAnalystApiCreateSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiCreateSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiCreateSecurityAgentSkillRequest,
   BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentSkillRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiGetSecurityAgentSkillRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
   BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiListSecurityAgentSkillsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentSkillRequest,
   BitsSecurityAnalystApi,
 } from "./apis/BitsSecurityAnalystApi";
 
@@ -10660,6 +10665,20 @@ export { SecurityAgentSituationalKnowledgeType } from "./models/SecurityAgentSit
 export { SecurityAgentSituationalKnowledgeUpdateAttributes } from "./models/SecurityAgentSituationalKnowledgeUpdateAttributes";
 export { SecurityAgentSituationalKnowledgeUpdateData } from "./models/SecurityAgentSituationalKnowledgeUpdateData";
 export { SecurityAgentSituationalKnowledgeUpdateRequest } from "./models/SecurityAgentSituationalKnowledgeUpdateRequest";
+export { SecurityAgentSkillAttributes } from "./models/SecurityAgentSkillAttributes";
+export { SecurityAgentSkillCreateAttributes } from "./models/SecurityAgentSkillCreateAttributes";
+export { SecurityAgentSkillCreateData } from "./models/SecurityAgentSkillCreateData";
+export { SecurityAgentSkillCreateRequest } from "./models/SecurityAgentSkillCreateRequest";
+export { SecurityAgentSkillData } from "./models/SecurityAgentSkillData";
+export { SecurityAgentSkillListMeta } from "./models/SecurityAgentSkillListMeta";
+export { SecurityAgentSkillListPage } from "./models/SecurityAgentSkillListPage";
+export { SecurityAgentSkillListResponse } from "./models/SecurityAgentSkillListResponse";
+export { SecurityAgentSkillResponse } from "./models/SecurityAgentSkillResponse";
+export { SecurityAgentSkillStatus } from "./models/SecurityAgentSkillStatus";
+export { SecurityAgentSkillType } from "./models/SecurityAgentSkillType";
+export { SecurityAgentSkillUpdateAttributes } from "./models/SecurityAgentSkillUpdateAttributes";
+export { SecurityAgentSkillUpdateData } from "./models/SecurityAgentSkillUpdateData";
+export { SecurityAgentSkillUpdateRequest } from "./models/SecurityAgentSkillUpdateRequest";
 export { SecurityAutomationRulesLinks } from "./models/SecurityAutomationRulesLinks";
 export { SecurityAutomationRulesMeta } from "./models/SecurityAutomationRulesMeta";
 export { SecurityAutomationRulesPageInfo } from "./models/SecurityAutomationRulesPageInfo";

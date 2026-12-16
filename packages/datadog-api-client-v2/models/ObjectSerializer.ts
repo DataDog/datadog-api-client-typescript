@@ -6219,6 +6219,18 @@ import { SecurityAgentSituationalKnowledgeResponse } from "./SecurityAgentSituat
 import { SecurityAgentSituationalKnowledgeUpdateAttributes } from "./SecurityAgentSituationalKnowledgeUpdateAttributes";
 import { SecurityAgentSituationalKnowledgeUpdateData } from "./SecurityAgentSituationalKnowledgeUpdateData";
 import { SecurityAgentSituationalKnowledgeUpdateRequest } from "./SecurityAgentSituationalKnowledgeUpdateRequest";
+import { SecurityAgentSkillAttributes } from "./SecurityAgentSkillAttributes";
+import { SecurityAgentSkillCreateAttributes } from "./SecurityAgentSkillCreateAttributes";
+import { SecurityAgentSkillCreateData } from "./SecurityAgentSkillCreateData";
+import { SecurityAgentSkillCreateRequest } from "./SecurityAgentSkillCreateRequest";
+import { SecurityAgentSkillData } from "./SecurityAgentSkillData";
+import { SecurityAgentSkillListMeta } from "./SecurityAgentSkillListMeta";
+import { SecurityAgentSkillListPage } from "./SecurityAgentSkillListPage";
+import { SecurityAgentSkillListResponse } from "./SecurityAgentSkillListResponse";
+import { SecurityAgentSkillResponse } from "./SecurityAgentSkillResponse";
+import { SecurityAgentSkillUpdateAttributes } from "./SecurityAgentSkillUpdateAttributes";
+import { SecurityAgentSkillUpdateData } from "./SecurityAgentSkillUpdateData";
+import { SecurityAgentSkillUpdateRequest } from "./SecurityAgentSkillUpdateRequest";
 import { SecurityAutomationRulesLinks } from "./SecurityAutomationRulesLinks";
 import { SecurityAutomationRulesMeta } from "./SecurityAutomationRulesMeta";
 import { SecurityAutomationRulesPageInfo } from "./SecurityAutomationRulesPageInfo";
@@ -11676,6 +11688,8 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   SecurityAgentSituationalKnowledgeStatus: ["enabled", "disabled"],
   SecurityAgentSituationalKnowledgeType: ["situational_knowledge"],
+  SecurityAgentSkillStatus: ["enabled", "disabled"],
+  SecurityAgentSkillType: ["skills"],
   SecurityEntityRiskScoreAttributesSeverity: [
     "critical",
     "high",
@@ -20533,6 +20547,18 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentSituationalKnowledgeUpdateData,
   SecurityAgentSituationalKnowledgeUpdateRequest:
     SecurityAgentSituationalKnowledgeUpdateRequest,
+  SecurityAgentSkillAttributes: SecurityAgentSkillAttributes,
+  SecurityAgentSkillCreateAttributes: SecurityAgentSkillCreateAttributes,
+  SecurityAgentSkillCreateData: SecurityAgentSkillCreateData,
+  SecurityAgentSkillCreateRequest: SecurityAgentSkillCreateRequest,
+  SecurityAgentSkillData: SecurityAgentSkillData,
+  SecurityAgentSkillListMeta: SecurityAgentSkillListMeta,
+  SecurityAgentSkillListPage: SecurityAgentSkillListPage,
+  SecurityAgentSkillListResponse: SecurityAgentSkillListResponse,
+  SecurityAgentSkillResponse: SecurityAgentSkillResponse,
+  SecurityAgentSkillUpdateAttributes: SecurityAgentSkillUpdateAttributes,
+  SecurityAgentSkillUpdateData: SecurityAgentSkillUpdateData,
+  SecurityAgentSkillUpdateRequest: SecurityAgentSkillUpdateRequest,
   SecurityAutomationRulesLinks: SecurityAutomationRulesLinks,
   SecurityAutomationRulesMeta: SecurityAutomationRulesMeta,
   SecurityAutomationRulesPageInfo: SecurityAutomationRulesPageInfo,
