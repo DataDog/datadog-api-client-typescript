@@ -15,7 +15,7 @@ export class SyntheticsFetchUptimesPayload {
    */
   "fromTs": Int64;
   /**
-   * An array of Synthetic test IDs you want uptimes for.
+   * At least one Synthetic test public ID.
    */
   "publicIds": Array<string>;
   /**
