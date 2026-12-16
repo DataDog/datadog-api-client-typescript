@@ -1974,6 +1974,7 @@ import { DeploymentGatesListResponseMeta } from "./DeploymentGatesListResponseMe
 import { DeploymentGatesListResponseMetaPage } from "./DeploymentGatesListResponseMetaPage";
 import { DeploymentGatesMonitorRule } from "./DeploymentGatesMonitorRule";
 import { DeploymentGatesMonitorRuleOptions } from "./DeploymentGatesMonitorRuleOptions";
+import { DeploymentGatesRuleRecommendation } from "./DeploymentGatesRuleRecommendation";
 import { DeploymentGatesRuleResponse } from "./DeploymentGatesRuleResponse";
 import { DeploymentMetadata } from "./DeploymentMetadata";
 import { DeploymentRelationship } from "./DeploymentRelationship";
@@ -8899,6 +8900,7 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   DeploymentGatesFDDRuleType: ["faulty_deployment_detection"],
   DeploymentGatesMonitorRuleType: ["monitor"],
+  DeploymentGatesRuleRecommendationAction: ["rollback", "roll_forward", "none"],
   DeploymentRuleDataType: ["deployment_rule"],
   DeploymentRuleResponseDataAttributesType: [
     "faulty_deployment_detection",
@@ -15067,6 +15069,7 @@ const typeMap: { [index: string]: any } = {
   DeploymentGatesListResponseMetaPage: DeploymentGatesListResponseMetaPage,
   DeploymentGatesMonitorRule: DeploymentGatesMonitorRule,
   DeploymentGatesMonitorRuleOptions: DeploymentGatesMonitorRuleOptions,
+  DeploymentGatesRuleRecommendation: DeploymentGatesRuleRecommendation,
   DeploymentGatesRuleResponse: DeploymentGatesRuleResponse,
   DeploymentMetadata: DeploymentMetadata,
   DeploymentRelationship: DeploymentRelationship,
