@@ -8801,6 +8801,11 @@ export { ObservabilityPipelineWebsocketSourceTlsEnabledMode } from "./models/Obs
 export { ObservabilityPipelineWebsocketSourceTlsWithClientCert } from "./models/ObservabilityPipelineWebsocketSourceTlsWithClientCert";
 export { ObservabilityPipelineWebsocketSourceTlsWithClientCertMode } from "./models/ObservabilityPipelineWebsocketSourceTlsWithClientCertMode";
 export { ObservabilityPipelineWebsocketSourceType } from "./models/ObservabilityPipelineWebsocketSourceType";
+export { ObservabilityPipelineXsiamDestination } from "./models/ObservabilityPipelineXsiamDestination";
+export { ObservabilityPipelineXsiamDestinationCompression } from "./models/ObservabilityPipelineXsiamDestinationCompression";
+export { ObservabilityPipelineXsiamDestinationCompressionAlgorithm } from "./models/ObservabilityPipelineXsiamDestinationCompressionAlgorithm";
+export { ObservabilityPipelineXsiamDestinationEncoding } from "./models/ObservabilityPipelineXsiamDestinationEncoding";
+export { ObservabilityPipelineXsiamDestinationType } from "./models/ObservabilityPipelineXsiamDestinationType";
 export { OCIConfig } from "./models/OCIConfig";
 export { OCIConfigAttributes } from "./models/OCIConfigAttributes";
 export { OCIConfigsResponse } from "./models/OCIConfigsResponse";

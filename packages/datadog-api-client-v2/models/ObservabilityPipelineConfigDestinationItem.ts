@@ -34,6 +34,7 @@ import { ObservabilityPipelineSplunkHecDestination } from "./ObservabilityPipeli
 import { ObservabilityPipelineSplunkHecMetricsDestination } from "./ObservabilityPipelineSplunkHecMetricsDestination";
 import { ObservabilityPipelineSumoLogicDestination } from "./ObservabilityPipelineSumoLogicDestination";
 import { ObservabilityPipelineSyslogNgDestination } from "./ObservabilityPipelineSyslogNgDestination";
+import { ObservabilityPipelineXsiamDestination } from "./ObservabilityPipelineXsiamDestination";
 
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
@@ -68,6 +69,7 @@ export type ObservabilityPipelineConfigDestinationItem =
   | ObservabilityPipelineSumoLogicDestination
   | ObservabilityPipelineSyslogNgDestination
   | ObservabilityPipelineDatabricksZerobusDestination
+  | ObservabilityPipelineXsiamDestination
   | ObservabilityPipelineDatadogMetricsDestination
   | ObservabilityPipelinePrometheusRemoteWriteDestination
   | ObservabilityPipelineSplunkHecMetricsDestination

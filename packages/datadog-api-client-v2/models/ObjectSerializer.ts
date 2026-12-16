@@ -4812,6 +4812,8 @@ import { ObservabilityPipelineTls } from "./ObservabilityPipelineTls";
 import { ObservabilityPipelineWebsocketSource } from "./ObservabilityPipelineWebsocketSource";
 import { ObservabilityPipelineWebsocketSourceTlsEnabled } from "./ObservabilityPipelineWebsocketSourceTlsEnabled";
 import { ObservabilityPipelineWebsocketSourceTlsWithClientCert } from "./ObservabilityPipelineWebsocketSourceTlsWithClientCert";
+import { ObservabilityPipelineXsiamDestination } from "./ObservabilityPipelineXsiamDestination";
+import { ObservabilityPipelineXsiamDestinationCompression } from "./ObservabilityPipelineXsiamDestinationCompression";
 import { OktaAPIToken } from "./OktaAPIToken";
 import { OktaAPITokenUpdate } from "./OktaAPITokenUpdate";
 import { OktaAccount } from "./OktaAccount";
@@ -10833,6 +10835,9 @@ const enumsMap: { [key: string]: any[] } = {
     "with_client_cert",
   ],
   ObservabilityPipelineWebsocketSourceType: ["websocket"],
+  ObservabilityPipelineXsiamDestinationCompressionAlgorithm: ["gzip", "zlib"],
+  ObservabilityPipelineXsiamDestinationEncoding: ["json", "raw_message"],
+  ObservabilityPipelineXsiamDestinationType: ["xsiam"],
   OktaAPITokenType: ["OktaAPIToken"],
   OktaAccountType: ["okta-accounts"],
   OktaIntegrationType: ["Okta"],
@@ -18769,6 +18774,9 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineWebsocketSourceTlsEnabled,
   ObservabilityPipelineWebsocketSourceTlsWithClientCert:
     ObservabilityPipelineWebsocketSourceTlsWithClientCert,
+  ObservabilityPipelineXsiamDestination: ObservabilityPipelineXsiamDestination,
+  ObservabilityPipelineXsiamDestinationCompression:
+    ObservabilityPipelineXsiamDestinationCompression,
   OktaAPIToken: OktaAPIToken,
   OktaAPITokenUpdate: OktaAPITokenUpdate,
   OktaAccount: OktaAccount,
@@ -23528,6 +23536,7 @@ const oneOfMap: { [index: string]: string[] } = {
     "ObservabilityPipelineSumoLogicDestination",
     "ObservabilityPipelineSyslogNgDestination",
     "ObservabilityPipelineDatabricksZerobusDestination",
+    "ObservabilityPipelineXsiamDestination",
     "ObservabilityPipelineDatadogMetricsDestination",
     "ObservabilityPipelinePrometheusRemoteWriteDestination",
     "ObservabilityPipelineSplunkHecMetricsDestination",
