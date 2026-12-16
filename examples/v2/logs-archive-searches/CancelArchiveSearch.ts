@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.cancelArchiveSearch"] = true;
 const apiInstance = new v2.LogsArchiveSearchesApi(configuration);
 
 const params: v2.LogsArchiveSearchesApiCancelArchiveSearchRequest = {
