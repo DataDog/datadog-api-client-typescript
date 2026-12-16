@@ -5,6 +5,7 @@
  */
 import { DeploymentGateRuleFailureEvidence } from "./DeploymentGateRuleFailureEvidence";
 import { DeploymentGatesEvaluationResultResponseAttributesGateStatus } from "./DeploymentGatesEvaluationResultResponseAttributesGateStatus";
+import { DeploymentGatesRuleRecommendation } from "./DeploymentGatesRuleRecommendation";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -28,6 +29,13 @@ export class DeploymentGatesRuleResponse {
    * The reason for the rule result, if applicable.
    */
   "reason"?: string;
+  /**
+   * The follow-up action suggested for a failed Bits Deployment Analysis rule.
+   * Only set when a Bits Deployment Analysis rule fails, including in dry-run mode.
+   * Recommendations from dry-run rules or gates are informational; check both
+   * the rule-level and gate-level `dry_run` flags before acting on the action.
+   */
+  "recommendation"?: DeploymentGatesRuleRecommendation;
   /**
    * Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
    */
@@ -71,6 +79,10 @@ export class DeploymentGatesRuleResponse {
     reason: {
       baseName: "reason",
       type: "string",
+    },
+    recommendation: {
+      baseName: "recommendation",
+      type: "DeploymentGatesRuleRecommendation",
     },
     relevantSignals: {
       baseName: "relevant_signals",

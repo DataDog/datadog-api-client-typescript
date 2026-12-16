@@ -5001,6 +5001,8 @@ export { DeploymentGatesListResponseMetaPage } from "./models/DeploymentGatesLis
 export { DeploymentGatesMonitorRule } from "./models/DeploymentGatesMonitorRule";
 export { DeploymentGatesMonitorRuleOptions } from "./models/DeploymentGatesMonitorRuleOptions";
 export { DeploymentGatesMonitorRuleType } from "./models/DeploymentGatesMonitorRuleType";
+export { DeploymentGatesRuleRecommendation } from "./models/DeploymentGatesRuleRecommendation";
+export { DeploymentGatesRuleRecommendationAction } from "./models/DeploymentGatesRuleRecommendationAction";
 export { DeploymentGatesRuleResponse } from "./models/DeploymentGatesRuleResponse";
 export { DeploymentMetadata } from "./models/DeploymentMetadata";
 export { DeploymentRelationship } from "./models/DeploymentRelationship";
