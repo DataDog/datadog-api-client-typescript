@@ -1127,6 +1127,7 @@ export {
   IncidentsApiCreateIncidentIntegrationRequest,
   IncidentsApiCreateIncidentNotificationRuleRequest,
   IncidentsApiCreateIncidentNotificationTemplateRequest,
+  IncidentsApiCreateIncidentPostmortemRequest,
   IncidentsApiCreateIncidentPostmortemAttachmentRequest,
   IncidentsApiCreateIncidentPostmortemTemplateRequest,
   IncidentsApiCreateIncidentResponderRequest,
@@ -1146,6 +1147,7 @@ export {
   IncidentsApiDeleteIncidentIntegrationRequest,
   IncidentsApiDeleteIncidentNotificationRuleRequest,
   IncidentsApiDeleteIncidentNotificationTemplateRequest,
+  IncidentsApiDeleteIncidentPostmortemRequest,
   IncidentsApiDeleteIncidentPostmortemTemplateRequest,
   IncidentsApiDeleteIncidentResponderRequest,
   IncidentsApiDeleteIncidentRuleRequest,
@@ -1159,6 +1161,8 @@ export {
   IncidentsApiGetIncidentIntegrationRequest,
   IncidentsApiGetIncidentNotificationRuleRequest,
   IncidentsApiGetIncidentNotificationTemplateRequest,
+  IncidentsApiGetIncidentPostmortemRequest,
+  IncidentsApiGetIncidentPostmortemByIDRequest,
   IncidentsApiGetIncidentPostmortemTemplateRequest,
   IncidentsApiGetIncidentResponderRequest,
   IncidentsApiGetIncidentRuleRequest,
@@ -1198,6 +1202,7 @@ export {
   IncidentsApiUpdateIncidentIntegrationRequest,
   IncidentsApiUpdateIncidentNotificationRuleRequest,
   IncidentsApiUpdateIncidentNotificationTemplateRequest,
+  IncidentsApiUpdateIncidentPostmortemRequest,
   IncidentsApiUpdateIncidentPostmortemTemplateRequest,
   IncidentsApiUpdateIncidentRuleRequest,
   IncidentsApiUpdateIncidentTodoRequest,
@@ -6861,9 +6866,24 @@ export { IncidentPageTargetType } from "./models/IncidentPageTargetType";
 export { IncidentPageUUIDDataResponse } from "./models/IncidentPageUUIDDataResponse";
 export { IncidentPageUUIDResponse } from "./models/IncidentPageUUIDResponse";
 export { IncidentPageUUIDType } from "./models/IncidentPageUUIDType";
+export { IncidentPostmortemCreateAttributes } from "./models/IncidentPostmortemCreateAttributes";
+export { IncidentPostmortemCreateData } from "./models/IncidentPostmortemCreateData";
+export { IncidentPostmortemCreateRequest } from "./models/IncidentPostmortemCreateRequest";
+export { IncidentPostmortemIncludedItem } from "./models/IncidentPostmortemIncludedItem";
+export { IncidentPostmortemOwnerResponderRelationship } from "./models/IncidentPostmortemOwnerResponderRelationship";
+export { IncidentPostmortemOwnerResponderRelationshipData } from "./models/IncidentPostmortemOwnerResponderRelationshipData";
+export { IncidentPostmortemRelatedObject } from "./models/IncidentPostmortemRelatedObject";
+export { IncidentPostmortemResponse } from "./models/IncidentPostmortemResponse";
+export { IncidentPostmortemResponseAttributes } from "./models/IncidentPostmortemResponseAttributes";
+export { IncidentPostmortemResponseData } from "./models/IncidentPostmortemResponseData";
+export { IncidentPostmortemResponseRelationships } from "./models/IncidentPostmortemResponseRelationships";
+export { IncidentPostmortemStatus } from "./models/IncidentPostmortemStatus";
 export { IncidentPostmortemType } from "./models/IncidentPostmortemType";
+export { IncidentPostmortemUpdateAttributes } from "./models/IncidentPostmortemUpdateAttributes";
+export { IncidentPostmortemUpdateData } from "./models/IncidentPostmortemUpdateData";
 export { IncidentPostmortemUpdatedTrigger } from "./models/IncidentPostmortemUpdatedTrigger";
 export { IncidentPostmortemUpdatedTriggerWrapper } from "./models/IncidentPostmortemUpdatedTriggerWrapper";
+export { IncidentPostmortemUpdateRequest } from "./models/IncidentPostmortemUpdateRequest";
 export { IncidentRelatedObject } from "./models/IncidentRelatedObject";
 export { IncidentRelationshipData } from "./models/IncidentRelationshipData";
 export { IncidentResourceType } from "./models/IncidentResourceType";

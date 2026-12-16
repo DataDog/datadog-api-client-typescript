@@ -3378,6 +3378,18 @@ import { IncidentPageRoleReference } from "./IncidentPageRoleReference";
 import { IncidentPageTarget } from "./IncidentPageTarget";
 import { IncidentPageUUIDDataResponse } from "./IncidentPageUUIDDataResponse";
 import { IncidentPageUUIDResponse } from "./IncidentPageUUIDResponse";
+import { IncidentPostmortemCreateAttributes } from "./IncidentPostmortemCreateAttributes";
+import { IncidentPostmortemCreateData } from "./IncidentPostmortemCreateData";
+import { IncidentPostmortemCreateRequest } from "./IncidentPostmortemCreateRequest";
+import { IncidentPostmortemOwnerResponderRelationship } from "./IncidentPostmortemOwnerResponderRelationship";
+import { IncidentPostmortemOwnerResponderRelationshipData } from "./IncidentPostmortemOwnerResponderRelationshipData";
+import { IncidentPostmortemResponse } from "./IncidentPostmortemResponse";
+import { IncidentPostmortemResponseAttributes } from "./IncidentPostmortemResponseAttributes";
+import { IncidentPostmortemResponseData } from "./IncidentPostmortemResponseData";
+import { IncidentPostmortemResponseRelationships } from "./IncidentPostmortemResponseRelationships";
+import { IncidentPostmortemUpdateAttributes } from "./IncidentPostmortemUpdateAttributes";
+import { IncidentPostmortemUpdateData } from "./IncidentPostmortemUpdateData";
+import { IncidentPostmortemUpdateRequest } from "./IncidentPostmortemUpdateRequest";
 import { IncidentPostmortemUpdatedTrigger } from "./IncidentPostmortemUpdatedTrigger";
 import { IncidentPostmortemUpdatedTriggerWrapper } from "./IncidentPostmortemUpdatedTriggerWrapper";
 import { IncidentRelationshipData } from "./IncidentRelationshipData";
@@ -9802,6 +9814,13 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   IncidentPageTargetType: ["team_handle", "team_uuid", "user_uuid"],
   IncidentPageUUIDType: ["page_uuid"],
+  IncidentPostmortemRelatedObject: [
+    "incident",
+    "last_modified_by_user",
+    "postmortem_owner_user",
+    "postmortem_owner_responder",
+  ],
+  IncidentPostmortemStatus: ["draft", "in_review", "completed"],
   IncidentPostmortemType: ["incident_postmortems"],
   IncidentRelatedObject: ["users", "attachments"],
   IncidentResourceType: ["incidents"],
@@ -16842,6 +16861,21 @@ const typeMap: { [index: string]: any } = {
   IncidentPageTarget: IncidentPageTarget,
   IncidentPageUUIDDataResponse: IncidentPageUUIDDataResponse,
   IncidentPageUUIDResponse: IncidentPageUUIDResponse,
+  IncidentPostmortemCreateAttributes: IncidentPostmortemCreateAttributes,
+  IncidentPostmortemCreateData: IncidentPostmortemCreateData,
+  IncidentPostmortemCreateRequest: IncidentPostmortemCreateRequest,
+  IncidentPostmortemOwnerResponderRelationship:
+    IncidentPostmortemOwnerResponderRelationship,
+  IncidentPostmortemOwnerResponderRelationshipData:
+    IncidentPostmortemOwnerResponderRelationshipData,
+  IncidentPostmortemResponse: IncidentPostmortemResponse,
+  IncidentPostmortemResponseAttributes: IncidentPostmortemResponseAttributes,
+  IncidentPostmortemResponseData: IncidentPostmortemResponseData,
+  IncidentPostmortemResponseRelationships:
+    IncidentPostmortemResponseRelationships,
+  IncidentPostmortemUpdateAttributes: IncidentPostmortemUpdateAttributes,
+  IncidentPostmortemUpdateData: IncidentPostmortemUpdateData,
+  IncidentPostmortemUpdateRequest: IncidentPostmortemUpdateRequest,
   IncidentPostmortemUpdatedTrigger: IncidentPostmortemUpdatedTrigger,
   IncidentPostmortemUpdatedTriggerWrapper:
     IncidentPostmortemUpdatedTriggerWrapper,
@@ -23178,6 +23212,11 @@ const oneOfMap: { [index: string]: string[] } = {
     "IncidentNotificationTemplateObject",
   ],
   IncidentNotificationTemplateIncludedItems: ["User", "IncidentTypeObject"],
+  IncidentPostmortemIncludedItem: [
+    "IncidentUserData",
+    "IncidentResponderDataResponse",
+    "IncidentResponseData",
+  ],
   IncidentResponderIncludedItem: [
     "IncidentUserData",
     "IncidentRoleAssignmentDataResponse",
