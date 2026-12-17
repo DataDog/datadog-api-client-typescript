@@ -4701,6 +4701,7 @@ import { ObservabilityPipelineDatadogAgentSource } from "./ObservabilityPipeline
 import { ObservabilityPipelineDatadogLogsDestination } from "./ObservabilityPipelineDatadogLogsDestination";
 import { ObservabilityPipelineDatadogLogsDestinationRoute } from "./ObservabilityPipelineDatadogLogsDestinationRoute";
 import { ObservabilityPipelineDatadogMetricsDestination } from "./ObservabilityPipelineDatadogMetricsDestination";
+import { ObservabilityPipelineDatadogMetricsDestinationRoute } from "./ObservabilityPipelineDatadogMetricsDestinationRoute";
 import { ObservabilityPipelineDatadogTagsProcessor } from "./ObservabilityPipelineDatadogTagsProcessor";
 import { ObservabilityPipelineDatadogTracesDestination } from "./ObservabilityPipelineDatadogTracesDestination";
 import { ObservabilityPipelineDedupeProcessor } from "./ObservabilityPipelineDedupeProcessor";
@@ -18738,6 +18739,8 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineDatadogLogsDestinationRoute,
   ObservabilityPipelineDatadogMetricsDestination:
     ObservabilityPipelineDatadogMetricsDestination,
+  ObservabilityPipelineDatadogMetricsDestinationRoute:
+    ObservabilityPipelineDatadogMetricsDestinationRoute,
   ObservabilityPipelineDatadogTagsProcessor:
     ObservabilityPipelineDatadogTagsProcessor,
   ObservabilityPipelineDatadogTracesDestination:
