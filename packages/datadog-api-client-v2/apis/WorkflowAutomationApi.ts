@@ -368,6 +368,7 @@ export class WorkflowAutomationApiRequestFactory extends BaseAPIRequestFactory {
     page?: Int64Input,
     sort?: string,
     filterQuery?: string,
+    filterSearch?: string,
     filterTriggerIds?: Array<string>,
     filterIncludeUnpublished?: boolean,
     filterIncludeSpecs?: boolean,
@@ -416,6 +417,13 @@ export class WorkflowAutomationApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "filter[query]",
         ObjectSerializer.serialize(filterQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterSearch !== undefined) {
+      requestContext.setQueryParam(
+        "filter[search]",
+        ObjectSerializer.serialize(filterSearch, "string", ""),
         ""
       );
     }
@@ -1409,10 +1417,15 @@ export interface WorkflowAutomationApiListWorkflowsRequest {
    */
   sort?: string;
   /**
-   * A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter.
+   * A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. To filter by owner, status, or other fields, or to combine conditions, use `filter[search]` instead.
    * @type string
    */
   filterQuery?: string;
+  /**
+   * A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as `deploy`, matches the workflow name, creator, owner, or handle (same as `text:deploy`). To filter on a field, name it, for example `owner:jane@example.com`, `name:deploy*`, `status:published`, `trigger:monitor`, `tag:env:prod`, `team:infra`, or `createdAt:>2025-01-01`. Adjacent terms are combined with `AND`. Combine terms with `AND`, `OR`, `NOT` (or `-`), and parentheses. `*` and `?` wildcards are supported for text fields. Supported fields are `id`, `name`, `text`, `owner`, `trigger`, `status`, `handle`, `createdAt`, `updatedAt`, `lastExecutedAt`, `hasDraft`, `tag`, `team`, and `service`. Unlike the other filters, workflows of every status are returned unless the expression filters on `status`. Cannot be combined with `filter[query]`, `filter[triggerIds]`, or `filter[includeUnpublished]`. An invalid expression returns a 400 error.
+   * @type string
+   */
+  filterSearch?: string;
   /**
    * Filters the returned workflows by one or more trigger types, such as `monitor`, `schedule`, or `githubWebhook`. To specify the multiple types, repeat this parameter.
    * @type Array<string>
@@ -1625,6 +1638,7 @@ export class WorkflowAutomationApi {
       param.page,
       param.sort,
       param.filterQuery,
+      param.filterSearch,
       param.filterTriggerIds,
       param.filterIncludeUnpublished,
       param.filterIncludeSpecs,
@@ -1658,6 +1672,7 @@ export class WorkflowAutomationApi {
         param.page,
         param.sort,
         param.filterQuery,
+        param.filterSearch,
         param.filterTriggerIds,
         param.filterIncludeUnpublished,
         param.filterIncludeSpecs,
