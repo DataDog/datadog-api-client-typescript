@@ -26,6 +26,10 @@ export class AiGatewayRateLimitCreateAttributes {
    */
   "mode"?: AiGatewayRateLimitMode;
   /**
+   * Tags added to the Datadog monitor that alerts on this rate limit as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+   */
+  "monitorTags"?: Array<string>;
+  /**
    * Rate limit name. Must not be empty.
    */
   "name": string;
@@ -87,6 +91,10 @@ export class AiGatewayRateLimitCreateAttributes {
     mode: {
       baseName: "mode",
       type: "AiGatewayRateLimitMode",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",

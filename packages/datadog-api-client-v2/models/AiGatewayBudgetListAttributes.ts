@@ -47,6 +47,10 @@ export class AiGatewayBudgetListAttributes {
    */
   "monitorId": Int64 | null;
   /**
+   * Tags added to the budget's Datadog monitor. Empty when there are none.
+   */
+  "monitorTags"?: Array<string>;
+  /**
    * Human-readable resource name.
    */
   "name": string;
@@ -162,6 +166,10 @@ export class AiGatewayBudgetListAttributes {
       type: "number",
       required: true,
       format: "int64",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",
