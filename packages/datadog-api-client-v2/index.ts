@@ -610,6 +610,16 @@ export {
 } from "./apis/CloudCostManagementApi";
 
 export {
+  CloudIntegrationsApiCreateCloudIntegrationAccountRequest,
+  CloudIntegrationsApiDeleteCloudIntegrationAccountRequest,
+  CloudIntegrationsApiGetCloudIntegrationAccountRequest,
+  CloudIntegrationsApiGetCloudIntegrationAccountSchemaRequest,
+  CloudIntegrationsApiListCloudIntegrationAccountsRequest,
+  CloudIntegrationsApiUpdateCloudIntegrationAccountRequest,
+  CloudIntegrationsApi,
+} from "./apis/CloudIntegrationsApi";
+
+export {
   CloudNetworkMonitoringApiGetAggregatedConnectionsRequest,
   CloudNetworkMonitoringApiGetAggregatedDnsRequest,
   CloudNetworkMonitoringApi,
@@ -3994,6 +4004,21 @@ export { CloudflareGlobalAPITokenUpdateGlobalApiKey } from "./models/CloudflareG
 export { CloudflareIntegration } from "./models/CloudflareIntegration";
 export { CloudflareIntegrationType } from "./models/CloudflareIntegrationType";
 export { CloudflareIntegrationUpdate } from "./models/CloudflareIntegrationUpdate";
+export { CloudIntegrationAccountCreateAttributes } from "./models/CloudIntegrationAccountCreateAttributes";
+export { CloudIntegrationAccountCreateData } from "./models/CloudIntegrationAccountCreateData";
+export { CloudIntegrationAccountCreateRequest } from "./models/CloudIntegrationAccountCreateRequest";
+export { CloudIntegrationAccountResponse } from "./models/CloudIntegrationAccountResponse";
+export { CloudIntegrationAccountResponseAttributes } from "./models/CloudIntegrationAccountResponseAttributes";
+export { CloudIntegrationAccountResponseData } from "./models/CloudIntegrationAccountResponseData";
+export { CloudIntegrationAccountsResponse } from "./models/CloudIntegrationAccountsResponse";
+export { CloudIntegrationAccountType } from "./models/CloudIntegrationAccountType";
+export { CloudIntegrationAccountUpdateAttributes } from "./models/CloudIntegrationAccountUpdateAttributes";
+export { CloudIntegrationAccountUpdateData } from "./models/CloudIntegrationAccountUpdateData";
+export { CloudIntegrationAccountUpdateRequest } from "./models/CloudIntegrationAccountUpdateRequest";
+export { CloudIntegrationSchemaAttributes } from "./models/CloudIntegrationSchemaAttributes";
+export { CloudIntegrationSchemaResponse } from "./models/CloudIntegrationSchemaResponse";
+export { CloudIntegrationSchemaResponseData } from "./models/CloudIntegrationSchemaResponseData";
+export { CloudIntegrationSchemaType } from "./models/CloudIntegrationSchemaType";
 export { CloudInventoryCloudProviderId } from "./models/CloudInventoryCloudProviderId";
 export { CloudInventoryCloudProviderRequestType } from "./models/CloudInventoryCloudProviderRequestType";
 export { CloudInventorySyncConfigAttributes } from "./models/CloudInventorySyncConfigAttributes";

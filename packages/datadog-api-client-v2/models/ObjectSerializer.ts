@@ -1093,6 +1093,19 @@ import { CloudConfigurationRulePayload } from "./CloudConfigurationRulePayload";
 import { CloudCostAccount } from "./CloudCostAccount";
 import { CloudCostAccountAttributes } from "./CloudCostAccountAttributes";
 import { CloudCostAccountsResponse } from "./CloudCostAccountsResponse";
+import { CloudIntegrationAccountCreateAttributes } from "./CloudIntegrationAccountCreateAttributes";
+import { CloudIntegrationAccountCreateData } from "./CloudIntegrationAccountCreateData";
+import { CloudIntegrationAccountCreateRequest } from "./CloudIntegrationAccountCreateRequest";
+import { CloudIntegrationAccountResponse } from "./CloudIntegrationAccountResponse";
+import { CloudIntegrationAccountResponseAttributes } from "./CloudIntegrationAccountResponseAttributes";
+import { CloudIntegrationAccountResponseData } from "./CloudIntegrationAccountResponseData";
+import { CloudIntegrationAccountUpdateAttributes } from "./CloudIntegrationAccountUpdateAttributes";
+import { CloudIntegrationAccountUpdateData } from "./CloudIntegrationAccountUpdateData";
+import { CloudIntegrationAccountUpdateRequest } from "./CloudIntegrationAccountUpdateRequest";
+import { CloudIntegrationAccountsResponse } from "./CloudIntegrationAccountsResponse";
+import { CloudIntegrationSchemaAttributes } from "./CloudIntegrationSchemaAttributes";
+import { CloudIntegrationSchemaResponse } from "./CloudIntegrationSchemaResponse";
+import { CloudIntegrationSchemaResponseData } from "./CloudIntegrationSchemaResponseData";
 import { CloudInventorySyncConfigAWSRequestAttributes } from "./CloudInventorySyncConfigAWSRequestAttributes";
 import { CloudInventorySyncConfigAttributes } from "./CloudInventorySyncConfigAttributes";
 import { CloudInventorySyncConfigAzureRequestAttributes } from "./CloudInventorySyncConfigAzureRequestAttributes";
@@ -8709,6 +8722,8 @@ const enumsMap: { [key: string]: any[] } = {
   CloudAssetType: ["Host", "HostImage", "Image"],
   CloudConfigurationRuleType: ["cloud_configuration"],
   CloudCostAccountType: ["cloud_account"],
+  CloudIntegrationAccountType: ["account"],
+  CloudIntegrationSchemaType: ["integration-schema"],
   CloudInventoryCloudProviderId: ["aws", "gcp", "azure"],
   CloudInventoryCloudProviderRequestType: ["cloud_provider"],
   CloudInventorySyncConfigResourceType: ["sync_configs"],
@@ -14120,6 +14135,22 @@ const typeMap: { [index: string]: any } = {
   CloudCostAccount: CloudCostAccount,
   CloudCostAccountAttributes: CloudCostAccountAttributes,
   CloudCostAccountsResponse: CloudCostAccountsResponse,
+  CloudIntegrationAccountCreateAttributes:
+    CloudIntegrationAccountCreateAttributes,
+  CloudIntegrationAccountCreateData: CloudIntegrationAccountCreateData,
+  CloudIntegrationAccountCreateRequest: CloudIntegrationAccountCreateRequest,
+  CloudIntegrationAccountResponse: CloudIntegrationAccountResponse,
+  CloudIntegrationAccountResponseAttributes:
+    CloudIntegrationAccountResponseAttributes,
+  CloudIntegrationAccountResponseData: CloudIntegrationAccountResponseData,
+  CloudIntegrationAccountUpdateAttributes:
+    CloudIntegrationAccountUpdateAttributes,
+  CloudIntegrationAccountUpdateData: CloudIntegrationAccountUpdateData,
+  CloudIntegrationAccountUpdateRequest: CloudIntegrationAccountUpdateRequest,
+  CloudIntegrationAccountsResponse: CloudIntegrationAccountsResponse,
+  CloudIntegrationSchemaAttributes: CloudIntegrationSchemaAttributes,
+  CloudIntegrationSchemaResponse: CloudIntegrationSchemaResponse,
+  CloudIntegrationSchemaResponseData: CloudIntegrationSchemaResponseData,
   CloudInventorySyncConfigAWSRequestAttributes:
     CloudInventorySyncConfigAWSRequestAttributes,
   CloudInventorySyncConfigAttributes: CloudInventorySyncConfigAttributes,
