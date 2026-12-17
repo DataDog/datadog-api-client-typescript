@@ -11,7 +11,11 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class CaseUpdateCommentAttributes {
   /**
-   * The updated comment message.
+   * UUIDs of attachments to link to the comment. The attachments must already be uploaded to the work item. Attachments already linked to the comment are preserved.
+   */
+  "attachmentIds"?: Array<string>;
+  /**
+   * The updated comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
    */
   "comment": string;
 
@@ -31,6 +35,10 @@ export class CaseUpdateCommentAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    attachmentIds: {
+      baseName: "attachment_ids",
+      type: "Array<string>",
+    },
     comment: {
       baseName: "comment",
       type: "string",

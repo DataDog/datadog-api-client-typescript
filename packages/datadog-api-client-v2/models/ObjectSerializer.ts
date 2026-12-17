@@ -7475,6 +7475,7 @@ import { TimelineCellContentAttributeChange } from "./TimelineCellContentAttribu
 import { TimelineCellContentAttributeUpdate } from "./TimelineCellContentAttributeUpdate";
 import { TimelineCellContentCaseCreated } from "./TimelineCellContentCaseCreated";
 import { TimelineCellContentComment } from "./TimelineCellContentComment";
+import { TimelineCellContentCommentAttachment } from "./TimelineCellContentCommentAttachment";
 import { TimelineCellContentCustomAttributeUpdate } from "./TimelineCellContentCustomAttributeUpdate";
 import { TimelineCellContentLifecycle } from "./TimelineCellContentLifecycle";
 import { TimelineCellResource } from "./TimelineCellResource";
@@ -22331,6 +22332,7 @@ const typeMap: { [index: string]: any } = {
   TimelineCellContentAttributeUpdate: TimelineCellContentAttributeUpdate,
   TimelineCellContentCaseCreated: TimelineCellContentCaseCreated,
   TimelineCellContentComment: TimelineCellContentComment,
+  TimelineCellContentCommentAttachment: TimelineCellContentCommentAttachment,
   TimelineCellContentCustomAttributeUpdate:
     TimelineCellContentCustomAttributeUpdate,
   TimelineCellContentLifecycle: TimelineCellContentLifecycle,

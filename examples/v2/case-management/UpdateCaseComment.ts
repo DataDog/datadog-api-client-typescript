@@ -17,6 +17,7 @@ const params: v2.CaseManagementApiUpdateCaseCommentRequest = {
   body: {
     data: {
       attributes: {
+        attachmentIds: ["aeadc05e-98a8-11ec-ac2c-da7ad0900002"],
         comment: "Updated comment text",
       },
       type: "case",
