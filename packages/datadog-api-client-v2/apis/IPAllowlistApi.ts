@@ -334,7 +334,7 @@ export class IPAllowlistApi {
   }
 
   /**
-   * Returns the IP allowlist and its enabled or disabled state.
+   * Returns the IP allowlist and its current enabled or disabled state.
    * @param param The request object
    */
   public getIPAllowlist(options?: Configuration): Promise<IPAllowlistResponse> {
