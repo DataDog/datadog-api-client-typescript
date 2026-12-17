@@ -37,6 +37,10 @@ export class AiGatewayBudgetUpdateAttributes {
    */
   "expectedScopeUpdatedAt"?: string;
   /**
+   * Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+   */
+  "monitorTags"?: Array<string>;
+  /**
    * Human-readable resource name.
    */
   "name"?: string;
@@ -121,6 +125,10 @@ export class AiGatewayBudgetUpdateAttributes {
     expectedScopeUpdatedAt: {
       baseName: "expected_scope_updated_at",
       type: "string",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",

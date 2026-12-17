@@ -21,6 +21,7 @@ const params: v2.AIGatewayApiUpdateAiGatewayRateLimitRequest = {
         costMicrocentsPerMinute: undefined,
         inputTokensPerMinute: undefined,
         mode: "ALERT",
+        monitorTags: ["team:ml-platform", "env:prod"],
         outputTokensPerMinute: undefined,
         requestsPerMinute: undefined,
         tags: undefined,

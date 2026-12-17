@@ -46,6 +46,10 @@ export class AiGatewayRateLimitAttributes {
    */
   "monitorId"?: Int64;
   /**
+   * Tags added to the rate limit's Datadog monitor. Empty when there are none.
+   */
+  "monitorTags"?: Array<string>;
+  /**
    * Rate limit name.
    */
   "name": string;
@@ -154,6 +158,10 @@ export class AiGatewayRateLimitAttributes {
       baseName: "monitor_id",
       type: "number",
       format: "int64",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",
