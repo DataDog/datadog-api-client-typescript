@@ -4307,7 +4307,6 @@ export { CostRecommendationDataAttributesPotentialDailySavings } from "./models/
 export { CostRecommendationDataType } from "./models/CostRecommendationDataType";
 export { CostRecommendationExtraField } from "./models/CostRecommendationExtraField";
 export { CostRecommendationWindow } from "./models/CostRecommendationWindow";
-export { CostRecommendationWorkItem } from "./models/CostRecommendationWorkItem";
 export { CostTag } from "./models/CostTag";
 export { CostTagAttributes } from "./models/CostTagAttributes";
 export { CostTagDescription } from "./models/CostTagDescription";
