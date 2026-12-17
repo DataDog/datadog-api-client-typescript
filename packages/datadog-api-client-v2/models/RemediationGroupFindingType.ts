@@ -7,7 +7,7 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * Value of the findings' `@finding_type` attribute that a grouping definition covers.
+ * Value of the findings' `@finding_type` attribute that a remediation group covers.
  */
 
 export type RemediationGroupFindingType =

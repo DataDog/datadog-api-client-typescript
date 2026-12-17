@@ -12,8 +12,9 @@ import { RemediationGroupStatus } from "./RemediationGroupStatus";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
- * `image_update`, depending on its grouping definition.
+ * Attributes of a remediation group. Each group includes one remediation details object, which describes the
+ * change to make: `package_update` for library vulnerabilities, or `image_update` for host and container
+ * vulnerabilities.
  */
 export class RemediationGroupAttributes {
   /**
@@ -25,13 +26,15 @@ export class RemediationGroupAttributes {
    */
   "findings": RemediationGroupFindings;
   /**
-   * Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
+   * Identifier of the type of group: `sca.package_update` for library vulnerabilities, or
+   * `cloudvm.image_update` for host and container vulnerabilities. The group's remediation
+   * details object, `package_update` or `image_update`, describes the change to make.
    */
   "groupingDefinitionId": string;
   /**
-   * A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
-   * (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
-   * a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+   * A container image, base image, or package to upgrade, for a group of host and container vulnerabilities. The
+   * group gathers the open vulnerabilities of running production images that have a fix available, and groups
+   * them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
    */
   "imageUpdate"?: RemediationGroupImageUpdate;
   /**
@@ -40,7 +43,7 @@ export class RemediationGroupAttributes {
    */
   "owners": RemediationGroupOwners;
   /**
-   * A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+   * A package to update in a repository, for a group of library vulnerabilities. The group
    * gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
    * `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
    */
