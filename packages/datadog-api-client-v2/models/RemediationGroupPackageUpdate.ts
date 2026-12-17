@@ -7,7 +7,7 @@
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+ * A package to update in a repository, for a group of library vulnerabilities. The group
  * gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
  * `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
  */
