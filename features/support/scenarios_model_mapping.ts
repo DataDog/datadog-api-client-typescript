@@ -7004,6 +7004,27 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "HttpFile",
     },
+    "v2.ListSecurityMonitoringRuleHealth": {
+        "status": {
+            "type": "SecurityMonitoringRuleHealthStatus",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthListResponse",
+    },
+    "v2.BatchGetSecurityMonitoringRuleHealth": {
+        "body": {
+            "type": "SecurityMonitoringRuleHealthBatchGetRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthListResponse",
+    },
+    "v2.BatchRecordSecurityMonitoringRuleHygieneActions": {
+        "body": {
+            "type": "SecurityMonitoringRuleHygieneActionBatchRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionListResponse",
+    },
     "v2.StartSecurityMonitoringRuleProposal": {
         "body": {
             "type": "SecurityMonitoringRuleProposalStartRequest",
@@ -7063,6 +7084,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "SecurityMonitoringRuleConvertResponse",
+    },
+    "v2.GetSecurityMonitoringRuleHealth": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "includeLogCounts": {
+            "type": "boolean",
+            "format": "",
+            },
+        "includeFieldGates": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHealthResponse",
+    },
+    "v2.GetSecurityMonitoringRuleHygieneAction": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionResponse",
+    },
+    "v2.RecordSecurityMonitoringRuleHygieneAction": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityMonitoringRuleHygieneActionRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringRuleHygieneActionResponse",
     },
     "v2.RestoreSecurityMonitoringRule": {
         "ruleId": {

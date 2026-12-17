@@ -1918,6 +1918,8 @@ export {
   SecurityMonitoringApiAttachLinearIssueRequest,
   SecurityMonitoringApiAttachServiceNowTicketRequest,
   SecurityMonitoringApiBatchGetSecurityMonitoringDatasetDependenciesRequest,
+  SecurityMonitoringApiBatchGetSecurityMonitoringRuleHealthRequest,
+  SecurityMonitoringApiBatchRecordSecurityMonitoringRuleHygieneActionsRequest,
   SecurityMonitoringApiBulkConvertExistingSecurityMonitoringRulesRequest,
   SecurityMonitoringApiBulkCreateSampleLogGenerationSubscriptionsRequest,
   SecurityMonitoringApiBulkDeleteSecurityMonitoringRulesRequest,
@@ -2015,6 +2017,8 @@ export {
   SecurityMonitoringApiGetSecurityMonitoringHistsignalsByJobIdRequest,
   SecurityMonitoringApiGetSecurityMonitoringIntegrationConfigRequest,
   SecurityMonitoringApiGetSecurityMonitoringRuleRequest,
+  SecurityMonitoringApiGetSecurityMonitoringRuleHealthRequest,
+  SecurityMonitoringApiGetSecurityMonitoringRuleHygieneActionRequest,
   SecurityMonitoringApiGetSecurityMonitoringRuleProposalRequest,
   SecurityMonitoringApiGetSecurityMonitoringSignalRequest,
   SecurityMonitoringApiGetSecurityMonitoringSuppressionRequest,
@@ -2050,6 +2054,7 @@ export {
   SecurityMonitoringApiListSecurityMonitoringDatasetsRequest,
   SecurityMonitoringApiListSecurityMonitoringHistsignalsRequest,
   SecurityMonitoringApiListSecurityMonitoringIntegrationConfigsRequest,
+  SecurityMonitoringApiListSecurityMonitoringRuleHealthRequest,
   SecurityMonitoringApiListSecurityMonitoringRulesRequest,
   SecurityMonitoringApiListSecurityMonitoringSignalsRequest,
   SecurityMonitoringApiListSecurityMonitoringSuppressionsRequest,
@@ -2059,6 +2064,7 @@ export {
   SecurityMonitoringApiPatchSignalNotificationRuleRequest,
   SecurityMonitoringApiPatchVulnerabilityNotificationRuleRequest,
   SecurityMonitoringApiPublishSecurityMonitoringBatchMigrationRequest,
+  SecurityMonitoringApiRecordSecurityMonitoringRuleHygieneActionRequest,
   SecurityMonitoringApiReorderSecurityFindingsAutomationDueDateRulesRequest,
   SecurityMonitoringApiReorderSecurityFindingsAutomationInboxRulesRequest,
   SecurityMonitoringApiReorderSecurityFindingsAutomationMuteRulesRequest,
@@ -11006,6 +11012,36 @@ export { SecurityMonitoringRuleCreatePayload } from "./models/SecurityMonitoring
 export { SecurityMonitoringRuleDetectionMethod } from "./models/SecurityMonitoringRuleDetectionMethod";
 export { SecurityMonitoringRuleEvaluationWindow } from "./models/SecurityMonitoringRuleEvaluationWindow";
 export { SecurityMonitoringRuleHardcodedEvaluatorType } from "./models/SecurityMonitoringRuleHardcodedEvaluatorType";
+export { SecurityMonitoringRuleHealthAttributes } from "./models/SecurityMonitoringRuleHealthAttributes";
+export { SecurityMonitoringRuleHealthBatchGetRequest } from "./models/SecurityMonitoringRuleHealthBatchGetRequest";
+export { SecurityMonitoringRuleHealthBatchGetRequestAttributes } from "./models/SecurityMonitoringRuleHealthBatchGetRequestAttributes";
+export { SecurityMonitoringRuleHealthBatchGetRequestData } from "./models/SecurityMonitoringRuleHealthBatchGetRequestData";
+export { SecurityMonitoringRuleHealthBatchGetRequestType } from "./models/SecurityMonitoringRuleHealthBatchGetRequestType";
+export { SecurityMonitoringRuleHealthData } from "./models/SecurityMonitoringRuleHealthData";
+export { SecurityMonitoringRuleHealthFieldGates } from "./models/SecurityMonitoringRuleHealthFieldGates";
+export { SecurityMonitoringRuleHealthFieldPresence } from "./models/SecurityMonitoringRuleHealthFieldPresence";
+export { SecurityMonitoringRuleHealthFieldPresenceStatus } from "./models/SecurityMonitoringRuleHealthFieldPresenceStatus";
+export { SecurityMonitoringRuleHealthListResponse } from "./models/SecurityMonitoringRuleHealthListResponse";
+export { SecurityMonitoringRuleHealthLogCount } from "./models/SecurityMonitoringRuleHealthLogCount";
+export { SecurityMonitoringRuleHealthResponse } from "./models/SecurityMonitoringRuleHealthResponse";
+export { SecurityMonitoringRuleHealthStatus } from "./models/SecurityMonitoringRuleHealthStatus";
+export { SecurityMonitoringRuleHealthSummaryAttributes } from "./models/SecurityMonitoringRuleHealthSummaryAttributes";
+export { SecurityMonitoringRuleHealthSummaryData } from "./models/SecurityMonitoringRuleHealthSummaryData";
+export { SecurityMonitoringRuleHealthType } from "./models/SecurityMonitoringRuleHealthType";
+export { SecurityMonitoringRuleHygieneActionAttributes } from "./models/SecurityMonitoringRuleHygieneActionAttributes";
+export { SecurityMonitoringRuleHygieneActionBatchItem } from "./models/SecurityMonitoringRuleHygieneActionBatchItem";
+export { SecurityMonitoringRuleHygieneActionBatchRequest } from "./models/SecurityMonitoringRuleHygieneActionBatchRequest";
+export { SecurityMonitoringRuleHygieneActionBatchRequestAttributes } from "./models/SecurityMonitoringRuleHygieneActionBatchRequestAttributes";
+export { SecurityMonitoringRuleHygieneActionBatchRequestData } from "./models/SecurityMonitoringRuleHygieneActionBatchRequestData";
+export { SecurityMonitoringRuleHygieneActionBatchRequestType } from "./models/SecurityMonitoringRuleHygieneActionBatchRequestType";
+export { SecurityMonitoringRuleHygieneActionData } from "./models/SecurityMonitoringRuleHygieneActionData";
+export { SecurityMonitoringRuleHygieneActionListResponse } from "./models/SecurityMonitoringRuleHygieneActionListResponse";
+export { SecurityMonitoringRuleHygieneActionRequest } from "./models/SecurityMonitoringRuleHygieneActionRequest";
+export { SecurityMonitoringRuleHygieneActionRequestAttributes } from "./models/SecurityMonitoringRuleHygieneActionRequestAttributes";
+export { SecurityMonitoringRuleHygieneActionRequestData } from "./models/SecurityMonitoringRuleHygieneActionRequestData";
+export { SecurityMonitoringRuleHygieneActionResourceType } from "./models/SecurityMonitoringRuleHygieneActionResourceType";
+export { SecurityMonitoringRuleHygieneActionResponse } from "./models/SecurityMonitoringRuleHygieneActionResponse";
+export { SecurityMonitoringRuleHygieneActionType } from "./models/SecurityMonitoringRuleHygieneActionType";
 export { SecurityMonitoringRuleImpossibleTravelOptions } from "./models/SecurityMonitoringRuleImpossibleTravelOptions";
 export { SecurityMonitoringRuleKeepAlive } from "./models/SecurityMonitoringRuleKeepAlive";
 export { SecurityMonitoringRuleMaxSignalDuration } from "./models/SecurityMonitoringRuleMaxSignalDuration";
