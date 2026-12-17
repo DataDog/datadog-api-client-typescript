@@ -270,17 +270,21 @@ export {
 } from "./apis/AppBuilderApi";
 
 export {
+  ApplicationSecurityApiCreateApplicationSecurityDataScannerRequest,
   ApplicationSecurityApiCreateApplicationSecurityWafCustomRuleRequest,
   ApplicationSecurityApiCreateApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiCreateApplicationSecurityWafPolicyRequest,
+  ApplicationSecurityApiDeleteApplicationSecurityDataScannerRequest,
   ApplicationSecurityApiDeleteApplicationSecurityWafCustomRuleRequest,
   ApplicationSecurityApiDeleteApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiDeleteApplicationSecurityWafPolicyRequest,
+  ApplicationSecurityApiGetApplicationSecurityDataScannerRequest,
   ApplicationSecurityApiGetApplicationSecurityWafCustomRuleRequest,
   ApplicationSecurityApiGetApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiGetApplicationSecurityWafPolicyRequest,
   ApplicationSecurityApiGetAsmServiceByNameRequest,
   ApplicationSecurityApiListApplicationSecurityWAFPoliciesRequest,
+  ApplicationSecurityApiUpdateApplicationSecurityDataScannerRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafCustomRuleRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafExclusionFilterRequest,
   ApplicationSecurityApiUpdateApplicationSecurityWafPolicyRequest,
@@ -3083,6 +3087,23 @@ export { ApplicationKeysType } from "./models/ApplicationKeysType";
 export { ApplicationKeyUpdateAttributes } from "./models/ApplicationKeyUpdateAttributes";
 export { ApplicationKeyUpdateData } from "./models/ApplicationKeyUpdateData";
 export { ApplicationKeyUpdateRequest } from "./models/ApplicationKeyUpdateRequest";
+export { ApplicationSecurityDataScannerAttributes } from "./models/ApplicationSecurityDataScannerAttributes";
+export { ApplicationSecurityDataScannerCondition } from "./models/ApplicationSecurityDataScannerCondition";
+export { ApplicationSecurityDataScannerConditionOperator } from "./models/ApplicationSecurityDataScannerConditionOperator";
+export { ApplicationSecurityDataScannerConditionOptions } from "./models/ApplicationSecurityDataScannerConditionOptions";
+export { ApplicationSecurityDataScannerConditionParameters } from "./models/ApplicationSecurityDataScannerConditionParameters";
+export { ApplicationSecurityDataScannerCreateAttributes } from "./models/ApplicationSecurityDataScannerCreateAttributes";
+export { ApplicationSecurityDataScannerCreateData } from "./models/ApplicationSecurityDataScannerCreateData";
+export { ApplicationSecurityDataScannerCreateRequest } from "./models/ApplicationSecurityDataScannerCreateRequest";
+export { ApplicationSecurityDataScannerData } from "./models/ApplicationSecurityDataScannerData";
+export { ApplicationSecurityDataScannerMetadata } from "./models/ApplicationSecurityDataScannerMetadata";
+export { ApplicationSecurityDataScannerResponse } from "./models/ApplicationSecurityDataScannerResponse";
+export { ApplicationSecurityDataScannersResponse } from "./models/ApplicationSecurityDataScannersResponse";
+export { ApplicationSecurityDataScannerTags } from "./models/ApplicationSecurityDataScannerTags";
+export { ApplicationSecurityDataScannerType } from "./models/ApplicationSecurityDataScannerType";
+export { ApplicationSecurityDataScannerUpdateAttributes } from "./models/ApplicationSecurityDataScannerUpdateAttributes";
+export { ApplicationSecurityDataScannerUpdateData } from "./models/ApplicationSecurityDataScannerUpdateData";
+export { ApplicationSecurityDataScannerUpdateRequest } from "./models/ApplicationSecurityDataScannerUpdateRequest";
 export { ApplicationSecurityPolicyAttributes } from "./models/ApplicationSecurityPolicyAttributes";
 export { ApplicationSecurityPolicyCreateAttributes } from "./models/ApplicationSecurityPolicyCreateAttributes";
 export { ApplicationSecurityPolicyCreateData } from "./models/ApplicationSecurityPolicyCreateData";

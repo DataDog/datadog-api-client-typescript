@@ -519,6 +519,21 @@ import { ApplicationKeyResponseMetaPage } from "./ApplicationKeyResponseMetaPage
 import { ApplicationKeyUpdateAttributes } from "./ApplicationKeyUpdateAttributes";
 import { ApplicationKeyUpdateData } from "./ApplicationKeyUpdateData";
 import { ApplicationKeyUpdateRequest } from "./ApplicationKeyUpdateRequest";
+import { ApplicationSecurityDataScannerAttributes } from "./ApplicationSecurityDataScannerAttributes";
+import { ApplicationSecurityDataScannerCondition } from "./ApplicationSecurityDataScannerCondition";
+import { ApplicationSecurityDataScannerConditionOptions } from "./ApplicationSecurityDataScannerConditionOptions";
+import { ApplicationSecurityDataScannerConditionParameters } from "./ApplicationSecurityDataScannerConditionParameters";
+import { ApplicationSecurityDataScannerCreateAttributes } from "./ApplicationSecurityDataScannerCreateAttributes";
+import { ApplicationSecurityDataScannerCreateData } from "./ApplicationSecurityDataScannerCreateData";
+import { ApplicationSecurityDataScannerCreateRequest } from "./ApplicationSecurityDataScannerCreateRequest";
+import { ApplicationSecurityDataScannerData } from "./ApplicationSecurityDataScannerData";
+import { ApplicationSecurityDataScannerMetadata } from "./ApplicationSecurityDataScannerMetadata";
+import { ApplicationSecurityDataScannerResponse } from "./ApplicationSecurityDataScannerResponse";
+import { ApplicationSecurityDataScannerTags } from "./ApplicationSecurityDataScannerTags";
+import { ApplicationSecurityDataScannerUpdateAttributes } from "./ApplicationSecurityDataScannerUpdateAttributes";
+import { ApplicationSecurityDataScannerUpdateData } from "./ApplicationSecurityDataScannerUpdateData";
+import { ApplicationSecurityDataScannerUpdateRequest } from "./ApplicationSecurityDataScannerUpdateRequest";
+import { ApplicationSecurityDataScannersResponse } from "./ApplicationSecurityDataScannersResponse";
 import { ApplicationSecurityPolicyAttributes } from "./ApplicationSecurityPolicyAttributes";
 import { ApplicationSecurityPolicyCreateAttributes } from "./ApplicationSecurityPolicyCreateAttributes";
 import { ApplicationSecurityPolicyCreateData } from "./ApplicationSecurityPolicyCreateData";
@@ -8325,6 +8340,13 @@ const enumsMap: { [key: string]: any[] } = {
     "-name",
   ],
   ApplicationKeysType: ["application_keys"],
+  ApplicationSecurityDataScannerConditionOperator: [
+    "match_regex",
+    "match_regex_with_checksum",
+    "phrase_match",
+    "exact_match",
+  ],
+  ApplicationSecurityDataScannerType: ["application_security_data_scanner"],
   ApplicationSecurityPolicyProtectionPreset: [
     "attack-tools",
     "rasp",
@@ -13331,6 +13353,34 @@ const typeMap: { [index: string]: any } = {
   ApplicationKeyUpdateAttributes: ApplicationKeyUpdateAttributes,
   ApplicationKeyUpdateData: ApplicationKeyUpdateData,
   ApplicationKeyUpdateRequest: ApplicationKeyUpdateRequest,
+  ApplicationSecurityDataScannerAttributes:
+    ApplicationSecurityDataScannerAttributes,
+  ApplicationSecurityDataScannerCondition:
+    ApplicationSecurityDataScannerCondition,
+  ApplicationSecurityDataScannerConditionOptions:
+    ApplicationSecurityDataScannerConditionOptions,
+  ApplicationSecurityDataScannerConditionParameters:
+    ApplicationSecurityDataScannerConditionParameters,
+  ApplicationSecurityDataScannerCreateAttributes:
+    ApplicationSecurityDataScannerCreateAttributes,
+  ApplicationSecurityDataScannerCreateData:
+    ApplicationSecurityDataScannerCreateData,
+  ApplicationSecurityDataScannerCreateRequest:
+    ApplicationSecurityDataScannerCreateRequest,
+  ApplicationSecurityDataScannerData: ApplicationSecurityDataScannerData,
+  ApplicationSecurityDataScannerMetadata:
+    ApplicationSecurityDataScannerMetadata,
+  ApplicationSecurityDataScannerResponse:
+    ApplicationSecurityDataScannerResponse,
+  ApplicationSecurityDataScannerTags: ApplicationSecurityDataScannerTags,
+  ApplicationSecurityDataScannerUpdateAttributes:
+    ApplicationSecurityDataScannerUpdateAttributes,
+  ApplicationSecurityDataScannerUpdateData:
+    ApplicationSecurityDataScannerUpdateData,
+  ApplicationSecurityDataScannerUpdateRequest:
+    ApplicationSecurityDataScannerUpdateRequest,
+  ApplicationSecurityDataScannersResponse:
+    ApplicationSecurityDataScannersResponse,
   ApplicationSecurityPolicyAttributes: ApplicationSecurityPolicyAttributes,
   ApplicationSecurityPolicyCreateAttributes:
     ApplicationSecurityPolicyCreateAttributes,
