@@ -1975,8 +1975,11 @@ import { DeploymentGatesListResponseMeta } from "./DeploymentGatesListResponseMe
 import { DeploymentGatesListResponseMetaPage } from "./DeploymentGatesListResponseMetaPage";
 import { DeploymentGatesMonitorRule } from "./DeploymentGatesMonitorRule";
 import { DeploymentGatesMonitorRuleOptions } from "./DeploymentGatesMonitorRuleOptions";
+import { DeploymentGatesRuleCodeChangeRootCause } from "./DeploymentGatesRuleCodeChangeRootCause";
+import { DeploymentGatesRuleInfraRootCause } from "./DeploymentGatesRuleInfraRootCause";
 import { DeploymentGatesRuleRecommendation } from "./DeploymentGatesRuleRecommendation";
 import { DeploymentGatesRuleResponse } from "./DeploymentGatesRuleResponse";
+import { DeploymentGatesRuleServiceRootCause } from "./DeploymentGatesRuleServiceRootCause";
 import { DeploymentMetadata } from "./DeploymentMetadata";
 import { DeploymentRelationship } from "./DeploymentRelationship";
 import { DeploymentRelationshipData } from "./DeploymentRelationshipData";
@@ -8970,7 +8973,10 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   DeploymentGatesFDDRuleType: ["faulty_deployment_detection"],
   DeploymentGatesMonitorRuleType: ["monitor"],
+  DeploymentGatesRuleCodeChangeRootCauseType: ["code_change"],
+  DeploymentGatesRuleInfraRootCauseType: ["infra"],
   DeploymentGatesRuleRecommendationAction: ["rollback", "roll_forward", "none"],
+  DeploymentGatesRuleServiceRootCauseType: ["service"],
   DeploymentRuleDataType: ["deployment_rule"],
   DeploymentRuleResponseDataAttributesType: [
     "faulty_deployment_detection",
@@ -15189,8 +15195,12 @@ const typeMap: { [index: string]: any } = {
   DeploymentGatesListResponseMetaPage: DeploymentGatesListResponseMetaPage,
   DeploymentGatesMonitorRule: DeploymentGatesMonitorRule,
   DeploymentGatesMonitorRuleOptions: DeploymentGatesMonitorRuleOptions,
+  DeploymentGatesRuleCodeChangeRootCause:
+    DeploymentGatesRuleCodeChangeRootCause,
+  DeploymentGatesRuleInfraRootCause: DeploymentGatesRuleInfraRootCause,
   DeploymentGatesRuleRecommendation: DeploymentGatesRuleRecommendation,
   DeploymentGatesRuleResponse: DeploymentGatesRuleResponse,
+  DeploymentGatesRuleServiceRootCause: DeploymentGatesRuleServiceRootCause,
   DeploymentMetadata: DeploymentMetadata,
   DeploymentRelationship: DeploymentRelationship,
   DeploymentRelationshipData: DeploymentRelationshipData,
@@ -23113,6 +23123,11 @@ const oneOfMap: { [index: string]: string[] } = {
     "DeploymentGatesMonitorRule",
     "DeploymentGatesFDDRule",
     "DeploymentGatesBitsDeploymentAnalysisRule",
+  ],
+  DeploymentGatesRuleRootCause: [
+    "DeploymentGatesRuleCodeChangeRootCause",
+    "DeploymentGatesRuleInfraRootCause",
+    "DeploymentGatesRuleServiceRootCause",
   ],
   DeploymentRulesOptions: [
     "DeploymentRuleOptionsFaultyDeploymentDetection",

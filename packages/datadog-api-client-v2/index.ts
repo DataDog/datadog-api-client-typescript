@@ -5021,9 +5021,16 @@ export { DeploymentGatesListResponseMetaPage } from "./models/DeploymentGatesLis
 export { DeploymentGatesMonitorRule } from "./models/DeploymentGatesMonitorRule";
 export { DeploymentGatesMonitorRuleOptions } from "./models/DeploymentGatesMonitorRuleOptions";
 export { DeploymentGatesMonitorRuleType } from "./models/DeploymentGatesMonitorRuleType";
+export { DeploymentGatesRuleCodeChangeRootCause } from "./models/DeploymentGatesRuleCodeChangeRootCause";
+export { DeploymentGatesRuleCodeChangeRootCauseType } from "./models/DeploymentGatesRuleCodeChangeRootCauseType";
+export { DeploymentGatesRuleInfraRootCause } from "./models/DeploymentGatesRuleInfraRootCause";
+export { DeploymentGatesRuleInfraRootCauseType } from "./models/DeploymentGatesRuleInfraRootCauseType";
 export { DeploymentGatesRuleRecommendation } from "./models/DeploymentGatesRuleRecommendation";
 export { DeploymentGatesRuleRecommendationAction } from "./models/DeploymentGatesRuleRecommendationAction";
 export { DeploymentGatesRuleResponse } from "./models/DeploymentGatesRuleResponse";
+export { DeploymentGatesRuleRootCause } from "./models/DeploymentGatesRuleRootCause";
+export { DeploymentGatesRuleServiceRootCause } from "./models/DeploymentGatesRuleServiceRootCause";
+export { DeploymentGatesRuleServiceRootCauseType } from "./models/DeploymentGatesRuleServiceRootCauseType";
 export { DeploymentMetadata } from "./models/DeploymentMetadata";
 export { DeploymentRelationship } from "./models/DeploymentRelationship";
 export { DeploymentRelationshipData } from "./models/DeploymentRelationshipData";

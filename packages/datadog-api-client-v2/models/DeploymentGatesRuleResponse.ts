@@ -6,6 +6,7 @@
 import { DeploymentGateRuleFailureEvidence } from "./DeploymentGateRuleFailureEvidence";
 import { DeploymentGatesEvaluationResultResponseAttributesGateStatus } from "./DeploymentGatesEvaluationResultResponseAttributesGateStatus";
 import { DeploymentGatesRuleRecommendation } from "./DeploymentGatesRuleRecommendation";
+import { DeploymentGatesRuleRootCause } from "./DeploymentGatesRuleRootCause";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -40,6 +41,11 @@ export class DeploymentGatesRuleResponse {
    * Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
    */
   "relevantSignals"?: Array<string>;
+  /**
+   * The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation.
+   * Only set when a Bits Deployment Analysis rule fails and names at least one cause.
+   */
+  "rootCause"?: Array<DeploymentGatesRuleRootCause>;
   /**
    * The recorded result of a gate or rule evaluation.
    * - `in_progress`: The evaluation is still running.
@@ -87,6 +93,10 @@ export class DeploymentGatesRuleResponse {
     relevantSignals: {
       baseName: "relevant_signals",
       type: "Array<string>",
+    },
+    rootCause: {
+      baseName: "root_cause",
+      type: "Array<DeploymentGatesRuleRootCause>",
     },
     status: {
       baseName: "status",
