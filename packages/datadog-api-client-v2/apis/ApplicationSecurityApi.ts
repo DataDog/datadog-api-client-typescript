@@ -17,6 +17,10 @@ import { ObjectSerializer } from "../models/ObjectSerializer";
 import { ApiException } from "../../datadog-api-client-common/exception";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
+import { ApplicationSecurityDataScannerCreateRequest } from "../models/ApplicationSecurityDataScannerCreateRequest";
+import { ApplicationSecurityDataScannerResponse } from "../models/ApplicationSecurityDataScannerResponse";
+import { ApplicationSecurityDataScannersResponse } from "../models/ApplicationSecurityDataScannersResponse";
+import { ApplicationSecurityDataScannerUpdateRequest } from "../models/ApplicationSecurityDataScannerUpdateRequest";
 import { ApplicationSecurityPolicyCreateRequest } from "../models/ApplicationSecurityPolicyCreateRequest";
 import { ApplicationSecurityPolicyListResponse } from "../models/ApplicationSecurityPolicyListResponse";
 import { ApplicationSecurityPolicyResponse } from "../models/ApplicationSecurityPolicyResponse";
@@ -33,6 +37,71 @@ import { ApplicationSecurityWafExclusionFilterUpdateRequest } from "../models/Ap
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 
 export class ApplicationSecurityApiRequestFactory extends BaseAPIRequestFactory {
+  public async createApplicationSecurityDataScanner(
+    body: ApplicationSecurityDataScannerCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'createApplicationSecurityDataScanner'"
+    );
+    if (
+      !_config.unstableOperations["v2.createApplicationSecurityDataScanner"]
+    ) {
+      throw new Error(
+        "Unstable operation 'createApplicationSecurityDataScanner' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createApplicationSecurityDataScanner");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.ApplicationSecurityApi.createApplicationSecurityDataScanner"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ApplicationSecurityDataScannerCreateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createApplicationSecurityWafCustomRule(
     body: ApplicationSecurityWafCustomRuleCreateRequest,
     _options?: Configuration
@@ -197,6 +266,62 @@ export class ApplicationSecurityApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async deleteApplicationSecurityDataScanner(
+    scannerId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'deleteApplicationSecurityDataScanner'"
+    );
+    if (
+      !_config.unstableOperations["v2.deleteApplicationSecurityDataScanner"]
+    ) {
+      throw new Error(
+        "Unstable operation 'deleteApplicationSecurityDataScanner' is disabled"
+      );
+    }
+
+    // verify required parameter 'scannerId' is not null or undefined
+    if (scannerId === null || scannerId === undefined) {
+      throw new RequiredError(
+        "scannerId",
+        "deleteApplicationSecurityDataScanner"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/application_security/data_scanners/{scanner_id}".replace(
+        "{scanner_id}",
+        encodeURIComponent(String(scannerId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.ApplicationSecurityApi.deleteApplicationSecurityDataScanner"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteApplicationSecurityWafCustomRule(
     customRuleId: string,
     _options?: Configuration
@@ -310,6 +435,53 @@ export class ApplicationSecurityApiRequestFactory extends BaseAPIRequestFactory 
       .getServer("v2.ApplicationSecurityApi.deleteApplicationSecurityWafPolicy")
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getApplicationSecurityDataScanner(
+    scannerId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getApplicationSecurityDataScanner'");
+    if (!_config.unstableOperations["v2.getApplicationSecurityDataScanner"]) {
+      throw new Error(
+        "Unstable operation 'getApplicationSecurityDataScanner' is disabled"
+      );
+    }
+
+    // verify required parameter 'scannerId' is not null or undefined
+    if (scannerId === null || scannerId === undefined) {
+      throw new RequiredError("scannerId", "getApplicationSecurityDataScanner");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/application_security/data_scanners/{scanner_id}".replace(
+        "{scanner_id}",
+        encodeURIComponent(String(scannerId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ApplicationSecurityApi.getApplicationSecurityDataScanner")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
 
     // Set IaC header
@@ -502,6 +674,47 @@ export class ApplicationSecurityApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async listApplicationSecurityDataScanners(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listApplicationSecurityDataScanners'"
+    );
+    if (!_config.unstableOperations["v2.listApplicationSecurityDataScanners"]) {
+      throw new Error(
+        "Unstable operation 'listApplicationSecurityDataScanners' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/application_security/data_scanners";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.ApplicationSecurityApi.listApplicationSecurityDataScanners"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listApplicationSecurityWAFCustomRules(
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -604,6 +817,84 @@ export class ApplicationSecurityApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateApplicationSecurityDataScanner(
+    scannerId: string,
+    body: ApplicationSecurityDataScannerUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'updateApplicationSecurityDataScanner'"
+    );
+    if (
+      !_config.unstableOperations["v2.updateApplicationSecurityDataScanner"]
+    ) {
+      throw new Error(
+        "Unstable operation 'updateApplicationSecurityDataScanner' is disabled"
+      );
+    }
+
+    // verify required parameter 'scannerId' is not null or undefined
+    if (scannerId === null || scannerId === undefined) {
+      throw new RequiredError(
+        "scannerId",
+        "updateApplicationSecurityDataScanner"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateApplicationSecurityDataScanner");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security/application_security/data_scanners/{scanner_id}".replace(
+        "{scanner_id}",
+        encodeURIComponent(String(scannerId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.ApplicationSecurityApi.updateApplicationSecurityDataScanner"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ApplicationSecurityDataScannerUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -820,6 +1111,110 @@ export class ApplicationSecurityApiResponseProcessor {
 
   public constructor(configuration?: Configuration) {
     this.configuration = configuration;
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createApplicationSecurityDataScanner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createApplicationSecurityDataScanner(
+    response: ResponseContext
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
   }
 
   /**
@@ -1140,6 +1535,89 @@ export class ApplicationSecurityApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteApplicationSecurityDataScanner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteApplicationSecurityDataScanner(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteApplicationSecurityWafCustomRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1374,6 +1852,106 @@ export class ApplicationSecurityApiResponseProcessor {
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
       return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getApplicationSecurityDataScanner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getApplicationSecurityDataScanner(
+    response: ResponseContext
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 404 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
+      return body;
     }
 
     const body = (await response.body.text()) || "";
@@ -1787,6 +2365,106 @@ export class ApplicationSecurityApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listApplicationSecurityDataScanners
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listApplicationSecurityDataScanners(
+    response: ResponseContext
+  ): Promise<ApplicationSecurityDataScannersResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ApplicationSecurityDataScannersResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannersResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannersResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ApplicationSecurityDataScannersResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannersResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannersResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listApplicationSecurityWAFCustomRules
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2073,6 +2751,111 @@ export class ApplicationSecurityApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as ApplicationSecurityPolicyListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateApplicationSecurityDataScanner
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateApplicationSecurityDataScanner(
+    response: ResponseContext
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ApplicationSecurityDataScannerResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ApplicationSecurityDataScannerResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ApplicationSecurityDataScannerResponse;
       return body;
     }
 
@@ -2399,6 +3182,14 @@ export class ApplicationSecurityApiResponseProcessor {
   }
 }
 
+export interface ApplicationSecurityApiCreateApplicationSecurityDataScannerRequest {
+  /**
+   * The definition of the new custom API data scanner.
+   * @type ApplicationSecurityDataScannerCreateRequest
+   */
+  body: ApplicationSecurityDataScannerCreateRequest;
+}
+
 export interface ApplicationSecurityApiCreateApplicationSecurityWafCustomRuleRequest {
   /**
    * The definition of the new WAF Custom Rule.
@@ -2423,6 +3214,14 @@ export interface ApplicationSecurityApiCreateApplicationSecurityWafPolicyRequest
   body: ApplicationSecurityPolicyCreateRequest;
 }
 
+export interface ApplicationSecurityApiDeleteApplicationSecurityDataScannerRequest {
+  /**
+   * The identifier of the API data scanner.
+   * @type string
+   */
+  scannerId: string;
+}
+
 export interface ApplicationSecurityApiDeleteApplicationSecurityWafCustomRuleRequest {
   /**
    * The ID of the custom rule.
@@ -2445,6 +3244,14 @@ export interface ApplicationSecurityApiDeleteApplicationSecurityWafPolicyRequest
    * @type string
    */
   policyId: string;
+}
+
+export interface ApplicationSecurityApiGetApplicationSecurityDataScannerRequest {
+  /**
+   * The identifier of the API data scanner.
+   * @type string
+   */
+  scannerId: string;
 }
 
 export interface ApplicationSecurityApiGetApplicationSecurityWafCustomRuleRequest {
@@ -2491,6 +3298,19 @@ export interface ApplicationSecurityApiListApplicationSecurityWAFPoliciesRequest
    * @type string
    */
   filterService?: string;
+}
+
+export interface ApplicationSecurityApiUpdateApplicationSecurityDataScannerRequest {
+  /**
+   * The identifier of the API data scanner.
+   * @type string
+   */
+  scannerId: string;
+  /**
+   * The API data scanner attributes that replace the current ones.
+   * @type ApplicationSecurityDataScannerUpdateRequest
+   */
+  body: ApplicationSecurityDataScannerUpdateRequest;
 }
 
 export interface ApplicationSecurityApiUpdateApplicationSecurityWafCustomRuleRequest {
@@ -2548,6 +3368,32 @@ export class ApplicationSecurityApi {
     this.responseProcessor =
       responseProcessor ||
       new ApplicationSecurityApiResponseProcessor(configuration);
+  }
+
+  /**
+   * Create a custom sensitive data scanner for the API endpoints of the organization.
+   * The server generates the scanner ID. New scanners start enabled.
+   * The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.
+   * @param param The request object
+   */
+  public createApplicationSecurityDataScanner(
+    param: ApplicationSecurityApiCreateApplicationSecurityDataScannerRequest,
+    options?: Configuration
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const requestContextPromise =
+      this.requestFactory.createApplicationSecurityDataScanner(
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createApplicationSecurityDataScanner(
+            responseContext
+          );
+        });
+    });
   }
 
   /**
@@ -2631,6 +3477,33 @@ export class ApplicationSecurityApi {
   }
 
   /**
+   * Delete a custom API data scanner by its identifier.
+   * Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with
+   * `UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.
+   * An unknown identifier returns `404`.
+   * @param param The request object
+   */
+  public deleteApplicationSecurityDataScanner(
+    param: ApplicationSecurityApiDeleteApplicationSecurityDataScannerRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteApplicationSecurityDataScanner(
+        param.scannerId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteApplicationSecurityDataScanner(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete a specific WAF custom rule.
    * @param param The request object
    */
@@ -2696,6 +3569,31 @@ export class ApplicationSecurityApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteApplicationSecurityWafPolicy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get one API data scanner, default or custom, by its identifier.
+   * An unknown identifier returns `404`.
+   * @param param The request object
+   */
+  public getApplicationSecurityDataScanner(
+    param: ApplicationSecurityApiGetApplicationSecurityDataScannerRequest,
+    options?: Configuration
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const requestContextPromise =
+      this.requestFactory.getApplicationSecurityDataScanner(
+        param.scannerId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getApplicationSecurityDataScanner(
             responseContext
           );
         });
@@ -2799,6 +3697,30 @@ export class ApplicationSecurityApi {
   }
 
   /**
+   * List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default
+   * scanners, with the organization's changes, then the organization's custom scanners.
+   *
+   * The list is complete. It is not paginated and accepts no pagination parameters: one response always holds
+   * every scanner of the organization.
+   * @param param The request object
+   */
+  public listApplicationSecurityDataScanners(
+    options?: Configuration
+  ): Promise<ApplicationSecurityDataScannersResponse> {
+    const requestContextPromise =
+      this.requestFactory.listApplicationSecurityDataScanners(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listApplicationSecurityDataScanners(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Retrieve a list of WAF custom rule.
    * @param param The request object
    */
@@ -2857,6 +3779,39 @@ export class ApplicationSecurityApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listApplicationSecurityWAFPolicies(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Replace an API data scanner by its identifier.
+   *
+   * For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`
+   * and `type`, at least one of `key` or `value`, and `is_enabled`.
+   * For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.
+   * The other attributes are ignored.
+   *
+   * `is_enabled` is always required, so a missing field never turns a scanner off.
+   * An unknown identifier returns `404`.
+   * @param param The request object
+   */
+  public updateApplicationSecurityDataScanner(
+    param: ApplicationSecurityApiUpdateApplicationSecurityDataScannerRequest,
+    options?: Configuration
+  ): Promise<ApplicationSecurityDataScannerResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateApplicationSecurityDataScanner(
+        param.scannerId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateApplicationSecurityDataScanner(
             responseContext
           );
         });
