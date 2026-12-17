@@ -1067,6 +1067,7 @@ export {
   GPUBenchmarksApiGetGPUBenchmarkDatasetRequest,
   GPUBenchmarksApiGetGPUBenchmarkRunRequest,
   GPUBenchmarksApiGetGPUBenchmarkSweepRequest,
+  GPUBenchmarksApiImportGPUBenchmarkRunRequest,
   GPUBenchmarksApiListGPUBenchmarkDatasetsRequest,
   GPUBenchmarksApiListGPUBenchmarkRunsRequest,
   GPUBenchmarksApiListGPUBenchmarkSweepsRequest,
@@ -6618,6 +6619,7 @@ export { GpuBenchmarkRunComparisonResponse } from "./models/GpuBenchmarkRunCompa
 export { GpuBenchmarkRunComparisonType } from "./models/GpuBenchmarkRunComparisonType";
 export { GpuBenchmarkRunData } from "./models/GpuBenchmarkRunData";
 export { GpuBenchmarkRunResponse } from "./models/GpuBenchmarkRunResponse";
+export { GpuBenchmarkRunSource } from "./models/GpuBenchmarkRunSource";
 export { GpuBenchmarkRunsResponse } from "./models/GpuBenchmarkRunsResponse";
 export { GpuBenchmarkRunStatus } from "./models/GpuBenchmarkRunStatus";
 export { GpuBenchmarkRunSummary } from "./models/GpuBenchmarkRunSummary";

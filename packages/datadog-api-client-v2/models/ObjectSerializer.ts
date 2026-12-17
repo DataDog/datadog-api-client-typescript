@@ -9769,7 +9769,11 @@ const enumsMap: { [key: string]: any[] } = {
   GovernanceNotificationSettingsResourceType: [
     "governance_notification_settings",
   ],
-  GpuBenchmarkComparability: ["comparable", "settings_changed"],
+  GpuBenchmarkComparability: [
+    "comparable",
+    "settings_changed",
+    "source_changed",
+  ],
   GpuBenchmarkComparisonSource: ["requested", "baseline", "previous"],
   GpuBenchmarkConfigCaptureStatus: ["complete", "partial", "failed"],
   GpuBenchmarkConfigGroupRole: ["aggregated", "prefill", "decode", "frontend"],
@@ -9796,6 +9800,7 @@ const enumsMap: { [key: string]: any[] } = {
   GpuBenchmarkLocationType: ["datadog", "cluster"],
   GpuBenchmarkMetricSignificance: ["significant", "within_noise"],
   GpuBenchmarkRunComparisonType: ["gpu_benchmark_run_comparisons"],
+  GpuBenchmarkRunSource: ["datadog", "cluster", "imported"],
   GpuBenchmarkRunStatus: [
     "queued",
     "applying",

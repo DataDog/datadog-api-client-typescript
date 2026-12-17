@@ -889,6 +889,60 @@ export class GPUBenchmarksApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async importGPUBenchmarkRun(
+    benchmarkId: string,
+    file?: HttpFile,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'importGPUBenchmarkRun'");
+    if (!_config.unstableOperations["v2.importGPUBenchmarkRun"]) {
+      throw new Error("Unstable operation 'importGPUBenchmarkRun' is disabled");
+    }
+
+    // verify required parameter 'benchmarkId' is not null or undefined
+    if (benchmarkId === null || benchmarkId === undefined) {
+      throw new RequiredError("benchmarkId", "importGPUBenchmarkRun");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import".replace(
+        "{benchmark_id}",
+        encodeURIComponent(String(benchmarkId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.GPUBenchmarksApi.importGPUBenchmarkRun")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Form Params
+    const localVarFormParams = new FormData();
+    if (file !== undefined) {
+      // TODO: replace .append with .set
+      localVarFormParams.append("file", file.data, file.name);
+    }
+    requestContext.setBody(localVarFormParams);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listGPUBenchmarkDatasets(
     pageLimit?: Int64Input,
     pageOffset?: Int64Input,
@@ -2872,6 +2926,110 @@ export class GPUBenchmarksApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to importGPUBenchmarkRun
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async importGPUBenchmarkRun(
+    response: ResponseContext
+  ): Promise<GpuBenchmarkRunResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: GpuBenchmarkRunResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "GpuBenchmarkRunResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as GpuBenchmarkRunResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 413 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: GpuBenchmarkRunResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "GpuBenchmarkRunResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as GpuBenchmarkRunResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listGPUBenchmarkDatasets
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3689,6 +3847,19 @@ export interface GPUBenchmarksApiGetGPUBenchmarkSweepRequest {
   sweepId: string;
 }
 
+export interface GPUBenchmarksApiImportGPUBenchmarkRunRequest {
+  /**
+   * ID of the benchmark.
+   * @type string
+   */
+  benchmarkId: string;
+  /**
+   * The run's AIPerf summary file, `profile_export_aiperf.json`, from AIPerf 0.13 or later. Required.
+   * @type HttpFile
+   */
+  file?: HttpFile;
+}
+
 export interface GPUBenchmarksApiListGPUBenchmarkDatasetsRequest {
   /**
    * Maximum number of datasets to return, up to 200.
@@ -4207,6 +4378,39 @@ export class GPUBenchmarksApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getGPUBenchmarkSweep(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+   * Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
+   * at most 16 MiB. The run is recorded as `completed` on the benchmark's current definition, with
+   * `source` set to `imported`. Its `created_at` and `finished_at` are the file's `start_time` and
+   * `end_time`. Imported runs have the summary's numbers only: no metrics during the run, request
+   * distributions or captured deployment configuration. When the run settings match, comparing an
+   * imported run with a run that was not imported reports `source_changed`, because they were
+   * measured from different networks.
+   *
+   * The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+   * request, or ends in the future. An organization can import the same file only once: importing it
+   * again returns 409.
+   * @param param The request object
+   */
+  public importGPUBenchmarkRun(
+    param: GPUBenchmarksApiImportGPUBenchmarkRunRequest,
+    options?: Configuration
+  ): Promise<GpuBenchmarkRunResponse> {
+    const requestContextPromise = this.requestFactory.importGPUBenchmarkRun(
+      param.benchmarkId,
+      param.file,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.importGPUBenchmarkRun(responseContext);
         });
     });
   }
