@@ -23288,6 +23288,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
         "filterTriggerIds": {
             "type": "Array<string>",
             "format": "",
