@@ -3,7 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
-import { ObservabilityPipelineMtlsServerTls } from "./ObservabilityPipelineMtlsServerTls";
+import { ObservabilityPipelineMtlsServerTlsWithClientIdentity } from "./ObservabilityPipelineMtlsServerTlsWithClientIdentity";
 import { ObservabilityPipelineSplunkTcpSourceType } from "./ObservabilityPipelineSplunkTcpSourceType";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
@@ -24,13 +24,13 @@ export class ObservabilityPipelineSplunkTcpSource {
    */
   "id": string;
   /**
-   * Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely.
+   * Maximum duration, in seconds, that a connection can remain open before it is closed. When unset, connections can remain open indefinitely. With `tls.client_identity` set, it defaults to 300 seconds instead and must be between 30 and 86400 seconds.
    */
   "maxConnectionDurationSecs"?: Int64;
   /**
-   * Configuration for enabling TLS encryption between the pipeline component and external connecting clients.
+   * Configuration for enabling TLS encryption between the pipeline component and external connecting clients, or mutual TLS when `verify_certificate` is `true`. Mutual TLS also enables an optional allowlist of client certificate identities.
    */
-  "tls"?: ObservabilityPipelineMtlsServerTls;
+  "tls"?: ObservabilityPipelineMtlsServerTlsWithClientIdentity;
   /**
    * The source type. Always `splunk_tcp`.
    */
@@ -68,7 +68,7 @@ export class ObservabilityPipelineSplunkTcpSource {
     },
     tls: {
       baseName: "tls",
-      type: "ObservabilityPipelineMtlsServerTls",
+      type: "ObservabilityPipelineMtlsServerTlsWithClientIdentity",
     },
     type: {
       baseName: "type",
