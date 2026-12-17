@@ -1401,6 +1401,7 @@ export {
   ModelLabAPIApiStarModelLabProjectRequest,
   ModelLabAPIApiUnpinModelLabRunRequest,
   ModelLabAPIApiUnstarModelLabProjectRequest,
+  ModelLabAPIApiUpdateModelLabRunRequest,
   ModelLabAPIApi,
 } from "./apis/ModelLabAPIApi";
 
@@ -8221,6 +8222,9 @@ export { ModelLabRunResponse } from "./models/ModelLabRunResponse";
 export { ModelLabRunsResponse } from "./models/ModelLabRunsResponse";
 export { ModelLabRunStatus } from "./models/ModelLabRunStatus";
 export { ModelLabRunType } from "./models/ModelLabRunType";
+export { ModelLabRunUpdateDataAttributesRequest } from "./models/ModelLabRunUpdateDataAttributesRequest";
+export { ModelLabRunUpdateDataRequest } from "./models/ModelLabRunUpdateDataRequest";
+export { ModelLabRunUpdateRequest } from "./models/ModelLabRunUpdateRequest";
 export { ModelLabTag } from "./models/ModelLabTag";
 export { MonitorAlertTrigger } from "./models/MonitorAlertTrigger";
 export { MonitorAlertTriggerAttributes } from "./models/MonitorAlertTriggerAttributes";

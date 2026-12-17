@@ -828,6 +828,7 @@ export function createConfiguration(
       "v2.starModelLabProject": false,
       "v2.unpinModelLabRun": false,
       "v2.unstarModelLabProject": false,
+      "v2.updateModelLabRun": false,
       "v2.createMonitorUserTemplate": false,
       "v2.deleteMonitorUserTemplate": false,
       "v2.getMonitorUserTemplate": false,

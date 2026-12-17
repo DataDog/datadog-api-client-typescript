@@ -30,6 +30,7 @@ import { ModelLabRunArtifactsResponse } from "../models/ModelLabRunArtifactsResp
 import { ModelLabRunResponse } from "../models/ModelLabRunResponse";
 import { ModelLabRunsResponse } from "../models/ModelLabRunsResponse";
 import { ModelLabRunStatus } from "../models/ModelLabRunStatus";
+import { ModelLabRunUpdateRequest } from "../models/ModelLabRunUpdateRequest";
 
 export class ModelLabAPIApiRequestFactory extends BaseAPIRequestFactory {
   public async addModelLabProjectOwner(
@@ -1073,6 +1074,68 @@ export class ModelLabAPIApiRequestFactory extends BaseAPIRequestFactory {
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateModelLabRun(
+    runId: Int64Input,
+    body: ModelLabRunUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateModelLabRun'");
+    if (!_config.unstableOperations["v2.updateModelLabRun"]) {
+      throw new Error("Unstable operation 'updateModelLabRun' is disabled");
+    }
+
+    // verify required parameter 'runId' is not null or undefined
+    if (runId === null || runId === undefined) {
+      throw new RequiredError("runId", "updateModelLabRun");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateModelLabRun");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/model-lab-api/runs/{run_id}".replace(
+      "{run_id}",
+      encodeURIComponent(String(runId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ModelLabAPIApi.updateModelLabRun")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "ModelLabRunUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -2362,6 +2425,87 @@ export class ModelLabAPIApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateModelLabRun
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateModelLabRun(
+    response: ResponseContext
+  ): Promise<ModelLabRunResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ModelLabRunResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ModelLabRunResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ModelLabRunResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ModelLabRunResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ModelLabRunResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ModelLabRunResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
 }
 
 export interface ModelLabAPIApiAddModelLabProjectOwnerRequest {
@@ -2623,6 +2767,19 @@ export interface ModelLabAPIApiUnstarModelLabProjectRequest {
    * @type Int64Input
    */
   projectId: Int64Input;
+}
+
+export interface ModelLabAPIApiUpdateModelLabRunRequest {
+  /**
+   * The ID of the Model Lab run.
+   * @type Int64Input
+   */
+  runId: Int64Input;
+  /**
+   * Update run payload.
+   * @type ModelLabRunUpdateRequest
+   */
+  body: ModelLabRunUpdateRequest;
 }
 
 export class ModelLabAPIApi {
@@ -3066,6 +3223,29 @@ export class ModelLabAPIApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.unstarModelLabProject(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Rename a Model Lab run. If the run has an `mlflow.runName` tag, the tag
+   * is updated to the new name.
+   * @param param The request object
+   */
+  public updateModelLabRun(
+    param: ModelLabAPIApiUpdateModelLabRunRequest,
+    options?: Configuration
+  ): Promise<ModelLabRunResponse> {
+    const requestContextPromise = this.requestFactory.updateModelLabRun(
+      param.runId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateModelLabRun(responseContext);
         });
     });
   }

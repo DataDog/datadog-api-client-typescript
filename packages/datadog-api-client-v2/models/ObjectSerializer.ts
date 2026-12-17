@@ -4439,6 +4439,9 @@ import { ModelLabRunAttributes } from "./ModelLabRunAttributes";
 import { ModelLabRunData } from "./ModelLabRunData";
 import { ModelLabRunParam } from "./ModelLabRunParam";
 import { ModelLabRunResponse } from "./ModelLabRunResponse";
+import { ModelLabRunUpdateDataAttributesRequest } from "./ModelLabRunUpdateDataAttributesRequest";
+import { ModelLabRunUpdateDataRequest } from "./ModelLabRunUpdateDataRequest";
+import { ModelLabRunUpdateRequest } from "./ModelLabRunUpdateRequest";
 import { ModelLabRunsResponse } from "./ModelLabRunsResponse";
 import { ModelLabTag } from "./ModelLabTag";
 import { MonitorAlertTrigger } from "./MonitorAlertTrigger";
@@ -18287,6 +18290,10 @@ const typeMap: { [index: string]: any } = {
   ModelLabRunData: ModelLabRunData,
   ModelLabRunParam: ModelLabRunParam,
   ModelLabRunResponse: ModelLabRunResponse,
+  ModelLabRunUpdateDataAttributesRequest:
+    ModelLabRunUpdateDataAttributesRequest,
+  ModelLabRunUpdateDataRequest: ModelLabRunUpdateDataRequest,
+  ModelLabRunUpdateRequest: ModelLabRunUpdateRequest,
   ModelLabRunsResponse: ModelLabRunsResponse,
   ModelLabTag: ModelLabTag,
   MonitorAlertTrigger: MonitorAlertTrigger,

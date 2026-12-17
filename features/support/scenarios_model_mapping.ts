@@ -16482,6 +16482,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.UpdateModelLabRun": {
+        "runId": {
+            "type": "number",
+            "format": "int64",
+            },
+        "body": {
+            "type": "ModelLabRunUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "ModelLabRunResponse",
+    },
     "v2.ListModelLabRunArtifacts": {
         "runId": {
             "type": "number",
