@@ -5300,6 +5300,68 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "any",
     },
+    "v2.ListCloudIntegrationAccounts": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "CloudIntegrationAccountsResponse",
+    },
+    "v2.CreateCloudIntegrationAccount": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "CloudIntegrationAccountCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "CloudIntegrationAccountResponse",
+    },
+    "v2.GetCloudIntegrationAccount": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "CloudIntegrationAccountResponse",
+    },
+    "v2.DeleteCloudIntegrationAccount": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateCloudIntegrationAccount": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "CloudIntegrationAccountUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "CloudIntegrationAccountResponse",
+    },
+    "v2.GetCloudIntegrationAccountSchema": {
+        "integration": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "CloudIntegrationSchemaResponse",
+    },
     "v2.CreateCustomFramework": {
         "body": {
             "type": "CreateCustomFrameworkRequest",
