@@ -6,7 +6,6 @@
 import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
 import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
-import { CostRecommendationWorkItem } from "./CostRecommendationWorkItem";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -19,9 +18,12 @@ export class CostRecommendationDataAttributes {
    */
   "cloudProvider"?: string;
   /**
-   * The parts of the recommendation's attributes selected by the request's `@` `projection` paths,
-   * with the event's structure and JSON types: `custom.a.b` holds the attribute `@a.b`. Present only
-   * when the request has `projection` and a path matched.
+   * The parts of the recommendation's attributes selected by the request's `@` `projection` paths
+   * and the default paths, with the event's structure and JSON types: `custom.a.b` holds the attribute
+   * `@a.b`, so any value returned here can be used as a filter on `@a.b`. The default paths are always
+   * selected: `@code_location.file_path`, `@actions.recommender.id`, and each action's work item
+   * `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status`.
+   * Absent when nothing matched.
    */
   "custom"?: { [key: string]: any };
   /**
@@ -94,11 +96,6 @@ export class CostRecommendationDataAttributes {
    * request over several days returns one row per recommendation per generation.
    */
   "timestamp"?: Date;
-  /**
-   * The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
-   * has no work item. Use its `key` with the Case Management API to read or update the work item.
-   */
-  "workItem"?: CostRecommendationWorkItem;
 
   /**
    * A container for additional, undeclared properties.
@@ -180,10 +177,6 @@ export class CostRecommendationDataAttributes {
       baseName: "timestamp",
       type: "Date",
       format: "date-time",
-    },
-    workItem: {
-      baseName: "work_item",
-      type: "CostRecommendationWorkItem",
     },
     additionalProperties: {
       baseName: "additionalProperties",
