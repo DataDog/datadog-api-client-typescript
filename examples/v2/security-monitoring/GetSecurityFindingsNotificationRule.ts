@@ -15,9 +15,13 @@ configuration.unstableOperations["v2.getSecurityFindingsNotificationRule"] =
   true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
+// there is a valid "valid_finding_notification_rule" in the system
+const VALID_FINDING_NOTIFICATION_RULE_DATA_ID = process.env
+  .VALID_FINDING_NOTIFICATION_RULE_DATA_ID as string;
+
 const params: v2.SecurityMonitoringApiGetSecurityFindingsNotificationRuleRequest =
   {
-    notificationRuleId: "aaa-bbb-ccc",
+    notificationRuleId: VALID_FINDING_NOTIFICATION_RULE_DATA_ID,
   };
 
 apiInstance
