@@ -18451,6 +18451,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListApplicationSecurityDataScanners": {
+        "operationResponseType": "ApplicationSecurityDataScannersResponse",
+    },
+    "v2.CreateApplicationSecurityDataScanner": {
+        "body": {
+            "type": "ApplicationSecurityDataScannerCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "ApplicationSecurityDataScannerResponse",
+    },
+    "v2.GetApplicationSecurityDataScanner": {
+        "scannerId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ApplicationSecurityDataScannerResponse",
+    },
+    "v2.UpdateApplicationSecurityDataScanner": {
+        "scannerId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ApplicationSecurityDataScannerUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "ApplicationSecurityDataScannerResponse",
+    },
+    "v2.DeleteApplicationSecurityDataScanner": {
+        "scannerId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.GetAsmServiceByName": {
         "serviceFilter": {
             "type": "string",
