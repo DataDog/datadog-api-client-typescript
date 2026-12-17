@@ -11924,6 +11924,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "GpuBenchmarkRunResponse",
     },
+    "v2.ImportGPUBenchmarkRun": {
+        "benchmarkId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "file": {
+            "type": "HttpFile",
+            "format": "binary",
+            },
+        "operationResponseType": "GpuBenchmarkRunResponse",
+    },
     "v2.ListGPUBenchmarkSweeps": {
         "benchmarkId": {
             "type": "string",

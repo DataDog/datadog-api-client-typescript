@@ -585,6 +585,7 @@ export function createConfiguration(
       "v2.getGPUBenchmarkDataset": false,
       "v2.getGPUBenchmarkRun": false,
       "v2.getGPUBenchmarkSweep": false,
+      "v2.importGPUBenchmarkRun": false,
       "v2.listGPUBenchmarkDatasets": false,
       "v2.listGPUBenchmarkRuns": false,
       "v2.listGPUBenchmarks": false,

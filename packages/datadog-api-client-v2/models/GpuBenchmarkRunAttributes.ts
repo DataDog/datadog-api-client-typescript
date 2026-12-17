@@ -9,6 +9,7 @@ import { GpuBenchmarkDeploymentConfig } from "./GpuBenchmarkDeploymentConfig";
 import { GpuBenchmarkEndpoint } from "./GpuBenchmarkEndpoint";
 import { GpuBenchmarkGpu } from "./GpuBenchmarkGpu";
 import { GpuBenchmarkLocation } from "./GpuBenchmarkLocation";
+import { GpuBenchmarkRunSource } from "./GpuBenchmarkRunSource";
 import { GpuBenchmarkRunStatus } from "./GpuBenchmarkRunStatus";
 import { GpuBenchmarkRunSummary } from "./GpuBenchmarkRunSummary";
 import { GpuBenchmarkRunVerdict } from "./GpuBenchmarkRunVerdict";
@@ -74,6 +75,10 @@ export class GpuBenchmarkRunAttributes {
    */
   "gpu"?: GpuBenchmarkGpu;
   /**
+   * When an imported run was imported. Its `created_at` and `finished_at` are when it ran.
+   */
+  "importedAt"?: Date;
+  /**
    * Where runs execute. Part of the run definition.
    */
   "location": GpuBenchmarkLocation;
@@ -85,6 +90,10 @@ export class GpuBenchmarkRunAttributes {
    * Why the run failed, was invalid or timed out.
    */
   "reason"?: string;
+  /**
+   * Who ran the run: `datadog` from Datadog's infrastructure, `cluster` in your cluster through its Private Action Runner, or `imported`: run by you and imported from its AIPerf summary.
+   */
+  "source"?: GpuBenchmarkRunSource;
   /**
    * Status of a run. `queued`, `applying`, `running` and `collecting` are in progress; `completed`, `cancelled`, `failed`, `invalid` and `timeout` are final.
    */
@@ -195,6 +204,11 @@ export class GpuBenchmarkRunAttributes {
       baseName: "gpu",
       type: "GpuBenchmarkGpu",
     },
+    importedAt: {
+      baseName: "imported_at",
+      type: "Date",
+      format: "date-time",
+    },
     location: {
       baseName: "location",
       type: "GpuBenchmarkLocation",
@@ -209,6 +223,10 @@ export class GpuBenchmarkRunAttributes {
     reason: {
       baseName: "reason",
       type: "string",
+    },
+    source: {
+      baseName: "source",
+      type: "GpuBenchmarkRunSource",
     },
     status: {
       baseName: "status",
