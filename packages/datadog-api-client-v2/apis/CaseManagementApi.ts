@@ -1938,6 +1938,7 @@ export class CaseManagementApiRequestFactory extends BaseAPIRequestFactory {
     pageSize?: Int64Input,
     pageNumber?: Int64Input,
     sortAscending?: boolean,
+    parentCellId?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1984,6 +1985,13 @@ export class CaseManagementApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "sort[ascending]",
         ObjectSerializer.serialize(sortAscending, "boolean", ""),
+        ""
+      );
+    }
+    if (parentCellId !== undefined) {
+      requestContext.setQueryParam(
+        "parent_cell_id",
+        ObjectSerializer.serialize(parentCellId, "string", ""),
         ""
       );
     }
@@ -9833,7 +9841,7 @@ export interface CaseManagementApiDeleteCaseCommentRequest {
    */
   caseId: string;
   /**
-   * The UUID of the timeline cell (comment) to update.
+   * The UUID of the timeline cell (comment).
    * @type string
    */
   cellId: string;
@@ -10049,6 +10057,11 @@ export interface CaseManagementApiListCaseTimelineRequest {
    * @type boolean
    */
   sortAscending?: boolean;
+  /**
+   * UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.
+   * @type string
+   */
+  parentCellId?: string;
 }
 
 export interface CaseManagementApiListCaseViewsRequest {
@@ -10216,7 +10229,7 @@ export interface CaseManagementApiUpdateCaseCommentRequest {
    */
   caseId: string;
   /**
-   * The UUID of the timeline cell (comment) to update.
+   * The UUID of the timeline cell (comment).
    * @type string
    */
   cellId: string;
@@ -10524,7 +10537,7 @@ export class CaseManagementApi {
   }
 
   /**
-   * Add a comment to a work item.
+   * Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
    * @param param The request object
    */
   public commentCase(
@@ -11255,7 +11268,7 @@ export class CaseManagementApi {
   }
 
   /**
-   * Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+   * Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
    * @param param The request object
    */
   public listCaseTimeline(
@@ -11267,6 +11280,7 @@ export class CaseManagementApi {
       param.pageSize,
       param.pageNumber,
       param.sortAscending,
+      param.parentCellId,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -11628,7 +11642,7 @@ export class CaseManagementApi {
   }
 
   /**
-   * Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+   * Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
    * @param param The request object
    */
   public updateCaseComment(

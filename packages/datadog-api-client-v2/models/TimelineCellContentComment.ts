@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { TimelineCellContentCommentAttachment } from "./TimelineCellContentCommentAttachment";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -10,6 +11,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * The content of a comment timeline cell.
  */
 export class TimelineCellContentComment {
+  /**
+   * Attachments linked to the comment.
+   */
+  "attachments"?: Array<TimelineCellContentCommentAttachment>;
   /**
    * The text content of the comment. Supports Markdown formatting.
    */
@@ -31,6 +36,10 @@ export class TimelineCellContentComment {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    attachments: {
+      baseName: "attachments",
+      type: "Array<TimelineCellContentCommentAttachment>",
+    },
     message: {
       baseName: "message",
       type: "string",

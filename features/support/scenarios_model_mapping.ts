@@ -4842,6 +4842,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "boolean",
             "format": "",
             },
+        "parentCellId": {
+            "type": "string",
+            "format": "",
+            },
         "operationResponseType": "TimelineResponse",
     },
     "v2.UpdateCaseTitle": {

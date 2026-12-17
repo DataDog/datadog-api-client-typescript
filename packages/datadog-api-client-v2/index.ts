@@ -12323,6 +12323,7 @@ export { TimelineCellContentAttributeChange } from "./models/TimelineCellContent
 export { TimelineCellContentAttributeUpdate } from "./models/TimelineCellContentAttributeUpdate";
 export { TimelineCellContentCaseCreated } from "./models/TimelineCellContentCaseCreated";
 export { TimelineCellContentComment } from "./models/TimelineCellContentComment";
+export { TimelineCellContentCommentAttachment } from "./models/TimelineCellContentCommentAttachment";
 export { TimelineCellContentCustomAttributeUpdate } from "./models/TimelineCellContentCustomAttributeUpdate";
 export { TimelineCellContentLifecycle } from "./models/TimelineCellContentLifecycle";
 export { TimelineCellResource } from "./models/TimelineCellResource";
