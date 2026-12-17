@@ -1802,6 +1802,7 @@ export {
   RUMRetentionFiltersApiGetRetentionFilterRequest,
   RUMRetentionFiltersApiListExclusionFiltersRequest,
   RUMRetentionFiltersApiListPermanentRetentionFiltersRequest,
+  RUMRetentionFiltersApiListRUMRetentionFilterSuggestionsRequest,
   RUMRetentionFiltersApiListRetentionFiltersRequest,
   RUMRetentionFiltersApiOrderRetentionFiltersRequest,
   RUMRetentionFiltersApiUpdateExclusionFilterRequest,
@@ -10323,6 +10324,13 @@ export { RUMRetentionFiltersOrderData } from "./models/RUMRetentionFiltersOrderD
 export { RUMRetentionFiltersOrderRequest } from "./models/RUMRetentionFiltersOrderRequest";
 export { RUMRetentionFiltersOrderResponse } from "./models/RUMRetentionFiltersOrderResponse";
 export { RUMRetentionFiltersResponse } from "./models/RUMRetentionFiltersResponse";
+export { RUMRetentionFilterSuggestion } from "./models/RUMRetentionFilterSuggestion";
+export { RUMRetentionFilterSuggestionAttributes } from "./models/RUMRetentionFilterSuggestionAttributes";
+export { RUMRetentionFilterSuggestionCategory } from "./models/RUMRetentionFilterSuggestionCategory";
+export { RUMRetentionFilterSuggestionEventType } from "./models/RUMRetentionFilterSuggestionEventType";
+export { RUMRetentionFilterSuggestionSource } from "./models/RUMRetentionFilterSuggestionSource";
+export { RUMRetentionFilterSuggestionsResponse } from "./models/RUMRetentionFilterSuggestionsResponse";
+export { RUMRetentionFilterSuggestionType } from "./models/RUMRetentionFilterSuggestionType";
 export { RUMRetentionFilterTrack } from "./models/RUMRetentionFilterTrack";
 export { RUMRetentionFilterType } from "./models/RUMRetentionFilterType";
 export { RUMRetentionFilterUpdateAttributes } from "./models/RUMRetentionFilterUpdateAttributes";

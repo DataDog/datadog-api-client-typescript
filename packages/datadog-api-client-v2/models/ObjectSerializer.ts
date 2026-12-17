@@ -5688,6 +5688,9 @@ import { RUMRetentionFilterCreateRequest } from "./RUMRetentionFilterCreateReque
 import { RUMRetentionFilterData } from "./RUMRetentionFilterData";
 import { RUMRetentionFilterMeta } from "./RUMRetentionFilterMeta";
 import { RUMRetentionFilterResponse } from "./RUMRetentionFilterResponse";
+import { RUMRetentionFilterSuggestion } from "./RUMRetentionFilterSuggestion";
+import { RUMRetentionFilterSuggestionAttributes } from "./RUMRetentionFilterSuggestionAttributes";
+import { RUMRetentionFilterSuggestionsResponse } from "./RUMRetentionFilterSuggestionsResponse";
 import { RUMRetentionFilterUpdateAttributes } from "./RUMRetentionFilterUpdateAttributes";
 import { RUMRetentionFilterUpdateData } from "./RUMRetentionFilterUpdateData";
 import { RUMRetentionFilterUpdateRequest } from "./RUMRetentionFilterUpdateRequest";
@@ -11338,6 +11341,26 @@ const enumsMap: { [key: string]: any[] } = {
     "execution_context",
   ],
   RUMRetentionFilterMetaSource: ["default", "ui", "terraform", "unknown"],
+  RUMRetentionFilterSuggestionCategory: [
+    "dynamic-session-sampling",
+    "errors",
+    "slow-performance",
+    "user-activity",
+    "added-on-products",
+    "specific-versions",
+  ],
+  RUMRetentionFilterSuggestionEventType: [
+    "session",
+    "view",
+    "action",
+    "error",
+    "resource",
+    "long_task",
+    "vital",
+    "operation",
+  ],
+  RUMRetentionFilterSuggestionSource: ["static", "dynamic", "edit"],
+  RUMRetentionFilterSuggestionType: ["retention_filter_suggestions"],
   RUMRetentionFilterTrack: ["rum", "product_analytics"],
   RUMRetentionFilterType: ["retention_filters"],
   RUMRetentionQuotaConfigType: ["rum_quota_config"],
@@ -19947,6 +19970,10 @@ const typeMap: { [index: string]: any } = {
   RUMRetentionFilterData: RUMRetentionFilterData,
   RUMRetentionFilterMeta: RUMRetentionFilterMeta,
   RUMRetentionFilterResponse: RUMRetentionFilterResponse,
+  RUMRetentionFilterSuggestion: RUMRetentionFilterSuggestion,
+  RUMRetentionFilterSuggestionAttributes:
+    RUMRetentionFilterSuggestionAttributes,
+  RUMRetentionFilterSuggestionsResponse: RUMRetentionFilterSuggestionsResponse,
   RUMRetentionFilterUpdateAttributes: RUMRetentionFilterUpdateAttributes,
   RUMRetentionFilterUpdateData: RUMRetentionFilterUpdateData,
   RUMRetentionFilterUpdateRequest: RUMRetentionFilterUpdateRequest,
