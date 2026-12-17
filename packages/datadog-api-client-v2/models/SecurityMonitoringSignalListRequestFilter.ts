@@ -11,15 +11,20 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class SecurityMonitoringSignalListRequestFilter {
   /**
-   * The minimum timestamp for requested security signals.
+   * The minimum timestamp for requested security signals, as an ISO 8601 timestamp.
+   * Over raw HTTP, a Unix timestamp in milliseconds or a relative time such as `now-1h`
+   * is also accepted. Defaults to 15 minutes ago.
    */
   "from"?: Date;
   /**
-   * Search query for listing security signals.
+   * Search query for listing security signals, in the Signals Explorer search syntax.
+   * For example, `status:high @workflow.triage.state:open`, or `ai_guard_rule:true` for
+   * signals from AI Guard detection rules. Defaults to `*`.
    */
   "query"?: string;
   /**
-   * The maximum timestamp for requested security signals.
+   * The maximum timestamp for requested security signals, in the same format as
+   * `from`. Defaults to the current time.
    */
   "to"?: Date;
 
