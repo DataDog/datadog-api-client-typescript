@@ -31,6 +31,7 @@ import { RUMRetentionFilterResponse } from "../models/RUMRetentionFilterResponse
 import { RUMRetentionFiltersOrderRequest } from "../models/RUMRetentionFiltersOrderRequest";
 import { RUMRetentionFiltersOrderResponse } from "../models/RUMRetentionFiltersOrderResponse";
 import { RUMRetentionFiltersResponse } from "../models/RUMRetentionFiltersResponse";
+import { RUMRetentionFilterSuggestionsResponse } from "../models/RUMRetentionFilterSuggestionsResponse";
 import { RUMRetentionFilterUpdateRequest } from "../models/RUMRetentionFilterUpdateRequest";
 
 export class RUMRetentionFiltersApiRequestFactory extends BaseAPIRequestFactory {
@@ -479,6 +480,46 @@ export class RUMRetentionFiltersApiRequestFactory extends BaseAPIRequestFactory 
     // Make Request Context
     const requestContext = _config
       .getServer("v2.RUMRetentionFiltersApi.listRetentionFilters")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listRUMRetentionFilterSuggestions(
+    appId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'appId' is not null or undefined
+    if (appId === null || appId === undefined) {
+      throw new RequiredError("appId", "listRUMRetentionFilterSuggestions");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/rum/applications/{app_id}/retention_filter_suggestions".replace(
+        "{app_id}",
+        encodeURIComponent(String(appId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.RUMRetentionFiltersApi.listRUMRetentionFilterSuggestions")
       .makeRequestContext(localVarPath, HttpMethod.GET);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -1711,6 +1752,106 @@ export class RUMRetentionFiltersApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listRUMRetentionFilterSuggestions
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listRUMRetentionFilterSuggestions(
+    response: ResponseContext
+  ): Promise<RUMRetentionFilterSuggestionsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: RUMRetentionFilterSuggestionsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "RUMRetentionFilterSuggestionsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as RUMRetentionFilterSuggestionsResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: RUMRetentionFilterSuggestionsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "RUMRetentionFilterSuggestionsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as RUMRetentionFilterSuggestionsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to orderRetentionFilters
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2232,6 +2373,14 @@ export interface RUMRetentionFiltersApiListRetentionFiltersRequest {
   appId: string;
 }
 
+export interface RUMRetentionFiltersApiListRUMRetentionFilterSuggestionsRequest {
+  /**
+   * RUM application ID.
+   * @type string
+   */
+  appId: string;
+}
+
 export interface RUMRetentionFiltersApiOrderRetentionFiltersRequest {
   /**
    * RUM application ID.
@@ -2540,6 +2689,34 @@ export class RUMRetentionFiltersApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listRetentionFilters(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List retention filter suggestions for a RUM application. The response includes static suggestions and,
+   * when available, suggestions based on the application's RUM data. If no app-specific suggestions are
+   * available, including for an unknown application ID, the response contains generic suggestions.
+   * When coverage information is available, the response identifies existing filters that cover the suggestions.
+   * The response can also suggest lowering the retention rate of an existing filter.
+   * @param param The request object
+   */
+  public listRUMRetentionFilterSuggestions(
+    param: RUMRetentionFiltersApiListRUMRetentionFilterSuggestionsRequest,
+    options?: Configuration
+  ): Promise<RUMRetentionFilterSuggestionsResponse> {
+    const requestContextPromise =
+      this.requestFactory.listRUMRetentionFilterSuggestions(
+        param.appId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listRUMRetentionFilterSuggestions(
+            responseContext
+          );
         });
     });
   }
