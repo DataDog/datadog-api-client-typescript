@@ -65,6 +65,11 @@ export class FlakyTestAttributes {
    */
   "impactScore"?: number;
   /**
+   * Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed yet.
+   * Only returned for organizations with suspected flaky detection enabled.
+   */
+  "isSuspectedFlaky"?: boolean;
+  /**
    * The branch name where the test exhibited flakiness for the last time.
    */
   "lastFlakedBranch"?: string;
@@ -174,6 +179,10 @@ export class FlakyTestAttributes {
       baseName: "impact_score",
       type: "number",
       format: "double",
+    },
+    isSuspectedFlaky: {
+      baseName: "is_suspected_flaky",
+      type: "boolean",
     },
     lastFlakedBranch: {
       baseName: "last_flaked_branch",
