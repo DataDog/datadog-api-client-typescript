@@ -21,7 +21,7 @@ export class FindingCaseResponseDataRelationships {
    */
   "modifiedBy"?: RelationshipToUser;
   /**
-   * Case management project.
+   * Work Management project.
    */
   "project"?: CaseManagementProject;
 

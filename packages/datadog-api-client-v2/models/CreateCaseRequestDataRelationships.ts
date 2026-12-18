@@ -17,9 +17,9 @@ export class CreateCaseRequestDataRelationships {
    */
   "findings": Findings;
   /**
-   * Case management project.
+   * Work Management project.
    */
-  "project": CaseManagementProject;
+  "project"?: CaseManagementProject;
 
   /**
    * A container for additional, undeclared properties.
@@ -45,7 +45,6 @@ export class CreateCaseRequestDataRelationships {
     project: {
       baseName: "project",
       type: "CaseManagementProject",
-      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

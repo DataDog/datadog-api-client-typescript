@@ -95,6 +95,10 @@ export class FindingCaseResponseDataAttributes {
    * Type of the case. For security cases, this is always "SECURITY".
    */
   "type"?: string;
+  /**
+   * Unique identifier of the Work Management work item type.
+   */
+  "typeId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -195,6 +199,11 @@ export class FindingCaseResponseDataAttributes {
     type: {
       baseName: "type",
       type: "string",
+    },
+    typeId: {
+      baseName: "type_id",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",
