@@ -13,12 +13,9 @@ const configuration = client.createConfiguration({
 });
 const apiInstance = new v2.RUMRetentionQuotasApi(configuration);
 
-// there is a valid "rum_application" in the system
-const RUM_APPLICATION_DATA_ID = process.env.RUM_APPLICATION_DATA_ID as string;
-
 const params: v2.RUMRetentionQuotasApiGetRUMQuotaConfigRequest = {
   scopeType: "application",
-  scopeId: RUM_APPLICATION_DATA_ID,
+  scopeId: "15941ba1-e256-4701-9443-96c824b13e88",
 };
 
 apiInstance

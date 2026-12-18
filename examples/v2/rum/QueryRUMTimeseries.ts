@@ -14,8 +14,8 @@ const configuration = client.createConfiguration({
 const apiInstance = new v2.RUMApi(configuration);
 
 const params: v2.RUMApiQueryRUMTimeseriesRequest = {
-  sessionId: "2e3e5d49-2833-4fdf-944d-dc73cd6676c8",
-  applicationId: "134f6c05-7da5-42bf-93d6-5f8f17166b21",
+  sessionId: "00000000-0000-0000-0000-000000000000",
+  applicationId: "15941ba1-e256-4701-9443-96c824b13e88",
   timeseriesName: "cpu",
   from: 1785924000000,
   to: 1785924001000,
