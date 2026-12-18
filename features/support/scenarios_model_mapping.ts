@@ -10401,6 +10401,143 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListHoldouts": {
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "search": {
+            "type": "string",
+            "format": "",
+            },
+        "status": {
+            "type": "Array<ExperimentsHoldoutFilterStatus>",
+            "format": "",
+            },
+        "usesDatadogFeatureFlags": {
+            "type": "boolean",
+            "format": "",
+            },
+        "type": {
+            "type": "Array<ExperimentsHoldoutFilterType>",
+            "format": "",
+            },
+        "subjectTypeId": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "eligibleForExperimentId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutV2DTOArray",
+    },
+    "v2.CreateHoldout": {
+        "body": {
+            "type": "ExperimentsCreateHoldoutV2Request",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutV2DTO",
+    },
+    "v2.GetHoldout": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "include": {
+            "type": "ExperimentsHoldoutInclude",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutV2DTO",
+    },
+    "v2.DeleteHoldout": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateHoldout": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "ExperimentsUpdateHoldoutV2Request",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutV2MutationResponse",
+    },
+    "v2.GetHoldoutAnalysisPlan": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "ExperimentsHoldoutAnalysisPlanV2Response",
+    },
+    "v2.UpdateHoldoutAnalysisPlan": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "ExperimentsHoldoutAnalysisPlanV2Request",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutAnalysisPlanV2MutationResponse",
+    },
+    "v2.ListHoldoutExperiments": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "ExperimentsCoveredExperimentV2DTOArray",
+    },
+    "v2.GetHoldoutResults": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "phase": {
+            "type": "ExperimentsHoldoutResultsPhase",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutVariantResultsV2DTOArray",
+    },
+    "v2.RefreshHoldoutResults": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "fullRefresh": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsHoldoutResultsRefreshV2DTO",
+    },
+    "v2.CancelHoldoutRun": {
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListMetricCollections": {
         "include": {
             "type": "Array<string>",
@@ -10814,6 +10951,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "uuid",
             },
         "operationResponseType": "ExperimentsExperimentHoldoutV2DTOArray",
+    },
+    "v2.UpdateExperimentHoldoutOrder": {
+        "experimentId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "ExperimentsUpdateExperimentHoldoutOrderV2Request",
+            "format": "",
+            },
+        "operationResponseType": "ExperimentsExperimentHoldoutV2DTOArray",
+    },
+    "v2.AttachExperimentHoldout": {
+        "experimentId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "ExperimentsAttachExperimentHoldoutV2Request",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.DetachExperimentHoldout": {
+        "experimentId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "holdoutId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
     },
     "v2.ListExperimentMetricGroups": {
         "experimentId": {

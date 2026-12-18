@@ -2373,6 +2373,8 @@ import { ExperimentsAnalysisPlanWriteV2Request } from "./ExperimentsAnalysisPlan
 import { ExperimentsAnalysisPlanWriteV2RequestData } from "./ExperimentsAnalysisPlanWriteV2RequestData";
 import { ExperimentsAnalysisPlanWriteV2RequestDataAttributes } from "./ExperimentsAnalysisPlanWriteV2RequestDataAttributes";
 import { ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior } from "./ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior";
+import { ExperimentsAttachExperimentHoldoutV2Request } from "./ExperimentsAttachExperimentHoldoutV2Request";
+import { ExperimentsAttachExperimentHoldoutV2RequestData } from "./ExperimentsAttachExperimentHoldoutV2RequestData";
 import { ExperimentsBanditBayesianPriorInputV2 } from "./ExperimentsBanditBayesianPriorInputV2";
 import { ExperimentsBanditBayesianPriorV2 } from "./ExperimentsBanditBayesianPriorV2";
 import { ExperimentsBanditConfidenceIntervalV2 } from "./ExperimentsBanditConfidenceIntervalV2";
@@ -2417,6 +2419,9 @@ import { ExperimentsConcludeExperimentV2Request } from "./ExperimentsConcludeExp
 import { ExperimentsConcludeExperimentV2RequestData } from "./ExperimentsConcludeExperimentV2RequestData";
 import { ExperimentsConcludeExperimentV2RequestDataAttributes } from "./ExperimentsConcludeExperimentV2RequestDataAttributes";
 import { ExperimentsConfidenceInterval } from "./ExperimentsConfidenceInterval";
+import { ExperimentsCoveredExperimentV2DTOArray } from "./ExperimentsCoveredExperimentV2DTOArray";
+import { ExperimentsCoveredExperimentV2DTOData } from "./ExperimentsCoveredExperimentV2DTOData";
+import { ExperimentsCoveredExperimentV2DTODataAttributes } from "./ExperimentsCoveredExperimentV2DTODataAttributes";
 import { ExperimentsCreateBanditV2Request } from "./ExperimentsCreateBanditV2Request";
 import { ExperimentsCreateBanditV2RequestData } from "./ExperimentsCreateBanditV2RequestData";
 import { ExperimentsCreateBanditV2RequestDataAttributes } from "./ExperimentsCreateBanditV2RequestDataAttributes";
@@ -2441,6 +2446,10 @@ import { ExperimentsCreateExperimentV2RequestDataAttributesWarehouseExposureConf
 import { ExperimentsCreateExposureSQLModelV2Request } from "./ExperimentsCreateExposureSQLModelV2Request";
 import { ExperimentsCreateExposureSQLModelV2RequestData } from "./ExperimentsCreateExposureSQLModelV2RequestData";
 import { ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems } from "./ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems";
+import { ExperimentsCreateExternalHoldoutV2RequestAttributes } from "./ExperimentsCreateExternalHoldoutV2RequestAttributes";
+import { ExperimentsCreateHoldoutV2Request } from "./ExperimentsCreateHoldoutV2Request";
+import { ExperimentsCreateHoldoutV2RequestData } from "./ExperimentsCreateHoldoutV2RequestData";
+import { ExperimentsCreateManagedHoldoutV2RequestAttributes } from "./ExperimentsCreateManagedHoldoutV2RequestAttributes";
 import { ExperimentsCreateMetricCollectionV2Request } from "./ExperimentsCreateMetricCollectionV2Request";
 import { ExperimentsCreateMetricCollectionV2RequestData } from "./ExperimentsCreateMetricCollectionV2RequestData";
 import { ExperimentsCreateMetricCollectionV2RequestDataAttributes } from "./ExperimentsCreateMetricCollectionV2RequestDataAttributes";
@@ -2486,6 +2495,26 @@ import { ExperimentsExposureSQLModelV2DTOArray } from "./ExperimentsExposureSQLM
 import { ExperimentsExposureSQLModelV2DTOData } from "./ExperimentsExposureSQLModelV2DTOData";
 import { ExperimentsExposureSQLModelV2DTODataAttributes } from "./ExperimentsExposureSQLModelV2DTODataAttributes";
 import { ExperimentsExposureSQLModelV2DTODataAttributesItems } from "./ExperimentsExposureSQLModelV2DTODataAttributesItems";
+import { ExperimentsHoldoutAnalysisPlanV2Attributes } from "./ExperimentsHoldoutAnalysisPlanV2Attributes";
+import { ExperimentsHoldoutAnalysisPlanV2Data } from "./ExperimentsHoldoutAnalysisPlanV2Data";
+import { ExperimentsHoldoutAnalysisPlanV2MutationResponse } from "./ExperimentsHoldoutAnalysisPlanV2MutationResponse";
+import { ExperimentsHoldoutAnalysisPlanV2Request } from "./ExperimentsHoldoutAnalysisPlanV2Request";
+import { ExperimentsHoldoutAnalysisPlanV2RequestData } from "./ExperimentsHoldoutAnalysisPlanV2RequestData";
+import { ExperimentsHoldoutAnalysisPlanV2Response } from "./ExperimentsHoldoutAnalysisPlanV2Response";
+import { ExperimentsHoldoutConfigurationV2 } from "./ExperimentsHoldoutConfigurationV2";
+import { ExperimentsHoldoutMetricGroupMetricV2 } from "./ExperimentsHoldoutMetricGroupMetricV2";
+import { ExperimentsHoldoutMetricGroupV2 } from "./ExperimentsHoldoutMetricGroupV2";
+import { ExperimentsHoldoutResultsRefreshV2DTO } from "./ExperimentsHoldoutResultsRefreshV2DTO";
+import { ExperimentsHoldoutResultsRefreshV2DTOData } from "./ExperimentsHoldoutResultsRefreshV2DTOData";
+import { ExperimentsHoldoutResultsRefreshV2DTODataAttributes } from "./ExperimentsHoldoutResultsRefreshV2DTODataAttributes";
+import { ExperimentsHoldoutV2DTO } from "./ExperimentsHoldoutV2DTO";
+import { ExperimentsHoldoutV2DTOArray } from "./ExperimentsHoldoutV2DTOArray";
+import { ExperimentsHoldoutV2DTOData } from "./ExperimentsHoldoutV2DTOData";
+import { ExperimentsHoldoutV2DTODataAttributes } from "./ExperimentsHoldoutV2DTODataAttributes";
+import { ExperimentsHoldoutV2MutationResponse } from "./ExperimentsHoldoutV2MutationResponse";
+import { ExperimentsHoldoutVariantResultsV2DTOArray } from "./ExperimentsHoldoutVariantResultsV2DTOArray";
+import { ExperimentsHoldoutVariantResultsV2DTOData } from "./ExperimentsHoldoutVariantResultsV2DTOData";
+import { ExperimentsHoldoutVariantResultsV2DTODataAttributes } from "./ExperimentsHoldoutVariantResultsV2DTODataAttributes";
 import { ExperimentsInlineCondition } from "./ExperimentsInlineCondition";
 import { ExperimentsMeasureComparisonFilterInput } from "./ExperimentsMeasureComparisonFilterInput";
 import { ExperimentsMeasureNullFilterInput } from "./ExperimentsMeasureNullFilterInput";
@@ -2599,9 +2628,15 @@ import { ExperimentsTrafficSummaryV2DTO } from "./ExperimentsTrafficSummaryV2DTO
 import { ExperimentsTrafficSummaryV2DTOData } from "./ExperimentsTrafficSummaryV2DTOData";
 import { ExperimentsTrafficSummaryV2DTODataAttributes } from "./ExperimentsTrafficSummaryV2DTODataAttributes";
 import { ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems } from "./ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems";
+import { ExperimentsUpdateExperimentHoldoutOrderV2Request } from "./ExperimentsUpdateExperimentHoldoutOrderV2Request";
+import { ExperimentsUpdateExperimentHoldoutOrderV2RequestData } from "./ExperimentsUpdateExperimentHoldoutOrderV2RequestData";
+import { ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes } from "./ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes";
 import { ExperimentsUpdateExposureSQLModelV2RequestDataAttributes } from "./ExperimentsUpdateExposureSQLModelV2RequestDataAttributes";
 import { ExperimentsUpdateExposureSQLModelV2Response } from "./ExperimentsUpdateExposureSQLModelV2Response";
 import { ExperimentsUpdateExposureSQLModelV2ResponseMeta } from "./ExperimentsUpdateExposureSQLModelV2ResponseMeta";
+import { ExperimentsUpdateHoldoutV2Request } from "./ExperimentsUpdateHoldoutV2Request";
+import { ExperimentsUpdateHoldoutV2RequestData } from "./ExperimentsUpdateHoldoutV2RequestData";
+import { ExperimentsUpdateHoldoutV2RequestDataAttributes } from "./ExperimentsUpdateHoldoutV2RequestDataAttributes";
 import { ExperimentsUpdateMetricSQLModelV2RequestDataAttributes } from "./ExperimentsUpdateMetricSQLModelV2RequestDataAttributes";
 import { ExperimentsUpdateMetricSQLModelV2Response } from "./ExperimentsUpdateMetricSQLModelV2Response";
 import { ExperimentsUpdateMetricSQLModelV2ResponseMeta } from "./ExperimentsUpdateMetricSQLModelV2ResponseMeta";
@@ -9412,6 +9447,7 @@ const enumsMap: { [key: string]: any[] } = {
     "FAILED",
   ],
   ExperimentsExperimentDiagnosticsV2DTODataType: ["experiment-diagnostics"],
+  ExperimentsExperimentHoldoutOrderV2DTODataType: ["experiment-holdout-orders"],
   ExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType: [
     "GLOBAL",
     "SELECTIVE",
@@ -9448,6 +9484,28 @@ const enumsMap: { [key: string]: any[] } = {
     "CANCELLED",
     "UNKNOWN",
   ],
+  ExperimentsHoldoutFilterStatus: [
+    "PENDING",
+    "INCLUDING",
+    "WAITING_FOR_ANALYSIS",
+    "ANALYSING",
+    "COMPLETE",
+  ],
+  ExperimentsHoldoutFilterType: ["GLOBAL", "SELECTIVE"],
+  ExperimentsHoldoutInclude: ["configuration"],
+  ExperimentsHoldoutResultsPhase: ["preliminary", "primary"],
+  ExperimentsHoldoutResultsRefreshV2DTODataType: ["holdout-results-refresh"],
+  ExperimentsHoldoutV2DTODataAttributesState: [
+    "PENDING",
+    "INCLUDING",
+    "WAITING_FOR_ANALYSIS",
+    "ANALYSING",
+    "COMPLETE",
+    "ARCHIVED",
+    "UNKNOWN",
+  ],
+  ExperimentsHoldoutV2DTODataType: ["holdouts"],
+  ExperimentsHoldoutVariantResultsV2DTODataType: ["holdout-variant-results"],
   ExperimentsMeasureComparisonFilterInputOperation: [
     "=",
     "!=",
@@ -15824,6 +15882,10 @@ const typeMap: { [index: string]: any } = {
     ExperimentsAnalysisPlanWriteV2RequestDataAttributes,
   ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior:
     ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior,
+  ExperimentsAttachExperimentHoldoutV2Request:
+    ExperimentsAttachExperimentHoldoutV2Request,
+  ExperimentsAttachExperimentHoldoutV2RequestData:
+    ExperimentsAttachExperimentHoldoutV2RequestData,
   ExperimentsBanditBayesianPriorInputV2: ExperimentsBanditBayesianPriorInputV2,
   ExperimentsBanditBayesianPriorV2: ExperimentsBanditBayesianPriorV2,
   ExperimentsBanditConfidenceIntervalV2: ExperimentsBanditConfidenceIntervalV2,
@@ -15884,6 +15946,11 @@ const typeMap: { [index: string]: any } = {
   ExperimentsConcludeExperimentV2RequestDataAttributes:
     ExperimentsConcludeExperimentV2RequestDataAttributes,
   ExperimentsConfidenceInterval: ExperimentsConfidenceInterval,
+  ExperimentsCoveredExperimentV2DTOArray:
+    ExperimentsCoveredExperimentV2DTOArray,
+  ExperimentsCoveredExperimentV2DTOData: ExperimentsCoveredExperimentV2DTOData,
+  ExperimentsCoveredExperimentV2DTODataAttributes:
+    ExperimentsCoveredExperimentV2DTODataAttributes,
   ExperimentsCreateBanditV2Request: ExperimentsCreateBanditV2Request,
   ExperimentsCreateBanditV2RequestData: ExperimentsCreateBanditV2RequestData,
   ExperimentsCreateBanditV2RequestDataAttributes:
@@ -15929,6 +15996,12 @@ const typeMap: { [index: string]: any } = {
     ExperimentsCreateExposureSQLModelV2RequestData,
   ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems:
     ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems,
+  ExperimentsCreateExternalHoldoutV2RequestAttributes:
+    ExperimentsCreateExternalHoldoutV2RequestAttributes,
+  ExperimentsCreateHoldoutV2Request: ExperimentsCreateHoldoutV2Request,
+  ExperimentsCreateHoldoutV2RequestData: ExperimentsCreateHoldoutV2RequestData,
+  ExperimentsCreateManagedHoldoutV2RequestAttributes:
+    ExperimentsCreateManagedHoldoutV2RequestAttributes,
   ExperimentsCreateMetricCollectionV2Request:
     ExperimentsCreateMetricCollectionV2Request,
   ExperimentsCreateMetricCollectionV2RequestData:
@@ -16003,6 +16076,36 @@ const typeMap: { [index: string]: any } = {
     ExperimentsExposureSQLModelV2DTODataAttributes,
   ExperimentsExposureSQLModelV2DTODataAttributesItems:
     ExperimentsExposureSQLModelV2DTODataAttributesItems,
+  ExperimentsHoldoutAnalysisPlanV2Attributes:
+    ExperimentsHoldoutAnalysisPlanV2Attributes,
+  ExperimentsHoldoutAnalysisPlanV2Data: ExperimentsHoldoutAnalysisPlanV2Data,
+  ExperimentsHoldoutAnalysisPlanV2MutationResponse:
+    ExperimentsHoldoutAnalysisPlanV2MutationResponse,
+  ExperimentsHoldoutAnalysisPlanV2Request:
+    ExperimentsHoldoutAnalysisPlanV2Request,
+  ExperimentsHoldoutAnalysisPlanV2RequestData:
+    ExperimentsHoldoutAnalysisPlanV2RequestData,
+  ExperimentsHoldoutAnalysisPlanV2Response:
+    ExperimentsHoldoutAnalysisPlanV2Response,
+  ExperimentsHoldoutConfigurationV2: ExperimentsHoldoutConfigurationV2,
+  ExperimentsHoldoutMetricGroupMetricV2: ExperimentsHoldoutMetricGroupMetricV2,
+  ExperimentsHoldoutMetricGroupV2: ExperimentsHoldoutMetricGroupV2,
+  ExperimentsHoldoutResultsRefreshV2DTO: ExperimentsHoldoutResultsRefreshV2DTO,
+  ExperimentsHoldoutResultsRefreshV2DTOData:
+    ExperimentsHoldoutResultsRefreshV2DTOData,
+  ExperimentsHoldoutResultsRefreshV2DTODataAttributes:
+    ExperimentsHoldoutResultsRefreshV2DTODataAttributes,
+  ExperimentsHoldoutV2DTO: ExperimentsHoldoutV2DTO,
+  ExperimentsHoldoutV2DTOArray: ExperimentsHoldoutV2DTOArray,
+  ExperimentsHoldoutV2DTOData: ExperimentsHoldoutV2DTOData,
+  ExperimentsHoldoutV2DTODataAttributes: ExperimentsHoldoutV2DTODataAttributes,
+  ExperimentsHoldoutV2MutationResponse: ExperimentsHoldoutV2MutationResponse,
+  ExperimentsHoldoutVariantResultsV2DTOArray:
+    ExperimentsHoldoutVariantResultsV2DTOArray,
+  ExperimentsHoldoutVariantResultsV2DTOData:
+    ExperimentsHoldoutVariantResultsV2DTOData,
+  ExperimentsHoldoutVariantResultsV2DTODataAttributes:
+    ExperimentsHoldoutVariantResultsV2DTODataAttributes,
   ExperimentsInlineCondition: ExperimentsInlineCondition,
   ExperimentsMeasureComparisonFilterInput:
     ExperimentsMeasureComparisonFilterInput,
@@ -16184,12 +16287,22 @@ const typeMap: { [index: string]: any } = {
     ExperimentsTrafficSummaryV2DTODataAttributes,
   ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems:
     ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems,
+  ExperimentsUpdateExperimentHoldoutOrderV2Request:
+    ExperimentsUpdateExperimentHoldoutOrderV2Request,
+  ExperimentsUpdateExperimentHoldoutOrderV2RequestData:
+    ExperimentsUpdateExperimentHoldoutOrderV2RequestData,
+  ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes:
+    ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes,
   ExperimentsUpdateExposureSQLModelV2RequestDataAttributes:
     ExperimentsUpdateExposureSQLModelV2RequestDataAttributes,
   ExperimentsUpdateExposureSQLModelV2Response:
     ExperimentsUpdateExposureSQLModelV2Response,
   ExperimentsUpdateExposureSQLModelV2ResponseMeta:
     ExperimentsUpdateExposureSQLModelV2ResponseMeta,
+  ExperimentsUpdateHoldoutV2Request: ExperimentsUpdateHoldoutV2Request,
+  ExperimentsUpdateHoldoutV2RequestData: ExperimentsUpdateHoldoutV2RequestData,
+  ExperimentsUpdateHoldoutV2RequestDataAttributes:
+    ExperimentsUpdateHoldoutV2RequestDataAttributes,
   ExperimentsUpdateMetricSQLModelV2RequestDataAttributes:
     ExperimentsUpdateMetricSQLModelV2RequestDataAttributes,
   ExperimentsUpdateMetricSQLModelV2Response:
@@ -23451,6 +23564,10 @@ const oneOfMap: { [index: string]: string[] } = {
     "EventPipelineStatusRemapper",
     "EventPipelineStringBuilderProcessor",
     "EventPipelineVrlProcessor",
+  ],
+  ExperimentsCreateHoldoutV2RequestDataAttributes: [
+    "ExperimentsCreateManagedHoldoutV2RequestAttributes",
+    "ExperimentsCreateExternalHoldoutV2RequestAttributes",
   ],
   ExperimentsCreateMetricV2RequestDataAttributes: [
     "ExperimentsCreateMetricNumeratorAttributes",
