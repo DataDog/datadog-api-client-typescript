@@ -1347,7 +1347,6 @@ import { CostRecommendationData } from "./CostRecommendationData";
 import { CostRecommendationDataAttributes } from "./CostRecommendationDataAttributes";
 import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
-import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
 import { CostRecommendationWindow } from "./CostRecommendationWindow";
 import { CostTag } from "./CostTag";
 import { CostTagAttributes } from "./CostTagAttributes";
@@ -14541,7 +14540,6 @@ const typeMap: { [index: string]: any } = {
     CostRecommendationDataAttributesDailyCost,
   CostRecommendationDataAttributesPotentialDailySavings:
     CostRecommendationDataAttributesPotentialDailySavings,
-  CostRecommendationExtraField: CostRecommendationExtraField,
   CostRecommendationWindow: CostRecommendationWindow,
   CostTag: CostTag,
   CostTagAttributes: CostTagAttributes,

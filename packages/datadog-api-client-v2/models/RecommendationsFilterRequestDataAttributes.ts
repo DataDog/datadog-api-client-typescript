@@ -13,15 +13,6 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RecommendationsFilterRequestDataAttributes {
   /**
-   * Additional fields to return from the recommendation event's custom attributes, selected
-   * by dotted paths such as `tags.env` or wildcard patterns such as `*target*`.
-   * Arrays are traversed without indexes. Matched objects and arrays are returned whole.
-   * A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
-   * Deprecated: use `projection`, which keeps the structure of the selected fields.
-   * A request can't have both `extra_fields` and `projection`.
-   */
-  "extraFields"?: Array<string>;
-  /**
    * Filter expression applied to the recommendations. When supplied, this attribute overrides
    * `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter
    * is empty, it defaults to `*`. Scope, view, and pagination still apply.
@@ -48,8 +39,7 @@ export class RecommendationsFilterRequestDataAttributes {
    * A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`.
    * Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
    * selected fields in each element, and a path that ends on an object returns the whole object.
-   * The other attributes are still returned. A maximum of 256 paths can be requested. A request
-   * can't have both `projection` and `extra_fields`.
+   * The other attributes are still returned. A maximum of 256 paths can be requested.
    *
    * The default paths `@code_location.file_path`, `@actions.recommender.id`,
    * `@actions.ccm_work_item.id`, `@actions.ccm_work_item.key`, and `@actions.ccm_work_item.status`
@@ -98,10 +88,6 @@ export class RecommendationsFilterRequestDataAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
-    extraFields: {
-      baseName: "extra_fields",
-      type: "Array<string>",
-    },
     filter: {
       baseName: "filter",
       type: "string",
