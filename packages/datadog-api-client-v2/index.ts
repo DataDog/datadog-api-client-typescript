@@ -6720,6 +6720,7 @@ export { GpuBenchmarkRunComparisonData } from "./models/GpuBenchmarkRunCompariso
 export { GpuBenchmarkRunComparisonResponse } from "./models/GpuBenchmarkRunComparisonResponse";
 export { GpuBenchmarkRunComparisonType } from "./models/GpuBenchmarkRunComparisonType";
 export { GpuBenchmarkRunData } from "./models/GpuBenchmarkRunData";
+export { GpuBenchmarkRunImportRequest } from "./models/GpuBenchmarkRunImportRequest";
 export { GpuBenchmarkRunResponse } from "./models/GpuBenchmarkRunResponse";
 export { GpuBenchmarkRunSource } from "./models/GpuBenchmarkRunSource";
 export { GpuBenchmarkRunsResponse } from "./models/GpuBenchmarkRunsResponse";
