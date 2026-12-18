@@ -896,7 +896,9 @@ export {
 export {
   ExperimentsApiArchiveExperimentProtocolRequest,
   ExperimentsApiArchiveExposureSQLModelRequest,
+  ExperimentsApiAttachExperimentHoldoutRequest,
   ExperimentsApiCancelExperimentRequest,
+  ExperimentsApiCancelHoldoutRunRequest,
   ExperimentsApiConcludeExperimentRequest,
   ExperimentsApiCreateBanditRequest,
   ExperimentsApiCreateExperimentRequest,
@@ -904,6 +906,7 @@ export {
   ExperimentsApiCreateExperimentMetricGroupFromCollectionRequest,
   ExperimentsApiCreateExperimentProtocolRequest,
   ExperimentsApiCreateExposureSQLModelRequest,
+  ExperimentsApiCreateHoldoutRequest,
   ExperimentsApiCreateMetricRequest,
   ExperimentsApiCreateMetricCollectionRequest,
   ExperimentsApiCreateMetricSQLModelRequest,
@@ -912,9 +915,11 @@ export {
   ExperimentsApiDeleteExperimentRequest,
   ExperimentsApiDeleteExperimentMetricGroupRequest,
   ExperimentsApiDeleteExperimentProtocolRequest,
+  ExperimentsApiDeleteHoldoutRequest,
   ExperimentsApiDeleteMetricRequest,
   ExperimentsApiDeleteMetricCollectionRequest,
   ExperimentsApiDeleteSubjectTypeRequest,
+  ExperimentsApiDetachExperimentHoldoutRequest,
   ExperimentsApiGetBanditRequest,
   ExperimentsApiGetBanditResultsRequest,
   ExperimentsApiGetBanditTrafficSummaryRequest,
@@ -925,6 +930,9 @@ export {
   ExperimentsApiGetExperimentResultsRequest,
   ExperimentsApiGetExperimentTrafficSummaryRequest,
   ExperimentsApiGetExposureSQLModelRequest,
+  ExperimentsApiGetHoldoutRequest,
+  ExperimentsApiGetHoldoutAnalysisPlanRequest,
+  ExperimentsApiGetHoldoutResultsRequest,
   ExperimentsApiGetMetricRequest,
   ExperimentsApiGetMetricCollectionRequest,
   ExperimentsApiGetMetricSQLModelRequest,
@@ -936,6 +944,8 @@ export {
   ExperimentsApiListExperimentProtocolsRequest,
   ExperimentsApiListExperimentsRequest,
   ExperimentsApiListExposureSQLModelsRequest,
+  ExperimentsApiListHoldoutExperimentsRequest,
+  ExperimentsApiListHoldoutsRequest,
   ExperimentsApiListMetricCollectionsRequest,
   ExperimentsApiListMetricSQLModelsRequest,
   ExperimentsApiListMetricsRequest,
@@ -949,6 +959,7 @@ export {
   ExperimentsApiRefreshBanditRequest,
   ExperimentsApiRefreshExperimentResultsRequest,
   ExperimentsApiRefreshExperimentResultsForOrgRequest,
+  ExperimentsApiRefreshHoldoutResultsRequest,
   ExperimentsApiReplaceExperimentProtocolRequest,
   ExperimentsApiResumeBanditRequest,
   ExperimentsApiSetDefaultSubjectTypeRequest,
@@ -957,8 +968,11 @@ export {
   ExperimentsApiStopBanditRequest,
   ExperimentsApiUnarchiveExposureSQLModelRequest,
   ExperimentsApiUpdateExperimentAnalysisPlanAttributesRequest,
+  ExperimentsApiUpdateExperimentHoldoutOrderRequest,
   ExperimentsApiUpdateExperimentMetricGroupRequest,
   ExperimentsApiUpdateExposureSQLModelRequest,
+  ExperimentsApiUpdateHoldoutRequest,
+  ExperimentsApiUpdateHoldoutAnalysisPlanRequest,
   ExperimentsApiUpdateMetricRequest,
   ExperimentsApiUpdateMetricCollectionRequest,
   ExperimentsApiUpdateMetricSQLModelRequest,
@@ -5603,6 +5617,8 @@ export { ExperimentsAnalysisPlanWriteV2RequestData } from "./models/ExperimentsA
 export { ExperimentsAnalysisPlanWriteV2RequestDataAttributes } from "./models/ExperimentsAnalysisPlanWriteV2RequestDataAttributes";
 export { ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior } from "./models/ExperimentsAnalysisPlanWriteV2RequestDataAttributesBayesianPrior";
 export { ExperimentsAnalysisPlanWriteV2RequestDataType } from "./models/ExperimentsAnalysisPlanWriteV2RequestDataType";
+export { ExperimentsAttachExperimentHoldoutV2Request } from "./models/ExperimentsAttachExperimentHoldoutV2Request";
+export { ExperimentsAttachExperimentHoldoutV2RequestData } from "./models/ExperimentsAttachExperimentHoldoutV2RequestData";
 export { ExperimentsBanditArmDataStatus } from "./models/ExperimentsBanditArmDataStatus";
 export { ExperimentsBanditBayesianPriorInputV2 } from "./models/ExperimentsBanditBayesianPriorInputV2";
 export { ExperimentsBanditBayesianPriorV2 } from "./models/ExperimentsBanditBayesianPriorV2";
@@ -5665,6 +5681,9 @@ export { ExperimentsConcludeExperimentV2RequestData } from "./models/Experiments
 export { ExperimentsConcludeExperimentV2RequestDataAttributes } from "./models/ExperimentsConcludeExperimentV2RequestDataAttributes";
 export { ExperimentsConcludeExperimentV2RequestDataType } from "./models/ExperimentsConcludeExperimentV2RequestDataType";
 export { ExperimentsConfidenceInterval } from "./models/ExperimentsConfidenceInterval";
+export { ExperimentsCoveredExperimentV2DTOArray } from "./models/ExperimentsCoveredExperimentV2DTOArray";
+export { ExperimentsCoveredExperimentV2DTOData } from "./models/ExperimentsCoveredExperimentV2DTOData";
+export { ExperimentsCoveredExperimentV2DTODataAttributes } from "./models/ExperimentsCoveredExperimentV2DTODataAttributes";
 export { ExperimentsCreateBanditV2Request } from "./models/ExperimentsCreateBanditV2Request";
 export { ExperimentsCreateBanditV2RequestData } from "./models/ExperimentsCreateBanditV2RequestData";
 export { ExperimentsCreateBanditV2RequestDataAttributes } from "./models/ExperimentsCreateBanditV2RequestDataAttributes";
@@ -5691,6 +5710,11 @@ export { ExperimentsCreateExposureSQLModelV2Request } from "./models/Experiments
 export { ExperimentsCreateExposureSQLModelV2RequestData } from "./models/ExperimentsCreateExposureSQLModelV2RequestData";
 export { ExperimentsCreateExposureSQLModelV2RequestDataAttributesItemsColumnType } from "./models/ExperimentsCreateExposureSQLModelV2RequestDataAttributesItemsColumnType";
 export { ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems } from "./models/ExperimentsCreateExposureSQLModelV2RequestDataAttributesSubjectTypesItems";
+export { ExperimentsCreateExternalHoldoutV2RequestAttributes } from "./models/ExperimentsCreateExternalHoldoutV2RequestAttributes";
+export { ExperimentsCreateHoldoutV2Request } from "./models/ExperimentsCreateHoldoutV2Request";
+export { ExperimentsCreateHoldoutV2RequestData } from "./models/ExperimentsCreateHoldoutV2RequestData";
+export { ExperimentsCreateHoldoutV2RequestDataAttributes } from "./models/ExperimentsCreateHoldoutV2RequestDataAttributes";
+export { ExperimentsCreateManagedHoldoutV2RequestAttributes } from "./models/ExperimentsCreateManagedHoldoutV2RequestAttributes";
 export { ExperimentsCreateMetricCollectionV2Request } from "./models/ExperimentsCreateMetricCollectionV2Request";
 export { ExperimentsCreateMetricCollectionV2RequestData } from "./models/ExperimentsCreateMetricCollectionV2RequestData";
 export { ExperimentsCreateMetricCollectionV2RequestDataAttributes } from "./models/ExperimentsCreateMetricCollectionV2RequestDataAttributes";
@@ -5730,6 +5754,7 @@ export { ExperimentsExperimentDiagnosticsV2DTODataAttributesDiagnosticsItemsType
 export { ExperimentsExperimentDiagnosticsV2DTODataAttributesResult } from "./models/ExperimentsExperimentDiagnosticsV2DTODataAttributesResult";
 export { ExperimentsExperimentDiagnosticsV2DTODataAttributesState } from "./models/ExperimentsExperimentDiagnosticsV2DTODataAttributesState";
 export { ExperimentsExperimentDiagnosticsV2DTODataType } from "./models/ExperimentsExperimentDiagnosticsV2DTODataType";
+export { ExperimentsExperimentHoldoutOrderV2DTODataType } from "./models/ExperimentsExperimentHoldoutOrderV2DTODataType";
 export { ExperimentsExperimentHoldoutV2DTOArray } from "./models/ExperimentsExperimentHoldoutV2DTOArray";
 export { ExperimentsExperimentHoldoutV2DTOData } from "./models/ExperimentsExperimentHoldoutV2DTOData";
 export { ExperimentsExperimentHoldoutV2DTODataAttributes } from "./models/ExperimentsExperimentHoldoutV2DTODataAttributes";
@@ -5757,6 +5782,34 @@ export { ExperimentsExposureSQLModelV2DTOArray } from "./models/ExperimentsExpos
 export { ExperimentsExposureSQLModelV2DTOData } from "./models/ExperimentsExposureSQLModelV2DTOData";
 export { ExperimentsExposureSQLModelV2DTODataAttributes } from "./models/ExperimentsExposureSQLModelV2DTODataAttributes";
 export { ExperimentsExposureSQLModelV2DTODataAttributesItems } from "./models/ExperimentsExposureSQLModelV2DTODataAttributesItems";
+export { ExperimentsHoldoutAnalysisPlanV2Attributes } from "./models/ExperimentsHoldoutAnalysisPlanV2Attributes";
+export { ExperimentsHoldoutAnalysisPlanV2Data } from "./models/ExperimentsHoldoutAnalysisPlanV2Data";
+export { ExperimentsHoldoutAnalysisPlanV2MutationResponse } from "./models/ExperimentsHoldoutAnalysisPlanV2MutationResponse";
+export { ExperimentsHoldoutAnalysisPlanV2Request } from "./models/ExperimentsHoldoutAnalysisPlanV2Request";
+export { ExperimentsHoldoutAnalysisPlanV2RequestData } from "./models/ExperimentsHoldoutAnalysisPlanV2RequestData";
+export { ExperimentsHoldoutAnalysisPlanV2Response } from "./models/ExperimentsHoldoutAnalysisPlanV2Response";
+export { ExperimentsHoldoutConfigurationV2 } from "./models/ExperimentsHoldoutConfigurationV2";
+export { ExperimentsHoldoutFilterStatus } from "./models/ExperimentsHoldoutFilterStatus";
+export { ExperimentsHoldoutFilterType } from "./models/ExperimentsHoldoutFilterType";
+export { ExperimentsHoldoutInclude } from "./models/ExperimentsHoldoutInclude";
+export { ExperimentsHoldoutMetricGroupMetricV2 } from "./models/ExperimentsHoldoutMetricGroupMetricV2";
+export { ExperimentsHoldoutMetricGroupV2 } from "./models/ExperimentsHoldoutMetricGroupV2";
+export { ExperimentsHoldoutResultsPhase } from "./models/ExperimentsHoldoutResultsPhase";
+export { ExperimentsHoldoutResultsRefreshV2DTO } from "./models/ExperimentsHoldoutResultsRefreshV2DTO";
+export { ExperimentsHoldoutResultsRefreshV2DTOData } from "./models/ExperimentsHoldoutResultsRefreshV2DTOData";
+export { ExperimentsHoldoutResultsRefreshV2DTODataAttributes } from "./models/ExperimentsHoldoutResultsRefreshV2DTODataAttributes";
+export { ExperimentsHoldoutResultsRefreshV2DTODataType } from "./models/ExperimentsHoldoutResultsRefreshV2DTODataType";
+export { ExperimentsHoldoutV2DTO } from "./models/ExperimentsHoldoutV2DTO";
+export { ExperimentsHoldoutV2DTOArray } from "./models/ExperimentsHoldoutV2DTOArray";
+export { ExperimentsHoldoutV2DTOData } from "./models/ExperimentsHoldoutV2DTOData";
+export { ExperimentsHoldoutV2DTODataAttributes } from "./models/ExperimentsHoldoutV2DTODataAttributes";
+export { ExperimentsHoldoutV2DTODataAttributesState } from "./models/ExperimentsHoldoutV2DTODataAttributesState";
+export { ExperimentsHoldoutV2DTODataType } from "./models/ExperimentsHoldoutV2DTODataType";
+export { ExperimentsHoldoutV2MutationResponse } from "./models/ExperimentsHoldoutV2MutationResponse";
+export { ExperimentsHoldoutVariantResultsV2DTOArray } from "./models/ExperimentsHoldoutVariantResultsV2DTOArray";
+export { ExperimentsHoldoutVariantResultsV2DTOData } from "./models/ExperimentsHoldoutVariantResultsV2DTOData";
+export { ExperimentsHoldoutVariantResultsV2DTODataAttributes } from "./models/ExperimentsHoldoutVariantResultsV2DTODataAttributes";
+export { ExperimentsHoldoutVariantResultsV2DTODataType } from "./models/ExperimentsHoldoutVariantResultsV2DTODataType";
 export { ExperimentsInlineCondition } from "./models/ExperimentsInlineCondition";
 export { ExperimentsMeasureComparisonFilterInput } from "./models/ExperimentsMeasureComparisonFilterInput";
 export { ExperimentsMeasureComparisonFilterInputOperation } from "./models/ExperimentsMeasureComparisonFilterInputOperation";
@@ -5891,10 +5944,16 @@ export { ExperimentsTrafficSummaryV2DTOData } from "./models/ExperimentsTrafficS
 export { ExperimentsTrafficSummaryV2DTODataAttributes } from "./models/ExperimentsTrafficSummaryV2DTODataAttributes";
 export { ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems } from "./models/ExperimentsTrafficSummaryV2DTODataAttributesVariantsItems";
 export { ExperimentsTrafficSummaryV2DTODataType } from "./models/ExperimentsTrafficSummaryV2DTODataType";
+export { ExperimentsUpdateExperimentHoldoutOrderV2Request } from "./models/ExperimentsUpdateExperimentHoldoutOrderV2Request";
+export { ExperimentsUpdateExperimentHoldoutOrderV2RequestData } from "./models/ExperimentsUpdateExperimentHoldoutOrderV2RequestData";
+export { ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes } from "./models/ExperimentsUpdateExperimentHoldoutOrderV2RequestDataAttributes";
 export { ExperimentsUpdateExposureSQLModelV2RequestDataAttributes } from "./models/ExperimentsUpdateExposureSQLModelV2RequestDataAttributes";
 export { ExperimentsUpdateExposureSQLModelV2RequestDataType } from "./models/ExperimentsUpdateExposureSQLModelV2RequestDataType";
 export { ExperimentsUpdateExposureSQLModelV2Response } from "./models/ExperimentsUpdateExposureSQLModelV2Response";
 export { ExperimentsUpdateExposureSQLModelV2ResponseMeta } from "./models/ExperimentsUpdateExposureSQLModelV2ResponseMeta";
+export { ExperimentsUpdateHoldoutV2Request } from "./models/ExperimentsUpdateHoldoutV2Request";
+export { ExperimentsUpdateHoldoutV2RequestData } from "./models/ExperimentsUpdateHoldoutV2RequestData";
+export { ExperimentsUpdateHoldoutV2RequestDataAttributes } from "./models/ExperimentsUpdateHoldoutV2RequestDataAttributes";
 export { ExperimentsUpdateMetricSQLModelV2RequestDataAttributes } from "./models/ExperimentsUpdateMetricSQLModelV2RequestDataAttributes";
 export { ExperimentsUpdateMetricSQLModelV2RequestDataType } from "./models/ExperimentsUpdateMetricSQLModelV2RequestDataType";
 export { ExperimentsUpdateMetricSQLModelV2Response } from "./models/ExperimentsUpdateMetricSQLModelV2Response";

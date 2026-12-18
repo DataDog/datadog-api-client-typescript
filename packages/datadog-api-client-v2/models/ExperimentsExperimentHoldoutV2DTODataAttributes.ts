@@ -26,7 +26,7 @@ export class ExperimentsExperimentHoldoutV2DTODataAttributes {
    */
   "key"?: string;
   /**
-   * Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+   * Deprecated: use `uses_datadog_feature_flags` instead. Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
    */
   "kind"?: ExperimentsExperimentHoldoutV2DTODataAttributesKind;
   /**
@@ -41,6 +41,10 @@ export class ExperimentsExperimentHoldoutV2DTODataAttributes {
    * Share of subjects the holdout holds back, from 0 to 1.
    */
   "trafficAllocation"?: number;
+  /**
+   * Whether Datadog serves this holdout through its feature flags. When false, your flagging system serves the holdout and Datadog analyzes its exposures.
+   */
+  "usesDatadogFeatureFlags"?: boolean;
 
   /**
    * A container for additional, undeclared properties.
@@ -87,6 +91,10 @@ export class ExperimentsExperimentHoldoutV2DTODataAttributes {
       baseName: "traffic_allocation",
       type: "number",
       format: "double",
+    },
+    usesDatadogFeatureFlags: {
+      baseName: "uses_datadog_feature_flags",
+      type: "boolean",
     },
     additionalProperties: {
       baseName: "additionalProperties",

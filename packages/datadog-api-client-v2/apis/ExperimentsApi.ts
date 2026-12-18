@@ -20,6 +20,7 @@ import { Int64Input } from "../../datadog-api-client-common/util";
 import { ExperimentsAnalysisPlanV2DTO } from "../models/ExperimentsAnalysisPlanV2DTO";
 import { ExperimentsAnalysisPlanV2MutationResponse } from "../models/ExperimentsAnalysisPlanV2MutationResponse";
 import { ExperimentsAnalysisPlanWriteV2Request } from "../models/ExperimentsAnalysisPlanWriteV2Request";
+import { ExperimentsAttachExperimentHoldoutV2Request } from "../models/ExperimentsAttachExperimentHoldoutV2Request";
 import { ExperimentsBanditPolicyHistoryV2DTOArray } from "../models/ExperimentsBanditPolicyHistoryV2DTOArray";
 import { ExperimentsBanditRefreshV2DTO } from "../models/ExperimentsBanditRefreshV2DTO";
 import { ExperimentsBanditResultsV2DTO } from "../models/ExperimentsBanditResultsV2DTO";
@@ -28,11 +29,13 @@ import { ExperimentsBanditV2DTO } from "../models/ExperimentsBanditV2DTO";
 import { ExperimentsBanditV2ListDTOArray } from "../models/ExperimentsBanditV2ListDTOArray";
 import { ExperimentsCancelExperimentV2Request } from "../models/ExperimentsCancelExperimentV2Request";
 import { ExperimentsConcludeExperimentV2Request } from "../models/ExperimentsConcludeExperimentV2Request";
+import { ExperimentsCoveredExperimentV2DTOArray } from "../models/ExperimentsCoveredExperimentV2DTOArray";
 import { ExperimentsCreateBanditV2Request } from "../models/ExperimentsCreateBanditV2Request";
 import { ExperimentsCreateExperimentMetricGroupV2Request } from "../models/ExperimentsCreateExperimentMetricGroupV2Request";
 import { ExperimentsCreateExperimentProtocolRequest } from "../models/ExperimentsCreateExperimentProtocolRequest";
 import { ExperimentsCreateExperimentV2Request } from "../models/ExperimentsCreateExperimentV2Request";
 import { ExperimentsCreateExposureSQLModelV2Request } from "../models/ExperimentsCreateExposureSQLModelV2Request";
+import { ExperimentsCreateHoldoutV2Request } from "../models/ExperimentsCreateHoldoutV2Request";
 import { ExperimentsCreateMetricCollectionV2Request } from "../models/ExperimentsCreateMetricCollectionV2Request";
 import { ExperimentsCreateMetricSQLModelV2Request } from "../models/ExperimentsCreateMetricSQLModelV2Request";
 import { ExperimentsCreateMetricV2Request } from "../models/ExperimentsCreateMetricV2Request";
@@ -45,6 +48,18 @@ import { ExperimentsExperimentV2DTO } from "../models/ExperimentsExperimentV2DTO
 import { ExperimentsExperimentV2ListDTOArray } from "../models/ExperimentsExperimentV2ListDTOArray";
 import { ExperimentsExposureSQLModelV2DTO } from "../models/ExperimentsExposureSQLModelV2DTO";
 import { ExperimentsExposureSQLModelV2DTOArray } from "../models/ExperimentsExposureSQLModelV2DTOArray";
+import { ExperimentsHoldoutAnalysisPlanV2MutationResponse } from "../models/ExperimentsHoldoutAnalysisPlanV2MutationResponse";
+import { ExperimentsHoldoutAnalysisPlanV2Request } from "../models/ExperimentsHoldoutAnalysisPlanV2Request";
+import { ExperimentsHoldoutAnalysisPlanV2Response } from "../models/ExperimentsHoldoutAnalysisPlanV2Response";
+import { ExperimentsHoldoutFilterStatus } from "../models/ExperimentsHoldoutFilterStatus";
+import { ExperimentsHoldoutFilterType } from "../models/ExperimentsHoldoutFilterType";
+import { ExperimentsHoldoutInclude } from "../models/ExperimentsHoldoutInclude";
+import { ExperimentsHoldoutResultsPhase } from "../models/ExperimentsHoldoutResultsPhase";
+import { ExperimentsHoldoutResultsRefreshV2DTO } from "../models/ExperimentsHoldoutResultsRefreshV2DTO";
+import { ExperimentsHoldoutV2DTO } from "../models/ExperimentsHoldoutV2DTO";
+import { ExperimentsHoldoutV2DTOArray } from "../models/ExperimentsHoldoutV2DTOArray";
+import { ExperimentsHoldoutV2MutationResponse } from "../models/ExperimentsHoldoutV2MutationResponse";
+import { ExperimentsHoldoutVariantResultsV2DTOArray } from "../models/ExperimentsHoldoutVariantResultsV2DTOArray";
 import { ExperimentsMetricCollectionV2DTO } from "../models/ExperimentsMetricCollectionV2DTO";
 import { ExperimentsMetricCollectionV2DTOArray } from "../models/ExperimentsMetricCollectionV2DTOArray";
 import { ExperimentsMetricSQLModelV2DTO } from "../models/ExperimentsMetricSQLModelV2DTO";
@@ -69,7 +84,9 @@ import { ExperimentsStopBanditV2Request } from "../models/ExperimentsStopBanditV
 import { ExperimentsSubjectTypeV2DTO } from "../models/ExperimentsSubjectTypeV2DTO";
 import { ExperimentsSubjectTypeV2DTOArray } from "../models/ExperimentsSubjectTypeV2DTOArray";
 import { ExperimentsTrafficSummaryV2DTO } from "../models/ExperimentsTrafficSummaryV2DTO";
+import { ExperimentsUpdateExperimentHoldoutOrderV2Request } from "../models/ExperimentsUpdateExperimentHoldoutOrderV2Request";
 import { ExperimentsUpdateExposureSQLModelV2Response } from "../models/ExperimentsUpdateExposureSQLModelV2Response";
+import { ExperimentsUpdateHoldoutV2Request } from "../models/ExperimentsUpdateHoldoutV2Request";
 import { ExperimentsUpdateMetricSQLModelV2Response } from "../models/ExperimentsUpdateMetricSQLModelV2Response";
 import { ExperimentsUpdateMetricV2Request } from "../models/ExperimentsUpdateMetricV2Request";
 import { ExperimentsVariantResultsV2DTOArray } from "../models/ExperimentsVariantResultsV2DTOArray";
@@ -166,6 +183,67 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async attachExperimentHoldout(
+    experimentId: string,
+    body: ExperimentsAttachExperimentHoldoutV2Request,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'experimentId' is not null or undefined
+    if (experimentId === null || experimentId === undefined) {
+      throw new RequiredError("experimentId", "attachExperimentHoldout");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "attachExperimentHoldout");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/{experiment_id}/holdouts".replace(
+      "{experiment_id}",
+      encodeURIComponent(String(experimentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.attachExperimentHoldout")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ExperimentsAttachExperimentHoldoutV2Request",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async cancelExperiment(
     experimentId: string,
     body: ExperimentsCancelExperimentV2Request,
@@ -216,6 +294,46 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async cancelHoldoutRun(
+    holdoutId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "cancelHoldoutRun");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/runs/cancel".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.cancelHoldoutRun")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -598,6 +716,54 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
         "ExperimentsCreateExposureSQLModelV2Request",
         ""
       ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createHoldout(
+    body: ExperimentsCreateHoldoutV2Request,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createHoldout");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/holdouts";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.createHoldout")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "ExperimentsCreateHoldoutV2Request", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -997,6 +1163,45 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteHoldout(
+    holdoutId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "deleteHoldout");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/holdouts/{holdout_id}".replace(
+      "{holdout_id}",
+      encodeURIComponent(String(holdoutId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.deleteHoldout")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteMetric(
     metricId: string,
     _options?: Configuration
@@ -1097,6 +1302,51 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
     // Make Request Context
     const requestContext = _config
       .getServer("v2.ExperimentsApi.deleteSubjectType")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async detachExperimentHoldout(
+    experimentId: string,
+    holdoutId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'experimentId' is not null or undefined
+    if (experimentId === null || experimentId === undefined) {
+      throw new RequiredError("experimentId", "detachExperimentHoldout");
+    }
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "detachExperimentHoldout");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/{experiment_id}/holdouts/{holdout_id}"
+        .replace("{experiment_id}", encodeURIComponent(String(experimentId)))
+        .replace("{holdout_id}", encodeURIComponent(String(holdoutId)));
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.detachExperimentHoldout")
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -1562,6 +1812,150 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
         "include",
         ObjectSerializer.serialize(include, "Array<string>", ""),
         "multi"
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getHoldout(
+    holdoutId: string,
+    include?: ExperimentsHoldoutInclude,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "getHoldout");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/holdouts/{holdout_id}".replace(
+      "{holdout_id}",
+      encodeURIComponent(String(holdoutId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.getHoldout")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "ExperimentsHoldoutInclude", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getHoldoutAnalysisPlan(
+    holdoutId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "getHoldoutAnalysisPlan");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.getHoldoutAnalysisPlan")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getHoldoutResults(
+    holdoutId: string,
+    phase: ExperimentsHoldoutResultsPhase,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "getHoldoutResults");
+    }
+
+    // verify required parameter 'phase' is not null or undefined
+    if (phase === null || phase === undefined) {
+      throw new RequiredError("phase", "getHoldoutResults");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/results".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.getHoldoutResults")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (phase !== undefined) {
+      requestContext.setQueryParam(
+        "phase",
+        ObjectSerializer.serialize(phase, "ExperimentsHoldoutResultsPhase", ""),
+        ""
       );
     }
 
@@ -2298,6 +2692,176 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "search",
         ObjectSerializer.serialize(search, "string", ""),
+        ""
+      );
+    }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listHoldoutExperiments(
+    holdoutId: string,
+    pageOffset?: Int64Input,
+    pageLimit?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "listHoldoutExperiments");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/experiments".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.listHoldoutExperiments")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageOffset !== undefined) {
+      requestContext.setQueryParam(
+        "page[offset]",
+        ObjectSerializer.serialize(pageOffset, "number", "int64"),
+        ""
+      );
+    }
+    if (pageLimit !== undefined) {
+      requestContext.setQueryParam(
+        "page[limit]",
+        ObjectSerializer.serialize(pageLimit, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listHoldouts(
+    pageOffset?: Int64Input,
+    pageLimit?: Int64Input,
+    search?: string,
+    status?: Array<ExperimentsHoldoutFilterStatus>,
+    usesDatadogFeatureFlags?: boolean,
+    type?: Array<ExperimentsHoldoutFilterType>,
+    subjectTypeId?: Array<string>,
+    eligibleForExperimentId?: string,
+    sort?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/holdouts";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.listHoldouts")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageOffset !== undefined) {
+      requestContext.setQueryParam(
+        "page[offset]",
+        ObjectSerializer.serialize(pageOffset, "number", "int64"),
+        ""
+      );
+    }
+    if (pageLimit !== undefined) {
+      requestContext.setQueryParam(
+        "page[limit]",
+        ObjectSerializer.serialize(pageLimit, "number", "int64"),
+        ""
+      );
+    }
+    if (search !== undefined) {
+      requestContext.setQueryParam(
+        "search",
+        ObjectSerializer.serialize(search, "string", ""),
+        ""
+      );
+    }
+    if (status !== undefined) {
+      requestContext.setQueryParam(
+        "status",
+        ObjectSerializer.serialize(
+          status,
+          "Array<ExperimentsHoldoutFilterStatus>",
+          ""
+        ),
+        "multi"
+      );
+    }
+    if (usesDatadogFeatureFlags !== undefined) {
+      requestContext.setQueryParam(
+        "uses_datadog_feature_flags",
+        ObjectSerializer.serialize(usesDatadogFeatureFlags, "boolean", ""),
+        ""
+      );
+    }
+    if (type !== undefined) {
+      requestContext.setQueryParam(
+        "type",
+        ObjectSerializer.serialize(
+          type,
+          "Array<ExperimentsHoldoutFilterType>",
+          ""
+        ),
+        "multi"
+      );
+    }
+    if (subjectTypeId !== undefined) {
+      requestContext.setQueryParam(
+        "subject_type_id",
+        ObjectSerializer.serialize(subjectTypeId, "Array<string>", "uuid"),
+        "multi"
+      );
+    }
+    if (eligibleForExperimentId !== undefined) {
+      requestContext.setQueryParam(
+        "eligible_for_experiment_id",
+        ObjectSerializer.serialize(eligibleForExperimentId, "string", "uuid"),
         ""
       );
     }
@@ -3075,6 +3639,56 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async refreshHoldoutResults(
+    holdoutId: string,
+    fullRefresh?: boolean,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "refreshHoldoutResults");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/results/refresh".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.refreshHoldoutResults")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (fullRefresh !== undefined) {
+      requestContext.setQueryParam(
+        "full_refresh",
+        ObjectSerializer.serialize(fullRefresh, "boolean", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async replaceExperimentProtocol(
     protocolId: string,
     body: ExperimentsReplaceExperimentProtocolRequest,
@@ -3502,6 +4116,67 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateExperimentHoldoutOrder(
+    experimentId: string,
+    body: ExperimentsUpdateExperimentHoldoutOrderV2Request,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'experimentId' is not null or undefined
+    if (experimentId === null || experimentId === undefined) {
+      throw new RequiredError("experimentId", "updateExperimentHoldoutOrder");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateExperimentHoldoutOrder");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/{experiment_id}/holdouts".replace(
+      "{experiment_id}",
+      encodeURIComponent(String(experimentId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.updateExperimentHoldoutOrder")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ExperimentsUpdateExperimentHoldoutOrderV2Request",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateExperimentMetricGroup(
     experimentId: string,
     metricGroupId: string,
@@ -3627,6 +4302,125 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "ExperimentsCreateExposureSQLModelV2Request",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateHoldout(
+    holdoutId: string,
+    body: ExperimentsUpdateHoldoutV2Request,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "updateHoldout");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateHoldout");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/experiments/holdouts/{holdout_id}".replace(
+      "{holdout_id}",
+      encodeURIComponent(String(holdoutId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.updateHoldout")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "ExperimentsUpdateHoldoutV2Request", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateHoldoutAnalysisPlan(
+    holdoutId: string,
+    body: ExperimentsHoldoutAnalysisPlanV2Request,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'holdoutId' is not null or undefined
+    if (holdoutId === null || holdoutId === undefined) {
+      throw new RequiredError("holdoutId", "updateHoldoutAnalysisPlan");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateHoldoutAnalysisPlan");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/holdouts/{holdout_id}/analysis-plan".replace(
+        "{holdout_id}",
+        encodeURIComponent(String(holdoutId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.updateHoldoutAnalysisPlan")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ExperimentsHoldoutAnalysisPlanV2Request",
         ""
       ),
       contentType,
@@ -3983,10 +4777,133 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to attachExperimentHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async attachExperimentHoldout(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 415 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to cancelExperiment
    * @throws ApiException if the response code was not in [200, 299]
    */
   public async cancelExperiment(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to cancelHoldoutRun
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async cancelHoldoutRun(response: ResponseContext): Promise<void> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
@@ -4607,6 +5524,89 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createHoldout(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutV2DTO> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: ExperimentsHoldoutV2DTO = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTO",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTO;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 415 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutV2DTO = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTO",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTO;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createMetric
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -5179,6 +6179,66 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteHoldout(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteMetric
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -5304,6 +6364,68 @@ export class ExperimentsApiResponseProcessor {
    * @throws ApiException if the response code was not in [200, 299]
    */
   public async deleteSubjectType(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to detachExperimentHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async detachExperimentHoldout(
+    response: ResponseContext
+  ): Promise<void> {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
@@ -6169,6 +7291,256 @@ export class ExperimentsApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as ExperimentsExposureSQLModelV2DTO;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getHoldout(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutV2DTO> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutV2DTO = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTO",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTO;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutV2DTO = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTO",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTO;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getHoldoutAnalysisPlan
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getHoldoutAnalysisPlan(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutAnalysisPlanV2Response> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutAnalysisPlanV2Response =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutAnalysisPlanV2Response",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutAnalysisPlanV2Response;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutAnalysisPlanV2Response =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutAnalysisPlanV2Response",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutAnalysisPlanV2Response;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getHoldoutResults
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getHoldoutResults(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutVariantResultsV2DTOArray> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutVariantResultsV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutVariantResultsV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutVariantResultsV2DTOArray;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutVariantResultsV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutVariantResultsV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutVariantResultsV2DTOArray;
       return body;
     }
 
@@ -7072,6 +8444,170 @@ export class ExperimentsApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as ExperimentsExposureSQLModelV2DTOArray;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listHoldoutExperiments
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listHoldoutExperiments(
+    response: ResponseContext
+  ): Promise<ExperimentsCoveredExperimentV2DTOArray> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsCoveredExperimentV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsCoveredExperimentV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsCoveredExperimentV2DTOArray;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsCoveredExperimentV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsCoveredExperimentV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsCoveredExperimentV2DTOArray;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listHoldouts
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listHoldouts(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutV2DTOArray> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutV2DTOArray = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTOArray",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTOArray;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutV2DTOArray = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ExperimentsHoldoutV2DTOArray",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ExperimentsHoldoutV2DTOArray;
       return body;
     }
 
@@ -8140,6 +9676,90 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to refreshHoldoutResults
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async refreshHoldoutResults(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutResultsRefreshV2DTO> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 202) {
+      const body: ExperimentsHoldoutResultsRefreshV2DTO =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutResultsRefreshV2DTO",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutResultsRefreshV2DTO;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutResultsRefreshV2DTO =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutResultsRefreshV2DTO",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutResultsRefreshV2DTO;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to replaceExperimentProtocol
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -8672,6 +10292,91 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateExperimentHoldoutOrder
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateExperimentHoldoutOrder(
+    response: ResponseContext
+  ): Promise<ExperimentsExperimentHoldoutV2DTOArray> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsExperimentHoldoutV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsExperimentHoldoutV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsExperimentHoldoutV2DTOArray;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 415 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsExperimentHoldoutV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsExperimentHoldoutV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsExperimentHoldoutV2DTOArray;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateExperimentMetricGroup
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -8828,6 +10533,176 @@ export class ExperimentsApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as ExperimentsUpdateExposureSQLModelV2Response;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateHoldout
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateHoldout(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutV2MutationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutV2MutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutV2MutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutV2MutationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 415 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutV2MutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutV2MutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutV2MutationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateHoldoutAnalysisPlan
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateHoldoutAnalysisPlan(
+    response: ResponseContext
+  ): Promise<ExperimentsHoldoutAnalysisPlanV2MutationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsHoldoutAnalysisPlanV2MutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutAnalysisPlanV2MutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutAnalysisPlanV2MutationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 415 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsHoldoutAnalysisPlanV2MutationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsHoldoutAnalysisPlanV2MutationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsHoldoutAnalysisPlanV2MutationResponse;
       return body;
     }
 
@@ -9112,6 +10987,19 @@ export interface ExperimentsApiArchiveExposureSQLModelRequest {
   exposureSqlModelId: string;
 }
 
+export interface ExperimentsApiAttachExperimentHoldoutRequest {
+  /**
+   * The UUID of the experiment.
+   * @type string
+   */
+  experimentId: string;
+  /**
+   * Holdout resource identifier to attach.
+   * @type ExperimentsAttachExperimentHoldoutV2Request
+   */
+  body: ExperimentsAttachExperimentHoldoutV2Request;
+}
+
 export interface ExperimentsApiCancelExperimentRequest {
   /**
    * The UUID of the experiment.
@@ -9122,6 +11010,14 @@ export interface ExperimentsApiCancelExperimentRequest {
    * @type ExperimentsCancelExperimentV2Request
    */
   body: ExperimentsCancelExperimentV2Request;
+}
+
+export interface ExperimentsApiCancelHoldoutRunRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
 }
 
 export interface ExperimentsApiConcludeExperimentRequest {
@@ -9187,6 +11083,14 @@ export interface ExperimentsApiCreateExposureSQLModelRequest {
    * @type ExperimentsCreateExposureSQLModelV2Request
    */
   body: ExperimentsCreateExposureSQLModelV2Request;
+}
+
+export interface ExperimentsApiCreateHoldoutRequest {
+  /**
+   * Holdout creation payload.
+   * @type ExperimentsCreateHoldoutV2Request
+   */
+  body: ExperimentsCreateHoldoutV2Request;
 }
 
 export interface ExperimentsApiCreateMetricRequest {
@@ -9259,6 +11163,14 @@ export interface ExperimentsApiDeleteExperimentProtocolRequest {
   expectedUpdatedAt?: string;
 }
 
+export interface ExperimentsApiDeleteHoldoutRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+}
+
 export interface ExperimentsApiDeleteMetricRequest {
   /**
    * The UUID of the metric.
@@ -9281,6 +11193,19 @@ export interface ExperimentsApiDeleteSubjectTypeRequest {
    * @type string
    */
   subjectTypeId: string;
+}
+
+export interface ExperimentsApiDetachExperimentHoldoutRequest {
+  /**
+   * The UUID of the experiment.
+   * @type string
+   */
+  experimentId: string;
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
 }
 
 export interface ExperimentsApiGetBanditRequest {
@@ -9387,6 +11312,40 @@ export interface ExperimentsApiGetExposureSQLModelRequest {
    * @type Array<string>
    */
   include?: Array<string>;
+}
+
+export interface ExperimentsApiGetHoldoutRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Include writable configuration. Requires view access to the primary analysis and its configured metrics.
+   * @type ExperimentsHoldoutInclude
+   */
+  include?: ExperimentsHoldoutInclude;
+}
+
+export interface ExperimentsApiGetHoldoutAnalysisPlanRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+}
+
+export interface ExperimentsApiGetHoldoutResultsRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Holdout analysis phase (`preliminary` or `primary`). Specify exactly one value; there is no default.
+   * @type ExperimentsHoldoutResultsPhase
+   */
+  phase: ExperimentsHoldoutResultsPhase;
 }
 
 export interface ExperimentsApiGetMetricRequest {
@@ -9667,6 +11626,72 @@ export interface ExperimentsApiListExposureSQLModelsRequest {
   sort?: string;
 }
 
+export interface ExperimentsApiListHoldoutExperimentsRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+   * @type Int64Input
+   */
+  pageOffset?: Int64Input;
+  /**
+   * Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50.
+   * @type Int64Input
+   */
+  pageLimit?: Int64Input;
+}
+
+export interface ExperimentsApiListHoldoutsRequest {
+  /**
+   * Number of visible rows to skip for pagination. Defaults to 0 when omitted.
+   * @type Int64Input
+   */
+  pageOffset?: Int64Input;
+  /**
+   * Maximum number of visible rows to return. Defaults to 25 when omitted, and values greater than 50 are capped at 50. The response includes `meta.page` (with `total`) and pagination links.
+   * @type Int64Input
+   */
+  pageLimit?: Int64Input;
+  /**
+   * Match a substring of the holdout name, ignoring case.
+   * @type string
+   */
+  search?: string;
+  /**
+   * Filter by holdout lifecycle status. Repeat this parameter to match any supplied status.
+   * @type Array<ExperimentsHoldoutFilterStatus>
+   */
+  status?: Array<ExperimentsHoldoutFilterStatus>;
+  /**
+   * Filter by whether Datadog serves the holdout through its feature flags (`true` for Datadog-served holdouts, `false` for holdouts served by your own flagging system).
+   * @type boolean
+   */
+  usesDatadogFeatureFlags?: boolean;
+  /**
+   * Filter managed holdouts by coverage type (`GLOBAL` or `SELECTIVE`). Repeat this parameter to match any supplied type.
+   * @type Array<ExperimentsHoldoutFilterType>
+   */
+  type?: Array<ExperimentsHoldoutFilterType>;
+  /**
+   * Filter by subject type UUID. Repeat this parameter to match any supplied subject type.
+   * @type Array<string>
+   */
+  subjectTypeId?: Array<string>;
+  /**
+   * Return holdouts eligible for this experiment UUID. Requires view access to the experiment.
+   * @type string
+   */
+  eligibleForExperimentId?: string;
+  /**
+   * Sort by one of `name`, `state`, `subject_type`, `timeframe`, `type`, or `traffic_allocation`. Prefix the field with `-` for descending order.
+   * @type string
+   */
+  sort?: string;
+}
+
 export interface ExperimentsApiListMetricCollectionsRequest {
   /**
    * Optional fields to include. Repeat this parameter to request several fields. `counts` adds metric_count.
@@ -9879,6 +11904,19 @@ export interface ExperimentsApiRefreshExperimentResultsForOrgRequest {
   fullRefresh?: boolean;
 }
 
+export interface ExperimentsApiRefreshHoldoutResultsRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Set to `true` to request a full rebuild. Otherwise request an incremental refresh.
+   * @type boolean
+   */
+  fullRefresh?: boolean;
+}
+
 export interface ExperimentsApiReplaceExperimentProtocolRequest {
   /**
    * The UUID of the protocol.
@@ -9964,6 +12002,19 @@ export interface ExperimentsApiUpdateExperimentAnalysisPlanAttributesRequest {
   body: ExperimentsAnalysisPlanWriteV2Request;
 }
 
+export interface ExperimentsApiUpdateExperimentHoldoutOrderRequest {
+  /**
+   * The UUID of the experiment.
+   * @type string
+   */
+  experimentId: string;
+  /**
+   * Ordered list of managed selective holdout UUIDs.
+   * @type ExperimentsUpdateExperimentHoldoutOrderV2Request
+   */
+  body: ExperimentsUpdateExperimentHoldoutOrderV2Request;
+}
+
 export interface ExperimentsApiUpdateExperimentMetricGroupRequest {
   /**
    * The UUID of the experiment.
@@ -9997,6 +12048,32 @@ export interface ExperimentsApiUpdateExposureSQLModelRequest {
    * @type Array<string>
    */
   include?: Array<string>;
+}
+
+export interface ExperimentsApiUpdateHoldoutRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Holdout update payload.
+   * @type ExperimentsUpdateHoldoutV2Request
+   */
+  body: ExperimentsUpdateHoldoutV2Request;
+}
+
+export interface ExperimentsApiUpdateHoldoutAnalysisPlanRequest {
+  /**
+   * The UUID of the holdout.
+   * @type string
+   */
+  holdoutId: string;
+  /**
+   * Holdout analysis plan update payload.
+   * @type ExperimentsHoldoutAnalysisPlanV2Request
+   */
+  body: ExperimentsHoldoutAnalysisPlanV2Request;
 }
 
 export interface ExperimentsApiUpdateMetricRequest {
@@ -10100,6 +12177,30 @@ export class ExperimentsApi {
   }
 
   /**
+   * Attach the eligible holdout identified by `data.id` to the experiment. Global coverage is computed, not explicitly attached.
+   * @param param The request object
+   */
+  public attachExperimentHoldout(
+    param: ExperimentsApiAttachExperimentHoldoutRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.attachExperimentHoldout(
+      param.experimentId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.attachExperimentHoldout(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Cancel an experiment, ending it without a winning variant. The experiment moves to CANCELLED status, the
    * supplied reason is recorded in its conclusion as the decision reason, and the experiment is unlinked from the
    * feature flag allocations that exposed it, which stops its exposure. An experiment that has already completed
@@ -10123,6 +12224,27 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.cancelExperiment(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Cancel the latest analysis run for the holdout's current phase without changing traffic or membership. A temporary pipeline outage returns `503`. Read the current state before retrying: a later request can target a different run.
+   * @param param The request object
+   */
+  public cancelHoldoutRun(
+    param: ExperimentsApiCancelHoldoutRunRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.cancelHoldoutRun(
+      param.holdoutId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.cancelHoldoutRun(responseContext);
         });
     });
   }
@@ -10281,6 +12403,42 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.createExposureSQLModel(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Create a holdout. `uses_datadog_feature_flags` defaults to `true`: Datadog serves the holdout through a
+   * Datadog feature flag. Supply `holdout_type` (`GLOBAL` or `SELECTIVE`). The inclusion window cannot start in
+   * the past. Set `uses_datadog_feature_flags` to `false` when your flagging system serves traffic and Datadog
+   * only analyzes the exposures. Omit `holdout_type`; supply `key`, `exposure_sql_model_id`, and
+   * `status_quo_weight` (greater than 0 and less than 1). An external holdout can describe a historical window.
+   * Warehouse-backed analysis requires external analysis to be enabled for the organization.
+   *
+   * Supply `name`, `subject_type_id`, `traffic_allocation`, `experiment_inclusion_start`,
+   * `experiment_inclusion_end`, `analysis_start`, and `analysis_end`. Inclusion must end at or before analysis
+   * starts. Each window must have a positive duration. Use `covered_experiment_ids` to seed selective or
+   * external holdouts. Global coverage is computed.
+   *
+   * Use `decision_metrics` entries with `metric_id` and `is_primary`; exactly one metric must be primary.
+   * `split_by_properties` entries use `column_name`, optional `name`, and `column_type` when the column is unknown.
+   * Omit split properties or supply an empty list for warehouse-backed holdouts.
+   * Optional `analysis_plan` accepts the settings of the holdout analysis-plan resource. Creation is not idempotent.
+   * @param param The request object
+   */
+  public createHoldout(
+    param: ExperimentsApiCreateHoldoutRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutV2DTO> {
+    const requestContextPromise = this.requestFactory.createHoldout(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createHoldout(responseContext);
         });
     });
   }
@@ -10461,6 +12619,27 @@ export class ExperimentsApi {
   }
 
   /**
+   * Delete the holdout and its analysis experiments, not the experiments it covered. Traffic and approval guards still apply.
+   * @param param The request object
+   */
+  public deleteHoldout(
+    param: ExperimentsApiDeleteHoldoutRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteHoldout(
+      param.holdoutId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteHoldout(responseContext);
+        });
+    });
+  }
+
+  /**
    * Delete a metric. Certified metrics are read-only through this endpoint. The record is soft-deleted and stops appearing in reads. A metric still referenced by an experiment cannot be deleted; detach it from those experiments first.
    * @param param The request object
    */
@@ -10519,6 +12698,30 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteSubjectType(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Remove the named membership, including a draft global opt-out. Does not delete the holdout.
+   * @param param The request object
+   */
+  public detachExperimentHoldout(
+    param: ExperimentsApiDetachExperimentHoldoutRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.detachExperimentHoldout(
+      param.experimentId,
+      param.holdoutId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.detachExperimentHoldout(
+            responseContext
+          );
         });
     });
   }
@@ -10743,6 +12946,77 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getExposureSQLModel(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Read the holdout identity, whether Datadog feature flags serve it, coverage type, current state, and inclusion
+   * and analysis windows.
+   * To read or change analysis settings and results, use the holdout analysis plan and phase results endpoints.
+   * With `include=configuration`, send `data.attributes.configuration` unchanged as PATCH `data.attributes`.
+   * It contains `decision_metrics` (omitted when none exist), `additional_metric_groups`, and `split_by_properties`.
+   * It does not contain the analysis plan. For an external holdout only, the include also returns the create-only
+   * `data.attributes.status_quo_weight` outside `configuration`. Without the include, both attributes are omitted.
+   * @param param The request object
+   */
+  public getHoldout(
+    param: ExperimentsApiGetHoldoutRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutV2DTO> {
+    const requestContextPromise = this.requestFactory.getHoldout(
+      param.holdoutId,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getHoldout(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Read effective analysis settings, including inherited defaults, from the primary phase. The `analysis-plans` resource ID is the holdout ID. Send its attributes to PATCH on this route, not to the holdout record. Writing inherited values back makes them explicit.
+   * @param param The request object
+   */
+  public getHoldoutAnalysisPlan(
+    param: ExperimentsApiGetHoldoutAnalysisPlanRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutAnalysisPlanV2Response> {
+    const requestContextPromise = this.requestFactory.getHoldoutAnalysisPlan(
+      param.holdoutId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getHoldoutAnalysisPlan(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Return per-variant results from the latest successful run for the requested holdout phase, not necessarily the current phase. The metric result and freshness formats match experiments. Backing experiment IDs are omitted. The caller must be able to read the holdout, the selected phase, and the metrics in the results.
+   * @param param The request object
+   */
+  public getHoldoutResults(
+    param: ExperimentsApiGetHoldoutResultsRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutVariantResultsV2DTOArray> {
+    const requestContextPromise = this.requestFactory.getHoldoutResults(
+      param.holdoutId,
+      param.phase,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getHoldoutResults(responseContext);
         });
     });
   }
@@ -11014,6 +13288,58 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listExposureSQLModels(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List the IDs and names of visible covered experiments, without metric results. Access checks apply before pagination and totals. A known archived holdout or one with no visible coverage returns an empty page.
+   * @param param The request object
+   */
+  public listHoldoutExperiments(
+    param: ExperimentsApiListHoldoutExperimentsRequest,
+    options?: Configuration
+  ): Promise<ExperimentsCoveredExperimentV2DTOArray> {
+    const requestContextPromise = this.requestFactory.listHoldoutExperiments(
+      param.holdoutId,
+      param.pageOffset,
+      param.pageLimit,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listHoldoutExperiments(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List non-archived holdouts that the caller can view. Access checks apply before pagination, so `meta.page.total` counts only visible matches. Pass filters as top-level query parameters, not as `filter[...]` parameters. Repeat a multi-value filter to match any of its values.
+   * @param param The request object
+   */
+  public listHoldouts(
+    param: ExperimentsApiListHoldoutsRequest = {},
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutV2DTOArray> {
+    const requestContextPromise = this.requestFactory.listHoldouts(
+      param.pageOffset,
+      param.pageLimit,
+      param.search,
+      param.status,
+      param.usesDatadogFeatureFlags,
+      param.type,
+      param.subjectTypeId,
+      param.eligibleForExperimentId,
+      param.sort,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listHoldouts(responseContext);
         });
     });
   }
@@ -11382,6 +13708,28 @@ export class ExperimentsApi {
   }
 
   /**
+   * Queue an analysis run for the holdout's current phase. Requires holdout edit access. Acceptance (`202`) does not mean results are ready. A duplicate run or state conflict returns `409`. The organization concurrency limit returns `429`. A temporary pipeline outage or workflow timeout returns `503`. An unexpected failure returns `500`.
+   * @param param The request object
+   */
+  public refreshHoldoutResults(
+    param: ExperimentsApiRefreshHoldoutResultsRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutResultsRefreshV2DTO> {
+    const requestContextPromise = this.requestFactory.refreshHoldoutResults(
+      param.holdoutId,
+      param.fullRefresh,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.refreshHoldoutResults(responseContext);
+        });
+    });
+  }
+
+  /**
    * Replace the template of a published protocol. Draft and archived protocols return 409. Send subject_type_id, all four required boolean settings, and metric_groups. Omitted optional template fields are cleared. Omitted enforcement keeps the existing locks.
    *
    * Use primary_metric_id to select the primary metric. Use default_duration_days to set target_duration_days on experiments created from the protocol. The nested metric is_primary and analysis_plan.target_duration_days fields are rejected. An unchanged GET response can be sent as the request body. Response-only fields are ignored.
@@ -11566,6 +13914,31 @@ export class ExperimentsApi {
   }
 
   /**
+   * Set the holdout evaluation order on a draft experiment. Supply every active managed selective holdout once in `data.attributes.holdout_ids` on an `experiment-holdout-orders` resource without attaching or detaching holdouts. The caller needs view and edit access to the experiment and edit access to the affected holdouts. Returns visible memberships in their actual evaluation positions without renumbering after filtering.
+   * @param param The request object
+   */
+  public updateExperimentHoldoutOrder(
+    param: ExperimentsApiUpdateExperimentHoldoutOrderRequest,
+    options?: Configuration
+  ): Promise<ExperimentsExperimentHoldoutV2DTOArray> {
+    const requestContextPromise =
+      this.requestFactory.updateExperimentHoldoutOrder(
+        param.experimentId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateExperimentHoldoutOrder(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Update a non-decision metric group. Omitted attributes are unchanged; a supplied metrics array is the complete ordered replacement. Decision groups remain managed through the experiment resource. This operation does not synchronously recompute results.
    * @param param The request object
    */
@@ -11610,6 +13983,72 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateExposureSQLModel(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Change `name`, `decision_metrics`, `additional_metric_groups`, or `split_by_properties` atomically.
+   * Omitted values do not change. A supplied list replaces its contents. Metrics and split properties use the
+   * same entries as create. `data.id` must match `holdout_id`. Use the analysis-plan resource
+   * to change statistical settings.
+   *
+   * A successful `200` includes `meta.needs_pipeline_refresh`. If true, POST to `meta.refresh_endpoint`
+   * after the edits. PATCH does not start a run. A name-only change neither requests a run nor clears a refresh
+   * needed by an earlier edit. A server error can mean the change was saved. Use GET before you retry the write.
+   * @param param The request object
+   */
+  public updateHoldout(
+    param: ExperimentsApiUpdateHoldoutRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutV2MutationResponse> {
+    const requestContextPromise = this.requestFactory.updateHoldout(
+      param.holdoutId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateHoldout(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Update both phases in one transaction. Send at least one setting as `data.attributes` of an `analysis-plans`
+   * resource. Omitted settings do not change. The same settings are accepted in `analysis_plan` on holdout creation:
+   *
+   * - `confidence_interval_method`: `Sequential`, `FixedSample`, `Bayesian`, or `SequentialFixedHybrid`.
+   * - `confidence_level`: greater than 0.5 and less than 1.
+   * - `is_cuped_enabled` and `is_multiple_testing_correction_enabled`: set to `true` or `false`.
+   * - `preferential_bonferroni_primary_metric_weight`: greater than 0 and less than 1.
+   * - `bayesian_prior`: an object with positive `standard_deviation`. Omit `degrees_of_freedom` or set it to null
+   *   for a normal prior; supply a value from 3 through 50 for a Student's t prior.
+   *
+   * Neither `futility_config` nor `count_distinct_strategy` is exposed by the holdout plan.
+   * On `200`, `meta.needs_pipeline_refresh` indicates whether this edit needs a pipeline run.
+   * If true, POST to `meta.refresh_endpoint` after the edits. The operation does not start the run.
+   * A server error can mean the change was saved. Use GET before you retry the write.
+   * @param param The request object
+   */
+  public updateHoldoutAnalysisPlan(
+    param: ExperimentsApiUpdateHoldoutAnalysisPlanRequest,
+    options?: Configuration
+  ): Promise<ExperimentsHoldoutAnalysisPlanV2MutationResponse> {
+    const requestContextPromise = this.requestFactory.updateHoldoutAnalysisPlan(
+      param.holdoutId,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateHoldoutAnalysisPlan(
+            responseContext
+          );
         });
     });
   }
