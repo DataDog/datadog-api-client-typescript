@@ -260,49 +260,6 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
-  public async getCloudWorkloadSecurityAgentRule(
-    agentRuleId: string,
-    _options?: Configuration
-  ): Promise<RequestContext> {
-    const _config = _options || this.configuration;
-
-    // verify required parameter 'agentRuleId' is not null or undefined
-    if (agentRuleId === null || agentRuleId === undefined) {
-      throw new RequiredError(
-        "agentRuleId",
-        "getCloudWorkloadSecurityAgentRule"
-      );
-    }
-
-    // Path Params
-    const localVarPath =
-      "/api/v2/security_monitoring/cloud_workload_security/agent_rules/{agent_rule_id}".replace(
-        "{agent_rule_id}",
-        encodeURIComponent(String(agentRuleId))
-      );
-
-    // Make Request Context
-    const requestContext = _config
-      .getServer("v2.CSMThreatsApi.getCloudWorkloadSecurityAgentRule")
-      .makeRequestContext(localVarPath, HttpMethod.GET);
-    requestContext.setHeaderParam("Accept", "application/json");
-    requestContext.setHttpConfig(_config.httpConfig);
-
-    // Set IaC header
-    if (_config.isIaC) {
-      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
-    }
-
-    // Apply auth methods
-    applySecurityAuthentication(_config, requestContext, [
-      "apiKeyAuth",
-      "appKeyAuth",
-      "AuthZ",
-    ]);
-
-    return requestContext;
-  }
-
   public async getCSMThreatsAgentPolicy(
     policyId: string,
     _options?: Configuration
@@ -381,37 +338,6 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(policyId, "string", ""),
         ""
       );
-    }
-
-    // Apply auth methods
-    applySecurityAuthentication(_config, requestContext, [
-      "apiKeyAuth",
-      "appKeyAuth",
-      "AuthZ",
-    ]);
-
-    return requestContext;
-  }
-
-  public async listCloudWorkloadSecurityAgentRules(
-    _options?: Configuration
-  ): Promise<RequestContext> {
-    const _config = _options || this.configuration;
-
-    // Path Params
-    const localVarPath =
-      "/api/v2/security_monitoring/cloud_workload_security/agent_rules";
-
-    // Make Request Context
-    const requestContext = _config
-      .getServer("v2.CSMThreatsApi.listCloudWorkloadSecurityAgentRules")
-      .makeRequestContext(localVarPath, HttpMethod.GET);
-    requestContext.setHeaderParam("Accept", "application/json");
-    requestContext.setHttpConfig(_config.httpConfig);
-
-    // Set IaC header
-    if (_config.isIaC) {
-      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -1092,87 +1018,6 @@ export class CSMThreatsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
-   * @params response Response returned by the server for a request to getCloudWorkloadSecurityAgentRule
-   * @throws ApiException if the response code was not in [200, 299]
-   */
-  public async getCloudWorkloadSecurityAgentRule(
-    response: ResponseContext
-  ): Promise<CloudWorkloadSecurityAgentRuleResponse> {
-    const contentType = ObjectSerializer.normalizeMediaType(
-      response.headers["content-type"]
-    );
-    if (response.httpStatusCode === 200) {
-      const body: CloudWorkloadSecurityAgentRuleResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "CloudWorkloadSecurityAgentRuleResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as CloudWorkloadSecurityAgentRuleResponse;
-      return body;
-    }
-    if (
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 404 ||
-      response.httpStatusCode === 429
-    ) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: JSONAPIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "JSONAPIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as JSONAPIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<JSONAPIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<JSONAPIErrorResponse>(
-        response.httpStatusCode,
-        body
-      );
-    }
-
-    // Work around for missing responses in specification, e.g. for petstore.yaml
-    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: CloudWorkloadSecurityAgentRuleResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "CloudWorkloadSecurityAgentRuleResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as CloudWorkloadSecurityAgentRuleResponse;
-      return body;
-    }
-
-    const body = (await response.body.text()) || "";
-    throw new ApiException<string>(
-      response.httpStatusCode,
-      'Unknown API Status Code!\nBody: "' + body + '"'
-    );
-  }
-
-  /**
-   * Unwraps the actual response sent by the server from the response context and deserializes the response content
-   * to the expected objects
-   *
    * @params response Response returned by the server for a request to getCSMThreatsAgentPolicy
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1340,83 +1185,6 @@ export class CSMThreatsApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as CloudWorkloadSecurityAgentRuleResponse;
-      return body;
-    }
-
-    const body = (await response.body.text()) || "";
-    throw new ApiException<string>(
-      response.httpStatusCode,
-      'Unknown API Status Code!\nBody: "' + body + '"'
-    );
-  }
-
-  /**
-   * Unwraps the actual response sent by the server from the response context and deserializes the response content
-   * to the expected objects
-   *
-   * @params response Response returned by the server for a request to listCloudWorkloadSecurityAgentRules
-   * @throws ApiException if the response code was not in [200, 299]
-   */
-  public async listCloudWorkloadSecurityAgentRules(
-    response: ResponseContext
-  ): Promise<CloudWorkloadSecurityAgentRulesListResponse> {
-    const contentType = ObjectSerializer.normalizeMediaType(
-      response.headers["content-type"]
-    );
-    if (response.httpStatusCode === 200) {
-      const body: CloudWorkloadSecurityAgentRulesListResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "CloudWorkloadSecurityAgentRulesListResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as CloudWorkloadSecurityAgentRulesListResponse;
-      return body;
-    }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
-      const bodyText = ObjectSerializer.parse(
-        await response.body.text(),
-        contentType,
-        this.configuration?.preserveLargeIntegers
-      );
-      let body: JSONAPIErrorResponse;
-      try {
-        body = ObjectSerializer.deserialize(
-          bodyText,
-          "JSONAPIErrorResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as JSONAPIErrorResponse;
-      } catch (error) {
-        logger.debug(`Got error deserializing error: ${error}`);
-        throw new ApiException<JSONAPIErrorResponse>(
-          response.httpStatusCode,
-          bodyText
-        );
-      }
-      throw new ApiException<JSONAPIErrorResponse>(
-        response.httpStatusCode,
-        body
-      );
-    }
-
-    // Work around for missing responses in specification, e.g. for petstore.yaml
-    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
-      const body: CloudWorkloadSecurityAgentRulesListResponse =
-        ObjectSerializer.deserialize(
-          ObjectSerializer.parse(
-            await response.body.text(),
-            contentType,
-            this.configuration?.preserveLargeIntegers
-          ),
-          "CloudWorkloadSecurityAgentRulesListResponse",
-          "",
-          this.configuration?.preserveLargeIntegers
-        ) as CloudWorkloadSecurityAgentRulesListResponse;
       return body;
     }
 
@@ -1928,14 +1696,6 @@ export interface CSMThreatsApiDeleteCSMThreatsAgentRuleRequest {
   policyId?: string;
 }
 
-export interface CSMThreatsApiGetCloudWorkloadSecurityAgentRuleRequest {
-  /**
-   * The ID of the Agent rule
-   * @type string
-   */
-  agentRuleId: string;
-}
-
 export interface CSMThreatsApiGetCSMThreatsAgentPolicyRequest {
   /**
    * The ID of the Agent policy
@@ -2145,33 +1905,6 @@ export class CSMThreatsApi {
   }
 
   /**
-   * **Note**: This endpoint is deprecated. Use [Get a Workload Protection agent rule](https://docs.datadoghq.com/api/latest/csm-threats/#get-a-workload-protection-agent-rule)
-   * instead, on all sites including US1-FED.
-   *
-   * Get the details of a specific agent rule.
-   * @param param The request object
-   */
-  public getCloudWorkloadSecurityAgentRule(
-    param: CSMThreatsApiGetCloudWorkloadSecurityAgentRuleRequest,
-    options?: Configuration
-  ): Promise<CloudWorkloadSecurityAgentRuleResponse> {
-    const requestContextPromise =
-      this.requestFactory.getCloudWorkloadSecurityAgentRule(
-        param.agentRuleId,
-        options
-      );
-    return requestContextPromise.then((requestContext) => {
-      return this.configuration.httpApi
-        .send(requestContext)
-        .then((responseContext) => {
-          return this.responseProcessor.getCloudWorkloadSecurityAgentRule(
-            responseContext
-          );
-        });
-    });
-  }
-
-  /**
    * Get the details of a specific Workload Protection policy.
    * @param param The request object
    */
@@ -2212,29 +1945,6 @@ export class CSMThreatsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getCSMThreatsAgentRule(responseContext);
-        });
-    });
-  }
-
-  /**
-   * **Note**: This endpoint is deprecated. Use [Get all Workload Protection agent rules](https://docs.datadoghq.com/api/latest/csm-threats/#get-all-workload-protection-agent-rules)
-   * instead, on all sites including US1-FED.
-   *
-   * Get the list of agent rules.
-   * @param param The request object
-   */
-  public listCloudWorkloadSecurityAgentRules(
-    options?: Configuration
-  ): Promise<CloudWorkloadSecurityAgentRulesListResponse> {
-    const requestContextPromise =
-      this.requestFactory.listCloudWorkloadSecurityAgentRules(options);
-    return requestContextPromise.then((requestContext) => {
-      return this.configuration.httpApi
-        .send(requestContext)
-        .then((responseContext) => {
-          return this.responseProcessor.listCloudWorkloadSecurityAgentRules(
-            responseContext
-          );
         });
     });
   }

@@ -403,7 +403,6 @@ export {
   CSMThreatsApiDeleteCSMThreatsAgentRuleRequest,
   CSMThreatsApiGetCSMThreatsAgentPolicyRequest,
   CSMThreatsApiGetCSMThreatsAgentRuleRequest,
-  CSMThreatsApiGetCloudWorkloadSecurityAgentRuleRequest,
   CSMThreatsApiListCSMThreatsAgentRulesRequest,
   CSMThreatsApiSearchCSMThreatsAgentEventsRequest,
   CSMThreatsApiUpdateCSMThreatsAgentPolicyRequest,
