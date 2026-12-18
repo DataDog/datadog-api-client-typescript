@@ -4,7 +4,6 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { NullableRelationshipToUser } from "./NullableRelationshipToUser";
-import { RelationshipToUser } from "./RelationshipToUser";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -15,7 +14,7 @@ export class APIKeyRelationships {
   /**
    * Relationship to user.
    */
-  "createdBy"?: RelationshipToUser;
+  "createdBy"?: NullableRelationshipToUser;
   /**
    * Relationship to user.
    */
@@ -39,7 +38,7 @@ export class APIKeyRelationships {
   static readonly attributeTypeMap: AttributeTypeMap = {
     createdBy: {
       baseName: "created_by",
-      type: "RelationshipToUser",
+      type: "NullableRelationshipToUser",
     },
     modifiedBy: {
       baseName: "modified_by",
