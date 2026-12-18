@@ -12,7 +12,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class CloudWorkloadSecurityAgentRuleUpdateRequest {
   /**
-   * Object for a single Agent rule
+   * Object for a single Agent rule. On the `remote_config/products/cws/agent_rules` endpoint, `id` is required and must match the `agent_rule_id` path parameter, otherwise the request returns a `400` error.
    */
   "data": CloudWorkloadSecurityAgentRuleUpdateData;
 

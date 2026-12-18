@@ -8,6 +8,8 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
  * The log action applied when the rule is triggered.
+ * It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+ * `network_filter`.
  */
 export class CloudWorkloadSecurityAgentRuleActionLog {
   /**

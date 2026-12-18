@@ -5,7 +5,7 @@
  */
 import { CloudWorkloadSecurityAgentRuleAction } from "./CloudWorkloadSecurityAgentRuleAction";
 
-import { AttributeTypeMap } from "../../datadog-api-client-common/util";
+import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
  * Update an existing Cloud Workload Security Agent rule
@@ -20,11 +20,11 @@ export class CloudWorkloadSecurityAgentRuleUpdateAttributes {
    */
   "agentVersion"?: string;
   /**
-   * The description of the Agent rule
+   * The description of the Agent rule, at most 1000 characters long
    */
   "description"?: string;
   /**
-   * The disabled policies that the rule belongs to
+   * The disabled policies that the rule belongs to. Cannot be combined with `policy_id`.
    */
   "disabled"?: Array<string>;
   /**
@@ -32,15 +32,23 @@ export class CloudWorkloadSecurityAgentRuleUpdateAttributes {
    */
   "enabled"?: boolean;
   /**
-   * The SECL expression of the Agent rule
+   * The rate limiting duration of the Agent rule, in nanoseconds.
+   */
+  "every"?: Int64;
+  /**
+   * The SECL expression of the Agent rule, at most 4096 characters long
    */
   "expression"?: string;
   /**
-   * The monitoring policies that the rule belongs to
+   * The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+   */
+  "groupId"?: string;
+  /**
+   * The monitoring policies that the rule belongs to. Cannot be combined with `policy_id`.
    */
   "monitoring"?: Array<string>;
   /**
-   * The ID of the policy where the Agent rule is saved
+   * The ID of the policy where the Agent rule is saved. Cannot be combined with `monitoring` or `disabled`.
    */
   "policyId"?: string;
   /**
@@ -88,8 +96,17 @@ export class CloudWorkloadSecurityAgentRuleUpdateAttributes {
       baseName: "enabled",
       type: "boolean",
     },
+    every: {
+      baseName: "every",
+      type: "number",
+      format: "int64",
+    },
     expression: {
       baseName: "expression",
+      type: "string",
+    },
+    groupId: {
+      baseName: "group_id",
       type: "string",
     },
     monitoring: {

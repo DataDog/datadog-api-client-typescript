@@ -1129,6 +1129,7 @@ import { CloudWorkloadSecurityAgentPolicyCreateData } from "./CloudWorkloadSecur
 import { CloudWorkloadSecurityAgentPolicyCreateRequest } from "./CloudWorkloadSecurityAgentPolicyCreateRequest";
 import { CloudWorkloadSecurityAgentPolicyData } from "./CloudWorkloadSecurityAgentPolicyData";
 import { CloudWorkloadSecurityAgentPolicyResponse } from "./CloudWorkloadSecurityAgentPolicyResponse";
+import { CloudWorkloadSecurityAgentPolicyRuleStatusUpdate } from "./CloudWorkloadSecurityAgentPolicyRuleStatusUpdate";
 import { CloudWorkloadSecurityAgentPolicyUpdateAttributes } from "./CloudWorkloadSecurityAgentPolicyUpdateAttributes";
 import { CloudWorkloadSecurityAgentPolicyUpdateData } from "./CloudWorkloadSecurityAgentPolicyUpdateData";
 import { CloudWorkloadSecurityAgentPolicyUpdateRequest } from "./CloudWorkloadSecurityAgentPolicyUpdateRequest";
@@ -8805,6 +8806,11 @@ const enumsMap: { [key: string]: any[] } = {
   CloudInventoryCloudProviderId: ["aws", "gcp", "azure"],
   CloudInventoryCloudProviderRequestType: ["cloud_provider"],
   CloudInventorySyncConfigResourceType: ["sync_configs"],
+  CloudWorkloadSecurityAgentPolicyRuleStatus: [
+    "monitoring",
+    "disabled",
+    "blocking",
+  ],
   CloudWorkloadSecurityAgentPolicyType: ["policy"],
   CloudWorkloadSecurityAgentRuleType: ["agent_rule"],
   CloudflareAPITokenType: ["CloudflareAPIToken"],
@@ -14308,6 +14314,8 @@ const typeMap: { [index: string]: any } = {
   CloudWorkloadSecurityAgentPolicyData: CloudWorkloadSecurityAgentPolicyData,
   CloudWorkloadSecurityAgentPolicyResponse:
     CloudWorkloadSecurityAgentPolicyResponse,
+  CloudWorkloadSecurityAgentPolicyRuleStatusUpdate:
+    CloudWorkloadSecurityAgentPolicyRuleStatusUpdate,
   CloudWorkloadSecurityAgentPolicyUpdateAttributes:
     CloudWorkloadSecurityAgentPolicyUpdateAttributes,
   CloudWorkloadSecurityAgentPolicyUpdateData:
@@ -23323,7 +23331,12 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   ClickupCredentials: ["ClickupAPIKey"],
   ClickupCredentialsUpdate: ["ClickupAPIKeyUpdate"],
-  CloudWorkloadSecurityAgentRuleActionSetValue: ["string", "number", "boolean"],
+  CloudWorkloadSecurityAgentRuleActionSetValue: [
+    "string",
+    "number",
+    "boolean",
+    "Array<string>",
+  ],
   CloudflareAPITokenApiToken: [
     "string",
     "ActionConnectionAWSSecretsManagerReference",

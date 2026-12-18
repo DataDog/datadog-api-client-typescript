@@ -5,7 +5,7 @@
  */
 import { CloudWorkloadSecurityAgentRuleAction } from "./CloudWorkloadSecurityAgentRuleAction";
 
-import { AttributeTypeMap } from "../../datadog-api-client-common/util";
+import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
  * Create a new Cloud Workload Security Agent rule.
@@ -20,35 +20,53 @@ export class CloudWorkloadSecurityAgentRuleCreateAttributes {
    */
   "agentVersion"?: string;
   /**
-   * The description of the Agent rule.
+   * The description of the Agent rule, at most 1000 characters long.
    */
   "description"?: string;
   /**
-   * The disabled policies that the rule belongs to.
+   * The disabled policies that the rule belongs to. Cannot be combined with `policy_id`.
    */
   "disabled"?: Array<string>;
   /**
    * Whether the Agent rule is enabled.
+   * Without `monitoring` or `disabled`, it applies to the policy set by `policy_id` (or the `CWS_CUSTOM-canary`
+   * policy). When not set, the rule is created disabled, unless it has a `kill` or `network_filter` action
+   * that is not disabled.
+   * With `monitoring` or `disabled`, the rule is enabled in the `monitoring` policies and disabled in the
+   * `disabled` policies when `enabled` is not set or is `true`; `false` disables it in every listed policy.
    */
   "enabled"?: boolean;
   /**
-   * The SECL expression of the Agent rule. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/).
+   * The rate limiting duration of the Agent rule, in nanoseconds.
+   */
+  "every"?: Int64;
+  /**
+   * The SECL expression of the Agent rule, at most 4096 characters long. See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/).
    */
   "expression": string;
   /**
-   * The platforms the Agent rule is supported on.
+   * The platforms the Agent rule is supported on. At most one filter is allowed: `os == "linux"` or `os ==
+   * "windows"`,
+   * optionally combined with conditions as `(<conditions>) && (os == "linux")`. Defaults to `os == "linux"`.
    */
   "filters"?: Array<string>;
   /**
-   * The monitoring policies that the rule belongs to.
+   * The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+   */
+  "groupId"?: string;
+  /**
+   * The monitoring policies that the rule belongs to. Cannot be combined with `policy_id`.
    */
   "monitoring"?: Array<string>;
   /**
-   * The name of the Agent rule.
+   * The name of the Agent rule. It can only contain alphanumeric characters and underscores, and is at most 255
+   * characters long.
+   * It must be unique: a name already used by another rule, ignoring case, returns a `400` error.
    */
   "name": string;
   /**
-   * The ID of the policy where the Agent rule is saved.
+   * The ID of the policy where the Agent rule is saved. Cannot be combined with `monitoring` or `disabled`.
+   * An unknown policy ID returns a `404` error.
    */
   "policyId"?: string;
   /**
@@ -96,6 +114,11 @@ export class CloudWorkloadSecurityAgentRuleCreateAttributes {
       baseName: "enabled",
       type: "boolean",
     },
+    every: {
+      baseName: "every",
+      type: "number",
+      format: "int64",
+    },
     expression: {
       baseName: "expression",
       type: "string",
@@ -104,6 +127,10 @@ export class CloudWorkloadSecurityAgentRuleCreateAttributes {
     filters: {
       baseName: "filters",
       type: "Array<string>",
+    },
+    groupId: {
+      baseName: "group_id",
+      type: "string",
     },
     monitoring: {
       baseName: "monitoring",

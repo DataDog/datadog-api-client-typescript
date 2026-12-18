@@ -37,7 +37,7 @@ export class CloudWorkloadSecurityAgentPolicyAttributes {
    */
   "enabled"?: boolean;
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed. Deprecated: use `hostTagsLists` instead.
    */
   "hostTags"?: Array<string>;
   /**
@@ -65,10 +65,6 @@ export class CloudWorkloadSecurityAgentPolicyAttributes {
    */
   "policyVersion"?: string;
   /**
-   * The priority of the policy
-   */
-  "priority"?: Int64;
-  /**
    * The number of rules in this policy
    */
   "ruleCount"?: number;
@@ -80,10 +76,6 @@ export class CloudWorkloadSecurityAgentPolicyAttributes {
    * Timestamp in milliseconds when the policy was last updated
    */
   "updateDate"?: Int64;
-  /**
-   * When the policy was last updated, timestamp in milliseconds
-   */
-  "updatedAt"?: Int64;
   /**
    * The attributes of the user who last updated the policy
    */
@@ -164,11 +156,6 @@ export class CloudWorkloadSecurityAgentPolicyAttributes {
       baseName: "policyVersion",
       type: "string",
     },
-    priority: {
-      baseName: "priority",
-      type: "number",
-      format: "int64",
-    },
     ruleCount: {
       baseName: "ruleCount",
       type: "number",
@@ -180,11 +167,6 @@ export class CloudWorkloadSecurityAgentPolicyAttributes {
     },
     updateDate: {
       baseName: "updateDate",
-      type: "number",
-      format: "int64",
-    },
-    updatedAt: {
-      baseName: "updatedAt",
       type: "number",
       format: "int64",
     },
