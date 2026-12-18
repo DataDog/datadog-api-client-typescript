@@ -11,7 +11,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class ViewershipHistorySessionDataAttributes {
   /**
-   * Unique identifier of the RUM event associated with the watched session.
+   * Event ID sent when the watch was recorded. Sessions on the `replay` track are looked up by session ID, not by this event ID.
    */
   "eventId"?: string;
   /**
@@ -23,7 +23,7 @@ export class ViewershipHistorySessionDataAttributes {
    */
   "sessionEvent"?: { [key: string]: any };
   /**
-   * Replay track identifier indicating which recording track the session belongs to.
+   * Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Watches recorded without `data_source` are on `replay`.
    */
   "track"?: string;
 

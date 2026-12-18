@@ -1151,7 +1151,7 @@ export interface RUMReplayPlaylistsApiAddRUMReplaySessionToPlaylistRequest {
    */
   sessionId: string;
   /**
-   * Data source type. Valid values: 'rum' or 'product_analytics'. Defaults to 'rum'.
+   * Data source type. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`. When this parameter is omitted, a session without a replay returns `404`.
    * @type string
    */
   dataSource?: string;

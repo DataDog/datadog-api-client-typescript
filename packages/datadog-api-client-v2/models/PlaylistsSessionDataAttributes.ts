@@ -15,7 +15,7 @@ export class PlaylistsSessionDataAttributes {
    */
   "sessionEvent"?: { [key: string]: any };
   /**
-   * Replay track identifier indicating which recording track the session belongs to.
+   * Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Sessions added without `data_source` are on `replay`.
    */
   "track"?: string;
 
