@@ -18901,16 +18901,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "CSMThreatsAgentEventsResponse",
     },
-    "v2.ListCloudWorkloadSecurityAgentRules": {
-        "operationResponseType": "CloudWorkloadSecurityAgentRulesListResponse",
-    },
-    "v2.GetCloudWorkloadSecurityAgentRule": {
-        "agentRuleId": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "CloudWorkloadSecurityAgentRuleResponse",
-    },
     "v2.GetRUMSdkConfig": {
         "configId": {
             "type": "string",
