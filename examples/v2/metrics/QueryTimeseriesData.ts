@@ -31,7 +31,13 @@ const params: v2.MetricsApiQueryTimeseriesDataRequest = {
         queries: [
           {
             dataSource: "metrics",
+            name: "a",
             query: "avg:system.cpu.user{*} by {env}",
+          },
+          {
+            dataSource: "metrics",
+            name: "b",
+            query: "avg:system.cpu.system{*} by {env}",
           },
         ],
         to: 1568923200000,
