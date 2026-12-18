@@ -11,6 +11,10 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class DemUser {
   /**
+   * The UUID of the user.
+   */
+  "UUID": string;
+  /**
    * The email address of the user.
    */
   "email": string;
@@ -22,10 +26,6 @@ export class DemUser {
    * The display name of the user.
    */
   "name": string;
-  /**
-   * The UUID of the user.
-   */
-  "uuid": string;
 
   /**
    * A container for additional, undeclared properties.
@@ -43,6 +43,11 @@ export class DemUser {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    UUID: {
+      baseName: "UUID",
+      type: "string",
+      required: true,
+    },
     email: {
       baseName: "email",
       type: "string",
@@ -55,11 +60,6 @@ export class DemUser {
     },
     name: {
       baseName: "name",
-      type: "string",
-      required: true,
-    },
-    uuid: {
-      baseName: "uuid",
       type: "string",
       required: true,
     },

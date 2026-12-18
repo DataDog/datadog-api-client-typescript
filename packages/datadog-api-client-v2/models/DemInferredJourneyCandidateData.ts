@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class DemInferredJourneyCandidateData {
   /**
-   * Attributes of an inferred journey candidate.
+   * Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
    */
   "attributes": DemInferredJourneyCandidateAttributes;
   /**

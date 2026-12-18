@@ -1945,6 +1945,7 @@ import { DemInferredJourneyCandidateAttributes } from "./DemInferredJourneyCandi
 import { DemInferredJourneyCandidateData } from "./DemInferredJourneyCandidateData";
 import { DemInferredJourneyIgnoredAttributes } from "./DemInferredJourneyIgnoredAttributes";
 import { DemInferredJourneyIgnoredData } from "./DemInferredJourneyIgnoredData";
+import { DemJourneyBurnRateSnapshot } from "./DemJourneyBurnRateSnapshot";
 import { DemJourneyCreateAttributes } from "./DemJourneyCreateAttributes";
 import { DemJourneyCreateData } from "./DemJourneyCreateData";
 import { DemJourneyCreateRequest } from "./DemJourneyCreateRequest";
@@ -1952,6 +1953,9 @@ import { DemJourneyResponse } from "./DemJourneyResponse";
 import { DemJourneyResponseAttributes } from "./DemJourneyResponseAttributes";
 import { DemJourneyResponseData } from "./DemJourneyResponseData";
 import { DemJourneyRum } from "./DemJourneyRum";
+import { DemJourneySignal } from "./DemJourneySignal";
+import { DemJourneySignalDetail } from "./DemJourneySignalDetail";
+import { DemJourneyState } from "./DemJourneyState";
 import { DemJourneyTestSuiteResponse } from "./DemJourneyTestSuiteResponse";
 import { DemJourneyTestSuiteResponseAttributes } from "./DemJourneyTestSuiteResponseAttributes";
 import { DemJourneyTestSuiteResponseData } from "./DemJourneyTestSuiteResponseData";
@@ -15359,6 +15363,7 @@ const typeMap: { [index: string]: any } = {
   DemInferredJourneyCandidateData: DemInferredJourneyCandidateData,
   DemInferredJourneyIgnoredAttributes: DemInferredJourneyIgnoredAttributes,
   DemInferredJourneyIgnoredData: DemInferredJourneyIgnoredData,
+  DemJourneyBurnRateSnapshot: DemJourneyBurnRateSnapshot,
   DemJourneyCreateAttributes: DemJourneyCreateAttributes,
   DemJourneyCreateData: DemJourneyCreateData,
   DemJourneyCreateRequest: DemJourneyCreateRequest,
@@ -15366,6 +15371,9 @@ const typeMap: { [index: string]: any } = {
   DemJourneyResponseAttributes: DemJourneyResponseAttributes,
   DemJourneyResponseData: DemJourneyResponseData,
   DemJourneyRum: DemJourneyRum,
+  DemJourneySignal: DemJourneySignal,
+  DemJourneySignalDetail: DemJourneySignalDetail,
+  DemJourneyState: DemJourneyState,
   DemJourneyTestSuiteResponse: DemJourneyTestSuiteResponse,
   DemJourneyTestSuiteResponseAttributes: DemJourneyTestSuiteResponseAttributes,
   DemJourneyTestSuiteResponseData: DemJourneyTestSuiteResponseData,

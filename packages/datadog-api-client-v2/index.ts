@@ -5019,6 +5019,7 @@ export { DemInferredJourneyIgnoredAttributes } from "./models/DemInferredJourney
 export { DemInferredJourneyIgnoredData } from "./models/DemInferredJourneyIgnoredData";
 export { DemInferredJourneyItem } from "./models/DemInferredJourneyItem";
 export { DemInferredJourneyStatus } from "./models/DemInferredJourneyStatus";
+export { DemJourneyBurnRateSnapshot } from "./models/DemJourneyBurnRateSnapshot";
 export { DemJourneyCreateAttributes } from "./models/DemJourneyCreateAttributes";
 export { DemJourneyCreateData } from "./models/DemJourneyCreateData";
 export { DemJourneyCreateRequest } from "./models/DemJourneyCreateRequest";
@@ -5026,7 +5027,10 @@ export { DemJourneyResponse } from "./models/DemJourneyResponse";
 export { DemJourneyResponseAttributes } from "./models/DemJourneyResponseAttributes";
 export { DemJourneyResponseData } from "./models/DemJourneyResponseData";
 export { DemJourneyRum } from "./models/DemJourneyRum";
+export { DemJourneySignal } from "./models/DemJourneySignal";
+export { DemJourneySignalDetail } from "./models/DemJourneySignalDetail";
 export { DemJourneysListResponse } from "./models/DemJourneysListResponse";
+export { DemJourneyState } from "./models/DemJourneyState";
 export { DemJourneyTestSuiteResponse } from "./models/DemJourneyTestSuiteResponse";
 export { DemJourneyTestSuiteResponseAttributes } from "./models/DemJourneyTestSuiteResponseAttributes";
 export { DemJourneyTestSuiteResponseData } from "./models/DemJourneyTestSuiteResponseData";
