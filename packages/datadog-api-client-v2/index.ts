@@ -8601,6 +8601,7 @@ export { ObservabilityPipelineDatadogLogsDestination } from "./models/Observabil
 export { ObservabilityPipelineDatadogLogsDestinationRoute } from "./models/ObservabilityPipelineDatadogLogsDestinationRoute";
 export { ObservabilityPipelineDatadogLogsDestinationType } from "./models/ObservabilityPipelineDatadogLogsDestinationType";
 export { ObservabilityPipelineDatadogMetricsDestination } from "./models/ObservabilityPipelineDatadogMetricsDestination";
+export { ObservabilityPipelineDatadogMetricsDestinationRoute } from "./models/ObservabilityPipelineDatadogMetricsDestinationRoute";
 export { ObservabilityPipelineDatadogMetricsDestinationType } from "./models/ObservabilityPipelineDatadogMetricsDestinationType";
 export { ObservabilityPipelineDatadogTagsProcessor } from "./models/ObservabilityPipelineDatadogTagsProcessor";
 export { ObservabilityPipelineDatadogTagsProcessorAction } from "./models/ObservabilityPipelineDatadogTagsProcessorAction";
