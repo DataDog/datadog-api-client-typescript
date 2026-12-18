@@ -912,8 +912,6 @@ export function createConfiguration(
       "v2.createRUMConfig": false,
       "v2.getRUMConfig": false,
       "v2.updateRUMConfig": false,
-      "v2.queryAggregatedLongTasks": false,
-      "v2.queryAggregatedWaterfall": false,
       "v2.createScorecardOutcomesBatch": false,
       "v2.getEntityRiskContributors": false,
       "v2.getEntityRiskScore": false,

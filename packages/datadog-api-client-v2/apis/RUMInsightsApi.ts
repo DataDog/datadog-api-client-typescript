@@ -20,6 +20,7 @@ import { AggregatedLongTasksRequest } from "../models/AggregatedLongTasksRequest
 import { AggregatedLongTasksResponse } from "../models/AggregatedLongTasksResponse";
 import { AggregatedWaterfallRequest } from "../models/AggregatedWaterfallRequest";
 import { AggregatedWaterfallResponse } from "../models/AggregatedWaterfallResponse";
+import { APIErrorResponse } from "../models/APIErrorResponse";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
 
 export class RUMInsightsApiRequestFactory extends BaseAPIRequestFactory {
@@ -28,13 +29,6 @@ export class RUMInsightsApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'queryAggregatedLongTasks'");
-    if (!_config.unstableOperations["v2.queryAggregatedLongTasks"]) {
-      throw new Error(
-        "Unstable operation 'queryAggregatedLongTasks' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -83,13 +77,6 @@ export class RUMInsightsApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'queryAggregatedWaterfall'");
-    if (!_config.unstableOperations["v2.queryAggregatedWaterfall"]) {
-      throw new Error(
-        "Unstable operation 'queryAggregatedWaterfall' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -154,7 +141,7 @@ export class RUMInsightsApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 201) {
+    if (response.httpStatusCode === 200) {
       const body: AggregatedLongTasksResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
@@ -170,7 +157,9 @@ export class RUMInsightsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 401 ||
-      response.httpStatusCode === 429
+      response.httpStatusCode === 429 ||
+      response.httpStatusCode === 500 ||
+      response.httpStatusCode === 504
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -196,6 +185,29 @@ export class RUMInsightsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
@@ -233,7 +245,7 @@ export class RUMInsightsApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 201) {
+    if (response.httpStatusCode === 200) {
       const body: AggregatedWaterfallResponse = ObjectSerializer.deserialize(
         ObjectSerializer.parse(
           await response.body.text(),
@@ -249,7 +261,9 @@ export class RUMInsightsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 401 ||
-      response.httpStatusCode === 429
+      response.httpStatusCode === 429 ||
+      response.httpStatusCode === 500 ||
+      response.httpStatusCode === 504
     ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -275,6 +289,29 @@ export class RUMInsightsApiResponseProcessor {
         response.httpStatusCode,
         body
       );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
 
     // Work around for missing responses in specification, e.g. for petstore.yaml
