@@ -2033,6 +2033,7 @@ export {
   SecurityMonitoringApiGetSecurityMonitoringRuleHealthRequest,
   SecurityMonitoringApiGetSecurityMonitoringRuleHygieneActionRequest,
   SecurityMonitoringApiGetSecurityMonitoringRuleProposalRequest,
+  SecurityMonitoringApiGetSecurityMonitoringScheduledRuleExecutionsRequest,
   SecurityMonitoringApiGetSecurityMonitoringSignalRequest,
   SecurityMonitoringApiGetSecurityMonitoringSuppressionRequest,
   SecurityMonitoringApiGetSignalEntitiesRequest,
@@ -10989,6 +10990,10 @@ export { SecurityMonitoringEntraIdAzureAppRegistrationsResponse } from "./models
 export { SecurityMonitoringEntraIdIntegrationConfigCreateAttributes } from "./models/SecurityMonitoringEntraIdIntegrationConfigCreateAttributes";
 export { SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes } from "./models/SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes";
 export { SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes } from "./models/SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes";
+export { SecurityMonitoringFailedScheduledRuleAttributes } from "./models/SecurityMonitoringFailedScheduledRuleAttributes";
+export { SecurityMonitoringFailedScheduledRuleData } from "./models/SecurityMonitoringFailedScheduledRuleData";
+export { SecurityMonitoringFailedScheduledRulesResponse } from "./models/SecurityMonitoringFailedScheduledRulesResponse";
+export { SecurityMonitoringFailedScheduledRuleType } from "./models/SecurityMonitoringFailedScheduledRuleType";
 export { SecurityMonitoringFilter } from "./models/SecurityMonitoringFilter";
 export { SecurityMonitoringFilterAction } from "./models/SecurityMonitoringFilterAction";
 export { SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes } from "./models/SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes";
@@ -11131,6 +11136,15 @@ export { SecurityMonitoringRuleTypeRead } from "./models/SecurityMonitoringRuleT
 export { SecurityMonitoringRuleTypeTest } from "./models/SecurityMonitoringRuleTypeTest";
 export { SecurityMonitoringRuleUpdatePayload } from "./models/SecurityMonitoringRuleUpdatePayload";
 export { SecurityMonitoringRuleValidatePayload } from "./models/SecurityMonitoringRuleValidatePayload";
+export { SecurityMonitoringScheduledRuleExecutionCount } from "./models/SecurityMonitoringScheduledRuleExecutionCount";
+export { SecurityMonitoringScheduledRuleExecutionsAttributes } from "./models/SecurityMonitoringScheduledRuleExecutionsAttributes";
+export { SecurityMonitoringScheduledRuleExecutionsData } from "./models/SecurityMonitoringScheduledRuleExecutionsData";
+export { SecurityMonitoringScheduledRuleExecutionsResponse } from "./models/SecurityMonitoringScheduledRuleExecutionsResponse";
+export { SecurityMonitoringScheduledRuleExecutionsType } from "./models/SecurityMonitoringScheduledRuleExecutionsType";
+export { SecurityMonitoringScheduledRuleFailedExecution } from "./models/SecurityMonitoringScheduledRuleFailedExecution";
+export { SecurityMonitoringScheduledRuleFailureReason } from "./models/SecurityMonitoringScheduledRuleFailureReason";
+export { SecurityMonitoringScheduledRuleLastFailure } from "./models/SecurityMonitoringScheduledRuleLastFailure";
+export { SecurityMonitoringScheduledRuleLastStatus } from "./models/SecurityMonitoringScheduledRuleLastStatus";
 export { SecurityMonitoringSchedulingOptions } from "./models/SecurityMonitoringSchedulingOptions";
 export { SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes } from "./models/SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes";
 export { SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributes } from "./models/SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributes";

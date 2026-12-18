@@ -7105,6 +7105,9 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityMonitoringRuleProposalResponse",
     },
+    "v2.ListSecurityMonitoringFailedScheduledRules": {
+        "operationResponseType": "SecurityMonitoringFailedScheduledRulesResponse",
+    },
     "v2.TestSecurityMonitoringRule": {
         "body": {
             "type": "SecurityMonitoringRuleTestRequest",
@@ -7194,6 +7197,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "int64",
             },
         "operationResponseType": "SecurityMonitoringRuleResponse",
+    },
+    "v2.GetSecurityMonitoringScheduledRuleExecutions": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityMonitoringScheduledRuleExecutionsResponse",
     },
     "v2.TestExistingSecurityMonitoringRule": {
         "ruleId": {
