@@ -3877,6 +3877,25 @@ import { LLMObsCustomEvalConfigUpdateData } from "./LLMObsCustomEvalConfigUpdate
 import { LLMObsCustomEvalConfigUpdateRequest } from "./LLMObsCustomEvalConfigUpdateRequest";
 import { LLMObsCustomEvalConfigUser } from "./LLMObsCustomEvalConfigUser";
 import { LLMObsCustomEvalConfigVertexAIOptions } from "./LLMObsCustomEvalConfigVertexAIOptions";
+import { LLMObsCustomPricingCatalogMeta } from "./LLMObsCustomPricingCatalogMeta";
+import { LLMObsCustomPricingCatalogModelAttributes } from "./LLMObsCustomPricingCatalogModelAttributes";
+import { LLMObsCustomPricingCatalogModelData } from "./LLMObsCustomPricingCatalogModelData";
+import { LLMObsCustomPricingCatalogResponse } from "./LLMObsCustomPricingCatalogResponse";
+import { LLMObsCustomPricingCatalogRule } from "./LLMObsCustomPricingCatalogRule";
+import { LLMObsCustomPricingCatalogTier } from "./LLMObsCustomPricingCatalogTier";
+import { LLMObsCustomPricingModelMatch } from "./LLMObsCustomPricingModelMatch";
+import { LLMObsCustomPricingModelMatchClause } from "./LLMObsCustomPricingModelMatchClause";
+import { LLMObsCustomPricingRuleAttributes } from "./LLMObsCustomPricingRuleAttributes";
+import { LLMObsCustomPricingRuleCreateAttributes } from "./LLMObsCustomPricingRuleCreateAttributes";
+import { LLMObsCustomPricingRuleCreateData } from "./LLMObsCustomPricingRuleCreateData";
+import { LLMObsCustomPricingRuleCreateRequest } from "./LLMObsCustomPricingRuleCreateRequest";
+import { LLMObsCustomPricingRuleData } from "./LLMObsCustomPricingRuleData";
+import { LLMObsCustomPricingRuleResponse } from "./LLMObsCustomPricingRuleResponse";
+import { LLMObsCustomPricingRuleUpdateAttributes } from "./LLMObsCustomPricingRuleUpdateAttributes";
+import { LLMObsCustomPricingRuleUpdateData } from "./LLMObsCustomPricingRuleUpdateData";
+import { LLMObsCustomPricingRuleUpdateRequest } from "./LLMObsCustomPricingRuleUpdateRequest";
+import { LLMObsCustomPricingRulesResponse } from "./LLMObsCustomPricingRulesResponse";
+import { LLMObsCustomPricingTier } from "./LLMObsCustomPricingTier";
 import { LLMObsDatasetBatchUpdateDataAttributesRequest } from "./LLMObsDatasetBatchUpdateDataAttributesRequest";
 import { LLMObsDatasetBatchUpdateDataRequest } from "./LLMObsDatasetBatchUpdateDataRequest";
 import { LLMObsDatasetBatchUpdateInsertRecord } from "./LLMObsDatasetBatchUpdateInsertRecord";
@@ -10289,6 +10308,16 @@ const enumsMap: { [key: string]: any[] } = {
     "typed_questions",
   ],
   LLMObsCustomEvalConfigType: ["evaluator_config"],
+  LLMObsCustomPricingCatalogModelType: ["custom_pricing_catalog_models"],
+  LLMObsCustomPricingRuleKind: [
+    "multiplier_for_model",
+    "multiplier_for_provider",
+    "custom_catalog_rates",
+    "custom_model",
+  ],
+  LLMObsCustomPricingRuleStatus: ["active", "unmatched"],
+  LLMObsCustomPricingRuleType: ["custom_pricing_rules"],
+  LLMObsCustomPricingServiceTier: ["standard"],
   LLMObsDatasetDraftStateType: ["draft_state_data"],
   LLMObsDatasetExportFormat: ["csv"],
   LLMObsDatasetType: ["datasets"],
@@ -17774,6 +17803,28 @@ const typeMap: { [index: string]: any } = {
   LLMObsCustomEvalConfigUpdateRequest: LLMObsCustomEvalConfigUpdateRequest,
   LLMObsCustomEvalConfigUser: LLMObsCustomEvalConfigUser,
   LLMObsCustomEvalConfigVertexAIOptions: LLMObsCustomEvalConfigVertexAIOptions,
+  LLMObsCustomPricingCatalogMeta: LLMObsCustomPricingCatalogMeta,
+  LLMObsCustomPricingCatalogModelAttributes:
+    LLMObsCustomPricingCatalogModelAttributes,
+  LLMObsCustomPricingCatalogModelData: LLMObsCustomPricingCatalogModelData,
+  LLMObsCustomPricingCatalogResponse: LLMObsCustomPricingCatalogResponse,
+  LLMObsCustomPricingCatalogRule: LLMObsCustomPricingCatalogRule,
+  LLMObsCustomPricingCatalogTier: LLMObsCustomPricingCatalogTier,
+  LLMObsCustomPricingModelMatch: LLMObsCustomPricingModelMatch,
+  LLMObsCustomPricingModelMatchClause: LLMObsCustomPricingModelMatchClause,
+  LLMObsCustomPricingRuleAttributes: LLMObsCustomPricingRuleAttributes,
+  LLMObsCustomPricingRuleCreateAttributes:
+    LLMObsCustomPricingRuleCreateAttributes,
+  LLMObsCustomPricingRuleCreateData: LLMObsCustomPricingRuleCreateData,
+  LLMObsCustomPricingRuleCreateRequest: LLMObsCustomPricingRuleCreateRequest,
+  LLMObsCustomPricingRuleData: LLMObsCustomPricingRuleData,
+  LLMObsCustomPricingRuleResponse: LLMObsCustomPricingRuleResponse,
+  LLMObsCustomPricingRuleUpdateAttributes:
+    LLMObsCustomPricingRuleUpdateAttributes,
+  LLMObsCustomPricingRuleUpdateData: LLMObsCustomPricingRuleUpdateData,
+  LLMObsCustomPricingRuleUpdateRequest: LLMObsCustomPricingRuleUpdateRequest,
+  LLMObsCustomPricingRulesResponse: LLMObsCustomPricingRulesResponse,
+  LLMObsCustomPricingTier: LLMObsCustomPricingTier,
   LLMObsDatasetBatchUpdateDataAttributesRequest:
     LLMObsDatasetBatchUpdateDataAttributesRequest,
   LLMObsDatasetBatchUpdateDataRequest: LLMObsDatasetBatchUpdateDataRequest,
