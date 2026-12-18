@@ -16123,6 +16123,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "{}",
     },
     "v2.ListTagConfigurations": {
+        "filterMetricsId": {
+            "type": "string",
+            "format": "",
+            },
         "filterConfigured": {
             "type": "boolean",
             "format": "",
@@ -16157,10 +16161,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "filterRelatedAssets": {
             "type": "boolean",
-            "format": "",
-            },
-        "filterMetricsId": {
-            "type": "string",
             "format": "",
             },
         "filterHistoricalMetrics": {
