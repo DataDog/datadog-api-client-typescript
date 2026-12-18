@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CloudWorkloadSecurityAgentPolicyRuleStatusUpdate } from "./CloudWorkloadSecurityAgentPolicyRuleStatusUpdate";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -19,17 +20,25 @@ export class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
    */
   "enabled"?: boolean;
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed.
+   * Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
    */
   "hostTags"?: Array<string>;
   /**
-   * The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+   * The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+   * are linked with OR.
+   * `hostTags` and `hostTagsLists` cannot both be set.
    */
   "hostTagsLists"?: Array<Array<string>>;
   /**
-   * The name of the policy
+   * The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
    */
   "name"?: string;
+  /**
+   * The new status of rules in the policy. Each rule ID can appear only once.
+   * A rule of another custom policy that is not in this policy yet is added to it.
+   */
+  "rules"?: Array<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>;
 
   /**
    * A container for additional, undeclared properties.
@@ -66,6 +75,10 @@ export class CloudWorkloadSecurityAgentPolicyUpdateAttributes {
     name: {
       baseName: "name",
       type: "string",
+    },
+    rules: {
+      baseName: "rules",
+      type: "Array<CloudWorkloadSecurityAgentPolicyRuleStatusUpdate>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
