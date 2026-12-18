@@ -13,9 +13,6 @@ const configuration = client.createConfiguration({
 });
 const apiInstance = new v2.RUMApi(configuration);
 
-// there is a valid "rum_application" in the system
-const RUM_APPLICATION_DATA_ID = process.env.RUM_APPLICATION_DATA_ID as string;
-
 const params: v2.RUMApiUpdateRUMGeoIPProcessingRequest = {
   body: {
     data: {
@@ -23,11 +20,11 @@ const params: v2.RUMApiUpdateRUMGeoIPProcessingRequest = {
         removeGeo: false,
         removeIp: true,
       },
-      id: RUM_APPLICATION_DATA_ID,
+      id: "15941ba1-e256-4701-9443-96c824b13e88",
       type: "rum_geoip_processing",
     },
   },
-  appId: RUM_APPLICATION_DATA_ID,
+  appId: "15941ba1-e256-4701-9443-96c824b13e88",
 };
 
 apiInstance

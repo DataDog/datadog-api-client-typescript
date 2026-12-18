@@ -26,7 +26,7 @@ const params: v2.RUMRetentionFiltersApiCreateRetentionFilterRequest = {
       },
     },
   },
-  appId: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
+  appId: "15941ba1-e256-4701-9443-96c824b13e88",
 };
 
 apiInstance

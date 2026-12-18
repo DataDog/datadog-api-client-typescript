@@ -13,9 +13,13 @@ const configuration = client.createConfiguration({
 });
 const apiInstance = new v2.RUMRetentionFiltersApi(configuration);
 
+// there is a valid "rum_retention_filter" in the system
+const RUM_RETENTION_FILTER_DATA_ID = process.env
+  .RUM_RETENTION_FILTER_DATA_ID as string;
+
 const params: v2.RUMRetentionFiltersApiGetRetentionFilterRequest = {
-  appId: "a33671aa-24fd-4dcd-ba4b-5bbdbafe7690",
-  rfId: "4b95d361-f65d-4515-9824-c9aaeba5ac2a",
+  appId: "15941ba1-e256-4701-9443-96c824b13e88",
+  rfId: RUM_RETENTION_FILTER_DATA_ID,
 };
 
 apiInstance

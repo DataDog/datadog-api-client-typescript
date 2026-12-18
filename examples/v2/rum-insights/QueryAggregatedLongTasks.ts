@@ -18,7 +18,7 @@ const params: v2.RUMInsightsApiQueryAggregatedLongTasksRequest = {
   body: {
     data: {
       attributes: {
-        applicationId: "ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b",
+        applicationId: "15941ba1-e256-4701-9443-96c824b13e88",
         criteria: {
           max: 5.0,
           metric: "largest_contentful_paint",

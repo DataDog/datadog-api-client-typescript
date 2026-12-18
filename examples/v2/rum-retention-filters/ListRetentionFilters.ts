@@ -14,7 +14,7 @@ const configuration = client.createConfiguration({
 const apiInstance = new v2.RUMRetentionFiltersApi(configuration);
 
 const params: v2.RUMRetentionFiltersApiListRetentionFiltersRequest = {
-  appId: "1d4b9c34-7ac4-423a-91cf-9902d926e9b3",
+  appId: "15941ba1-e256-4701-9443-96c824b13e88",
 };
 
 apiInstance
