@@ -16586,6 +16586,223 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IntakePayloadAccepted",
     },
+    "v2.ListAgentFilteringEntries": {
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "filterType": {
+            "type": "MetricAgentFilteringEntryType",
+            "format": "",
+            },
+        "sort": {
+            "type": "MetricFilteringEntrySort",
+            "format": "",
+            },
+        "operationResponseType": "MetricAgentFilteringEntryListResponse",
+    },
+    "v2.ListAgentFilteringRules": {
+        "sort": {
+            "type": "MetricFilteringRuleSort",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "MetricAgentFilteringRuleListResponse",
+    },
+    "v2.CreateAgentFilteringRule": {
+        "body": {
+            "type": "MetricAgentFilteringRuleCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricAgentFilteringRuleMutationResponse",
+    },
+    "v2.GetAgentFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "filterType": {
+            "type": "MetricAgentFilteringEntryType",
+            "format": "",
+            },
+        "sort": {
+            "type": "MetricFilteringEntrySort",
+            "format": "",
+            },
+        "operationResponseType": "MetricAgentFilteringRuleResponse",
+    },
+    "v2.UpdateAgentFilteringRuleEntries": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricAgentFilteringRuleReplaceRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricAgentFilteringRuleMutationResponse",
+    },
+    "v2.DeleteAgentFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateAgentFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricAgentFilteringRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricAgentFilteringRuleMutationResponse",
+    },
+    "v2.ListFilteringRules": {
+        "sort": {
+            "type": "MetricFilteringRuleSort",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "MetricFilteringRuleListResponse",
+    },
+    "v2.ListServerFilteringEntries": {
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "filterType": {
+            "type": "MetricServerFilteringEntryType",
+            "format": "",
+            },
+        "sort": {
+            "type": "MetricFilteringEntrySort",
+            "format": "",
+            },
+        "operationResponseType": "MetricServerFilteringEntryListResponse",
+    },
+    "v2.ListServerFilteringRules": {
+        "sort": {
+            "type": "MetricFilteringRuleSort",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "MetricServerFilteringRuleListResponse",
+    },
+    "v2.CreateServerFilteringRule": {
+        "body": {
+            "type": "MetricServerFilteringRuleCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricServerFilteringRuleMutationResponse",
+    },
+    "v2.GetServerFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "filterType": {
+            "type": "MetricServerFilteringEntryType",
+            "format": "",
+            },
+        "sort": {
+            "type": "MetricFilteringEntrySort",
+            "format": "",
+            },
+        "operationResponseType": "MetricServerFilteringRuleResponse",
+    },
+    "v2.UpdateServerFilteringRuleEntries": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricServerFilteringRuleReplaceRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricServerFilteringRuleMutationResponse",
+    },
+    "v2.DeleteServerFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateServerFilteringRule": {
+        "id": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricServerFilteringRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricServerFilteringRuleMutationResponse",
+    },
     "v2.GetModelLabArtifactContent": {
         "projectId": {
             "type": "string",
