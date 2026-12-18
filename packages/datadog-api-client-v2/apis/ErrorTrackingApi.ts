@@ -23,6 +23,8 @@ import { ErrorTrackingIngestionSummaryResponse } from "../models/ErrorTrackingIn
 import { ErrorTrackingSkipReasonsResponse } from "../models/ErrorTrackingSkipReasonsResponse";
 import { GetIssueIncludeQueryParameterItem } from "../models/GetIssueIncludeQueryParameterItem";
 import { IssueAddTeamOwnerRequest } from "../models/IssueAddTeamOwnerRequest";
+import { IssueImpactedAccountsResponse } from "../models/IssueImpactedAccountsResponse";
+import { IssueImpactedUsersResponse } from "../models/IssueImpactedUsersResponse";
 import { IssueImpactResponse } from "../models/IssueImpactResponse";
 import { IssueResponse } from "../models/IssueResponse";
 import { IssueSampleBias } from "../models/IssueSampleBias";
@@ -212,6 +214,254 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
           ""
         ),
         "csv"
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getErrorTrackingIssueImpactedAccounts(
+    issueId: string,
+    filterFrom: Int64Input,
+    filterTo: Int64Input,
+    filterQuery?: string,
+    filterSegmentIds?: Array<string>,
+    filterSegmentNames?: Array<string>,
+    filterSegmentOnly?: boolean,
+    pageSize?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getErrorTrackingIssueImpactedAccounts'"
+    );
+    if (
+      !_config.unstableOperations["v2.getErrorTrackingIssueImpactedAccounts"]
+    ) {
+      throw new Error(
+        "Unstable operation 'getErrorTrackingIssueImpactedAccounts' is disabled"
+      );
+    }
+
+    // verify required parameter 'issueId' is not null or undefined
+    if (issueId === null || issueId === undefined) {
+      throw new RequiredError(
+        "issueId",
+        "getErrorTrackingIssueImpactedAccounts"
+      );
+    }
+
+    // verify required parameter 'filterFrom' is not null or undefined
+    if (filterFrom === null || filterFrom === undefined) {
+      throw new RequiredError(
+        "filterFrom",
+        "getErrorTrackingIssueImpactedAccounts"
+      );
+    }
+
+    // verify required parameter 'filterTo' is not null or undefined
+    if (filterTo === null || filterTo === undefined) {
+      throw new RequiredError(
+        "filterTo",
+        "getErrorTrackingIssueImpactedAccounts"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/error-tracking/issues/{issue_id}/impact/accounts".replace(
+        "{issue_id}",
+        encodeURIComponent(String(issueId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.getErrorTrackingIssueImpactedAccounts")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterFrom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[from]",
+        ObjectSerializer.serialize(filterFrom, "number", "int64"),
+        ""
+      );
+    }
+    if (filterTo !== undefined) {
+      requestContext.setQueryParam(
+        "filter[to]",
+        ObjectSerializer.serialize(filterTo, "number", "int64"),
+        ""
+      );
+    }
+    if (filterQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[query]",
+        ObjectSerializer.serialize(filterQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterSegmentIds !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_ids]",
+        ObjectSerializer.serialize(filterSegmentIds, "Array<string>", ""),
+        "csv"
+      );
+    }
+    if (filterSegmentNames !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_names]",
+        ObjectSerializer.serialize(filterSegmentNames, "Array<string>", ""),
+        "csv"
+      );
+    }
+    if (filterSegmentOnly !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_only]",
+        ObjectSerializer.serialize(filterSegmentOnly, "boolean", ""),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getErrorTrackingIssueImpactedUsers(
+    issueId: string,
+    filterFrom: Int64Input,
+    filterTo: Int64Input,
+    filterQuery?: string,
+    filterSegmentIds?: Array<string>,
+    filterSegmentNames?: Array<string>,
+    filterSegmentOnly?: boolean,
+    pageSize?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getErrorTrackingIssueImpactedUsers'"
+    );
+    if (!_config.unstableOperations["v2.getErrorTrackingIssueImpactedUsers"]) {
+      throw new Error(
+        "Unstable operation 'getErrorTrackingIssueImpactedUsers' is disabled"
+      );
+    }
+
+    // verify required parameter 'issueId' is not null or undefined
+    if (issueId === null || issueId === undefined) {
+      throw new RequiredError("issueId", "getErrorTrackingIssueImpactedUsers");
+    }
+
+    // verify required parameter 'filterFrom' is not null or undefined
+    if (filterFrom === null || filterFrom === undefined) {
+      throw new RequiredError(
+        "filterFrom",
+        "getErrorTrackingIssueImpactedUsers"
+      );
+    }
+
+    // verify required parameter 'filterTo' is not null or undefined
+    if (filterTo === null || filterTo === undefined) {
+      throw new RequiredError("filterTo", "getErrorTrackingIssueImpactedUsers");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/error-tracking/issues/{issue_id}/impact/users".replace(
+        "{issue_id}",
+        encodeURIComponent(String(issueId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ErrorTrackingApi.getErrorTrackingIssueImpactedUsers")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterFrom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[from]",
+        ObjectSerializer.serialize(filterFrom, "number", "int64"),
+        ""
+      );
+    }
+    if (filterTo !== undefined) {
+      requestContext.setQueryParam(
+        "filter[to]",
+        ObjectSerializer.serialize(filterTo, "number", "int64"),
+        ""
+      );
+    }
+    if (filterQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[query]",
+        ObjectSerializer.serialize(filterQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterSegmentIds !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_ids]",
+        ObjectSerializer.serialize(filterSegmentIds, "Array<string>", ""),
+        "csv"
+      );
+    }
+    if (filterSegmentNames !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_names]",
+        ObjectSerializer.serialize(filterSegmentNames, "Array<string>", ""),
+        "csv"
+      );
+    }
+    if (filterSegmentOnly !== undefined) {
+      requestContext.setQueryParam(
+        "filter[segment_only]",
+        ObjectSerializer.serialize(filterSegmentOnly, "boolean", ""),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
       );
     }
 
@@ -1001,6 +1251,212 @@ export class ErrorTrackingApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as ErrorTrackingIngestionSummaryResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getErrorTrackingIssueImpactedAccounts
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getErrorTrackingIssueImpactedAccounts(
+    response: ResponseContext
+  ): Promise<IssueImpactedAccountsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IssueImpactedAccountsResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueImpactedAccountsResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueImpactedAccountsResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IssueImpactedAccountsResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueImpactedAccountsResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueImpactedAccountsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getErrorTrackingIssueImpactedUsers
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getErrorTrackingIssueImpactedUsers(
+    response: ResponseContext
+  ): Promise<IssueImpactedUsersResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IssueImpactedUsersResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueImpactedUsersResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueImpactedUsersResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IssueImpactedUsersResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IssueImpactedUsersResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IssueImpactedUsersResponse;
       return body;
     }
 
@@ -1856,6 +2312,112 @@ export interface ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest {
   filterSource?: Array<ErrorTrackingIngestionSource>;
 }
 
+export interface ErrorTrackingApiGetErrorTrackingIssueImpactedAccountsRequest {
+  /**
+   * The identifier of the issue.
+   * @type string
+   */
+  issueId: string;
+  /**
+   * Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+   * seconds: `filter[from]` is rounded down to the second. Must be in an earlier second than `filter[to]`,
+   * otherwise the request returns 400.
+   * @type Int64Input
+   */
+  filterFrom: Int64Input;
+  /**
+   * End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+   * seconds: `filter[to]` is rounded down to the second. To include the issue's latest error, use its `last_seen`
+   * plus 1000.
+   * @type Int64Input
+   */
+  filterTo: Int64Input;
+  /**
+   * Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+   * balanced.
+   * @type string
+   */
+  filterQuery?: string;
+  /**
+   * Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+   * `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+   * ignored.
+   * @type Array<string>
+   */
+  filterSegmentIds?: Array<string>;
+  /**
+   * Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+   * segments in total with `filter[segment_ids]`.
+   * @type Array<string>
+   */
+  filterSegmentNames?: Array<string>;
+  /**
+   * Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+   * no entries are listed.
+   * @type boolean
+   */
+  filterSegmentOnly?: boolean;
+  /**
+   * Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+   * see `accounts` and `users` in the response.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+}
+
+export interface ErrorTrackingApiGetErrorTrackingIssueImpactedUsersRequest {
+  /**
+   * The identifier of the issue.
+   * @type string
+   */
+  issueId: string;
+  /**
+   * Start of the time window, inclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+   * seconds: `filter[from]` is rounded down to the second. Must be in an earlier second than `filter[to]`,
+   * otherwise the request returns 400.
+   * @type Int64Input
+   */
+  filterFrom: Int64Input;
+  /**
+   * End of the time window, exclusive, in milliseconds since the Unix epoch. The window is evaluated in whole
+   * seconds: `filter[to]` is rounded down to the second. To include the issue's latest error, use its `last_seen`
+   * plus 1000.
+   * @type Int64Input
+   */
+  filterTo: Int64Input;
+  /**
+   * Error search query that narrows the issue's errors. Only matching errors are counted. Parentheses must be
+   * balanced.
+   * @type string
+   */
+  filterQuery?: string;
+  /**
+   * Comma-separated list of Product Analytics segment IDs to count the impact on. Up to 10 segments in total with
+   * `filter[segment_names]`. Segments that aren't enabled in the organization for the requested entity are
+   * ignored.
+   * @type Array<string>
+   */
+  filterSegmentIds?: Array<string>;
+  /**
+   * Comma-separated list of Product Analytics segment names to count the impact on, case-insensitive. Up to 10
+   * segments in total with `filter[segment_ids]`.
+   * @type Array<string>
+   */
+  filterSegmentNames?: Array<string>;
+  /**
+   * Whether to list only the entries that belong to at least one requested segment. Without requested segments,
+   * no entries are listed.
+   * @type boolean
+   */
+  filterSegmentOnly?: boolean;
+  /**
+   * Maximum number of most affected entries to list. Entries of the requested segments can be listed in addition:
+   * see `accounts` and `users` in the response.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+}
+
 export interface ErrorTrackingApiGetIssueRequest {
   /**
    * The identifier of the issue.
@@ -2069,6 +2631,76 @@ export class ErrorTrackingApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getErrorTrackingIngestionSummary(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+   * Product Analytics account segments.
+   * Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+   * caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+   * data. Returns 404 if the issue doesn't exist.
+   * @param param The request object
+   */
+  public getErrorTrackingIssueImpactedAccounts(
+    param: ErrorTrackingApiGetErrorTrackingIssueImpactedAccountsRequest,
+    options?: Configuration
+  ): Promise<IssueImpactedAccountsResponse> {
+    const requestContextPromise =
+      this.requestFactory.getErrorTrackingIssueImpactedAccounts(
+        param.issueId,
+        param.filterFrom,
+        param.filterTo,
+        param.filterQuery,
+        param.filterSegmentIds,
+        param.filterSegmentNames,
+        param.filterSegmentOnly,
+        param.pageSize,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getErrorTrackingIssueImpactedAccounts(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+   * Product Analytics user segments.
+   * Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+   * caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+   * data. Returns 404 if the issue doesn't exist.
+   * @param param The request object
+   */
+  public getErrorTrackingIssueImpactedUsers(
+    param: ErrorTrackingApiGetErrorTrackingIssueImpactedUsersRequest,
+    options?: Configuration
+  ): Promise<IssueImpactedUsersResponse> {
+    const requestContextPromise =
+      this.requestFactory.getErrorTrackingIssueImpactedUsers(
+        param.issueId,
+        param.filterFrom,
+        param.filterTo,
+        param.filterQuery,
+        param.filterSegmentIds,
+        param.filterSegmentNames,
+        param.filterSegmentOnly,
+        param.pageSize,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getErrorTrackingIssueImpactedUsers(
             responseContext
           );
         });
