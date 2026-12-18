@@ -20,8 +20,9 @@ const params: v2.CloudAuthenticationApiCreateOIDCCloudAuthProviderRequest = {
       type: "custom_oidc_provider_config",
       attributes: {
         providerName: "oidc-de20b7e944abfac3",
-        issuerUrl: "https://oidc-de20b7e944abfac3.example.com",
-        discoveryType: "oidc_discovery",
+        issuerUrl: "https://example.com/oidc-de20b7e944abfac3",
+        discoveryType: "direct_jwks",
+        jwksUrl: "https://www.googleapis.com/oauth2/v3/certs",
         audiences: ["sdk-test"],
       },
     },
