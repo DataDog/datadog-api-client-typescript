@@ -1019,21 +1019,26 @@ export {
 
 export {
   FleetAutomationApiCancelFleetDeploymentV2Request,
+  FleetAutomationApiCreateFleetAccessScopeV2Request,
   FleetAutomationApiCreateFleetConfigPolicyV2Request,
   FleetAutomationApiCreateFleetDeploymentConfigureV2Request,
   FleetAutomationApiCreateFleetDeploymentUpgradeV2Request,
   FleetAutomationApiCreateFleetScheduleRequest,
+  FleetAutomationApiDeleteFleetAccessScopeV2Request,
   FleetAutomationApiDeleteFleetConfigPolicyV2Request,
   FleetAutomationApiDeleteFleetScheduleRequest,
+  FleetAutomationApiGetFleetAccessScopeV2Request,
   FleetAutomationApiGetFleetAgentDetailV2Request,
   FleetAutomationApiGetFleetConfigPolicyV2Request,
   FleetAutomationApiGetFleetDeploymentV2Request,
   FleetAutomationApiGetFleetScheduleV2Request,
+  FleetAutomationApiListFleetAccessScopesV2Request,
   FleetAutomationApiListFleetAgentTracersRequest,
   FleetAutomationApiListFleetAgentsV2Request,
   FleetAutomationApiListFleetDeploymentsV2Request,
   FleetAutomationApiListFleetTracersRequest,
   FleetAutomationApiTriggerFleetScheduleRequest,
+  FleetAutomationApiUpdateFleetAccessScopeV2Request,
   FleetAutomationApiUpdateFleetConfigPolicyV2Request,
   FleetAutomationApiUpdateFleetScheduleRequest,
   FleetAutomationApi,
@@ -6076,6 +6081,20 @@ export { FlakyTestsSearchResponseMeta } from "./models/FlakyTestsSearchResponseM
 export { FlakyTestsSearchSort } from "./models/FlakyTestsSearchSort";
 export { FlakyTestStats } from "./models/FlakyTestStats";
 export { FlakyTestType } from "./models/FlakyTestType";
+export { FleetAccessScope } from "./models/FleetAccessScope";
+export { FleetAccessScopeAttributes } from "./models/FleetAccessScopeAttributes";
+export { FleetAccessScopeCreateAttributes } from "./models/FleetAccessScopeCreateAttributes";
+export { FleetAccessScopeCreateData } from "./models/FleetAccessScopeCreateData";
+export { FleetAccessScopeCreateRequest } from "./models/FleetAccessScopeCreateRequest";
+export { FleetAccessScopeFeatures } from "./models/FleetAccessScopeFeatures";
+export { FleetAccessScopeResponse } from "./models/FleetAccessScopeResponse";
+export { FleetAccessScopesResponse } from "./models/FleetAccessScopesResponse";
+export { FleetAccessScopesResponseMeta } from "./models/FleetAccessScopesResponseMeta";
+export { FleetAccessScopesResponseMetaPage } from "./models/FleetAccessScopesResponseMetaPage";
+export { FleetAccessScopeType } from "./models/FleetAccessScopeType";
+export { FleetAccessScopeUpdateAttributes } from "./models/FleetAccessScopeUpdateAttributes";
+export { FleetAccessScopeUpdateData } from "./models/FleetAccessScopeUpdateData";
+export { FleetAccessScopeUpdateRequest } from "./models/FleetAccessScopeUpdateRequest";
 export { FleetAgentAttributesTagsItems } from "./models/FleetAgentAttributesTagsItems";
 export { FleetAgentConfigurationFilesV2 } from "./models/FleetAgentConfigurationFilesV2";
 export { FleetAgentDetailV2 } from "./models/FleetAgentDetailV2";

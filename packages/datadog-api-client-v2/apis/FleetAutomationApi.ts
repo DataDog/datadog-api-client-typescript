@@ -18,6 +18,10 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
+import { FleetAccessScopeCreateRequest } from "../models/FleetAccessScopeCreateRequest";
+import { FleetAccessScopeResponse } from "../models/FleetAccessScopeResponse";
+import { FleetAccessScopesResponse } from "../models/FleetAccessScopesResponse";
+import { FleetAccessScopeUpdateRequest } from "../models/FleetAccessScopeUpdateRequest";
 import { FleetAgentDetailV2Response } from "../models/FleetAgentDetailV2Response";
 import { FleetAgentsV2Response } from "../models/FleetAgentsV2Response";
 import { FleetAgentVersionsV2Response } from "../models/FleetAgentVersionsV2Response";
@@ -72,6 +76,61 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createFleetAccessScopeV2(
+    body: FleetAccessScopeCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createFleetAccessScopeV2'");
+    if (!_config.unstableOperations["v2.createFleetAccessScopeV2"]) {
+      throw new Error(
+        "Unstable operation 'createFleetAccessScopeV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createFleetAccessScopeV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/access_scopes";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.createFleetAccessScopeV2")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "FleetAccessScopeCreateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -295,6 +354,52 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteFleetAccessScopeV2(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteFleetAccessScopeV2'");
+    if (!_config.unstableOperations["v2.deleteFleetAccessScopeV2"]) {
+      throw new Error(
+        "Unstable operation 'deleteFleetAccessScopeV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "deleteFleetAccessScopeV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/access_scopes/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.deleteFleetAccessScopeV2")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteFleetConfigPolicyV2(
     id: string,
     _options?: Configuration
@@ -368,6 +473,50 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
       .getServer("v2.FleetAutomationApi.deleteFleetSchedule")
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getFleetAccessScopeV2(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getFleetAccessScopeV2'");
+    if (!_config.unstableOperations["v2.getFleetAccessScopeV2"]) {
+      throw new Error("Unstable operation 'getFleetAccessScopeV2' is disabled");
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "getFleetAccessScopeV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/access_scopes/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.getFleetAccessScopeV2")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
 
     // Set IaC header
@@ -546,6 +695,61 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listFleetAccessScopesV2(
+    pageNumber?: Int64Input,
+    pageSize?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listFleetAccessScopesV2'");
+    if (!_config.unstableOperations["v2.listFleetAccessScopesV2"]) {
+      throw new Error(
+        "Unstable operation 'listFleetAccessScopesV2' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/access_scopes";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.listFleetAccessScopesV2")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page_number",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page_size",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -1007,6 +1211,70 @@ export class FleetAutomationApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateFleetAccessScopeV2(
+    id: string,
+    body: FleetAccessScopeUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateFleetAccessScopeV2'");
+    if (!_config.unstableOperations["v2.updateFleetAccessScopeV2"]) {
+      throw new Error(
+        "Unstable operation 'updateFleetAccessScopeV2' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "updateFleetAccessScopeV2");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateFleetAccessScopeV2");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/fleet/access_scopes/{id}".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.FleetAutomationApi.updateFleetAccessScopeV2")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "FleetAccessScopeUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateFleetConfigPolicyV2(
     id: string,
     body: FleetConfigPolicyV2UpdateRequest,
@@ -1236,6 +1504,108 @@ export class FleetAutomationApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as FleetDeploymentV2CancelResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createFleetAccessScopeV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createFleetAccessScopeV2(
+    response: ResponseContext
+  ): Promise<FleetAccessScopeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
       return body;
     }
 
@@ -1677,6 +2047,88 @@ export class FleetAutomationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteFleetAccessScopeV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteFleetAccessScopeV2(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteFleetConfigPolicyV2
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1823,6 +2275,108 @@ export class FleetAutomationApiResponseProcessor {
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
       return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getFleetAccessScopeV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getFleetAccessScopeV2(
+    response: ResponseContext
+  ): Promise<FleetAccessScopeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
+      return body;
     }
 
     const body = (await response.body.text()) || "";
@@ -2231,6 +2785,108 @@ export class FleetAutomationApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as FleetScheduleV2Response;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listFleetAccessScopesV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listFleetAccessScopesV2(
+    response: ResponseContext
+  ): Promise<FleetAccessScopesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetAccessScopesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetAccessScopesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopesResponse;
       return body;
     }
 
@@ -3060,6 +3716,109 @@ export class FleetAutomationApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateFleetAccessScopeV2
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateFleetAccessScopeV2(
+    response: ResponseContext
+  ): Promise<FleetAccessScopeResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: FleetAccessScopeResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "FleetAccessScopeResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as FleetAccessScopeResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateFleetConfigPolicyV2
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3273,6 +4032,13 @@ export interface FleetAutomationApiCancelFleetDeploymentV2Request {
   deploymentId: string;
 }
 
+export interface FleetAutomationApiCreateFleetAccessScopeV2Request {
+  /**
+   * @type FleetAccessScopeCreateRequest
+   */
+  body: FleetAccessScopeCreateRequest;
+}
+
 export interface FleetAutomationApiCreateFleetConfigPolicyV2Request {
   /**
    * Configuration policy payload to create.
@@ -3305,6 +4071,14 @@ export interface FleetAutomationApiCreateFleetScheduleRequest {
   body: FleetScheduleCreateRequest;
 }
 
+export interface FleetAutomationApiDeleteFleetAccessScopeV2Request {
+  /**
+   * The access scope ID.
+   * @type string
+   */
+  id: string;
+}
+
 export interface FleetAutomationApiDeleteFleetConfigPolicyV2Request {
   /**
    * Configuration policy ID in the authenticated organization.
@@ -3316,6 +4090,14 @@ export interface FleetAutomationApiDeleteFleetConfigPolicyV2Request {
 export interface FleetAutomationApiDeleteFleetScheduleRequest {
   /**
    * The unique identifier of the schedule to delete.
+   * @type string
+   */
+  id: string;
+}
+
+export interface FleetAutomationApiGetFleetAccessScopeV2Request {
+  /**
+   * The access scope ID.
    * @type string
    */
   id: string;
@@ -3356,6 +4138,19 @@ export interface FleetAutomationApiGetFleetScheduleV2Request {
    * @type string
    */
   id: string;
+}
+
+export interface FleetAutomationApiListFleetAccessScopesV2Request {
+  /**
+   * Page index, starting at 0.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+  /**
+   * Number of access scopes per page.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
 }
 
 export interface FleetAutomationApiListFleetAgentsV2Request {
@@ -3489,6 +4284,18 @@ export interface FleetAutomationApiTriggerFleetScheduleRequest {
   id: string;
 }
 
+export interface FleetAutomationApiUpdateFleetAccessScopeV2Request {
+  /**
+   * The access scope ID.
+   * @type string
+   */
+  id: string;
+  /**
+   * @type FleetAccessScopeUpdateRequest
+   */
+  body: FleetAccessScopeUpdateRequest;
+}
+
 export interface FleetAutomationApiUpdateFleetConfigPolicyV2Request {
   /**
    * Configuration policy ID in the authenticated organization.
@@ -3559,6 +4366,36 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.cancelFleetDeploymentV2(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create an access scope from a fleet query and the deployment types it governs.
+   * At least one of `features.upgrade` or `features.configure` must be `true`. An empty
+   * `query` matches every Agent. The server generates the scope ID.
+   *
+   * This endpoint does not give anyone access to the scope. To grant access to users,
+   * roles, or teams, use
+   * [Update a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy)
+   * on `fleet-scope:<id>`.
+   * @param param The request object
+   */
+  public createFleetAccessScopeV2(
+    param: FleetAutomationApiCreateFleetAccessScopeV2Request,
+    options?: Configuration
+  ): Promise<FleetAccessScopeResponse> {
+    const requestContextPromise = this.requestFactory.createFleetAccessScopeV2(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createFleetAccessScopeV2(
             responseContext
           );
         });
@@ -3694,6 +4531,30 @@ export class FleetAutomationApi {
   }
 
   /**
+   * Delete an access scope. Its restriction policy on `fleet-scope:<id>`, which defines who
+   * has access to the scope, is deleted as well.
+   * @param param The request object
+   */
+  public deleteFleetAccessScopeV2(
+    param: FleetAutomationApiDeleteFleetAccessScopeV2Request,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteFleetAccessScopeV2(
+      param.id,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteFleetAccessScopeV2(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete a configuration policy in the authenticated organization. Historical deployment
    * records and immutable secret snapshots are retained. Deleting a missing policy or one in
    * another organization returns `404`.
@@ -3743,6 +4604,30 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteFleetSchedule(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Retrieve an access scope by its ID. The users, roles, and teams that have access to it
+   * are defined in its restriction policy. See
+   * [Get a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy)
+   * with `fleet-scope:<id>`.
+   * @param param The request object
+   */
+  public getFleetAccessScopeV2(
+    param: FleetAutomationApiGetFleetAccessScopeV2Request,
+    options?: Configuration
+  ): Promise<FleetAccessScopeResponse> {
+    const requestContextPromise = this.requestFactory.getFleetAccessScopeV2(
+      param.id,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getFleetAccessScopeV2(responseContext);
         });
     });
   }
@@ -3836,6 +4721,38 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getFleetScheduleV2(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Retrieve the access scopes of your organization. An access scope defines a group of
+   * Agents and collectors, matched by a fleet query, and the deployment types (upgrades,
+   * configurations) it governs.
+   *
+   * This API only defines the scope. The users, roles, and teams that have access to a scope
+   * are defined in its restriction policy, on the resource `fleet-scope:<id>`. See
+   * [Get a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#get-a-restriction-policy).
+   *
+   * Use `page_number` and `page_size` to paginate.
+   * @param param The request object
+   */
+  public listFleetAccessScopesV2(
+    param: FleetAutomationApiListFleetAccessScopesV2Request = {},
+    options?: Configuration
+  ): Promise<FleetAccessScopesResponse> {
+    const requestContextPromise = this.requestFactory.listFleetAccessScopesV2(
+      param.pageNumber,
+      param.pageSize,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listFleetAccessScopesV2(
+            responseContext
+          );
         });
     });
   }
@@ -4052,6 +4969,36 @@ export class FleetAutomationApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.triggerFleetSchedule(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Partially update an access scope. Only the attributes you send change, including each
+   * boolean in `features`. The rest keep their current value. If you include `data.id`, it
+   * must match the ID in the path. The scope must keep at least one feature enabled.
+   *
+   * To change which users, roles, or teams have access to the scope, use
+   * [Update a restriction policy](https://docs.datadoghq.com/api/latest/restriction-policies/#update-a-restriction-policy)
+   * on `fleet-scope:<id>`.
+   * @param param The request object
+   */
+  public updateFleetAccessScopeV2(
+    param: FleetAutomationApiUpdateFleetAccessScopeV2Request,
+    options?: Configuration
+  ): Promise<FleetAccessScopeResponse> {
+    const requestContextPromise = this.requestFactory.updateFleetAccessScopeV2(
+      param.id,
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateFleetAccessScopeV2(
+            responseContext
+          );
         });
     });
   }

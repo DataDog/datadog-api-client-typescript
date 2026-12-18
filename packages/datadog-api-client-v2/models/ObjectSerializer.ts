@@ -2730,6 +2730,19 @@ import { FlakyTestsSearchRequestAttributes } from "./FlakyTestsSearchRequestAttr
 import { FlakyTestsSearchRequestData } from "./FlakyTestsSearchRequestData";
 import { FlakyTestsSearchResponse } from "./FlakyTestsSearchResponse";
 import { FlakyTestsSearchResponseMeta } from "./FlakyTestsSearchResponseMeta";
+import { FleetAccessScope } from "./FleetAccessScope";
+import { FleetAccessScopeAttributes } from "./FleetAccessScopeAttributes";
+import { FleetAccessScopeCreateAttributes } from "./FleetAccessScopeCreateAttributes";
+import { FleetAccessScopeCreateData } from "./FleetAccessScopeCreateData";
+import { FleetAccessScopeCreateRequest } from "./FleetAccessScopeCreateRequest";
+import { FleetAccessScopeFeatures } from "./FleetAccessScopeFeatures";
+import { FleetAccessScopeResponse } from "./FleetAccessScopeResponse";
+import { FleetAccessScopeUpdateAttributes } from "./FleetAccessScopeUpdateAttributes";
+import { FleetAccessScopeUpdateData } from "./FleetAccessScopeUpdateData";
+import { FleetAccessScopeUpdateRequest } from "./FleetAccessScopeUpdateRequest";
+import { FleetAccessScopesResponse } from "./FleetAccessScopesResponse";
+import { FleetAccessScopesResponseMeta } from "./FleetAccessScopesResponseMeta";
+import { FleetAccessScopesResponseMetaPage } from "./FleetAccessScopesResponseMetaPage";
 import { FleetAgentAttributesTagsItems } from "./FleetAgentAttributesTagsItems";
 import { FleetAgentConfigurationFilesV2 } from "./FleetAgentConfigurationFilesV2";
 import { FleetAgentDetailV2 } from "./FleetAgentDetailV2";
@@ -9686,6 +9699,7 @@ const enumsMap: { [key: string]: any[] } = {
     "pipelines_duration_lost",
     "-pipelines_duration_lost",
   ],
+  FleetAccessScopeType: ["access_scope"],
   FleetAgentV2AttributesInstrumentationStatus: ["success", "failure"],
   FleetAgentV2ResourceType: ["agent"],
   FleetAgentVersionV2ResourceType: ["agent_version"],
@@ -16321,6 +16335,19 @@ const typeMap: { [index: string]: any } = {
   FlakyTestsSearchRequestData: FlakyTestsSearchRequestData,
   FlakyTestsSearchResponse: FlakyTestsSearchResponse,
   FlakyTestsSearchResponseMeta: FlakyTestsSearchResponseMeta,
+  FleetAccessScope: FleetAccessScope,
+  FleetAccessScopeAttributes: FleetAccessScopeAttributes,
+  FleetAccessScopeCreateAttributes: FleetAccessScopeCreateAttributes,
+  FleetAccessScopeCreateData: FleetAccessScopeCreateData,
+  FleetAccessScopeCreateRequest: FleetAccessScopeCreateRequest,
+  FleetAccessScopeFeatures: FleetAccessScopeFeatures,
+  FleetAccessScopeResponse: FleetAccessScopeResponse,
+  FleetAccessScopeUpdateAttributes: FleetAccessScopeUpdateAttributes,
+  FleetAccessScopeUpdateData: FleetAccessScopeUpdateData,
+  FleetAccessScopeUpdateRequest: FleetAccessScopeUpdateRequest,
+  FleetAccessScopesResponse: FleetAccessScopesResponse,
+  FleetAccessScopesResponseMeta: FleetAccessScopesResponseMeta,
+  FleetAccessScopesResponseMetaPage: FleetAccessScopesResponseMetaPage,
   FleetAgentAttributesTagsItems: FleetAgentAttributesTagsItems,
   FleetAgentConfigurationFilesV2: FleetAgentConfigurationFilesV2,
   FleetAgentDetailV2: FleetAgentDetailV2,
