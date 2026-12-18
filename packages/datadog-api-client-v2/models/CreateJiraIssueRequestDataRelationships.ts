@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CaseManagementIntegrationTemplate } from "./CaseManagementIntegrationTemplate";
 import { CaseManagementProject } from "./CaseManagementProject";
 import { Findings } from "./Findings";
 
@@ -17,9 +18,13 @@ export class CreateJiraIssueRequestDataRelationships {
    */
   "findings": Findings;
   /**
-   * Case management project.
+   * Work Management integration template.
    */
-  "project": CaseManagementProject;
+  "integrationTemplate"?: CaseManagementIntegrationTemplate;
+  /**
+   * Work Management project.
+   */
+  "project"?: CaseManagementProject;
 
   /**
    * A container for additional, undeclared properties.
@@ -42,10 +47,13 @@ export class CreateJiraIssueRequestDataRelationships {
       type: "Findings",
       required: true,
     },
+    integrationTemplate: {
+      baseName: "integration_template",
+      type: "CaseManagementIntegrationTemplate",
+    },
     project: {
       baseName: "project",
       type: "CaseManagementProject",
-      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

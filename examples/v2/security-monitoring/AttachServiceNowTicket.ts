@@ -29,6 +29,12 @@ const params: v2.SecurityMonitoringApiAttachServiceNowTicketRequest = {
             },
           ],
         },
+        integrationTemplate: {
+          data: {
+            id: "3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c",
+            type: "integration_templates",
+          },
+        },
         project: {
           data: {
             id: "aeadc05e-98a8-11ec-ac2c-da7ad0900001",
