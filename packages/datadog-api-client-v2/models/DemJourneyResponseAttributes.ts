@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { DemJourneyRum } from "./DemJourneyRum";
+import { DemJourneyState } from "./DemJourneyState";
 import { DemTestSuiteNested } from "./DemTestSuiteNested";
 import { DemUser } from "./DemUser";
 import { DemVariant } from "./DemVariant";
@@ -11,7 +12,7 @@ import { DemVariant } from "./DemVariant";
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes returned in a DEM journey response.
+ * Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and nested variants are in `journey_rum`. `test_suite` contains the active Synthetic test suite associated with the journey. This field is omitted when no active suite is found or when the association can't be retrieved, so its absence doesn't confirm that the journey has no associated test suite.
  */
 export class DemJourneyResponseAttributes {
   /**
@@ -25,9 +26,9 @@ export class DemJourneyResponseAttributes {
   /**
    * An optional human-readable description of the journey.
    */
-  "description": string | null;
+  "description"?: string;
   /**
-   * The RUM definition for a DEM journey.
+   * The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
    */
   "journeyRum": DemJourneyRum;
   /**
@@ -39,25 +40,29 @@ export class DemJourneyResponseAttributes {
    */
   "orgId": Int64;
   /**
+   * The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+   */
+  "state"?: DemJourneyState;
+  /**
    * List of tags associated with a DEM resource.
    */
   "tags": Array<string>;
   /**
    * A test suite associated with a DEM resource.
    */
-  "testSuite": DemTestSuiteNested;
+  "testSuite"?: DemTestSuiteNested;
   /**
-   * The timestamp when the journey was last updated.
+   * The timestamp when the journey was last updated. This field can be omitted or null.
    */
-  "updatedAt": Date | null;
+  "updatedAt"?: Date;
   /**
    * A Datadog user associated with a DEM operation.
    */
-  "updatedBy": DemUser;
+  "updatedBy"?: DemUser;
   /**
    * List of variants associated with a DEM journey.
    */
-  "variants": Array<DemVariant>;
+  "variants"?: Array<DemVariant>;
 
   /**
    * A container for additional, undeclared properties.
@@ -89,7 +94,6 @@ export class DemJourneyResponseAttributes {
     description: {
       baseName: "description",
       type: "string",
-      required: true,
     },
     journeyRum: {
       baseName: "journey_rum",
@@ -107,6 +111,10 @@ export class DemJourneyResponseAttributes {
       required: true,
       format: "int64",
     },
+    state: {
+      baseName: "state",
+      type: "DemJourneyState",
+    },
     tags: {
       baseName: "tags",
       type: "Array<string>",
@@ -115,23 +123,19 @@ export class DemJourneyResponseAttributes {
     testSuite: {
       baseName: "test_suite",
       type: "DemTestSuiteNested",
-      required: true,
     },
     updatedAt: {
       baseName: "updated_at",
       type: "Date",
-      required: true,
       format: "date-time",
     },
     updatedBy: {
       baseName: "updated_by",
       type: "DemUser",
-      required: true,
     },
     variants: {
       baseName: "variants",
       type: "Array<DemVariant>",
-      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

@@ -4,13 +4,14 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { DemJourneyRum } from "./DemJourneyRum";
+import { DemJourneyState } from "./DemJourneyState";
 import { DemTestSuiteNested } from "./DemTestSuiteNested";
 import { DemVariant } from "./DemVariant";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes of an ignored inferred journey.
+ * Attributes of an inferred journey that the current user dismissed. A dismissal applies only to the current user, not to the whole team.
  */
 export class DemInferredJourneyIgnoredAttributes {
   /**
@@ -26,7 +27,7 @@ export class DemInferredJourneyIgnoredAttributes {
    */
   "ignoredAt": Date;
   /**
-   * The RUM definition for a DEM journey.
+   * The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
    */
   "journeyRum": DemJourneyRum;
   /**
@@ -38,6 +39,10 @@ export class DemInferredJourneyIgnoredAttributes {
    */
   "orgId": Int64;
   /**
+   * The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+   */
+  "state"?: DemJourneyState;
+  /**
    * List of tags associated with a DEM resource.
    */
   "tags": Array<string>;
@@ -48,7 +53,7 @@ export class DemInferredJourneyIgnoredAttributes {
   /**
    * List of variants associated with a DEM journey.
    */
-  "variants": Array<DemVariant>;
+  "variants"?: Array<DemVariant>;
 
   /**
    * @ignore
@@ -91,6 +96,10 @@ export class DemInferredJourneyIgnoredAttributes {
       required: true,
       format: "int64",
     },
+    state: {
+      baseName: "state",
+      type: "DemJourneyState",
+    },
     tags: {
       baseName: "tags",
       type: "Array<string>",
@@ -103,7 +112,6 @@ export class DemInferredJourneyIgnoredAttributes {
     variants: {
       baseName: "variants",
       type: "Array<DemVariant>",
-      required: true,
     },
   };
 
