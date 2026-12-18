@@ -5,7 +5,6 @@
  */
 import { CostRecommendationDataAttributesDailyCost } from "./CostRecommendationDataAttributesDailyCost";
 import { CostRecommendationDataAttributesPotentialDailySavings } from "./CostRecommendationDataAttributesPotentialDailySavings";
-import { CostRecommendationExtraField } from "./CostRecommendationExtraField";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -40,11 +39,6 @@ export class CostRecommendationDataAttributes {
    * attribute. Sort by `@effort_ordinal` to order by effort.
    */
   "effort"?: string;
-  /**
-   * Selected recommendation fields. Omitted when no requested fields match.
-   * Deprecated: use `projection` and the `custom` attribute instead.
-   */
-  "extraFields"?: Array<CostRecommendationExtraField>;
   /**
    * Estimated daily savings if the recommendation is applied, the same amount as the
    * `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
@@ -132,10 +126,6 @@ export class CostRecommendationDataAttributes {
     effort: {
       baseName: "effort",
       type: "string",
-    },
-    extraFields: {
-      baseName: "extra_fields",
-      type: "Array<CostRecommendationExtraField>",
     },
     potentialDailySavings: {
       baseName: "potential_daily_savings",
