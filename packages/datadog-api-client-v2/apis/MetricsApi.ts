@@ -1292,6 +1292,7 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
   }
 
   public async listTagConfigurations(
+    filterMetricsId?: string,
     filterConfigured?: boolean,
     filterIsConfigurable?: boolean,
     filterTagsConfigured?: string,
@@ -1301,7 +1302,6 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     filterQueriedWindowSeconds?: Int64Input,
     filterTags?: string,
     filterRelatedAssets?: boolean,
-    filterMetricsId?: string,
     filterHistoricalMetrics?: boolean,
     include?: string,
     sort?: string,
@@ -1328,6 +1328,13 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     // Query Params
+    if (filterMetricsId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[metrics.id]",
+        ObjectSerializer.serialize(filterMetricsId, "string", ""),
+        ""
+      );
+    }
     if (filterConfigured !== undefined) {
       requestContext.setQueryParam(
         "filter[configured]",
@@ -1396,13 +1403,6 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "filter[related_assets]",
         ObjectSerializer.serialize(filterRelatedAssets, "boolean", ""),
-        ""
-      );
-    }
-    if (filterMetricsId !== undefined) {
-      requestContext.setQueryParam(
-        "filter[metrics.id]",
-        ObjectSerializer.serialize(filterMetricsId, "string", ""),
         ""
       );
     }
@@ -6101,6 +6101,21 @@ export interface MetricsApiListTagConfigurationByNameRequest {
 
 export interface MetricsApiListTagConfigurationsRequest {
   /**
+   * Only return metrics whose name matches this value.
+   * A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
+   * matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
+   * `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
+   * `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
+   * start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
+   * example, `http.request*`): it matches names that start with that text and is case-sensitive.
+   * Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
+   * `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
+   * are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
+   * longest metric name); a longer value returns `400 Bad Request`.
+   * @type string
+   */
+  filterMetricsId?: string;
+  /**
    * Only return custom metrics that have been configured (`true`) or not configured (`false`) with Metrics Without Limits.
    * @type boolean
    */
@@ -6147,21 +6162,6 @@ export interface MetricsApiListTagConfigurationsRequest {
    * @type boolean
    */
   filterRelatedAssets?: boolean;
-  /**
-   * Only return metrics whose name matches this value.
-   * A value without `*` matches metric names that contain it, ignoring case (for example, `http.request`
-   * matches `app.HTTP.request.count`). A full metric name also matches longer names that contain it.
-   * `*` is a wildcard that can appear anywhere and more than once, and these patterns also ignore case:
-   * `*.request.count` matches names that end with `.request.count`, and `app.*.count` matches names that
-   * start with `app.` and end with `.count`. The exception is a value whose only `*` is at the end (for
-   * example, `http.request*`): it matches names that start with that text and is case-sensitive.
-   * Spaces are treated as `*`. Only one value is accepted; repeating the parameter returns
-   * `400 Bad Request`. Allowed characters are letters, digits, `_`, `.`, `*`, and spaces. Surrounding spaces
-   * are ignored, and an empty or spaces-only value is ignored. The value can be at most 200 characters (the
-   * longest metric name); a longer value returns `400 Bad Request`.
-   * @type string
-   */
-  filterMetricsId?: string;
   /**
    * Only return metrics that have historical metrics ingestion enabled (`true`) or not enabled (`false`).
    * @type boolean
@@ -7127,6 +7127,7 @@ export class MetricsApi {
     options?: Configuration
   ): Promise<MetricsAndMetricTagConfigurationsResponse> {
     const requestContextPromise = this.requestFactory.listTagConfigurations(
+      param.filterMetricsId,
       param.filterConfigured,
       param.filterIsConfigurable,
       param.filterTagsConfigured,
@@ -7136,7 +7137,6 @@ export class MetricsApi {
       param.filterQueriedWindowSeconds,
       param.filterTags,
       param.filterRelatedAssets,
-      param.filterMetricsId,
       param.filterHistoricalMetrics,
       param.include,
       param.sort,
@@ -7168,6 +7168,7 @@ export class MetricsApi {
     param.pageSize = pageSize;
     while (true) {
       const requestContext = await this.requestFactory.listTagConfigurations(
+        param.filterMetricsId,
         param.filterConfigured,
         param.filterIsConfigurable,
         param.filterTagsConfigured,
@@ -7177,7 +7178,6 @@ export class MetricsApi {
         param.filterQueriedWindowSeconds,
         param.filterTags,
         param.filterRelatedAssets,
-        param.filterMetricsId,
         param.filterHistoricalMetrics,
         param.include,
         param.sort,
