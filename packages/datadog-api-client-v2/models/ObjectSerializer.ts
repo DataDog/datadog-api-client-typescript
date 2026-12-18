@@ -3170,6 +3170,7 @@ import { GpuBenchmarkRunComparisonAttributes } from "./GpuBenchmarkRunComparison
 import { GpuBenchmarkRunComparisonData } from "./GpuBenchmarkRunComparisonData";
 import { GpuBenchmarkRunComparisonResponse } from "./GpuBenchmarkRunComparisonResponse";
 import { GpuBenchmarkRunData } from "./GpuBenchmarkRunData";
+import { GpuBenchmarkRunImportRequest } from "./GpuBenchmarkRunImportRequest";
 import { GpuBenchmarkRunResponse } from "./GpuBenchmarkRunResponse";
 import { GpuBenchmarkRunSummary } from "./GpuBenchmarkRunSummary";
 import { GpuBenchmarkRunVerdict } from "./GpuBenchmarkRunVerdict";
@@ -16841,6 +16842,7 @@ const typeMap: { [index: string]: any } = {
   GpuBenchmarkRunComparisonData: GpuBenchmarkRunComparisonData,
   GpuBenchmarkRunComparisonResponse: GpuBenchmarkRunComparisonResponse,
   GpuBenchmarkRunData: GpuBenchmarkRunData,
+  GpuBenchmarkRunImportRequest: GpuBenchmarkRunImportRequest,
   GpuBenchmarkRunResponse: GpuBenchmarkRunResponse,
   GpuBenchmarkRunSummary: GpuBenchmarkRunSummary,
   GpuBenchmarkRunVerdict: GpuBenchmarkRunVerdict,
