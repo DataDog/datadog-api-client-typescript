@@ -16464,6 +16464,31 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "MetricEstimateResponse",
     },
+    "v2.GetMetricPercentileAggregations": {
+        "metricName": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "MetricPercentileAggregationResponse",
+    },
+    "v2.UpdateMetricPercentileAggregations": {
+        "metricName": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "MetricPercentileAggregationRequest",
+            "format": "",
+            },
+        "operationResponseType": "MetricPercentileAggregationResponse",
+    },
+    "v2.DeleteMetricPercentileAggregations": {
+        "metricName": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.GetMetricTagCardinalityDetails": {
         "metricName": {
             "type": "string",
