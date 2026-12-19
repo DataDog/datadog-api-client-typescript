@@ -1358,6 +1358,7 @@ export {
   MetricsApiCreateTagIndexingRuleExemptionRequest,
   MetricsApiDeleteDerivedMetricRequest,
   MetricsApiDeleteHistoricalMetricsConfigurationRequest,
+  MetricsApiDeleteMetricPercentileAggregationsRequest,
   MetricsApiDeleteTagAggregationRuleRequest,
   MetricsApiDeleteTagConfigurationRequest,
   MetricsApiDeleteTagIndexingRuleRequest,
@@ -1365,6 +1366,7 @@ export {
   MetricsApiEstimateMetricsOutputSeriesRequest,
   MetricsApiGetDerivedMetricRequest,
   MetricsApiGetHistoricalMetricsConfigurationRequest,
+  MetricsApiGetMetricPercentileAggregationsRequest,
   MetricsApiGetMetricTagCardinalityDetailsRequest,
   MetricsApiGetTagAggregationRuleRequest,
   MetricsApiGetTagIndexingRuleRequest,
@@ -1385,6 +1387,7 @@ export {
   MetricsApiReorderTagIndexingRulesRequest,
   MetricsApiSubmitMetricsRequest,
   MetricsApiUpdateDerivedMetricRequest,
+  MetricsApiUpdateMetricPercentileAggregationsRequest,
   MetricsApiUpdateTagAggregationRuleRequest,
   MetricsApiUpdateTagConfigurationRequest,
   MetricsApiUpdateTagIndexingRuleRequest,
@@ -8196,6 +8199,13 @@ export { MetricNotebookType } from "./models/MetricNotebookType";
 export { MetricOrigin } from "./models/MetricOrigin";
 export { MetricPaginationMeta } from "./models/MetricPaginationMeta";
 export { MetricPayload } from "./models/MetricPayload";
+export { MetricPercentileAggregationRequest } from "./models/MetricPercentileAggregationRequest";
+export { MetricPercentileAggregationRequestAttributes } from "./models/MetricPercentileAggregationRequestAttributes";
+export { MetricPercentileAggregationRequestData } from "./models/MetricPercentileAggregationRequestData";
+export { MetricPercentileAggregationResponse } from "./models/MetricPercentileAggregationResponse";
+export { MetricPercentileAggregationResponseAttributes } from "./models/MetricPercentileAggregationResponseAttributes";
+export { MetricPercentileAggregationResponseData } from "./models/MetricPercentileAggregationResponseData";
+export { MetricPercentileAggregationType } from "./models/MetricPercentileAggregationType";
 export { MetricPoint } from "./models/MetricPoint";
 export { MetricRelationships } from "./models/MetricRelationships";
 export { MetricResource } from "./models/MetricResource";
