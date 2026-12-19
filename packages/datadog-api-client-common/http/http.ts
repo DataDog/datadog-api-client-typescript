@@ -1,78 +1,8 @@
 import { userAgent } from "../../../userAgent";
 // TODO: evaluate if we can easily get rid of this library
 import FormData from "form-data";
-import { isBrowser, isNode } from "../util";
+import { isBrowser } from "../util";
 import { COLLECTION_FORMATS } from "../baseapi";
-
-function readAgentEnv(key: string): string | undefined {
-  try {
-    const { Deno: deno } = globalThis as {
-      Deno?: {
-        permissions?: {
-          querySync?(descriptor: { name: "env"; variable: string }): {
-            state: string;
-          };
-        };
-      };
-    };
-    if (
-      deno &&
-      deno.permissions?.querySync?.({ name: "env", variable: key }).state !==
-        "granted"
-    ) {
-      return undefined;
-    }
-    return process.env?.[key];
-  } catch {
-    // Runtimes such as Deno can deny reads of individual environment variables.
-    return undefined;
-  }
-}
-
-function detectAgentName(): string | undefined {
-  if (!isNode) {
-    return undefined;
-  }
-  const rules: [string, string[], string[]][] = [
-    ["claude-code", ["CLAUDECODE", "CLAUDE_CODE"], []],
-    ["cursor", ["CURSOR_AGENT"], ["CURSOR_TRACE_ID"]],
-    [
-      "codex",
-      ["CODEX", "OPENAI_CODEX"],
-      [
-        "CODEX_SESSION_ID",
-        "CODEX_THREAD_ID",
-        "CODEX_VERSION",
-        "CODEX_SANDBOX",
-        "CODEX_CI",
-      ],
-    ],
-    ["opencode", ["OPENCODE"], []],
-    ["aider", ["AIDER"], []],
-    ["cline", ["CLINE"], []],
-    ["windsurf", ["WINDSURF_AGENT"], []],
-    [
-      "github-copilot",
-      ["GITHUB_COPILOT", "COPILOT_CLI"],
-      ["COPILOT_AGENT_SESSION_ID"],
-    ],
-    ["amazon-q", ["AMAZON_Q", "AWS_Q_DEVELOPER"], []],
-    ["gemini-code", ["GEMINI_CODE_ASSIST"], []],
-    ["gemini-cli", ["GEMINI_CLI"], []],
-    ["sourcegraph-cody", ["SRC_CODY"], []],
-    ["pi-dev", ["PI_CODING_AGENT"], []],
-    ["devin", [], ["DEVIN_SESSION_ID"]],
-    ["hermes", ["HERMES_AGENT"], []],
-    ["generic-agent", ["AGENT"], []],
-  ];
-  return rules.find(
-    ([, truthy, present]) =>
-      truthy.some((key) => {
-        const value = readAgentEnv(key)?.toLowerCase();
-        return value === "1" || value === "true";
-      }) || present.some((key) => Boolean(readAgentEnv(key)))
-  )?.[0];
-}
 
 /**
  * Interface for aborting fetch requests.
@@ -173,11 +103,7 @@ export class RequestContext {
   ) {
     this.url = new URL(url);
     if (!isBrowser) {
-      const agentName = detectAgentName();
-      const defaultUserAgent = agentName
-        ? userAgent.replace(/\)$/, `; ai-agent ${agentName})`)
-        : userAgent;
-      this.headers = { "user-agent": defaultUserAgent };
+      this.headers = { "user-agent": userAgent };
     }
   }
 
