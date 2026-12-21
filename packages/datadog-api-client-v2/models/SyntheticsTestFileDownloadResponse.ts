@@ -7,7 +7,7 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Response containing a presigned URL for downloading a test file.
+ * Response containing a presigned URL for downloading a file uploaded to a Synthetic test.
  */
 export class SyntheticsTestFileDownloadResponse {
   /**

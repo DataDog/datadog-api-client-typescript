@@ -7,11 +7,13 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Request body for getting a presigned download URL for a test file.
+ * Request body for getting a presigned download URL for a file uploaded to a Synthetic test.
  */
 export class SyntheticsTestFileDownloadRequest {
   /**
-   * The bucket key referencing the file to download.
+   * The existing bucket key of a file uploaded to a Synthetic test. Copy it unchanged from the test configuration.
+   * The key must belong to the test identified by `public_id`. Filenames and browser-run screenshot keys
+   * are not valid.
    */
   "bucketKey": string;
 
