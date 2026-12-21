@@ -53,6 +53,10 @@ export class RUMOperationResponseAttributes {
    */
   "orgId"?: Int64;
   /**
+   * When true, the operation's configuration is kept but no operation steps are produced.
+   */
+  "paused"?: boolean;
+  /**
    * A list of tags associated with the RUM operation.
    */
   "tags": Array<string> | null;
@@ -124,6 +128,10 @@ export class RUMOperationResponseAttributes {
       baseName: "org_id",
       type: "number",
       format: "int64",
+    },
+    paused: {
+      baseName: "paused",
+      type: "boolean",
     },
     tags: {
       baseName: "tags",
