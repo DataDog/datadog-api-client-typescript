@@ -2833,6 +2833,7 @@ export { AiGatewayModelUpdateData } from "./models/AiGatewayModelUpdateData";
 export { AiGatewayModelUpdateRequest } from "./models/AiGatewayModelUpdateRequest";
 export { AiGatewayModelZdr } from "./models/AiGatewayModelZdr";
 export { AiGatewayModelZdrCoverage } from "./models/AiGatewayModelZdrCoverage";
+export { AiGatewayMonitorStatus } from "./models/AiGatewayMonitorStatus";
 export { AiGatewayNullableMaxReasoningLevel } from "./models/AiGatewayNullableMaxReasoningLevel";
 export { AiGatewayNullableRoutingRuleTierOrdering } from "./models/AiGatewayNullableRoutingRuleTierOrdering";
 export { AiGatewayPolicyAttributes } from "./models/AiGatewayPolicyAttributes";

@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AiGatewayMonitorStatus } from "./AiGatewayMonitorStatus";
 import { AiGatewayRateLimitMode } from "./AiGatewayRateLimitMode";
 import { AiGatewayRateLimitSelectorEntry } from "./AiGatewayRateLimitSelectorEntry";
 import { AiGatewayRateLimitWindowLimit } from "./AiGatewayRateLimitWindowLimit";
@@ -45,6 +46,22 @@ export class AiGatewayRateLimitAttributes {
    * Datadog monitor that alerts on this rule. Null until one is provisioned.
    */
   "monitorId"?: Int64;
+  /**
+   * Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+   */
+  "monitorStatus"?: AiGatewayMonitorStatus;
+  /**
+   * When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+   */
+  "monitorStatusCheckedAt"?: Date;
+  /**
+   * Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+   */
+  "monitorStatusReason"?: string;
+  /**
+   * Tags added to the rate limit's Datadog monitor. Empty when there are none.
+   */
+  "monitorTags"?: Array<string>;
   /**
    * Rate limit name.
    */
@@ -154,6 +171,23 @@ export class AiGatewayRateLimitAttributes {
       baseName: "monitor_id",
       type: "number",
       format: "int64",
+    },
+    monitorStatus: {
+      baseName: "monitor_status",
+      type: "AiGatewayMonitorStatus",
+    },
+    monitorStatusCheckedAt: {
+      baseName: "monitor_status_checked_at",
+      type: "Date",
+      format: "date-time",
+    },
+    monitorStatusReason: {
+      baseName: "monitor_status_reason",
+      type: "string",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",

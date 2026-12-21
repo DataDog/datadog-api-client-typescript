@@ -8253,6 +8253,7 @@ const enumsMap: { [key: string]: any[] } = {
   AiGatewayModelSource: ["discovered", "manual"],
   AiGatewayModelZdrCoverage: ["full", "partial", "none"],
   AiGatewayModelsByCanonicalType: ["models-by-canonical"],
+  AiGatewayMonitorStatus: ["ok", "rejected"],
   AiGatewayNullableMaxReasoningLevel: [
     "none",
     "minimal",

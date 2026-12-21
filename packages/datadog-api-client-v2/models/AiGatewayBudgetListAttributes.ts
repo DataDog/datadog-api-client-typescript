@@ -7,6 +7,7 @@ import { AiGatewayBudgetEnforcement } from "./AiGatewayBudgetEnforcement";
 import { AiGatewayBudgetReportingSummary } from "./AiGatewayBudgetReportingSummary";
 import { AiGatewayBudgetSelectorEntry } from "./AiGatewayBudgetSelectorEntry";
 import { AiGatewayBudgetWindowPolicy } from "./AiGatewayBudgetWindowPolicy";
+import { AiGatewayMonitorStatus } from "./AiGatewayMonitorStatus";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
@@ -46,6 +47,22 @@ export class AiGatewayBudgetListAttributes {
    * Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
    */
   "monitorId": Int64 | null;
+  /**
+   * Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+   */
+  "monitorStatus"?: AiGatewayMonitorStatus;
+  /**
+   * When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+   */
+  "monitorStatusCheckedAt"?: Date;
+  /**
+   * Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+   */
+  "monitorStatusReason"?: string;
+  /**
+   * Tags added to the budget's Datadog monitor. Empty when there are none.
+   */
+  "monitorTags"?: Array<string>;
   /**
    * Human-readable resource name.
    */
@@ -162,6 +179,23 @@ export class AiGatewayBudgetListAttributes {
       type: "number",
       required: true,
       format: "int64",
+    },
+    monitorStatus: {
+      baseName: "monitor_status",
+      type: "AiGatewayMonitorStatus",
+    },
+    monitorStatusCheckedAt: {
+      baseName: "monitor_status_checked_at",
+      type: "Date",
+      format: "date-time",
+    },
+    monitorStatusReason: {
+      baseName: "monitor_status_reason",
+      type: "string",
+    },
+    monitorTags: {
+      baseName: "monitor_tags",
+      type: "Array<string>",
     },
     name: {
       baseName: "name",
