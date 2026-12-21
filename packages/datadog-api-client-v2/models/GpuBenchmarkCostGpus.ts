@@ -15,9 +15,17 @@ export class GpuBenchmarkCostGpus {
    */
   "count": Int64;
   /**
+   * Cloud instance type that Cloud Cost Management's catalog priced. Unset for other prices.
+   */
+  "instanceType"?: string;
+  /**
    * GPU model. Unset when nothing names it.
    */
   "model"?: string;
+  /**
+   * Cloud region that Cloud Cost Management's catalog priced the instance in. Unset for other prices.
+   */
+  "region"?: string;
   /**
    * Role of the workers. Unset for the GPUs the benchmark declares.
    */
@@ -49,8 +57,16 @@ export class GpuBenchmarkCostGpus {
       required: true,
       format: "int64",
     },
+    instanceType: {
+      baseName: "instance_type",
+      type: "string",
+    },
     model: {
       baseName: "model",
+      type: "string",
+    },
+    region: {
+      baseName: "region",
       type: "string",
     },
     role: {

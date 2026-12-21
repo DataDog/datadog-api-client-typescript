@@ -6,7 +6,7 @@
 import { GpuBenchmarkLatencyStats } from "./GpuBenchmarkLatencyStats";
 import { GpuBenchmarkSessionSummary } from "./GpuBenchmarkSessionSummary";
 
-import { AttributeTypeMap } from "../../datadog-api-client-common/util";
+import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
 /**
  * Results of a run, once recorded: latencies in milliseconds, throughput per second.
@@ -17,7 +17,7 @@ export class GpuBenchmarkRunSummary {
    */
   "goodRequestFraction"?: number;
   /**
-   * Percentiles of a latency, in milliseconds.
+   * Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
    */
   "itlMs": GpuBenchmarkLatencyStats;
   /**
@@ -37,11 +37,15 @@ export class GpuBenchmarkRunSummary {
    */
   "sessions"?: GpuBenchmarkSessionSummary;
   /**
+   * Number of requests that succeeded, the samples behind the latency means and standard deviations.
+   */
+  "successfulRequestCount"?: Int64;
+  /**
    * Input and output tokens per second, across all requests.
    */
   "totalTokenThroughput": number;
   /**
-   * Percentiles of a latency, in milliseconds.
+   * Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
    */
   "ttftMs": GpuBenchmarkLatencyStats;
 
@@ -86,6 +90,11 @@ export class GpuBenchmarkRunSummary {
     sessions: {
       baseName: "sessions",
       type: "GpuBenchmarkSessionSummary",
+    },
+    successfulRequestCount: {
+      baseName: "successful_request_count",
+      type: "number",
+      format: "int64",
     },
     totalTokenThroughput: {
       baseName: "total_token_throughput",
