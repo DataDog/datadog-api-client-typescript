@@ -12457,6 +12457,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "IncidentHandleResponse",
     },
     "v2.DeleteGlobalIncidentHandle": {
+        "incidentHandleId": {
+            "type": "string",
+            "format": "uuid",
+            },
         "operationResponseType": "{}",
     },
     "v2.GetGlobalIncidentSettings": {

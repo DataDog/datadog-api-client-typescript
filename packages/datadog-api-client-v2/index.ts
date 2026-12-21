@@ -1189,6 +1189,7 @@ export {
   IncidentsApiCreateOnCallPageFromIncidentRequest,
   IncidentsApiCreatePageFromIncidentRequest,
   IncidentsApiCreateTimestampOverrideRequest,
+  IncidentsApiDeleteGlobalIncidentHandleRequest,
   IncidentsApiDeleteIncidentRequest,
   IncidentsApiDeleteIncidentAttachmentRequest,
   IncidentsApiDeleteIncidentImpactRequest,

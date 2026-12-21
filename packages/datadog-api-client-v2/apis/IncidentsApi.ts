@@ -1564,6 +1564,7 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
   }
 
   public async deleteGlobalIncidentHandle(
+    incidentHandleId: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1575,8 +1576,17 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
       );
     }
 
+    // verify required parameter 'incidentHandleId' is not null or undefined
+    if (incidentHandleId === null || incidentHandleId === undefined) {
+      throw new RequiredError("incidentHandleId", "deleteGlobalIncidentHandle");
+    }
+
     // Path Params
-    const localVarPath = "/api/v2/incidents/config/global/incident-handles";
+    const localVarPath =
+      "/api/v2/incidents/config/global/incident-handles/{incident_handle_id}".replace(
+        "{incident_handle_id}",
+        encodeURIComponent(String(incidentHandleId))
+      );
 
     // Make Request Context
     const requestContext = _config
@@ -7868,7 +7878,11 @@ export class IncidentsApiResponseProcessor {
     if (response.httpStatusCode === 204) {
       return;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -14555,6 +14569,14 @@ export interface IncidentsApiCreateTimestampOverrideRequest {
   body: IncidentTimestampOverrideRequest;
 }
 
+export interface IncidentsApiDeleteGlobalIncidentHandleRequest {
+  /**
+   * The ID of the incident handle.
+   * @type string
+   */
+  incidentHandleId: string;
+}
+
 export interface IncidentsApiDeleteIncidentRequest {
   /**
    * The UUID of the incident.
@@ -16011,9 +16033,15 @@ export class IncidentsApi {
    * Delete a global incident handle.
    * @param param The request object
    */
-  public deleteGlobalIncidentHandle(options?: Configuration): Promise<void> {
+  public deleteGlobalIncidentHandle(
+    param: IncidentsApiDeleteGlobalIncidentHandleRequest,
+    options?: Configuration
+  ): Promise<void> {
     const requestContextPromise =
-      this.requestFactory.deleteGlobalIncidentHandle(options);
+      this.requestFactory.deleteGlobalIncidentHandle(
+        param.incidentHandleId,
+        options
+      );
     return requestContextPromise.then((requestContext) => {
       return this.configuration.httpApi
         .send(requestContext)
