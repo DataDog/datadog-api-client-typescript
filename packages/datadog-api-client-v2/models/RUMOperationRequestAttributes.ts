@@ -40,6 +40,11 @@ export class RUMOperationRequestAttributes {
    */
   "name": string;
   /**
+   * When true, the operation's configuration is kept but no operation steps are produced.
+   * On update, omitting this field keeps the current value.
+   */
+  "paused"?: boolean;
+  /**
    * A list of tags associated with the RUM operation.
    */
   "tags": Array<string>;
@@ -89,6 +94,10 @@ export class RUMOperationRequestAttributes {
       baseName: "name",
       type: "string",
       required: true,
+    },
+    paused: {
+      baseName: "paused",
+      type: "boolean",
     },
     tags: {
       baseName: "tags",
