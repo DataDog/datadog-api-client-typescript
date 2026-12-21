@@ -855,6 +855,8 @@ export {
   ErrorTrackingApiAddErrorTrackingIssueTeamOwnerRequest,
   ErrorTrackingApiDeleteIssueAssigneeRequest,
   ErrorTrackingApiGetErrorTrackingIngestionSummaryRequest,
+  ErrorTrackingApiGetErrorTrackingIssueImpactedAccountsRequest,
+  ErrorTrackingApiGetErrorTrackingIssueImpactedUsersRequest,
   ErrorTrackingApiGetIssueRequest,
   ErrorTrackingApiGetIssueImpactRequest,
   ErrorTrackingApiListErrorTrackingSkipReasonsRequest,
@@ -7289,6 +7291,19 @@ export { IssueImpact } from "./models/IssueImpact";
 export { IssueImpactAccount } from "./models/IssueImpactAccount";
 export { IssueImpactAccounts } from "./models/IssueImpactAccounts";
 export { IssueImpactAttributes } from "./models/IssueImpactAttributes";
+export { IssueImpactedAccount } from "./models/IssueImpactedAccount";
+export { IssueImpactedAccounts } from "./models/IssueImpactedAccounts";
+export { IssueImpactedAccountsAttributes } from "./models/IssueImpactedAccountsAttributes";
+export { IssueImpactedAccountsResponse } from "./models/IssueImpactedAccountsResponse";
+export { IssueImpactedAccountsType } from "./models/IssueImpactedAccountsType";
+export { IssueImpactedMeta } from "./models/IssueImpactedMeta";
+export { IssueImpactedMetaPage } from "./models/IssueImpactedMetaPage";
+export { IssueImpactedSegment } from "./models/IssueImpactedSegment";
+export { IssueImpactedUser } from "./models/IssueImpactedUser";
+export { IssueImpactedUsers } from "./models/IssueImpactedUsers";
+export { IssueImpactedUsersAttributes } from "./models/IssueImpactedUsersAttributes";
+export { IssueImpactedUsersResponse } from "./models/IssueImpactedUsersResponse";
+export { IssueImpactedUsersType } from "./models/IssueImpactedUsersType";
 export { IssueImpactEndpoint } from "./models/IssueImpactEndpoint";
 export { IssueImpactEndpoints } from "./models/IssueImpactEndpoints";
 export { IssueImpactErrorCounts } from "./models/IssueImpactErrorCounts";

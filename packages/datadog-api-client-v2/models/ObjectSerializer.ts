@@ -3679,6 +3679,17 @@ import { IssueImpactUsers } from "./IssueImpactUsers";
 import { IssueImpactView } from "./IssueImpactView";
 import { IssueImpactViewCounts } from "./IssueImpactViewCounts";
 import { IssueImpactViews } from "./IssueImpactViews";
+import { IssueImpactedAccount } from "./IssueImpactedAccount";
+import { IssueImpactedAccounts } from "./IssueImpactedAccounts";
+import { IssueImpactedAccountsAttributes } from "./IssueImpactedAccountsAttributes";
+import { IssueImpactedAccountsResponse } from "./IssueImpactedAccountsResponse";
+import { IssueImpactedMeta } from "./IssueImpactedMeta";
+import { IssueImpactedMetaPage } from "./IssueImpactedMetaPage";
+import { IssueImpactedSegment } from "./IssueImpactedSegment";
+import { IssueImpactedUser } from "./IssueImpactedUser";
+import { IssueImpactedUsers } from "./IssueImpactedUsers";
+import { IssueImpactedUsersAttributes } from "./IssueImpactedUsersAttributes";
+import { IssueImpactedUsersResponse } from "./IssueImpactedUsersResponse";
 import { IssueLifecycleEventReference } from "./IssueLifecycleEventReference";
 import { IssueLifecycleRelationship } from "./IssueLifecycleRelationship";
 import { IssuePullRequest } from "./IssuePullRequest";
@@ -10114,6 +10125,8 @@ const enumsMap: { [key: string]: any[] } = {
   IssueBitsInvestigationType: ["bits_investigation"],
   IssueCaseResourceType: ["case"],
   IssueImpactType: ["error_tracking_issue_impact"],
+  IssueImpactedAccountsType: ["error_tracking_issue_impacted_accounts"],
+  IssueImpactedUsersType: ["error_tracking_issue_impacted_users"],
   IssueLanguage: [
     "BRIGHTSCRIPT",
     "C",
@@ -17537,6 +17550,17 @@ const typeMap: { [index: string]: any } = {
   IssueImpactView: IssueImpactView,
   IssueImpactViewCounts: IssueImpactViewCounts,
   IssueImpactViews: IssueImpactViews,
+  IssueImpactedAccount: IssueImpactedAccount,
+  IssueImpactedAccounts: IssueImpactedAccounts,
+  IssueImpactedAccountsAttributes: IssueImpactedAccountsAttributes,
+  IssueImpactedAccountsResponse: IssueImpactedAccountsResponse,
+  IssueImpactedMeta: IssueImpactedMeta,
+  IssueImpactedMetaPage: IssueImpactedMetaPage,
+  IssueImpactedSegment: IssueImpactedSegment,
+  IssueImpactedUser: IssueImpactedUser,
+  IssueImpactedUsers: IssueImpactedUsers,
+  IssueImpactedUsersAttributes: IssueImpactedUsersAttributes,
+  IssueImpactedUsersResponse: IssueImpactedUsersResponse,
   IssueLifecycleEventReference: IssueLifecycleEventReference,
   IssueLifecycleRelationship: IssueLifecycleRelationship,
   IssuePullRequest: IssuePullRequest,

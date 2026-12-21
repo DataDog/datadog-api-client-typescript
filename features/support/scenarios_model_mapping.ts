@@ -9951,6 +9951,76 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IssueImpactResponse",
     },
+    "v2.GetErrorTrackingIssueImpactedAccounts": {
+        "issueId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterFrom": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterTo": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSegmentIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSegmentNames": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSegmentOnly": {
+            "type": "boolean",
+            "format": "",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "IssueImpactedAccountsResponse",
+    },
+    "v2.GetErrorTrackingIssueImpactedUsers": {
+        "issueId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterFrom": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterTo": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterSegmentIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSegmentNames": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSegmentOnly": {
+            "type": "boolean",
+            "format": "",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "IssueImpactedUsersResponse",
+    },
     "v2.SnoozeIssue": {
         "issueId": {
             "type": "string",
