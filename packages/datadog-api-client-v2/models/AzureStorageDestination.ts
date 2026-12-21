@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AzureStorageDestinationArchiveSearch } from "./AzureStorageDestinationArchiveSearch";
 import { AzureStorageDestinationType } from "./AzureStorageDestinationType";
 import { ObservabilityPipelineAzureStorageDestinationCompression } from "./ObservabilityPipelineAzureStorageDestinationCompression";
 import { ObservabilityPipelineBufferOptions } from "./ObservabilityPipelineBufferOptions";
@@ -15,6 +16,13 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * **Supported pipeline types:** logs
  */
 export class AzureStorageDestination {
+  /**
+   * Archive Search settings for this Azure Blob Storage destination.
+   * The object and its fields are optional and accept null.
+   * The API matches field names case-insensitively and can return the names as submitted.
+   * Use the documented spelling with generated clients.
+   */
+  "archiveSearch"?: AzureStorageDestinationArchiveSearch;
   /**
    * Optional prefix for blobs written to the container.
    */
@@ -65,6 +73,10 @@ export class AzureStorageDestination {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    archiveSearch: {
+      baseName: "archive_search",
+      type: "AzureStorageDestinationArchiveSearch",
+    },
     blobPrefix: {
       baseName: "blob_prefix",
       type: "string",

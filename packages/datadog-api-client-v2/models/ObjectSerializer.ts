@@ -784,6 +784,7 @@ import { AzureScanOptionsInputUpdate } from "./AzureScanOptionsInputUpdate";
 import { AzureScanOptionsInputUpdateData } from "./AzureScanOptionsInputUpdateData";
 import { AzureScanOptionsInputUpdateDataAttributes } from "./AzureScanOptionsInputUpdateDataAttributes";
 import { AzureStorageDestination } from "./AzureStorageDestination";
+import { AzureStorageDestinationArchiveSearch } from "./AzureStorageDestinationArchiveSearch";
 import { AzureTenant } from "./AzureTenant";
 import { AzureTenantUpdate } from "./AzureTenantUpdate";
 import { AzureUCConfig } from "./AzureUCConfig";
@@ -4712,6 +4713,7 @@ import { ObservabilityPipelineAmazonDataFirehoseSource } from "./ObservabilityPi
 import { ObservabilityPipelineAmazonOpenSearchDestination } from "./ObservabilityPipelineAmazonOpenSearchDestination";
 import { ObservabilityPipelineAmazonOpenSearchDestinationAuth } from "./ObservabilityPipelineAmazonOpenSearchDestinationAuth";
 import { ObservabilityPipelineAmazonS3Destination } from "./ObservabilityPipelineAmazonS3Destination";
+import { ObservabilityPipelineAmazonS3DestinationArchiveSearch } from "./ObservabilityPipelineAmazonS3DestinationArchiveSearch";
 import { ObservabilityPipelineAmazonS3DestinationCompressionGzip } from "./ObservabilityPipelineAmazonS3DestinationCompressionGzip";
 import { ObservabilityPipelineAmazonS3DestinationCompressionZstd } from "./ObservabilityPipelineAmazonS3DestinationCompressionZstd";
 import { ObservabilityPipelineAmazonS3GenericBatchSettings } from "./ObservabilityPipelineAmazonS3GenericBatchSettings";
@@ -4792,6 +4794,7 @@ import { ObservabilityPipelineGeneratedMetricIncrementByField } from "./Observab
 import { ObservabilityPipelineGeneratedMetricIncrementByOne } from "./ObservabilityPipelineGeneratedMetricIncrementByOne";
 import { ObservabilityPipelineGoogleChronicleDestination } from "./ObservabilityPipelineGoogleChronicleDestination";
 import { ObservabilityPipelineGoogleCloudStorageDestination } from "./ObservabilityPipelineGoogleCloudStorageDestination";
+import { ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch } from "./ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch";
 import { ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip } from "./ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip";
 import { ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstd } from "./ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstd";
 import { ObservabilityPipelineGooglePubSubDestination } from "./ObservabilityPipelineGooglePubSubDestination";
@@ -13907,6 +13910,7 @@ const typeMap: { [index: string]: any } = {
   AzureScanOptionsInputUpdateDataAttributes:
     AzureScanOptionsInputUpdateDataAttributes,
   AzureStorageDestination: AzureStorageDestination,
+  AzureStorageDestinationArchiveSearch: AzureStorageDestinationArchiveSearch,
   AzureTenant: AzureTenant,
   AzureTenantUpdate: AzureTenantUpdate,
   AzureUCConfig: AzureUCConfig,
@@ -18818,6 +18822,8 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineAmazonOpenSearchDestinationAuth,
   ObservabilityPipelineAmazonS3Destination:
     ObservabilityPipelineAmazonS3Destination,
+  ObservabilityPipelineAmazonS3DestinationArchiveSearch:
+    ObservabilityPipelineAmazonS3DestinationArchiveSearch,
   ObservabilityPipelineAmazonS3DestinationCompressionGzip:
     ObservabilityPipelineAmazonS3DestinationCompressionGzip,
   ObservabilityPipelineAmazonS3DestinationCompressionZstd:
@@ -18963,6 +18969,8 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineGoogleChronicleDestination,
   ObservabilityPipelineGoogleCloudStorageDestination:
     ObservabilityPipelineGoogleCloudStorageDestination,
+  ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch:
+    ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch,
   ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip:
     ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip,
   ObservabilityPipelineGoogleCloudStorageDestinationCompressionZstd:

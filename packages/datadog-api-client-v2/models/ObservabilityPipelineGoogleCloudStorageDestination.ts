@@ -6,6 +6,7 @@
 import { ObservabilityPipelineBufferOptions } from "./ObservabilityPipelineBufferOptions";
 import { ObservabilityPipelineGcpAuth } from "./ObservabilityPipelineGcpAuth";
 import { ObservabilityPipelineGoogleCloudStorageDestinationAcl } from "./ObservabilityPipelineGoogleCloudStorageDestinationAcl";
+import { ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch } from "./ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch";
 import { ObservabilityPipelineGoogleCloudStorageDestinationCompression } from "./ObservabilityPipelineGoogleCloudStorageDestinationCompression";
 import { ObservabilityPipelineGoogleCloudStorageDestinationStorageClass } from "./ObservabilityPipelineGoogleCloudStorageDestinationStorageClass";
 import { ObservabilityPipelineGoogleCloudStorageDestinationType } from "./ObservabilityPipelineGoogleCloudStorageDestinationType";
@@ -24,6 +25,13 @@ export class ObservabilityPipelineGoogleCloudStorageDestination {
    * Access control list setting for objects written to the bucket.
    */
   "acl"?: ObservabilityPipelineGoogleCloudStorageDestinationAcl;
+  /**
+   * Archive Search settings for this Google Cloud Storage destination.
+   * The object and its fields are optional and accept null.
+   * The API matches field names case-insensitively and can return the names as submitted.
+   * Use the documented spelling with generated clients.
+   */
+  "archiveSearch"?: ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch;
   /**
    * Google Cloud credentials used to authenticate with Google Cloud Storage.
    */
@@ -85,6 +93,10 @@ export class ObservabilityPipelineGoogleCloudStorageDestination {
     acl: {
       baseName: "acl",
       type: "ObservabilityPipelineGoogleCloudStorageDestinationAcl",
+    },
+    archiveSearch: {
+      baseName: "archive_search",
+      type: "ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch",
     },
     auth: {
       baseName: "auth",

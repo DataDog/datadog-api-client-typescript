@@ -3594,6 +3594,7 @@ export { AzureScanOptionsInputUpdateData } from "./models/AzureScanOptionsInputU
 export { AzureScanOptionsInputUpdateDataAttributes } from "./models/AzureScanOptionsInputUpdateDataAttributes";
 export { AzureScanOptionsInputUpdateDataType } from "./models/AzureScanOptionsInputUpdateDataType";
 export { AzureStorageDestination } from "./models/AzureStorageDestination";
+export { AzureStorageDestinationArchiveSearch } from "./models/AzureStorageDestinationArchiveSearch";
 export { AzureStorageDestinationType } from "./models/AzureStorageDestinationType";
 export { AzureTenant } from "./models/AzureTenant";
 export { AzureTenantType } from "./models/AzureTenantType";
@@ -8576,6 +8577,7 @@ export { ObservabilityPipelineAmazonOpenSearchDestinationAuth } from "./models/O
 export { ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy } from "./models/ObservabilityPipelineAmazonOpenSearchDestinationAuthStrategy";
 export { ObservabilityPipelineAmazonOpenSearchDestinationType } from "./models/ObservabilityPipelineAmazonOpenSearchDestinationType";
 export { ObservabilityPipelineAmazonS3Destination } from "./models/ObservabilityPipelineAmazonS3Destination";
+export { ObservabilityPipelineAmazonS3DestinationArchiveSearch } from "./models/ObservabilityPipelineAmazonS3DestinationArchiveSearch";
 export { ObservabilityPipelineAmazonS3DestinationCompression } from "./models/ObservabilityPipelineAmazonS3DestinationCompression";
 export { ObservabilityPipelineAmazonS3DestinationCompressionGzip } from "./models/ObservabilityPipelineAmazonS3DestinationCompressionGzip";
 export { ObservabilityPipelineAmazonS3DestinationCompressionGzipType } from "./models/ObservabilityPipelineAmazonS3DestinationCompressionGzipType";
@@ -8738,6 +8740,7 @@ export { ObservabilityPipelineGoogleChronicleDestinationEncoding } from "./model
 export { ObservabilityPipelineGoogleChronicleDestinationType } from "./models/ObservabilityPipelineGoogleChronicleDestinationType";
 export { ObservabilityPipelineGoogleCloudStorageDestination } from "./models/ObservabilityPipelineGoogleCloudStorageDestination";
 export { ObservabilityPipelineGoogleCloudStorageDestinationAcl } from "./models/ObservabilityPipelineGoogleCloudStorageDestinationAcl";
+export { ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch } from "./models/ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch";
 export { ObservabilityPipelineGoogleCloudStorageDestinationCompression } from "./models/ObservabilityPipelineGoogleCloudStorageDestinationCompression";
 export { ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip } from "./models/ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzip";
 export { ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzipType } from "./models/ObservabilityPipelineGoogleCloudStorageDestinationCompressionGzipType";

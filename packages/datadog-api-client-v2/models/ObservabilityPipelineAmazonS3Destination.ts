@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { ObservabilityPipelineAmazonS3DestinationArchiveSearch } from "./ObservabilityPipelineAmazonS3DestinationArchiveSearch";
 import { ObservabilityPipelineAmazonS3DestinationCompression } from "./ObservabilityPipelineAmazonS3DestinationCompression";
 import { ObservabilityPipelineAmazonS3DestinationServerSideEncryption } from "./ObservabilityPipelineAmazonS3DestinationServerSideEncryption";
 import { ObservabilityPipelineAmazonS3DestinationStorageClass } from "./ObservabilityPipelineAmazonS3DestinationStorageClass";
@@ -19,6 +20,13 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * **Supported pipeline types:** logs
  */
 export class ObservabilityPipelineAmazonS3Destination {
+  /**
+   * Archive Search settings for this Amazon S3 destination.
+   * The object and its fields are optional and accept null.
+   * The API matches field names case-insensitively and can return the names as submitted.
+   * Use the documented spelling with generated clients.
+   */
+  "archiveSearch"?: ObservabilityPipelineAmazonS3DestinationArchiveSearch;
   /**
    * AWS authentication credentials used for accessing AWS services such as S3.
    * If omitted, the system’s default credentials are used (for example, the IAM role and environment variables).
@@ -91,6 +99,10 @@ export class ObservabilityPipelineAmazonS3Destination {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    archiveSearch: {
+      baseName: "archive_search",
+      type: "ObservabilityPipelineAmazonS3DestinationArchiveSearch",
+    },
     auth: {
       baseName: "auth",
       type: "ObservabilityPipelineAwsAuth",

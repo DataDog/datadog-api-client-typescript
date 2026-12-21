@@ -1051,7 +1051,9 @@ export class ObservabilityPipelinesApi {
   }
 
   /**
-   * Update a pipeline.
+   * Update a pipeline. The submitted configuration replaces the existing configuration.
+   * To retain a destination's Archive Search settings, include its existing `archive_search` values.
+   * Omitting `archive_search` removes those settings from that destination.
    * @param param The request object
    */
   public updatePipeline(
