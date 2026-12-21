@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.queryAggregatedWaterfall"] = true;
 const apiInstance = new v2.RUMInsightsApi(configuration);
 
 const params: v2.RUMInsightsApiQueryAggregatedWaterfallRequest = {
