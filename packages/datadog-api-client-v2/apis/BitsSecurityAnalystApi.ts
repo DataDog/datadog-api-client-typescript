@@ -126,13 +126,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'countSecurityAgentInvestigations'");
-    if (!_config.unstableOperations["v2.countSecurityAgentInvestigations"]) {
-      throw new Error(
-        "Unstable operation 'countSecurityAgentInvestigations' is disabled"
-      );
-    }
-
     // verify required parameter 'field' is not null or undefined
     if (field === null || field === undefined) {
       throw new RequiredError("field", "countSecurityAgentInvestigations");
@@ -252,13 +245,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'createSecurityAgentInvestigation'");
-    if (!_config.unstableOperations["v2.createSecurityAgentInvestigation"]) {
-      throw new Error(
-        "Unstable operation 'createSecurityAgentInvestigation' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -579,13 +565,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'getSecurityAgentInvestigation'");
-    if (!_config.unstableOperations["v2.getSecurityAgentInvestigation"]) {
-      throw new Error(
-        "Unstable operation 'getSecurityAgentInvestigation' is disabled"
-      );
-    }
-
     // verify required parameter 'investigationId' is not null or undefined
     if (investigationId === null || investigationId === undefined) {
       throw new RequiredError(
@@ -794,13 +773,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listSecurityAgentInvestigations'");
-    if (!_config.unstableOperations["v2.listSecurityAgentInvestigations"]) {
-      throw new Error(
-        "Unstable operation 'listSecurityAgentInvestigations' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath =
