@@ -8,11 +8,11 @@ import { CaseManagementProjectDataType } from "./CaseManagementProjectDataType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Data object representing a case management project.
+ * Data object representing a Work Management project.
  */
 export class CaseManagementProjectData {
   /**
-   * Unique identifier of the case management project.
+   * Unique identifier of the Work Management project.
    */
   "id": string;
   /**

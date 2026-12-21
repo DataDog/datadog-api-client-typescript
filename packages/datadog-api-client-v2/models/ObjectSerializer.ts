@@ -963,6 +963,8 @@ import { CaseLinkCreate } from "./CaseLinkCreate";
 import { CaseLinkCreateRequest } from "./CaseLinkCreateRequest";
 import { CaseLinkResponse } from "./CaseLinkResponse";
 import { CaseLinksResponse } from "./CaseLinksResponse";
+import { CaseManagementIntegrationTemplate } from "./CaseManagementIntegrationTemplate";
+import { CaseManagementIntegrationTemplateData } from "./CaseManagementIntegrationTemplateData";
 import { CaseManagementProject } from "./CaseManagementProject";
 import { CaseManagementProjectData } from "./CaseManagementProjectData";
 import { CaseNotificationRule } from "./CaseNotificationRule";
@@ -8766,6 +8768,7 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   CaseInvestigationNotebookResourceType: ["notebook"],
   CaseLinkResourceType: ["link"],
+  CaseManagementIntegrationTemplateDataType: ["integration_templates"],
   CaseManagementProjectDataType: ["projects"],
   CaseNotificationRuleResourceType: ["notification_rule"],
   CasePriority: ["NOT_DEFINED", "P1", "P2", "P3", "P4", "P5"],
@@ -14088,6 +14091,8 @@ const typeMap: { [index: string]: any } = {
   CaseLinkCreateRequest: CaseLinkCreateRequest,
   CaseLinkResponse: CaseLinkResponse,
   CaseLinksResponse: CaseLinksResponse,
+  CaseManagementIntegrationTemplate: CaseManagementIntegrationTemplate,
+  CaseManagementIntegrationTemplateData: CaseManagementIntegrationTemplateData,
   CaseManagementProject: CaseManagementProject,
   CaseManagementProjectData: CaseManagementProjectData,
   CaseNotificationRule: CaseNotificationRule,
