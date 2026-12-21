@@ -8671,6 +8671,16 @@ export { ObservabilityPipelineCustomProcessorRemap } from "./models/Observabilit
 export { ObservabilityPipelineCustomProcessorType } from "./models/ObservabilityPipelineCustomProcessorType";
 export { ObservabilityPipelineData } from "./models/ObservabilityPipelineData";
 export { ObservabilityPipelineDataAttributes } from "./models/ObservabilityPipelineDataAttributes";
+export { ObservabilityPipelineDatabaseSource } from "./models/ObservabilityPipelineDatabaseSource";
+export { ObservabilityPipelineDatabaseSourceEngine } from "./models/ObservabilityPipelineDatabaseSourceEngine";
+export { ObservabilityPipelineDatabaseSourceEngineAuth } from "./models/ObservabilityPipelineDatabaseSourceEngineAuth";
+export { ObservabilityPipelineDatabaseSourceEngineAuthCredential } from "./models/ObservabilityPipelineDatabaseSourceEngineAuthCredential";
+export { ObservabilityPipelineDatabaseSourceEngineAuthStrategy } from "./models/ObservabilityPipelineDatabaseSourceEngineAuthStrategy";
+export { ObservabilityPipelineDatabaseSourceEngineType } from "./models/ObservabilityPipelineDatabaseSourceEngineType";
+export { ObservabilityPipelineDatabaseSourceQuery } from "./models/ObservabilityPipelineDatabaseSourceQuery";
+export { ObservabilityPipelineDatabaseSourceQueryExecution } from "./models/ObservabilityPipelineDatabaseSourceQueryExecution";
+export { ObservabilityPipelineDatabaseSourceQueryExecutionMode } from "./models/ObservabilityPipelineDatabaseSourceQueryExecutionMode";
+export { ObservabilityPipelineDatabaseSourceType } from "./models/ObservabilityPipelineDatabaseSourceType";
 export { ObservabilityPipelineDatabricksZerobusDestination } from "./models/ObservabilityPipelineDatabricksZerobusDestination";
 export { ObservabilityPipelineDatabricksZerobusDestinationAuth } from "./models/ObservabilityPipelineDatabricksZerobusDestinationAuth";
 export { ObservabilityPipelineDatabricksZerobusDestinationType } from "./models/ObservabilityPipelineDatabricksZerobusDestinationType";

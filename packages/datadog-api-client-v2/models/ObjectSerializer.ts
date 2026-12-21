@@ -4755,6 +4755,11 @@ import { ObservabilityPipelineCustomProcessor } from "./ObservabilityPipelineCus
 import { ObservabilityPipelineCustomProcessorRemap } from "./ObservabilityPipelineCustomProcessorRemap";
 import { ObservabilityPipelineData } from "./ObservabilityPipelineData";
 import { ObservabilityPipelineDataAttributes } from "./ObservabilityPipelineDataAttributes";
+import { ObservabilityPipelineDatabaseSource } from "./ObservabilityPipelineDatabaseSource";
+import { ObservabilityPipelineDatabaseSourceEngine } from "./ObservabilityPipelineDatabaseSourceEngine";
+import { ObservabilityPipelineDatabaseSourceEngineAuth } from "./ObservabilityPipelineDatabaseSourceEngineAuth";
+import { ObservabilityPipelineDatabaseSourceQuery } from "./ObservabilityPipelineDatabaseSourceQuery";
+import { ObservabilityPipelineDatabaseSourceQueryExecution } from "./ObservabilityPipelineDatabaseSourceQueryExecution";
 import { ObservabilityPipelineDatabricksZerobusDestination } from "./ObservabilityPipelineDatabricksZerobusDestination";
 import { ObservabilityPipelineDatabricksZerobusDestinationAuth } from "./ObservabilityPipelineDatabricksZerobusDestinationAuth";
 import { ObservabilityPipelineDatadogAgentSource } from "./ObservabilityPipelineDatadogAgentSource";
@@ -10729,6 +10734,13 @@ const enumsMap: { [key: string]: any[] } = {
     "crowdstrike_next_gen_siem",
   ],
   ObservabilityPipelineCustomProcessorType: ["custom_processor"],
+  ObservabilityPipelineDatabaseSourceEngineAuthStrategy: ["sql", "entra_id"],
+  ObservabilityPipelineDatabaseSourceEngineType: ["mysql", "mssql"],
+  ObservabilityPipelineDatabaseSourceQueryExecutionMode: [
+    "batch",
+    "incremental",
+  ],
+  ObservabilityPipelineDatabaseSourceType: ["database"],
   ObservabilityPipelineDatabricksZerobusDestinationType: ["databricks_zerobus"],
   ObservabilityPipelineDatadogAgentSourceType: ["datadog_agent"],
   ObservabilityPipelineDatadogLogsDestinationType: ["datadog_logs"],
@@ -18896,6 +18908,15 @@ const typeMap: { [index: string]: any } = {
     ObservabilityPipelineCustomProcessorRemap,
   ObservabilityPipelineData: ObservabilityPipelineData,
   ObservabilityPipelineDataAttributes: ObservabilityPipelineDataAttributes,
+  ObservabilityPipelineDatabaseSource: ObservabilityPipelineDatabaseSource,
+  ObservabilityPipelineDatabaseSourceEngine:
+    ObservabilityPipelineDatabaseSourceEngine,
+  ObservabilityPipelineDatabaseSourceEngineAuth:
+    ObservabilityPipelineDatabaseSourceEngineAuth,
+  ObservabilityPipelineDatabaseSourceQuery:
+    ObservabilityPipelineDatabaseSourceQuery,
+  ObservabilityPipelineDatabaseSourceQueryExecution:
+    ObservabilityPipelineDatabaseSourceQueryExecution,
   ObservabilityPipelineDatabricksZerobusDestination:
     ObservabilityPipelineDatabricksZerobusDestination,
   ObservabilityPipelineDatabricksZerobusDestinationAuth:
@@ -24075,6 +24096,7 @@ const oneOfMap: { [index: string]: string[] } = {
     "ObservabilityPipelineAmazonDataFirehoseSource",
     "ObservabilityPipelineAmazonS3Source",
     "ObservabilityPipelineCrowdStrikeFdrSource",
+    "ObservabilityPipelineDatabaseSource",
     "ObservabilityPipelineFluentBitSource",
     "ObservabilityPipelineFluentdSource",
     "ObservabilityPipelineGooglePubSubSource",
@@ -24090,6 +24112,14 @@ const oneOfMap: { [index: string]: string[] } = {
     "ObservabilityPipelineSyslogNgSource",
     "ObservabilityPipelineWebsocketSource",
     "ObservabilityPipelinePrometheusRemoteWriteSource",
+  ],
+  ObservabilityPipelineDatabaseSourceEngineAuthCredential: [
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthAzureCli",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientSecret",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthClientCertificate",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthManagedIdentity",
+    "ObservabilityPipelineAzureDataExplorerManagedIdentityClientAssertion",
+    "ObservabilityPipelineAzureDataExplorerDestinationAuthWorkloadIdentity",
   ],
   ObservabilityPipelineEnrichmentTableFileKeyItemField: [
     "string",

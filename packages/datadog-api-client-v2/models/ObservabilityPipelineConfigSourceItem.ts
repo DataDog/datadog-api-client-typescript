@@ -6,6 +6,7 @@
 import { ObservabilityPipelineAmazonDataFirehoseSource } from "./ObservabilityPipelineAmazonDataFirehoseSource";
 import { ObservabilityPipelineAmazonS3Source } from "./ObservabilityPipelineAmazonS3Source";
 import { ObservabilityPipelineCrowdStrikeFdrSource } from "./ObservabilityPipelineCrowdStrikeFdrSource";
+import { ObservabilityPipelineDatabaseSource } from "./ObservabilityPipelineDatabaseSource";
 import { ObservabilityPipelineDatadogAgentSource } from "./ObservabilityPipelineDatadogAgentSource";
 import { ObservabilityPipelineFluentBitSource } from "./ObservabilityPipelineFluentBitSource";
 import { ObservabilityPipelineFluentdSource } from "./ObservabilityPipelineFluentdSource";
@@ -36,6 +37,7 @@ export type ObservabilityPipelineConfigSourceItem =
   | ObservabilityPipelineAmazonDataFirehoseSource
   | ObservabilityPipelineAmazonS3Source
   | ObservabilityPipelineCrowdStrikeFdrSource
+  | ObservabilityPipelineDatabaseSource
   | ObservabilityPipelineFluentBitSource
   | ObservabilityPipelineFluentdSource
   | ObservabilityPipelineGooglePubSubSource
