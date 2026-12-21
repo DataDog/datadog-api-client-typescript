@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.evaluateAIGuardRequest"] = true;
 const apiInstance = new v2.AIGuardApi(configuration);
 
 const params: v2.AIGuardApiEvaluateAIGuardRequestRequest = {
