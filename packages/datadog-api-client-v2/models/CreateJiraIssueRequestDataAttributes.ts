@@ -20,6 +20,10 @@ export class CreateJiraIssueRequestDataAttributes {
    */
   "description"?: string;
   /**
+   * Due date of the case backing the Jira issue, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one. If the Jira integration syncs due dates, the due date is also set on the Jira issue.
+   */
+  "dueDate"?: string;
+  /**
    * Custom fields of the Jira issue to create. For the list of available fields, see [Jira documentation](https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issues/#api-rest-api-2-issue-createmeta-projectidorkey-issuetypes-issuetypeid-get).
    */
   "fields"?: { [key: string]: any };
@@ -31,6 +35,10 @@ export class CreateJiraIssueRequestDataAttributes {
    * Title of the Jira issue. If not provided, the title will be automatically generated.
    */
   "title"?: string;
+  /**
+   * Unique identifier of the Work Management work item type of the case backing the Jira issue. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+   */
+  "typeId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -56,6 +64,10 @@ export class CreateJiraIssueRequestDataAttributes {
       baseName: "description",
       type: "string",
     },
+    dueDate: {
+      baseName: "due_date",
+      type: "string",
+    },
     fields: {
       baseName: "fields",
       type: "{ [key: string]: any; }",
@@ -67,6 +79,11 @@ export class CreateJiraIssueRequestDataAttributes {
     title: {
       baseName: "title",
       type: "string",
+    },
+    typeId: {
+      baseName: "type_id",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",

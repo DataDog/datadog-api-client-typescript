@@ -20,6 +20,10 @@ export class CreateServiceNowTicketRequestDataAttributes {
    */
   "description"?: string;
   /**
+   * Due date of the case backing the ServiceNow ticket, in `YYYY-MM-DD` format. If not provided, the earliest due date of the findings is used, and the case has no due date when none of the findings has one.
+   */
+  "dueDate"?: string;
+  /**
    * Work item priority
    */
   "priority"?: CasePriority;
@@ -27,6 +31,10 @@ export class CreateServiceNowTicketRequestDataAttributes {
    * Title of the ServiceNow ticket. If not provided, the title will be automatically generated.
    */
   "title"?: string;
+  /**
+   * Unique identifier of the Work Management work item type of the case backing the ServiceNow ticket. If not provided, the work item type is Security case type (`00000000-0000-0000-0000-000000000003`).
+   */
+  "typeId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -52,6 +60,10 @@ export class CreateServiceNowTicketRequestDataAttributes {
       baseName: "description",
       type: "string",
     },
+    dueDate: {
+      baseName: "due_date",
+      type: "string",
+    },
     priority: {
       baseName: "priority",
       type: "CasePriority",
@@ -59,6 +71,11 @@ export class CreateServiceNowTicketRequestDataAttributes {
     title: {
       baseName: "title",
       type: "string",
+    },
+    typeId: {
+      baseName: "type_id",
+      type: "string",
+      format: "uuid",
     },
     additionalProperties: {
       baseName: "additionalProperties",
