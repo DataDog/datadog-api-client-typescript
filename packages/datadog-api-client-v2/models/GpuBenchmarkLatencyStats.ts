@@ -7,9 +7,13 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Percentiles of a latency, in milliseconds.
+ * Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
  */
 export class GpuBenchmarkLatencyStats {
+  /**
+   * Mean.
+   */
+  "mean"?: number;
   /**
    * Median.
    */
@@ -22,6 +26,10 @@ export class GpuBenchmarkLatencyStats {
    * 99th percentile.
    */
   "p99"?: number;
+  /**
+   * Standard deviation.
+   */
+  "std"?: number;
 
   /**
    * A container for additional, undeclared properties.
@@ -39,6 +47,11 @@ export class GpuBenchmarkLatencyStats {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    mean: {
+      baseName: "mean",
+      type: "number",
+      format: "double",
+    },
     p50: {
       baseName: "p50",
       type: "number",
@@ -51,6 +64,11 @@ export class GpuBenchmarkLatencyStats {
     },
     p99: {
       baseName: "p99",
+      type: "number",
+      format: "double",
+    },
+    std: {
+      baseName: "std",
       type: "number",
       format: "double",
     },

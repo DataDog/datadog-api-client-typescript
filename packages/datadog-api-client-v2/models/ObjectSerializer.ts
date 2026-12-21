@@ -9922,7 +9922,7 @@ const enumsMap: { [key: string]: any[] } = {
     "baseten_api",
   ],
   GpuBenchmarkConnectionTestType: ["gpu_benchmark_connection_tests"],
-  GpuBenchmarkCostSource: ["benchmark", "list_price"],
+  GpuBenchmarkCostSource: ["benchmark", "cloud_cost_management", "list_price"],
   GpuBenchmarkDatasetFormat: ["mooncake_trace", "weka_trace"],
   GpuBenchmarkDatasetPartEncoding: ["gzip", "identity"],
   GpuBenchmarkDatasetPartType: ["gpu_benchmark_dataset_parts"],
