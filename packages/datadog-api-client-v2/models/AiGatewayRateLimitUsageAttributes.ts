@@ -11,6 +11,10 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class AiGatewayRateLimitUsageAttributes {
   /**
+   * Whether the caller can preview matching traffic for a new rate limit. Present only on the `total` entry when the caller has this access.
+   */
+  "canPreviewMatchingTraffic"?: boolean;
+  /**
    * Priced spend, in microcents, counted in the rolling one-minute window. Only rules with a cost limit count spend, so the value is 0 for other rules and for the untracked and total entries.
    */
   "costMicrocents"?: Int64;
@@ -51,6 +55,10 @@ export class AiGatewayRateLimitUsageAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    canPreviewMatchingTraffic: {
+      baseName: "can_preview_matching_traffic",
+      type: "boolean",
+    },
     costMicrocents: {
       baseName: "cost_microcents",
       type: "number",

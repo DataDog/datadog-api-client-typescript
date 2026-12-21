@@ -4139,7 +4139,11 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayRateLimitResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 409) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -5042,7 +5046,7 @@ export class AIGatewayApiResponseProcessor {
     if (response.httpStatusCode === 204) {
       return;
     }
-    if (response.httpStatusCode === 404) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6173,7 +6177,7 @@ export class AIGatewayApiResponseProcessor {
       ) as AiGatewayRateLimitResponse;
       return body;
     }
-    if (response.httpStatusCode === 404) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6272,7 +6276,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayRateLimitInstancesSummaryResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -6371,6 +6379,29 @@ export class AIGatewayApiResponseProcessor {
           this.configuration?.preserveLargeIntegers
         ) as AiGatewayRateLimitUsageListResponse;
       return body;
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
     if (response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
@@ -7303,7 +7334,11 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayRateLimitInstanceListResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -7403,6 +7438,29 @@ export class AIGatewayApiResponseProcessor {
         ) as AiGatewayRateLimitInstancesSummaryListResponse;
       return body;
     }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
     if (response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
@@ -7478,6 +7536,29 @@ export class AIGatewayApiResponseProcessor {
         this.configuration?.preserveLargeIntegers
       ) as AiGatewayRateLimitListResponse;
       return body;
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
     if (response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
@@ -8755,6 +8836,7 @@ export class AIGatewayApiResponseProcessor {
     }
     if (
       response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
       response.httpStatusCode === 409
     ) {
@@ -9847,7 +9929,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Create a rate limit. All requests matching its scope share one allowance, unless a selector makes it a template, which gives each matched user, Team, or value its own allowance. Every matching rate limit applies. Returns 409 when another active rate limit has the same user, Team, tags, and selector, or when the organization already has the maximum number of rate limits.
+   * Create a rate limit. All requests matching its scope share one allowance, unless a selector makes it a template, which gives each matched user, Team, or value its own allowance. Every matching rate limit applies. Returns 409 when another active rate limit has the same user, Team, tags, and selector, or when the organization already has the maximum number of rate limits. To restrict sharing, use the UUID from the 201 response in a separate POST to `/api/v2/restriction_policy/ai-gateway-rate-limit:{uuid}`. Until a restriction policy is applied, the rate limit has default unrestricted access. If the policy request fails, check the current policy and retry with the same UUID. For alert-mode rate limits, returns 400 (`monitor_rejected`) when the alert monitor violates a monitor tag policy. Fix the tag policy violation before retrying. If alert monitor provisioning is temporarily unavailable, retry later.
    * @param param The request object
    */
   public createAiGatewayRateLimit(
@@ -10108,7 +10190,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Archive a rate limit by ID. An archived rate limit no longer appears in lists or lookups, and its alert monitor is deleted.
+   * Archive a rate limit by ID. An archived rate limit no longer appears in lists or lookups, and its alert monitor is deleted. Requires Edit. Returns 404 when the caller can't view the rate limit. Archiving retains the restriction policy.
    * @param param The request object
    */
   public deleteAiGatewayRateLimit(
@@ -10384,7 +10466,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Get a rate limit by ID, including its scope, per-minute request and token limits, and whether it is enabled.
+   * Get a rate limit by ID, including its scope, per-minute request and token limits, and whether it is enabled. Requires View on the rate limit. Returns 404 when the caller can't view the rate limit.
    * @param param The request object
    */
   public getAiGatewayRateLimit(
@@ -10405,7 +10487,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Aggregate a template rate limit's hot counters, including how many there are, how many are near or at their limit, and the fullest counter's utilization. Hot counters are those that reached 80% or more of a limit, or that limited or would have limited a request, in the last hour. Use split_dim to aggregate only counters that match every given dimension value. When the caller can't see the template's selector, every count is zero and scope_restricted is true. Summaries are cached for up to 15 seconds. Returns 503 when counter usage can't be read.
+   * Aggregate a template rate limit's hot counters, including how many there are, how many are near or at their limit, and the fullest counter's utilization. Hot counters are those that reached 80% or more of a limit, or that limited or would have limited a request, in the last hour. Use split_dim to aggregate only counters that match every given dimension value. When the caller can't see the template's selector, every count is zero and scope_restricted is true. Summaries are cached for up to 15 seconds. Returns 503 when counter usage can't be read. Requires View on the template rate limit. Returns 404 when the caller can't view the rate limit.
    * @param param The request object
    */
   public getAiGatewayRateLimitInstancesSummary(
@@ -10430,7 +10512,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Get live usage for the organization's rate limits. Returns requests and tokens counted in the rolling one-minute window and requests limited in the last 15 minutes for each enabled rate limit, plus `untracked` (traffic no enforced rate limit covers) and `total` (all gateway traffic).
+   * Get live usage for the rate limits the caller can view. Returns requests and tokens counted in the rolling one-minute window, and requests that exceeded the limit in the last 15 minutes, for each enabled rate limit. When the caller can view all rate limits and their scopes, the response also includes `total` (all gateway traffic) and `untracked` (traffic that no enforced rate limit covers). Otherwise, both entries are omitted. Rate limits can overlap, so adding their counters together doesn't give a count of distinct traffic.
    * @param param The request object
    */
   public getAiGatewayRateLimitUsage(
@@ -10687,7 +10769,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * List the hot counters of a template rate limit, one per matched user, Team, or value, with their live usage. The list includes only counters that, in the last hour, reached 80% or more of a limit or limited or would have limited a request. A counter appears within a few minutes of becoming hot. Usage is read for at most 200 counters per request; past that, rows carry usage_known false. Counters for a provider or model the caller can't see are left out, and when the caller can't see the template's selector, the list is empty. A rate limit with one shared allowance, including one whose selector has no per_value entry, returns an empty list. Returns 503 when counter usage can't be read.
+   * List the hot counters of a template rate limit, one per matched user, Team, or value, with their live usage. The list includes only counters that, in the last hour, reached 80% or more of a limit or limited or would have limited a request. A counter appears within a few minutes of becoming hot. Usage is read for at most 200 counters per request; past that, rows carry usage_known false. Counters for a provider or model the caller can't see are left out, and when the caller can't see the template's selector, the list is empty. A rate limit with one shared allowance, including one whose selector has no per_value entry, returns an empty list. Returns 503 when counter usage can't be read. Requires View on the template rate limit. Returns 404 when the caller can't view the rate limit.
    * @param param The request object
    */
   public listAiGatewayRateLimitInstances(
@@ -10715,7 +10797,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Aggregate the counters of every template rate limit in the organization in one call. The response has one summary per template, in the same order as the rate limit list. Each summary matches the response of the single-template counter summary endpoint without split_dim, including scope_restricted and truncated. Rate limits with one shared allowance aren't included. Summaries are cached for up to 15 seconds.
+   * In one call, aggregate the counters of each template rate limit the caller can view. The response has one summary per template, in the same order as the rate limit list. Each summary matches the response of the single-template counter summary endpoint without split_dim, including scope_restricted and truncated. Rate limits with one shared allowance aren't included. Summaries are cached for up to 15 seconds.
    * @param param The request object
    */
   public listAiGatewayRateLimitInstancesSummaries(
@@ -10735,7 +10817,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * List the organization's AI Gateway rate limits.
+   * List the AI Gateway rate limits the caller can view. Protected provider and model references and their monitor links are redacted.
    * @param param The request object
    */
   public listAiGatewayRateLimits(
@@ -11071,7 +11153,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Update a rate limit. Only the attributes sent are changed, and changes never reset current usage. Scope stays editable, except on a template rate limit, whose user_id, team_id, and tags are rejected with 400. Returns 409 when the rule was changed concurrently or the new scope duplicates another rule.
+   * Update a rate limit. Only the attributes sent are changed, and changes never reset current usage. Scope stays editable, except on a template rate limit, whose user_id, team_id, and tags are rejected with 400. Returns 409 when the rule was changed concurrently or the new scope duplicates another rule. Requires Edit. Omit all scope fields to preserve a restricted scope. Attempting to replace a restricted scope returns 403. Returns 404 when the caller can't view the rate limit.
    * @param param The request object
    */
   public updateAiGatewayRateLimit(

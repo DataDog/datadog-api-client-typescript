@@ -14,6 +14,14 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class AiGatewayRateLimitAttributes {
   /**
+   * Whether the caller can explore matching traffic without exposing protected provider or model references.
+   */
+  "canQueryMatchingTraffic"?: boolean;
+  /**
+   * Whether the caller can query usage time series for this rate limit's rolling window, including values split by dimension.
+   */
+  "canQueryWindowUsage"?: boolean;
+  /**
    * Maximum priced spend per rolling minute, in microcents of 1e-8 USD each, shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit cost.
    */
   "costMicrocentsPerMinute"?: Int64;
@@ -114,6 +122,14 @@ export class AiGatewayRateLimitAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    canQueryMatchingTraffic: {
+      baseName: "can_query_matching_traffic",
+      type: "boolean",
+    },
+    canQueryWindowUsage: {
+      baseName: "can_query_window_usage",
+      type: "boolean",
+    },
     costMicrocentsPerMinute: {
       baseName: "cost_microcents_per_minute",
       type: "number",
