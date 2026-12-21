@@ -249,7 +249,6 @@ export function createConfiguration(
       "v2.triggerFleetSchedule": false,
       "v2.updateFleetConfigPolicyV2": false,
       "v2.updateFleetSchedule": false,
-      "v2.evaluateAIGuardRequest": false,
       "v2.createAnnotation": false,
       "v2.deleteAnnotation": false,
       "v2.getPageAnnotations": false,
