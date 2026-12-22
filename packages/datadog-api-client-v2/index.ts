@@ -142,6 +142,7 @@ export {
   AgentObservabilityApiCloneLLMObsDatasetRequest,
   AgentObservabilityApiCreateLLMObsAnnotationQueueRequest,
   AgentObservabilityApiCreateLLMObsAnnotationQueueInteractionsRequest,
+  AgentObservabilityApiCreateLLMObsCustomPricingRuleRequest,
   AgentObservabilityApiCreateLLMObsDatasetRequest,
   AgentObservabilityApiCreateLLMObsDatasetRecordsRequest,
   AgentObservabilityApiCreateLLMObsExperimentRequest,
@@ -154,6 +155,7 @@ export {
   AgentObservabilityApiDeleteLLMObsAnnotationQueueInteractionsRequest,
   AgentObservabilityApiDeleteLLMObsAnnotationsRequest,
   AgentObservabilityApiDeleteLLMObsCustomEvalConfigRequest,
+  AgentObservabilityApiDeleteLLMObsCustomPricingRuleRequest,
   AgentObservabilityApiDeleteLLMObsDatasetRecordsRequest,
   AgentObservabilityApiDeleteLLMObsDatasetsRequest,
   AgentObservabilityApiDeleteLLMObsExperimentsRequest,
@@ -171,6 +173,7 @@ export {
   AgentObservabilityApiGetLLMObsPromptRequest,
   AgentObservabilityApiGetLLMObsPromptVersionRequest,
   AgentObservabilityApiListLLMObsAnnotationQueuesRequest,
+  AgentObservabilityApiListLLMObsCustomPricingCatalogRequest,
   AgentObservabilityApiListLLMObsDatasetRecordsRequest,
   AgentObservabilityApiListLLMObsDatasetVersionsRequest,
   AgentObservabilityApiListLLMObsDatasetsRequest,
@@ -198,6 +201,7 @@ export {
   AgentObservabilityApiUpdateLLMObsAnnotationQueueRequest,
   AgentObservabilityApiUpdateLLMObsAnnotationQueueLabelSchemaRequest,
   AgentObservabilityApiUpdateLLMObsCustomEvalConfigRequest,
+  AgentObservabilityApiUpdateLLMObsCustomPricingRuleRequest,
   AgentObservabilityApiUpdateLLMObsDatasetRequest,
   AgentObservabilityApiUpdateLLMObsDatasetRecordsRequest,
   AgentObservabilityApiUpdateLLMObsExperimentRequest,
@@ -7794,6 +7798,30 @@ export { LLMObsCustomEvalConfigUpdateData } from "./models/LLMObsCustomEvalConfi
 export { LLMObsCustomEvalConfigUpdateRequest } from "./models/LLMObsCustomEvalConfigUpdateRequest";
 export { LLMObsCustomEvalConfigUser } from "./models/LLMObsCustomEvalConfigUser";
 export { LLMObsCustomEvalConfigVertexAIOptions } from "./models/LLMObsCustomEvalConfigVertexAIOptions";
+export { LLMObsCustomPricingCatalogMeta } from "./models/LLMObsCustomPricingCatalogMeta";
+export { LLMObsCustomPricingCatalogModelAttributes } from "./models/LLMObsCustomPricingCatalogModelAttributes";
+export { LLMObsCustomPricingCatalogModelData } from "./models/LLMObsCustomPricingCatalogModelData";
+export { LLMObsCustomPricingCatalogModelType } from "./models/LLMObsCustomPricingCatalogModelType";
+export { LLMObsCustomPricingCatalogResponse } from "./models/LLMObsCustomPricingCatalogResponse";
+export { LLMObsCustomPricingCatalogRule } from "./models/LLMObsCustomPricingCatalogRule";
+export { LLMObsCustomPricingCatalogTier } from "./models/LLMObsCustomPricingCatalogTier";
+export { LLMObsCustomPricingModelMatch } from "./models/LLMObsCustomPricingModelMatch";
+export { LLMObsCustomPricingModelMatchClause } from "./models/LLMObsCustomPricingModelMatchClause";
+export { LLMObsCustomPricingRuleAttributes } from "./models/LLMObsCustomPricingRuleAttributes";
+export { LLMObsCustomPricingRuleCreateAttributes } from "./models/LLMObsCustomPricingRuleCreateAttributes";
+export { LLMObsCustomPricingRuleCreateData } from "./models/LLMObsCustomPricingRuleCreateData";
+export { LLMObsCustomPricingRuleCreateRequest } from "./models/LLMObsCustomPricingRuleCreateRequest";
+export { LLMObsCustomPricingRuleData } from "./models/LLMObsCustomPricingRuleData";
+export { LLMObsCustomPricingRuleKind } from "./models/LLMObsCustomPricingRuleKind";
+export { LLMObsCustomPricingRuleResponse } from "./models/LLMObsCustomPricingRuleResponse";
+export { LLMObsCustomPricingRulesResponse } from "./models/LLMObsCustomPricingRulesResponse";
+export { LLMObsCustomPricingRuleStatus } from "./models/LLMObsCustomPricingRuleStatus";
+export { LLMObsCustomPricingRuleType } from "./models/LLMObsCustomPricingRuleType";
+export { LLMObsCustomPricingRuleUpdateAttributes } from "./models/LLMObsCustomPricingRuleUpdateAttributes";
+export { LLMObsCustomPricingRuleUpdateData } from "./models/LLMObsCustomPricingRuleUpdateData";
+export { LLMObsCustomPricingRuleUpdateRequest } from "./models/LLMObsCustomPricingRuleUpdateRequest";
+export { LLMObsCustomPricingServiceTier } from "./models/LLMObsCustomPricingServiceTier";
+export { LLMObsCustomPricingTier } from "./models/LLMObsCustomPricingTier";
 export { LLMObsDatasetBatchUpdateDataAttributesRequest } from "./models/LLMObsDatasetBatchUpdateDataAttributesRequest";
 export { LLMObsDatasetBatchUpdateDataRequest } from "./models/LLMObsDatasetBatchUpdateDataRequest";
 export { LLMObsDatasetBatchUpdateInsertRecord } from "./models/LLMObsDatasetBatchUpdateInsertRecord";
