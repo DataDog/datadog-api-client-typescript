@@ -13915,6 +13915,41 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "OpenAICodexIntegrationAccountResponse",
     },
+    "v2.ListOpenAIComplianceIntegrationAccounts": {
+        "operationResponseType": "OpenAIComplianceIntegrationAccountsResponse",
+    },
+    "v2.CreateOpenAIComplianceIntegrationAccount": {
+        "body": {
+            "type": "OpenAIComplianceIntegrationAccountCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIComplianceIntegrationAccountResponse",
+    },
+    "v2.GetOpenAIComplianceIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIComplianceIntegrationAccountResponse",
+    },
+    "v2.DeleteOpenAIComplianceIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateOpenAIComplianceIntegrationAccount": {
+        "accountId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "OpenAIComplianceIntegrationAccountUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "OpenAIComplianceIntegrationAccountResponse",
+    },
     "v2.ListOpenAIModelInferenceIntegrationAccounts": {
         "operationResponseType": "OpenAIModelInferenceIntegrationAccountsResponse",
     },

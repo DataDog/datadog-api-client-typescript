@@ -1582,6 +1582,14 @@ export {
 } from "./apis/OpenAICodexIntegrationApi";
 
 export {
+  OpenAIComplianceIntegrationApiCreateOpenAIComplianceIntegrationAccountRequest,
+  OpenAIComplianceIntegrationApiDeleteOpenAIComplianceIntegrationAccountRequest,
+  OpenAIComplianceIntegrationApiGetOpenAIComplianceIntegrationAccountRequest,
+  OpenAIComplianceIntegrationApiUpdateOpenAIComplianceIntegrationAccountRequest,
+  OpenAIComplianceIntegrationApi,
+} from "./apis/OpenAIComplianceIntegrationApi";
+
+export {
   OpenAIModelInferenceIntegrationApiCreateOpenAIModelInferenceIntegrationAccountRequest,
   OpenAIModelInferenceIntegrationApiDeleteOpenAIModelInferenceIntegrationAccountRequest,
   OpenAIModelInferenceIntegrationApiGetOpenAIModelInferenceIntegrationAccountRequest,
@@ -9226,6 +9234,44 @@ export { OpenAICodexIntegrationDataflowsResponse } from "./models/OpenAICodexInt
 export { OpenAICodexMetricsIntegrationDataflowResponse } from "./models/OpenAICodexMetricsIntegrationDataflowResponse";
 export { OpenAICodexTurnMetricsIntegrationDataflowRequest } from "./models/OpenAICodexTurnMetricsIntegrationDataflowRequest";
 export { OpenAICodexTurnMetricsIntegrationDataflowResponse } from "./models/OpenAICodexTurnMetricsIntegrationDataflowResponse";
+export { OpenAIComplianceAgentConsoleIntegrationDataflowRequest } from "./models/OpenAIComplianceAgentConsoleIntegrationDataflowRequest";
+export { OpenAIComplianceAgentConsoleIntegrationDataflowResponse } from "./models/OpenAIComplianceAgentConsoleIntegrationDataflowResponse";
+export { OpenAIComplianceAppAuthLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceAppAuthLogsIntegrationDataflowRequest";
+export { OpenAIComplianceAppAuthLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceAppAuthLogsIntegrationDataflowResponse";
+export { OpenAIComplianceAppLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceAppLogsIntegrationDataflowRequest";
+export { OpenAIComplianceAppLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceAppLogsIntegrationDataflowResponse";
+export { OpenAIComplianceAuditLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceAuditLogsIntegrationDataflowRequest";
+export { OpenAIComplianceAuditLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceAuditLogsIntegrationDataflowResponse";
+export { OpenAIComplianceAuthLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceAuthLogsIntegrationDataflowRequest";
+export { OpenAIComplianceAuthLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceAuthLogsIntegrationDataflowResponse";
+export { OpenAIComplianceCodexLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceCodexLogsIntegrationDataflowRequest";
+export { OpenAIComplianceCodexLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceCodexLogsIntegrationDataflowResponse";
+export { OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest } from "./models/OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest";
+export { OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse } from "./models/OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse";
+export { OpenAIComplianceConversationMessagesIntegrationDataflowRequest } from "./models/OpenAIComplianceConversationMessagesIntegrationDataflowRequest";
+export { OpenAIComplianceConversationMessagesIntegrationDataflowResponse } from "./models/OpenAIComplianceConversationMessagesIntegrationDataflowResponse";
+export { OpenAIComplianceIntegrationAccountAuthenticationRequest } from "./models/OpenAIComplianceIntegrationAccountAuthenticationRequest";
+export { OpenAIComplianceIntegrationAccountAuthenticationResponse } from "./models/OpenAIComplianceIntegrationAccountAuthenticationResponse";
+export { OpenAIComplianceIntegrationAccountAuthenticationUpdate } from "./models/OpenAIComplianceIntegrationAccountAuthenticationUpdate";
+export { OpenAIComplianceIntegrationAccountBearerTokenAuthRequest } from "./models/OpenAIComplianceIntegrationAccountBearerTokenAuthRequest";
+export { OpenAIComplianceIntegrationAccountBearerTokenAuthResponse } from "./models/OpenAIComplianceIntegrationAccountBearerTokenAuthResponse";
+export { OpenAIComplianceIntegrationAccountBearerTokenAuthType } from "./models/OpenAIComplianceIntegrationAccountBearerTokenAuthType";
+export { OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate } from "./models/OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate";
+export { OpenAIComplianceIntegrationAccountCreateAttributes } from "./models/OpenAIComplianceIntegrationAccountCreateAttributes";
+export { OpenAIComplianceIntegrationAccountCreateData } from "./models/OpenAIComplianceIntegrationAccountCreateData";
+export { OpenAIComplianceIntegrationAccountCreateRequest } from "./models/OpenAIComplianceIntegrationAccountCreateRequest";
+export { OpenAIComplianceIntegrationAccountResponse } from "./models/OpenAIComplianceIntegrationAccountResponse";
+export { OpenAIComplianceIntegrationAccountResponseAttributes } from "./models/OpenAIComplianceIntegrationAccountResponseAttributes";
+export { OpenAIComplianceIntegrationAccountResponseData } from "./models/OpenAIComplianceIntegrationAccountResponseData";
+export { OpenAIComplianceIntegrationAccountSettingsRequest } from "./models/OpenAIComplianceIntegrationAccountSettingsRequest";
+export { OpenAIComplianceIntegrationAccountSettingsResponse } from "./models/OpenAIComplianceIntegrationAccountSettingsResponse";
+export { OpenAIComplianceIntegrationAccountSettingsUpdate } from "./models/OpenAIComplianceIntegrationAccountSettingsUpdate";
+export { OpenAIComplianceIntegrationAccountsResponse } from "./models/OpenAIComplianceIntegrationAccountsResponse";
+export { OpenAIComplianceIntegrationAccountUpdateAttributes } from "./models/OpenAIComplianceIntegrationAccountUpdateAttributes";
+export { OpenAIComplianceIntegrationAccountUpdateData } from "./models/OpenAIComplianceIntegrationAccountUpdateData";
+export { OpenAIComplianceIntegrationAccountUpdateRequest } from "./models/OpenAIComplianceIntegrationAccountUpdateRequest";
+export { OpenAIComplianceIntegrationDataflowsRequest } from "./models/OpenAIComplianceIntegrationDataflowsRequest";
+export { OpenAIComplianceIntegrationDataflowsResponse } from "./models/OpenAIComplianceIntegrationDataflowsResponse";
 export { OpenAICredentials } from "./models/OpenAICredentials";
 export { OpenAICredentialsUpdate } from "./models/OpenAICredentialsUpdate";
 export { OpenAIIntegration } from "./models/OpenAIIntegration";

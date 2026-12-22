@@ -5054,6 +5054,40 @@ import { OpenAICodexIntegrationDataflowsResponse } from "./OpenAICodexIntegratio
 import { OpenAICodexMetricsIntegrationDataflowResponse } from "./OpenAICodexMetricsIntegrationDataflowResponse";
 import { OpenAICodexTurnMetricsIntegrationDataflowRequest } from "./OpenAICodexTurnMetricsIntegrationDataflowRequest";
 import { OpenAICodexTurnMetricsIntegrationDataflowResponse } from "./OpenAICodexTurnMetricsIntegrationDataflowResponse";
+import { OpenAIComplianceAgentConsoleIntegrationDataflowRequest } from "./OpenAIComplianceAgentConsoleIntegrationDataflowRequest";
+import { OpenAIComplianceAgentConsoleIntegrationDataflowResponse } from "./OpenAIComplianceAgentConsoleIntegrationDataflowResponse";
+import { OpenAIComplianceAppAuthLogsIntegrationDataflowRequest } from "./OpenAIComplianceAppAuthLogsIntegrationDataflowRequest";
+import { OpenAIComplianceAppAuthLogsIntegrationDataflowResponse } from "./OpenAIComplianceAppAuthLogsIntegrationDataflowResponse";
+import { OpenAIComplianceAppLogsIntegrationDataflowRequest } from "./OpenAIComplianceAppLogsIntegrationDataflowRequest";
+import { OpenAIComplianceAppLogsIntegrationDataflowResponse } from "./OpenAIComplianceAppLogsIntegrationDataflowResponse";
+import { OpenAIComplianceAuditLogsIntegrationDataflowRequest } from "./OpenAIComplianceAuditLogsIntegrationDataflowRequest";
+import { OpenAIComplianceAuditLogsIntegrationDataflowResponse } from "./OpenAIComplianceAuditLogsIntegrationDataflowResponse";
+import { OpenAIComplianceAuthLogsIntegrationDataflowRequest } from "./OpenAIComplianceAuthLogsIntegrationDataflowRequest";
+import { OpenAIComplianceAuthLogsIntegrationDataflowResponse } from "./OpenAIComplianceAuthLogsIntegrationDataflowResponse";
+import { OpenAIComplianceCodexLogsIntegrationDataflowRequest } from "./OpenAIComplianceCodexLogsIntegrationDataflowRequest";
+import { OpenAIComplianceCodexLogsIntegrationDataflowResponse } from "./OpenAIComplianceCodexLogsIntegrationDataflowResponse";
+import { OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest } from "./OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest";
+import { OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse } from "./OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse";
+import { OpenAIComplianceConversationMessagesIntegrationDataflowRequest } from "./OpenAIComplianceConversationMessagesIntegrationDataflowRequest";
+import { OpenAIComplianceConversationMessagesIntegrationDataflowResponse } from "./OpenAIComplianceConversationMessagesIntegrationDataflowResponse";
+import { OpenAIComplianceIntegrationAccountBearerTokenAuthRequest } from "./OpenAIComplianceIntegrationAccountBearerTokenAuthRequest";
+import { OpenAIComplianceIntegrationAccountBearerTokenAuthResponse } from "./OpenAIComplianceIntegrationAccountBearerTokenAuthResponse";
+import { OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate } from "./OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate";
+import { OpenAIComplianceIntegrationAccountCreateAttributes } from "./OpenAIComplianceIntegrationAccountCreateAttributes";
+import { OpenAIComplianceIntegrationAccountCreateData } from "./OpenAIComplianceIntegrationAccountCreateData";
+import { OpenAIComplianceIntegrationAccountCreateRequest } from "./OpenAIComplianceIntegrationAccountCreateRequest";
+import { OpenAIComplianceIntegrationAccountResponse } from "./OpenAIComplianceIntegrationAccountResponse";
+import { OpenAIComplianceIntegrationAccountResponseAttributes } from "./OpenAIComplianceIntegrationAccountResponseAttributes";
+import { OpenAIComplianceIntegrationAccountResponseData } from "./OpenAIComplianceIntegrationAccountResponseData";
+import { OpenAIComplianceIntegrationAccountSettingsRequest } from "./OpenAIComplianceIntegrationAccountSettingsRequest";
+import { OpenAIComplianceIntegrationAccountSettingsResponse } from "./OpenAIComplianceIntegrationAccountSettingsResponse";
+import { OpenAIComplianceIntegrationAccountSettingsUpdate } from "./OpenAIComplianceIntegrationAccountSettingsUpdate";
+import { OpenAIComplianceIntegrationAccountUpdateAttributes } from "./OpenAIComplianceIntegrationAccountUpdateAttributes";
+import { OpenAIComplianceIntegrationAccountUpdateData } from "./OpenAIComplianceIntegrationAccountUpdateData";
+import { OpenAIComplianceIntegrationAccountUpdateRequest } from "./OpenAIComplianceIntegrationAccountUpdateRequest";
+import { OpenAIComplianceIntegrationAccountsResponse } from "./OpenAIComplianceIntegrationAccountsResponse";
+import { OpenAIComplianceIntegrationDataflowsRequest } from "./OpenAIComplianceIntegrationDataflowsRequest";
+import { OpenAIComplianceIntegrationDataflowsResponse } from "./OpenAIComplianceIntegrationDataflowsResponse";
 import { OpenAIIntegration } from "./OpenAIIntegration";
 import { OpenAIIntegrationUpdate } from "./OpenAIIntegrationUpdate";
 import { OpenAIModelInferenceIntegrationAccountBearerTokenAuthRequest } from "./OpenAIModelInferenceIntegrationAccountBearerTokenAuthRequest";
@@ -11150,6 +11184,7 @@ const enumsMap: { [key: string]: any[] } = {
   OpenAIAPIKeyType: ["OpenAIAPIKey"],
   OpenAIAuditLogsIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   OpenAICodexIntegrationAccountBearerTokenAuthType: ["bearer_token"],
+  OpenAIComplianceIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   OpenAIIntegrationType: ["OpenAI"],
   OpenAIModelInferenceIntegrationAccountBearerTokenAuthType: ["bearer_token"],
   OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthType: ["bearer_token"],
@@ -19424,6 +19459,74 @@ const typeMap: { [index: string]: any } = {
     OpenAICodexTurnMetricsIntegrationDataflowRequest,
   OpenAICodexTurnMetricsIntegrationDataflowResponse:
     OpenAICodexTurnMetricsIntegrationDataflowResponse,
+  OpenAIComplianceAgentConsoleIntegrationDataflowRequest:
+    OpenAIComplianceAgentConsoleIntegrationDataflowRequest,
+  OpenAIComplianceAgentConsoleIntegrationDataflowResponse:
+    OpenAIComplianceAgentConsoleIntegrationDataflowResponse,
+  OpenAIComplianceAppAuthLogsIntegrationDataflowRequest:
+    OpenAIComplianceAppAuthLogsIntegrationDataflowRequest,
+  OpenAIComplianceAppAuthLogsIntegrationDataflowResponse:
+    OpenAIComplianceAppAuthLogsIntegrationDataflowResponse,
+  OpenAIComplianceAppLogsIntegrationDataflowRequest:
+    OpenAIComplianceAppLogsIntegrationDataflowRequest,
+  OpenAIComplianceAppLogsIntegrationDataflowResponse:
+    OpenAIComplianceAppLogsIntegrationDataflowResponse,
+  OpenAIComplianceAuditLogsIntegrationDataflowRequest:
+    OpenAIComplianceAuditLogsIntegrationDataflowRequest,
+  OpenAIComplianceAuditLogsIntegrationDataflowResponse:
+    OpenAIComplianceAuditLogsIntegrationDataflowResponse,
+  OpenAIComplianceAuthLogsIntegrationDataflowRequest:
+    OpenAIComplianceAuthLogsIntegrationDataflowRequest,
+  OpenAIComplianceAuthLogsIntegrationDataflowResponse:
+    OpenAIComplianceAuthLogsIntegrationDataflowResponse,
+  OpenAIComplianceCodexLogsIntegrationDataflowRequest:
+    OpenAIComplianceCodexLogsIntegrationDataflowRequest,
+  OpenAIComplianceCodexLogsIntegrationDataflowResponse:
+    OpenAIComplianceCodexLogsIntegrationDataflowResponse,
+  OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest:
+    OpenAIComplianceCodexSecurityLogsIntegrationDataflowRequest,
+  OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse:
+    OpenAIComplianceCodexSecurityLogsIntegrationDataflowResponse,
+  OpenAIComplianceConversationMessagesIntegrationDataflowRequest:
+    OpenAIComplianceConversationMessagesIntegrationDataflowRequest,
+  OpenAIComplianceConversationMessagesIntegrationDataflowResponse:
+    OpenAIComplianceConversationMessagesIntegrationDataflowResponse,
+  OpenAIComplianceIntegrationAccountBearerTokenAuthRequest:
+    OpenAIComplianceIntegrationAccountBearerTokenAuthRequest,
+  OpenAIComplianceIntegrationAccountBearerTokenAuthResponse:
+    OpenAIComplianceIntegrationAccountBearerTokenAuthResponse,
+  OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate:
+    OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate,
+  OpenAIComplianceIntegrationAccountCreateAttributes:
+    OpenAIComplianceIntegrationAccountCreateAttributes,
+  OpenAIComplianceIntegrationAccountCreateData:
+    OpenAIComplianceIntegrationAccountCreateData,
+  OpenAIComplianceIntegrationAccountCreateRequest:
+    OpenAIComplianceIntegrationAccountCreateRequest,
+  OpenAIComplianceIntegrationAccountResponse:
+    OpenAIComplianceIntegrationAccountResponse,
+  OpenAIComplianceIntegrationAccountResponseAttributes:
+    OpenAIComplianceIntegrationAccountResponseAttributes,
+  OpenAIComplianceIntegrationAccountResponseData:
+    OpenAIComplianceIntegrationAccountResponseData,
+  OpenAIComplianceIntegrationAccountSettingsRequest:
+    OpenAIComplianceIntegrationAccountSettingsRequest,
+  OpenAIComplianceIntegrationAccountSettingsResponse:
+    OpenAIComplianceIntegrationAccountSettingsResponse,
+  OpenAIComplianceIntegrationAccountSettingsUpdate:
+    OpenAIComplianceIntegrationAccountSettingsUpdate,
+  OpenAIComplianceIntegrationAccountUpdateAttributes:
+    OpenAIComplianceIntegrationAccountUpdateAttributes,
+  OpenAIComplianceIntegrationAccountUpdateData:
+    OpenAIComplianceIntegrationAccountUpdateData,
+  OpenAIComplianceIntegrationAccountUpdateRequest:
+    OpenAIComplianceIntegrationAccountUpdateRequest,
+  OpenAIComplianceIntegrationAccountsResponse:
+    OpenAIComplianceIntegrationAccountsResponse,
+  OpenAIComplianceIntegrationDataflowsRequest:
+    OpenAIComplianceIntegrationDataflowsRequest,
+  OpenAIComplianceIntegrationDataflowsResponse:
+    OpenAIComplianceIntegrationDataflowsResponse,
   OpenAIIntegration: OpenAIIntegration,
   OpenAIIntegrationUpdate: OpenAIIntegrationUpdate,
   OpenAIModelInferenceIntegrationAccountBearerTokenAuthRequest:
@@ -24305,6 +24408,15 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   OpenAICodexIntegrationAccountAuthenticationUpdate: [
     "OpenAICodexIntegrationAccountBearerTokenAuthUpdate",
+  ],
+  OpenAIComplianceIntegrationAccountAuthenticationRequest: [
+    "OpenAIComplianceIntegrationAccountBearerTokenAuthRequest",
+  ],
+  OpenAIComplianceIntegrationAccountAuthenticationResponse: [
+    "OpenAIComplianceIntegrationAccountBearerTokenAuthResponse",
+  ],
+  OpenAIComplianceIntegrationAccountAuthenticationUpdate: [
+    "OpenAIComplianceIntegrationAccountBearerTokenAuthUpdate",
   ],
   OpenAICredentials: ["OpenAIAPIKey"],
   OpenAICredentialsUpdate: ["OpenAIAPIKeyUpdate"],
