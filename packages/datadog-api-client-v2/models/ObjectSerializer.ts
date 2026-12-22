@@ -4413,6 +4413,27 @@ import { McpScanRequestResponseDataAttributes } from "./McpScanRequestResponseDa
 import { MemberTeam } from "./MemberTeam";
 import { Metadata } from "./Metadata";
 import { Metric } from "./Metric";
+import { MetricAgentFilteringDeploymentFailure } from "./MetricAgentFilteringDeploymentFailure";
+import { MetricAgentFilteringEntry } from "./MetricAgentFilteringEntry";
+import { MetricAgentFilteringEntryInput } from "./MetricAgentFilteringEntryInput";
+import { MetricAgentFilteringEntryListResponse } from "./MetricAgentFilteringEntryListResponse";
+import { MetricAgentFilteringRuleCreateAttributes } from "./MetricAgentFilteringRuleCreateAttributes";
+import { MetricAgentFilteringRuleCreateData } from "./MetricAgentFilteringRuleCreateData";
+import { MetricAgentFilteringRuleCreateRequest } from "./MetricAgentFilteringRuleCreateRequest";
+import { MetricAgentFilteringRuleEntry } from "./MetricAgentFilteringRuleEntry";
+import { MetricAgentFilteringRuleListResponse } from "./MetricAgentFilteringRuleListResponse";
+import { MetricAgentFilteringRuleMeta } from "./MetricAgentFilteringRuleMeta";
+import { MetricAgentFilteringRuleMutationResponse } from "./MetricAgentFilteringRuleMutationResponse";
+import { MetricAgentFilteringRuleMutationResult } from "./MetricAgentFilteringRuleMutationResult";
+import { MetricAgentFilteringRuleReplaceAttributes } from "./MetricAgentFilteringRuleReplaceAttributes";
+import { MetricAgentFilteringRuleReplaceData } from "./MetricAgentFilteringRuleReplaceData";
+import { MetricAgentFilteringRuleReplaceRequest } from "./MetricAgentFilteringRuleReplaceRequest";
+import { MetricAgentFilteringRuleResponse } from "./MetricAgentFilteringRuleResponse";
+import { MetricAgentFilteringRuleSummary } from "./MetricAgentFilteringRuleSummary";
+import { MetricAgentFilteringRuleSummaryAttributes } from "./MetricAgentFilteringRuleSummaryAttributes";
+import { MetricAgentFilteringRuleUpdateAttributes } from "./MetricAgentFilteringRuleUpdateAttributes";
+import { MetricAgentFilteringRuleUpdateData } from "./MetricAgentFilteringRuleUpdateData";
+import { MetricAgentFilteringRuleUpdateRequest } from "./MetricAgentFilteringRuleUpdateRequest";
 import { MetricAllTags } from "./MetricAllTags";
 import { MetricAllTagsAttributes } from "./MetricAllTagsAttributes";
 import { MetricAllTagsResponse } from "./MetricAllTagsResponse";
@@ -4436,6 +4457,16 @@ import { MetricDistinctVolumeAttributes } from "./MetricDistinctVolumeAttributes
 import { MetricEstimate } from "./MetricEstimate";
 import { MetricEstimateAttributes } from "./MetricEstimateAttributes";
 import { MetricEstimateResponse } from "./MetricEstimateResponse";
+import { MetricFilteringEntryAttributes } from "./MetricFilteringEntryAttributes";
+import { MetricFilteringPageLinks } from "./MetricFilteringPageLinks";
+import { MetricFilteringPageMeta } from "./MetricFilteringPageMeta";
+import { MetricFilteringPagination } from "./MetricFilteringPagination";
+import { MetricFilteringRuleEntryAttributes } from "./MetricFilteringRuleEntryAttributes";
+import { MetricFilteringRuleLinks } from "./MetricFilteringRuleLinks";
+import { MetricFilteringRuleListResponse } from "./MetricFilteringRuleListResponse";
+import { MetricFilteringRuleMutationAttributes } from "./MetricFilteringRuleMutationAttributes";
+import { MetricFilteringRuleSummary } from "./MetricFilteringRuleSummary";
+import { MetricFilteringRuleSummaryAttributes } from "./MetricFilteringRuleSummaryAttributes";
 import { MetricIngestedIndexedVolume } from "./MetricIngestedIndexedVolume";
 import { MetricIngestedIndexedVolumeAttributes } from "./MetricIngestedIndexedVolumeAttributes";
 import { MetricMetaPage } from "./MetricMetaPage";
@@ -4455,6 +4486,26 @@ import { MetricRelationships } from "./MetricRelationships";
 import { MetricResource } from "./MetricResource";
 import { MetricSLOAsset } from "./MetricSLOAsset";
 import { MetricSeries } from "./MetricSeries";
+import { MetricServerFilteringEntry } from "./MetricServerFilteringEntry";
+import { MetricServerFilteringEntryInput } from "./MetricServerFilteringEntryInput";
+import { MetricServerFilteringEntryListResponse } from "./MetricServerFilteringEntryListResponse";
+import { MetricServerFilteringRuleCreateAttributes } from "./MetricServerFilteringRuleCreateAttributes";
+import { MetricServerFilteringRuleCreateData } from "./MetricServerFilteringRuleCreateData";
+import { MetricServerFilteringRuleCreateRequest } from "./MetricServerFilteringRuleCreateRequest";
+import { MetricServerFilteringRuleEntry } from "./MetricServerFilteringRuleEntry";
+import { MetricServerFilteringRuleListResponse } from "./MetricServerFilteringRuleListResponse";
+import { MetricServerFilteringRuleMeta } from "./MetricServerFilteringRuleMeta";
+import { MetricServerFilteringRuleMutationResponse } from "./MetricServerFilteringRuleMutationResponse";
+import { MetricServerFilteringRuleMutationResult } from "./MetricServerFilteringRuleMutationResult";
+import { MetricServerFilteringRuleReplaceAttributes } from "./MetricServerFilteringRuleReplaceAttributes";
+import { MetricServerFilteringRuleReplaceData } from "./MetricServerFilteringRuleReplaceData";
+import { MetricServerFilteringRuleReplaceRequest } from "./MetricServerFilteringRuleReplaceRequest";
+import { MetricServerFilteringRuleResponse } from "./MetricServerFilteringRuleResponse";
+import { MetricServerFilteringRuleSummary } from "./MetricServerFilteringRuleSummary";
+import { MetricServerFilteringRuleSummaryAttributes } from "./MetricServerFilteringRuleSummaryAttributes";
+import { MetricServerFilteringRuleUpdateAttributes } from "./MetricServerFilteringRuleUpdateAttributes";
+import { MetricServerFilteringRuleUpdateData } from "./MetricServerFilteringRuleUpdateData";
+import { MetricServerFilteringRuleUpdateRequest } from "./MetricServerFilteringRuleUpdateRequest";
 import { MetricSuggestedTagsAndAggregations } from "./MetricSuggestedTagsAndAggregations";
 import { MetricSuggestedTagsAndAggregationsResponse } from "./MetricSuggestedTagsAndAggregationsResponse";
 import { MetricSuggestedTagsAttributes } from "./MetricSuggestedTagsAttributes";
@@ -10541,6 +10592,13 @@ const enumsMap: { [key: string]: any[] } = {
   McpScanRequestResponseDataType: ["mcpscanrequestresponse"],
   MemberTeamType: ["member_teams"],
   MetricActiveConfigurationType: ["actively_queried_configurations"],
+  MetricAgentFilteringEntryType: [
+    "metric_agent_filtering_metric_names",
+    "metric_agent_filtering_prefixes",
+    "metric_agent_filtering_except_prefixes",
+    "metric_agent_filtering_except_metric_names",
+  ],
+  MetricAgentFilteringRuleType: ["metric_agent_filtering_rules"],
   MetricContentEncoding: ["deflate", "zstd1", "gzip"],
   MetricCustomSpaceAggregation: ["avg", "max", "min", "sum"],
   MetricCustomTimeAggregation: ["avg", "count", "max", "min", "sum"],
@@ -10548,6 +10606,17 @@ const enumsMap: { [key: string]: any[] } = {
   MetricDistinctVolumeType: ["distinct_metric_volumes"],
   MetricEstimateResourceType: ["metric_cardinality_estimate"],
   MetricEstimateType: ["count_or_gauge", "distribution", "percentile"],
+  MetricFilteringEntrySort: [
+    "value",
+    "-value",
+    "updated_timestamp",
+    "-updated_timestamp",
+  ],
+  MetricFilteringRuleSort: ["-modified_at", "modified_at", "name", "-name"],
+  MetricFilteringRuleType: [
+    "metric_agent_filtering_rules",
+    "metric_server_filtering_rules",
+  ],
   MetricIngestedIndexedVolumeType: ["metric_volumes"],
   MetricIntakeType: [0, 1, 2, 3],
   MetricMetaPageType: ["cursor_limit"],
@@ -10555,6 +10624,13 @@ const enumsMap: { [key: string]: any[] } = {
   MetricMonitorType: ["monitors"],
   MetricNotebookType: ["notebooks"],
   MetricSLOType: ["slos"],
+  MetricServerFilteringEntryType: [
+    "metric_server_filtering_metric_names",
+    "metric_server_filtering_prefixes",
+    "metric_server_filtering_except_prefixes",
+    "metric_server_filtering_except_metric_names",
+  ],
+  MetricServerFilteringRuleType: ["metric_server_filtering_rules"],
   MetricTagAggregationEstimateStatus: [
     "ok",
     "unsupported_metric_type",
@@ -18509,6 +18585,34 @@ const typeMap: { [index: string]: any } = {
   MemberTeam: MemberTeam,
   Metadata: Metadata,
   Metric: Metric,
+  MetricAgentFilteringDeploymentFailure: MetricAgentFilteringDeploymentFailure,
+  MetricAgentFilteringEntry: MetricAgentFilteringEntry,
+  MetricAgentFilteringEntryInput: MetricAgentFilteringEntryInput,
+  MetricAgentFilteringEntryListResponse: MetricAgentFilteringEntryListResponse,
+  MetricAgentFilteringRuleCreateAttributes:
+    MetricAgentFilteringRuleCreateAttributes,
+  MetricAgentFilteringRuleCreateData: MetricAgentFilteringRuleCreateData,
+  MetricAgentFilteringRuleCreateRequest: MetricAgentFilteringRuleCreateRequest,
+  MetricAgentFilteringRuleEntry: MetricAgentFilteringRuleEntry,
+  MetricAgentFilteringRuleListResponse: MetricAgentFilteringRuleListResponse,
+  MetricAgentFilteringRuleMeta: MetricAgentFilteringRuleMeta,
+  MetricAgentFilteringRuleMutationResponse:
+    MetricAgentFilteringRuleMutationResponse,
+  MetricAgentFilteringRuleMutationResult:
+    MetricAgentFilteringRuleMutationResult,
+  MetricAgentFilteringRuleReplaceAttributes:
+    MetricAgentFilteringRuleReplaceAttributes,
+  MetricAgentFilteringRuleReplaceData: MetricAgentFilteringRuleReplaceData,
+  MetricAgentFilteringRuleReplaceRequest:
+    MetricAgentFilteringRuleReplaceRequest,
+  MetricAgentFilteringRuleResponse: MetricAgentFilteringRuleResponse,
+  MetricAgentFilteringRuleSummary: MetricAgentFilteringRuleSummary,
+  MetricAgentFilteringRuleSummaryAttributes:
+    MetricAgentFilteringRuleSummaryAttributes,
+  MetricAgentFilteringRuleUpdateAttributes:
+    MetricAgentFilteringRuleUpdateAttributes,
+  MetricAgentFilteringRuleUpdateData: MetricAgentFilteringRuleUpdateData,
+  MetricAgentFilteringRuleUpdateRequest: MetricAgentFilteringRuleUpdateRequest,
   MetricAllTags: MetricAllTags,
   MetricAllTagsAttributes: MetricAllTagsAttributes,
   MetricAllTagsResponse: MetricAllTagsResponse,
@@ -18532,6 +18636,16 @@ const typeMap: { [index: string]: any } = {
   MetricEstimate: MetricEstimate,
   MetricEstimateAttributes: MetricEstimateAttributes,
   MetricEstimateResponse: MetricEstimateResponse,
+  MetricFilteringEntryAttributes: MetricFilteringEntryAttributes,
+  MetricFilteringPageLinks: MetricFilteringPageLinks,
+  MetricFilteringPageMeta: MetricFilteringPageMeta,
+  MetricFilteringPagination: MetricFilteringPagination,
+  MetricFilteringRuleEntryAttributes: MetricFilteringRuleEntryAttributes,
+  MetricFilteringRuleLinks: MetricFilteringRuleLinks,
+  MetricFilteringRuleListResponse: MetricFilteringRuleListResponse,
+  MetricFilteringRuleMutationAttributes: MetricFilteringRuleMutationAttributes,
+  MetricFilteringRuleSummary: MetricFilteringRuleSummary,
+  MetricFilteringRuleSummaryAttributes: MetricFilteringRuleSummaryAttributes,
   MetricIngestedIndexedVolume: MetricIngestedIndexedVolume,
   MetricIngestedIndexedVolumeAttributes: MetricIngestedIndexedVolumeAttributes,
   MetricMetaPage: MetricMetaPage,
@@ -18551,6 +18665,36 @@ const typeMap: { [index: string]: any } = {
   MetricResource: MetricResource,
   MetricSLOAsset: MetricSLOAsset,
   MetricSeries: MetricSeries,
+  MetricServerFilteringEntry: MetricServerFilteringEntry,
+  MetricServerFilteringEntryInput: MetricServerFilteringEntryInput,
+  MetricServerFilteringEntryListResponse:
+    MetricServerFilteringEntryListResponse,
+  MetricServerFilteringRuleCreateAttributes:
+    MetricServerFilteringRuleCreateAttributes,
+  MetricServerFilteringRuleCreateData: MetricServerFilteringRuleCreateData,
+  MetricServerFilteringRuleCreateRequest:
+    MetricServerFilteringRuleCreateRequest,
+  MetricServerFilteringRuleEntry: MetricServerFilteringRuleEntry,
+  MetricServerFilteringRuleListResponse: MetricServerFilteringRuleListResponse,
+  MetricServerFilteringRuleMeta: MetricServerFilteringRuleMeta,
+  MetricServerFilteringRuleMutationResponse:
+    MetricServerFilteringRuleMutationResponse,
+  MetricServerFilteringRuleMutationResult:
+    MetricServerFilteringRuleMutationResult,
+  MetricServerFilteringRuleReplaceAttributes:
+    MetricServerFilteringRuleReplaceAttributes,
+  MetricServerFilteringRuleReplaceData: MetricServerFilteringRuleReplaceData,
+  MetricServerFilteringRuleReplaceRequest:
+    MetricServerFilteringRuleReplaceRequest,
+  MetricServerFilteringRuleResponse: MetricServerFilteringRuleResponse,
+  MetricServerFilteringRuleSummary: MetricServerFilteringRuleSummary,
+  MetricServerFilteringRuleSummaryAttributes:
+    MetricServerFilteringRuleSummaryAttributes,
+  MetricServerFilteringRuleUpdateAttributes:
+    MetricServerFilteringRuleUpdateAttributes,
+  MetricServerFilteringRuleUpdateData: MetricServerFilteringRuleUpdateData,
+  MetricServerFilteringRuleUpdateRequest:
+    MetricServerFilteringRuleUpdateRequest,
   MetricSuggestedTagsAndAggregations: MetricSuggestedTagsAndAggregations,
   MetricSuggestedTagsAndAggregationsResponse:
     MetricSuggestedTagsAndAggregationsResponse,
