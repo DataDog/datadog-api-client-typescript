@@ -6963,6 +6963,33 @@ import { ShiftDataRelationshipsUserData } from "./ShiftDataRelationshipsUserData
 import { SignalEntitiesAttributes } from "./SignalEntitiesAttributes";
 import { SignalEntitiesData } from "./SignalEntitiesData";
 import { SignalEntitiesResponse } from "./SignalEntitiesResponse";
+import { SignalGroupingRelatedSignals } from "./SignalGroupingRelatedSignals";
+import { SignalGroupingSignalSelection } from "./SignalGroupingSignalSelection";
+import { SignalGroupingStrategyAttributes } from "./SignalGroupingStrategyAttributes";
+import { SignalGroupingStrategyConfiguration } from "./SignalGroupingStrategyConfiguration";
+import { SignalGroupingStrategyConfigurationAttributes } from "./SignalGroupingStrategyConfigurationAttributes";
+import { SignalGroupingStrategyConfigurationData } from "./SignalGroupingStrategyConfigurationData";
+import { SignalGroupingStrategyConfigurationResponse } from "./SignalGroupingStrategyConfigurationResponse";
+import { SignalGroupingStrategyConfigurationUpdateAttributes } from "./SignalGroupingStrategyConfigurationUpdateAttributes";
+import { SignalGroupingStrategyConfigurationUpdateData } from "./SignalGroupingStrategyConfigurationUpdateData";
+import { SignalGroupingStrategyConfigurationUpdateRequest } from "./SignalGroupingStrategyConfigurationUpdateRequest";
+import { SignalGroupingStrategyCreateAttributes } from "./SignalGroupingStrategyCreateAttributes";
+import { SignalGroupingStrategyCreateData } from "./SignalGroupingStrategyCreateData";
+import { SignalGroupingStrategyCreateRequest } from "./SignalGroupingStrategyCreateRequest";
+import { SignalGroupingStrategyData } from "./SignalGroupingStrategyData";
+import { SignalGroupingStrategyDefinition } from "./SignalGroupingStrategyDefinition";
+import { SignalGroupingStrategyKeyPart } from "./SignalGroupingStrategyKeyPart";
+import { SignalGroupingStrategyLinks } from "./SignalGroupingStrategyLinks";
+import { SignalGroupingStrategyListLinks } from "./SignalGroupingStrategyListLinks";
+import { SignalGroupingStrategyListMeta } from "./SignalGroupingStrategyListMeta";
+import { SignalGroupingStrategyListPage } from "./SignalGroupingStrategyListPage";
+import { SignalGroupingStrategyListResponse } from "./SignalGroupingStrategyListResponse";
+import { SignalGroupingStrategyResponse } from "./SignalGroupingStrategyResponse";
+import { SignalGroupingStrategySpec } from "./SignalGroupingStrategySpec";
+import { SignalGroupingStrategySpecKeyPart } from "./SignalGroupingStrategySpecKeyPart";
+import { SignalGroupingStrategyUpdateAttributes } from "./SignalGroupingStrategyUpdateAttributes";
+import { SignalGroupingStrategyUpdateData } from "./SignalGroupingStrategyUpdateData";
+import { SignalGroupingStrategyUpdateRequest } from "./SignalGroupingStrategyUpdateRequest";
 import { SimpleMonitorUserTemplate } from "./SimpleMonitorUserTemplate";
 import { SingleAggregatedConnectionResponseArray } from "./SingleAggregatedConnectionResponseArray";
 import { SingleAggregatedConnectionResponseData } from "./SingleAggregatedConnectionResponseData";
@@ -12483,6 +12510,25 @@ const enumsMap: { [key: string]: any[] } = {
   ShiftDataRelationshipsUserDataType: ["users"],
   ShiftDataType: ["shifts"],
   SignalEntitiesType: ["entities"],
+  SignalGroupingStrategiesConfigurationType: [
+    "signal_grouping_strategies_configuration",
+  ],
+  SignalGroupingStrategiesType: ["signal_grouping_strategies"],
+  SignalGroupingStrategyListPageType: ["number_size"],
+  SignalGroupingStrategySort: [
+    "name",
+    "-name",
+    "updated_at",
+    "-updated_at",
+    "created_at",
+    "-created_at",
+    "strategy_type",
+    "-strategy_type",
+    "lookback",
+    "-lookback",
+  ],
+  SignalGroupingStrategyType: ["system_defined", "user_defined"],
+  SignalGroupingUserDefinedStrategyType: ["user_defined"],
   SingleAggregatedConnectionResponseDataType: ["aggregated_connection"],
   SingleAggregatedDnsResponseDataType: ["aggregated_dns"],
   SlackUserBindingType: ["team_id"],
@@ -21960,6 +22006,41 @@ const typeMap: { [index: string]: any } = {
   SignalEntitiesAttributes: SignalEntitiesAttributes,
   SignalEntitiesData: SignalEntitiesData,
   SignalEntitiesResponse: SignalEntitiesResponse,
+  SignalGroupingRelatedSignals: SignalGroupingRelatedSignals,
+  SignalGroupingSignalSelection: SignalGroupingSignalSelection,
+  SignalGroupingStrategyAttributes: SignalGroupingStrategyAttributes,
+  SignalGroupingStrategyConfiguration: SignalGroupingStrategyConfiguration,
+  SignalGroupingStrategyConfigurationAttributes:
+    SignalGroupingStrategyConfigurationAttributes,
+  SignalGroupingStrategyConfigurationData:
+    SignalGroupingStrategyConfigurationData,
+  SignalGroupingStrategyConfigurationResponse:
+    SignalGroupingStrategyConfigurationResponse,
+  SignalGroupingStrategyConfigurationUpdateAttributes:
+    SignalGroupingStrategyConfigurationUpdateAttributes,
+  SignalGroupingStrategyConfigurationUpdateData:
+    SignalGroupingStrategyConfigurationUpdateData,
+  SignalGroupingStrategyConfigurationUpdateRequest:
+    SignalGroupingStrategyConfigurationUpdateRequest,
+  SignalGroupingStrategyCreateAttributes:
+    SignalGroupingStrategyCreateAttributes,
+  SignalGroupingStrategyCreateData: SignalGroupingStrategyCreateData,
+  SignalGroupingStrategyCreateRequest: SignalGroupingStrategyCreateRequest,
+  SignalGroupingStrategyData: SignalGroupingStrategyData,
+  SignalGroupingStrategyDefinition: SignalGroupingStrategyDefinition,
+  SignalGroupingStrategyKeyPart: SignalGroupingStrategyKeyPart,
+  SignalGroupingStrategyLinks: SignalGroupingStrategyLinks,
+  SignalGroupingStrategyListLinks: SignalGroupingStrategyListLinks,
+  SignalGroupingStrategyListMeta: SignalGroupingStrategyListMeta,
+  SignalGroupingStrategyListPage: SignalGroupingStrategyListPage,
+  SignalGroupingStrategyListResponse: SignalGroupingStrategyListResponse,
+  SignalGroupingStrategyResponse: SignalGroupingStrategyResponse,
+  SignalGroupingStrategySpec: SignalGroupingStrategySpec,
+  SignalGroupingStrategySpecKeyPart: SignalGroupingStrategySpecKeyPart,
+  SignalGroupingStrategyUpdateAttributes:
+    SignalGroupingStrategyUpdateAttributes,
+  SignalGroupingStrategyUpdateData: SignalGroupingStrategyUpdateData,
+  SignalGroupingStrategyUpdateRequest: SignalGroupingStrategyUpdateRequest,
   SimpleMonitorUserTemplate: SimpleMonitorUserTemplate,
   SingleAggregatedConnectionResponseArray:
     SingleAggregatedConnectionResponseArray,

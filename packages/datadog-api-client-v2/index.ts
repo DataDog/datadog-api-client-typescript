@@ -2012,6 +2012,7 @@ export {
   SecurityMonitoringApiCreateSecurityMonitoringRuleRequest,
   SecurityMonitoringApiCreateSecurityMonitoringSuppressionRequest,
   SecurityMonitoringApiCreateServiceNowTicketsRequest,
+  SecurityMonitoringApiCreateSignalGroupingStrategyRequest,
   SecurityMonitoringApiCreateSignalNotificationRuleRequest,
   SecurityMonitoringApiCreateStaticAnalysisAstRequest,
   SecurityMonitoringApiCreateStaticAnalysisServerAnalysisRequest,
@@ -2035,6 +2036,8 @@ export {
   SecurityMonitoringApiDeleteSecurityMonitoringIntegrationConfigRequest,
   SecurityMonitoringApiDeleteSecurityMonitoringRuleRequest,
   SecurityMonitoringApiDeleteSecurityMonitoringSuppressionRequest,
+  SecurityMonitoringApiDeleteSignalGroupingStrategyRequest,
+  SecurityMonitoringApiDeleteSignalGroupingStrategyConfigurationRequest,
   SecurityMonitoringApiDeleteSignalNotificationRuleRequest,
   SecurityMonitoringApiDeleteVulnerabilityNotificationRuleRequest,
   SecurityMonitoringApiDetachCaseRequest,
@@ -2080,6 +2083,8 @@ export {
   SecurityMonitoringApiGetSecurityMonitoringSignalRequest,
   SecurityMonitoringApiGetSecurityMonitoringSuppressionRequest,
   SecurityMonitoringApiGetSignalEntitiesRequest,
+  SecurityMonitoringApiGetSignalGroupingStrategyRequest,
+  SecurityMonitoringApiGetSignalGroupingStrategyConfigurationRequest,
   SecurityMonitoringApiGetSignalNotificationRuleRequest,
   SecurityMonitoringApiGetSingleEntityContextRequest,
   SecurityMonitoringApiGetStaticAnalysisDefaultRulesetsRequest,
@@ -2115,6 +2120,7 @@ export {
   SecurityMonitoringApiListSecurityMonitoringRulesRequest,
   SecurityMonitoringApiListSecurityMonitoringSignalsRequest,
   SecurityMonitoringApiListSecurityMonitoringSuppressionsRequest,
+  SecurityMonitoringApiListSignalGroupingStrategiesRequest,
   SecurityMonitoringApiListVulnerabilitiesRequest,
   SecurityMonitoringApiListVulnerableAssetsRequest,
   SecurityMonitoringApiMuteSecurityFindingsRequest,
@@ -2157,6 +2163,8 @@ export {
   SecurityMonitoringApiUpdateSecurityMonitoringIntegrationConfigRequest,
   SecurityMonitoringApiUpdateSecurityMonitoringRuleRequest,
   SecurityMonitoringApiUpdateSecurityMonitoringSuppressionRequest,
+  SecurityMonitoringApiUpdateSignalGroupingStrategyRequest,
+  SecurityMonitoringApiUpdateSignalGroupingStrategyConfigurationRequest,
   SecurityMonitoringApiValidateSecurityMonitoringIntegrationConfigRequest,
   SecurityMonitoringApiValidateSecurityMonitoringIntegrationCredentialsRequest,
   SecurityMonitoringApiValidateSecurityMonitoringRuleRequest,
@@ -11719,6 +11727,39 @@ export { SignalEntitiesAttributes } from "./models/SignalEntitiesAttributes";
 export { SignalEntitiesData } from "./models/SignalEntitiesData";
 export { SignalEntitiesResponse } from "./models/SignalEntitiesResponse";
 export { SignalEntitiesType } from "./models/SignalEntitiesType";
+export { SignalGroupingRelatedSignals } from "./models/SignalGroupingRelatedSignals";
+export { SignalGroupingSignalSelection } from "./models/SignalGroupingSignalSelection";
+export { SignalGroupingStrategiesConfigurationType } from "./models/SignalGroupingStrategiesConfigurationType";
+export { SignalGroupingStrategiesType } from "./models/SignalGroupingStrategiesType";
+export { SignalGroupingStrategyAttributes } from "./models/SignalGroupingStrategyAttributes";
+export { SignalGroupingStrategyConfiguration } from "./models/SignalGroupingStrategyConfiguration";
+export { SignalGroupingStrategyConfigurationAttributes } from "./models/SignalGroupingStrategyConfigurationAttributes";
+export { SignalGroupingStrategyConfigurationData } from "./models/SignalGroupingStrategyConfigurationData";
+export { SignalGroupingStrategyConfigurationResponse } from "./models/SignalGroupingStrategyConfigurationResponse";
+export { SignalGroupingStrategyConfigurationUpdateAttributes } from "./models/SignalGroupingStrategyConfigurationUpdateAttributes";
+export { SignalGroupingStrategyConfigurationUpdateData } from "./models/SignalGroupingStrategyConfigurationUpdateData";
+export { SignalGroupingStrategyConfigurationUpdateRequest } from "./models/SignalGroupingStrategyConfigurationUpdateRequest";
+export { SignalGroupingStrategyCreateAttributes } from "./models/SignalGroupingStrategyCreateAttributes";
+export { SignalGroupingStrategyCreateData } from "./models/SignalGroupingStrategyCreateData";
+export { SignalGroupingStrategyCreateRequest } from "./models/SignalGroupingStrategyCreateRequest";
+export { SignalGroupingStrategyData } from "./models/SignalGroupingStrategyData";
+export { SignalGroupingStrategyDefinition } from "./models/SignalGroupingStrategyDefinition";
+export { SignalGroupingStrategyKeyPart } from "./models/SignalGroupingStrategyKeyPart";
+export { SignalGroupingStrategyLinks } from "./models/SignalGroupingStrategyLinks";
+export { SignalGroupingStrategyListLinks } from "./models/SignalGroupingStrategyListLinks";
+export { SignalGroupingStrategyListMeta } from "./models/SignalGroupingStrategyListMeta";
+export { SignalGroupingStrategyListPage } from "./models/SignalGroupingStrategyListPage";
+export { SignalGroupingStrategyListPageType } from "./models/SignalGroupingStrategyListPageType";
+export { SignalGroupingStrategyListResponse } from "./models/SignalGroupingStrategyListResponse";
+export { SignalGroupingStrategyResponse } from "./models/SignalGroupingStrategyResponse";
+export { SignalGroupingStrategySort } from "./models/SignalGroupingStrategySort";
+export { SignalGroupingStrategySpec } from "./models/SignalGroupingStrategySpec";
+export { SignalGroupingStrategySpecKeyPart } from "./models/SignalGroupingStrategySpecKeyPart";
+export { SignalGroupingStrategyType } from "./models/SignalGroupingStrategyType";
+export { SignalGroupingStrategyUpdateAttributes } from "./models/SignalGroupingStrategyUpdateAttributes";
+export { SignalGroupingStrategyUpdateData } from "./models/SignalGroupingStrategyUpdateData";
+export { SignalGroupingStrategyUpdateRequest } from "./models/SignalGroupingStrategyUpdateRequest";
+export { SignalGroupingUserDefinedStrategyType } from "./models/SignalGroupingUserDefinedStrategyType";
 export { SimpleMonitorUserTemplate } from "./models/SimpleMonitorUserTemplate";
 export { SingleAggregatedConnectionResponseArray } from "./models/SingleAggregatedConnectionResponseArray";
 export { SingleAggregatedConnectionResponseData } from "./models/SingleAggregatedConnectionResponseData";
