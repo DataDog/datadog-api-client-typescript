@@ -15,9 +15,9 @@ export class SingleAggregatedDnsResponseDataAttributesGroupByItems {
    */
   "key"?: string;
   /**
-   * The group by value.
+   * The values for the group by key.
    */
-  "value"?: string;
+  "value"?: Array<string>;
 
   /**
    * A container for additional, undeclared properties.
@@ -41,7 +41,7 @@ export class SingleAggregatedDnsResponseDataAttributesGroupByItems {
     },
     value: {
       baseName: "value",
-      type: "string",
+      type: "Array<string>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
