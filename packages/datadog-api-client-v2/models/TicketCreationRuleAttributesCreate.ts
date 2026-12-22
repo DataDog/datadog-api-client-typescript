@@ -13,7 +13,7 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class TicketCreationRuleAttributesCreate {
   /**
-   * The action to take when the ticket creation rule matches a finding.
+   * The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
    */
   "action": TicketCreationRuleAction;
   /**

@@ -15,7 +15,7 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class TicketCreationRuleAttributesResponse {
   /**
-   * The action to take when the ticket creation rule matches a finding.
+   * The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
    */
   "action": TicketCreationRuleActionResponse;
   /**
