@@ -11,8 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.createSecurityAgentSkill"] = true;
-configuration.unstableOperations["v2.getSecurityAgentSkill"] = true;
 const apiInstance = new v2.BitsSecurityAnalystApi(configuration);
 
 // there is a valid "skill" in the system

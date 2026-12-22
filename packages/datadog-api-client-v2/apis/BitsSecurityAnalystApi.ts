@@ -299,17 +299,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'createSecurityAgentSituationalKnowledge'"
-    );
-    if (
-      !_config.unstableOperations["v2.createSecurityAgentSituationalKnowledge"]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityAgentSituationalKnowledge' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError(
@@ -368,13 +357,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'createSecurityAgentSkill'");
-    if (!_config.unstableOperations["v2.createSecurityAgentSkill"]) {
-      throw new Error(
-        "Unstable operation 'createSecurityAgentSkill' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "createSecurityAgentSkill");
@@ -423,17 +405,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'deleteSecurityAgentSituationalKnowledge'"
-    );
-    if (
-      !_config.unstableOperations["v2.deleteSecurityAgentSituationalKnowledge"]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityAgentSituationalKnowledge' is disabled"
-      );
-    }
-
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {
       throw new RequiredError(
@@ -479,13 +450,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'deleteSecurityAgentSkill'");
-    if (!_config.unstableOperations["v2.deleteSecurityAgentSkill"]) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityAgentSkill' is disabled"
-      );
-    }
-
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {
       throw new RequiredError("knowledgeId", "deleteSecurityAgentSkill");
@@ -524,13 +488,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'getSecurityAgentGlobalKnowledge'");
-    if (!_config.unstableOperations["v2.getSecurityAgentGlobalKnowledge"]) {
-      throw new Error(
-        "Unstable operation 'getSecurityAgentGlobalKnowledge' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath =
@@ -659,17 +616,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'getSecurityAgentSituationalKnowledge'"
-    );
-    if (
-      !_config.unstableOperations["v2.getSecurityAgentSituationalKnowledge"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityAgentSituationalKnowledge' is disabled"
-      );
-    }
-
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {
       throw new RequiredError(
@@ -714,11 +660,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'getSecurityAgentSkill'");
-    if (!_config.unstableOperations["v2.getSecurityAgentSkill"]) {
-      throw new Error("Unstable operation 'getSecurityAgentSkill' is disabled");
-    }
 
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {
@@ -921,17 +862,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'listSecurityAgentSituationalKnowledge'"
-    );
-    if (
-      !_config.unstableOperations["v2.listSecurityAgentSituationalKnowledge"]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityAgentSituationalKnowledge' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath =
       "/api/v2/security_monitoring/security_agent/situational_knowledge";
@@ -1040,13 +970,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'listSecurityAgentSkills'");
-    if (!_config.unstableOperations["v2.listSecurityAgentSkills"]) {
-      throw new Error(
-        "Unstable operation 'listSecurityAgentSkills' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath = "/api/v2/security_monitoring/security_agent/skills";
@@ -1161,15 +1084,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'updateSecurityAgentGlobalKnowledge'"
-    );
-    if (!_config.unstableOperations["v2.updateSecurityAgentGlobalKnowledge"]) {
-      throw new Error(
-        "Unstable operation 'updateSecurityAgentGlobalKnowledge' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -1351,17 +1265,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'updateSecurityAgentSituationalKnowledge'"
-    );
-    if (
-      !_config.unstableOperations["v2.updateSecurityAgentSituationalKnowledge"]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityAgentSituationalKnowledge' is disabled"
-      );
-    }
-
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {
       throw new RequiredError(
@@ -1431,13 +1334,6 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn("Using unstable operation 'updateSecurityAgentSkill'");
-    if (!_config.unstableOperations["v2.updateSecurityAgentSkill"]) {
-      throw new Error(
-        "Unstable operation 'updateSecurityAgentSkill' is disabled"
-      );
-    }
 
     // verify required parameter 'knowledgeId' is not null or undefined
     if (knowledgeId === null || knowledgeId === undefined) {

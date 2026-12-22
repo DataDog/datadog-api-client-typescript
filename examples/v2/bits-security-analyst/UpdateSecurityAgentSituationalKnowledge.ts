@@ -11,10 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.createSecurityAgentSituationalKnowledge"] =
-  true;
-configuration.unstableOperations["v2.updateSecurityAgentSituationalKnowledge"] =
-  true;
 const apiInstance = new v2.BitsSecurityAnalystApi(configuration);
 
 // there is a valid "situational_knowledge" in the system
