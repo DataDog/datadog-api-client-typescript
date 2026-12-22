@@ -1401,6 +1401,25 @@ export {
 } from "./apis/MetricsApi";
 
 export {
+  MetricsFilteringApiCreateAgentFilteringRuleRequest,
+  MetricsFilteringApiCreateServerFilteringRuleRequest,
+  MetricsFilteringApiDeleteAgentFilteringRuleRequest,
+  MetricsFilteringApiDeleteServerFilteringRuleRequest,
+  MetricsFilteringApiGetAgentFilteringRuleRequest,
+  MetricsFilteringApiGetServerFilteringRuleRequest,
+  MetricsFilteringApiListAgentFilteringEntriesRequest,
+  MetricsFilteringApiListAgentFilteringRulesRequest,
+  MetricsFilteringApiListFilteringRulesRequest,
+  MetricsFilteringApiListServerFilteringEntriesRequest,
+  MetricsFilteringApiListServerFilteringRulesRequest,
+  MetricsFilteringApiUpdateAgentFilteringRuleRequest,
+  MetricsFilteringApiUpdateAgentFilteringRuleEntriesRequest,
+  MetricsFilteringApiUpdateServerFilteringRuleRequest,
+  MetricsFilteringApiUpdateServerFilteringRuleEntriesRequest,
+  MetricsFilteringApi,
+} from "./apis/MetricsFilteringApi";
+
+export {
   MicrosoftTeamsIntegrationApiCreateTenantBasedHandleRequest,
   MicrosoftTeamsIntegrationApiCreateWorkflowsWebhookHandleRequest,
   MicrosoftTeamsIntegrationApiDeleteMSTeamsUserBindingRequest,
@@ -8248,6 +8267,29 @@ export { MemberTeamType } from "./models/MemberTeamType";
 export { Metadata } from "./models/Metadata";
 export { Metric } from "./models/Metric";
 export { MetricActiveConfigurationType } from "./models/MetricActiveConfigurationType";
+export { MetricAgentFilteringDeploymentFailure } from "./models/MetricAgentFilteringDeploymentFailure";
+export { MetricAgentFilteringEntry } from "./models/MetricAgentFilteringEntry";
+export { MetricAgentFilteringEntryInput } from "./models/MetricAgentFilteringEntryInput";
+export { MetricAgentFilteringEntryListResponse } from "./models/MetricAgentFilteringEntryListResponse";
+export { MetricAgentFilteringEntryType } from "./models/MetricAgentFilteringEntryType";
+export { MetricAgentFilteringRuleCreateAttributes } from "./models/MetricAgentFilteringRuleCreateAttributes";
+export { MetricAgentFilteringRuleCreateData } from "./models/MetricAgentFilteringRuleCreateData";
+export { MetricAgentFilteringRuleCreateRequest } from "./models/MetricAgentFilteringRuleCreateRequest";
+export { MetricAgentFilteringRuleEntry } from "./models/MetricAgentFilteringRuleEntry";
+export { MetricAgentFilteringRuleListResponse } from "./models/MetricAgentFilteringRuleListResponse";
+export { MetricAgentFilteringRuleMeta } from "./models/MetricAgentFilteringRuleMeta";
+export { MetricAgentFilteringRuleMutationResponse } from "./models/MetricAgentFilteringRuleMutationResponse";
+export { MetricAgentFilteringRuleMutationResult } from "./models/MetricAgentFilteringRuleMutationResult";
+export { MetricAgentFilteringRuleReplaceAttributes } from "./models/MetricAgentFilteringRuleReplaceAttributes";
+export { MetricAgentFilteringRuleReplaceData } from "./models/MetricAgentFilteringRuleReplaceData";
+export { MetricAgentFilteringRuleReplaceRequest } from "./models/MetricAgentFilteringRuleReplaceRequest";
+export { MetricAgentFilteringRuleResponse } from "./models/MetricAgentFilteringRuleResponse";
+export { MetricAgentFilteringRuleSummary } from "./models/MetricAgentFilteringRuleSummary";
+export { MetricAgentFilteringRuleSummaryAttributes } from "./models/MetricAgentFilteringRuleSummaryAttributes";
+export { MetricAgentFilteringRuleType } from "./models/MetricAgentFilteringRuleType";
+export { MetricAgentFilteringRuleUpdateAttributes } from "./models/MetricAgentFilteringRuleUpdateAttributes";
+export { MetricAgentFilteringRuleUpdateData } from "./models/MetricAgentFilteringRuleUpdateData";
+export { MetricAgentFilteringRuleUpdateRequest } from "./models/MetricAgentFilteringRuleUpdateRequest";
 export { MetricAllTags } from "./models/MetricAllTags";
 export { MetricAllTagsAttributes } from "./models/MetricAllTagsAttributes";
 export { MetricAllTagsResponse } from "./models/MetricAllTagsResponse";
@@ -8279,6 +8321,19 @@ export { MetricEstimateAttributes } from "./models/MetricEstimateAttributes";
 export { MetricEstimateResourceType } from "./models/MetricEstimateResourceType";
 export { MetricEstimateResponse } from "./models/MetricEstimateResponse";
 export { MetricEstimateType } from "./models/MetricEstimateType";
+export { MetricFilteringEntryAttributes } from "./models/MetricFilteringEntryAttributes";
+export { MetricFilteringEntrySort } from "./models/MetricFilteringEntrySort";
+export { MetricFilteringPageLinks } from "./models/MetricFilteringPageLinks";
+export { MetricFilteringPageMeta } from "./models/MetricFilteringPageMeta";
+export { MetricFilteringPagination } from "./models/MetricFilteringPagination";
+export { MetricFilteringRuleEntryAttributes } from "./models/MetricFilteringRuleEntryAttributes";
+export { MetricFilteringRuleLinks } from "./models/MetricFilteringRuleLinks";
+export { MetricFilteringRuleListResponse } from "./models/MetricFilteringRuleListResponse";
+export { MetricFilteringRuleMutationAttributes } from "./models/MetricFilteringRuleMutationAttributes";
+export { MetricFilteringRuleSort } from "./models/MetricFilteringRuleSort";
+export { MetricFilteringRuleSummary } from "./models/MetricFilteringRuleSummary";
+export { MetricFilteringRuleSummaryAttributes } from "./models/MetricFilteringRuleSummaryAttributes";
+export { MetricFilteringRuleType } from "./models/MetricFilteringRuleType";
 export { MetricIngestedIndexedVolume } from "./models/MetricIngestedIndexedVolume";
 export { MetricIngestedIndexedVolumeAttributes } from "./models/MetricIngestedIndexedVolumeAttributes";
 export { MetricIngestedIndexedVolumeType } from "./models/MetricIngestedIndexedVolumeType";
@@ -8307,6 +8362,28 @@ export { MetricsAndMetricTagConfigurations } from "./models/MetricsAndMetricTagC
 export { MetricsAndMetricTagConfigurationsResponse } from "./models/MetricsAndMetricTagConfigurationsResponse";
 export { MetricsDataSource } from "./models/MetricsDataSource";
 export { MetricSeries } from "./models/MetricSeries";
+export { MetricServerFilteringEntry } from "./models/MetricServerFilteringEntry";
+export { MetricServerFilteringEntryInput } from "./models/MetricServerFilteringEntryInput";
+export { MetricServerFilteringEntryListResponse } from "./models/MetricServerFilteringEntryListResponse";
+export { MetricServerFilteringEntryType } from "./models/MetricServerFilteringEntryType";
+export { MetricServerFilteringRuleCreateAttributes } from "./models/MetricServerFilteringRuleCreateAttributes";
+export { MetricServerFilteringRuleCreateData } from "./models/MetricServerFilteringRuleCreateData";
+export { MetricServerFilteringRuleCreateRequest } from "./models/MetricServerFilteringRuleCreateRequest";
+export { MetricServerFilteringRuleEntry } from "./models/MetricServerFilteringRuleEntry";
+export { MetricServerFilteringRuleListResponse } from "./models/MetricServerFilteringRuleListResponse";
+export { MetricServerFilteringRuleMeta } from "./models/MetricServerFilteringRuleMeta";
+export { MetricServerFilteringRuleMutationResponse } from "./models/MetricServerFilteringRuleMutationResponse";
+export { MetricServerFilteringRuleMutationResult } from "./models/MetricServerFilteringRuleMutationResult";
+export { MetricServerFilteringRuleReplaceAttributes } from "./models/MetricServerFilteringRuleReplaceAttributes";
+export { MetricServerFilteringRuleReplaceData } from "./models/MetricServerFilteringRuleReplaceData";
+export { MetricServerFilteringRuleReplaceRequest } from "./models/MetricServerFilteringRuleReplaceRequest";
+export { MetricServerFilteringRuleResponse } from "./models/MetricServerFilteringRuleResponse";
+export { MetricServerFilteringRuleSummary } from "./models/MetricServerFilteringRuleSummary";
+export { MetricServerFilteringRuleSummaryAttributes } from "./models/MetricServerFilteringRuleSummaryAttributes";
+export { MetricServerFilteringRuleType } from "./models/MetricServerFilteringRuleType";
+export { MetricServerFilteringRuleUpdateAttributes } from "./models/MetricServerFilteringRuleUpdateAttributes";
+export { MetricServerFilteringRuleUpdateData } from "./models/MetricServerFilteringRuleUpdateData";
+export { MetricServerFilteringRuleUpdateRequest } from "./models/MetricServerFilteringRuleUpdateRequest";
 export { MetricsListResponseLinks } from "./models/MetricsListResponseLinks";
 export { MetricSLOAsset } from "./models/MetricSLOAsset";
 export { MetricSLOType } from "./models/MetricSLOType";
