@@ -7,14 +7,16 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.
+ * The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. `linear` is not available on the Government sites (US1-FED and US2-FED).
  */
 
 export type TicketCreationTarget =
   | typeof JIRA
   | typeof CASE_MANAGEMENT
   | typeof LINEAR
+  | typeof SERVICENOW
   | UnparsedObject;
 export const JIRA = "jira";
 export const CASE_MANAGEMENT = "case_management";
 export const LINEAR = "linear";
+export const SERVICENOW = "servicenow";
