@@ -8185,6 +8185,8 @@ const enumsMap: { [key: string]: any[] } = {
     "deployment",
     "cluster",
     "cluster_agent",
+    "ccr",
+    "operator",
     "otel",
   ],
   AgentHealthIssueResourceType: ["agent_health_issues"],
