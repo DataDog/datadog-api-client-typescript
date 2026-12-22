@@ -2073,6 +2073,49 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "FleetTracersResponse",
     },
+    "v2.ListFleetAccessScopesV2": {
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "FleetAccessScopesResponse",
+    },
+    "v2.CreateFleetAccessScopeV2": {
+        "body": {
+            "type": "FleetAccessScopeCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FleetAccessScopeResponse",
+    },
+    "v2.GetFleetAccessScopeV2": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "FleetAccessScopeResponse",
+    },
+    "v2.DeleteFleetAccessScopeV2": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateFleetAccessScopeV2": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "FleetAccessScopeUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "FleetAccessScopeResponse",
+    },
     "v2.ListFleetAgentVersionsV2": {
         "operationResponseType": "FleetAgentVersionsV2Response",
     },
