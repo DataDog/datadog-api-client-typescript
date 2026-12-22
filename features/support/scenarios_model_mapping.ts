@@ -7300,6 +7300,110 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SampleLogGenerationSubscriptionResponse",
     },
+    "v2.ListSignalGroupingStrategies": {
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterStrategyType": {
+            "type": "SignalGroupingStrategyType",
+            "format": "",
+            },
+        "filterQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterUpdatedAtFrom": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "filterUpdatedAtTo": {
+            "type": "Date",
+            "format": "date-time",
+            },
+        "sort": {
+            "type": "SignalGroupingStrategySort",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyListResponse",
+    },
+    "v2.CreateSignalGroupingStrategy": {
+        "body": {
+            "type": "SignalGroupingStrategyCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyResponse",
+    },
+    "v2.GetSignalGroupingStrategy": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyResponse",
+    },
+    "v2.DeleteSignalGroupingStrategy": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "version": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateSignalGroupingStrategy": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SignalGroupingStrategyUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyResponse",
+    },
+    "v2.GetSignalGroupingStrategyConfiguration": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyConfigurationResponse",
+    },
+    "v2.UpdateSignalGroupingStrategyConfiguration": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SignalGroupingStrategyConfigurationUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SignalGroupingStrategyConfigurationResponse",
+    },
+    "v2.DeleteSignalGroupingStrategyConfiguration": {
+        "strategyId": {
+            "type": "string",
+            "format": "",
+            },
+        "version": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListSecurityMonitoringSignals": {
         "filterQuery": {
             "type": "string",

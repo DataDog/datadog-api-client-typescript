@@ -232,6 +232,14 @@ import { SeverityModifierRuleUpdateRequest } from "../models/SeverityModifierRul
 import { SeverityOverrideRequest } from "../models/SeverityOverrideRequest";
 import { SeverityOverrideResponse } from "../models/SeverityOverrideResponse";
 import { SignalEntitiesResponse } from "../models/SignalEntitiesResponse";
+import { SignalGroupingStrategyConfigurationResponse } from "../models/SignalGroupingStrategyConfigurationResponse";
+import { SignalGroupingStrategyConfigurationUpdateRequest } from "../models/SignalGroupingStrategyConfigurationUpdateRequest";
+import { SignalGroupingStrategyCreateRequest } from "../models/SignalGroupingStrategyCreateRequest";
+import { SignalGroupingStrategyListResponse } from "../models/SignalGroupingStrategyListResponse";
+import { SignalGroupingStrategyResponse } from "../models/SignalGroupingStrategyResponse";
+import { SignalGroupingStrategySort } from "../models/SignalGroupingStrategySort";
+import { SignalGroupingStrategyType } from "../models/SignalGroupingStrategyType";
+import { SignalGroupingStrategyUpdateRequest } from "../models/SignalGroupingStrategyUpdateRequest";
 import { SingleEntityContextResponse } from "../models/SingleEntityContextResponse";
 import { TicketCreationRuleCreateRequest } from "../models/TicketCreationRuleCreateRequest";
 import { TicketCreationRuleReorderRequest } from "../models/TicketCreationRuleReorderRequest";
@@ -2752,6 +2760,66 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async createSignalGroupingStrategy(
+    body: SignalGroupingStrategyCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createSignalGroupingStrategy'");
+    if (!_config.unstableOperations["v2.createSignalGroupingStrategy"]) {
+      throw new Error(
+        "Unstable operation 'createSignalGroupingStrategy' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createSignalGroupingStrategy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.createSignalGroupingStrategy")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SignalGroupingStrategyCreateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createSignalNotificationRule(
     body: CreateNotificationRuleParameters,
     _options?: Configuration
@@ -3878,6 +3946,144 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteSignalGroupingStrategy(
+    strategyId: string,
+    version: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteSignalGroupingStrategy'");
+    if (!_config.unstableOperations["v2.deleteSignalGroupingStrategy"]) {
+      throw new Error(
+        "Unstable operation 'deleteSignalGroupingStrategy' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError("strategyId", "deleteSignalGroupingStrategy");
+    }
+
+    // verify required parameter 'version' is not null or undefined
+    if (version === null || version === undefined) {
+      throw new RequiredError("version", "deleteSignalGroupingStrategy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.deleteSignalGroupingStrategy")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (version !== undefined) {
+      requestContext.setQueryParam(
+        "version",
+        ObjectSerializer.serialize(version, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteSignalGroupingStrategyConfiguration(
+    strategyId: string,
+    version: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'deleteSignalGroupingStrategyConfiguration'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.deleteSignalGroupingStrategyConfiguration"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'deleteSignalGroupingStrategyConfiguration' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError(
+        "strategyId",
+        "deleteSignalGroupingStrategyConfiguration"
+      );
+    }
+
+    // verify required parameter 'version' is not null or undefined
+    if (version === null || version === undefined) {
+      throw new RequiredError(
+        "version",
+        "deleteSignalGroupingStrategyConfiguration"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.deleteSignalGroupingStrategyConfiguration"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (version !== undefined) {
+      requestContext.setQueryParam(
+        "version",
+        ObjectSerializer.serialize(version, "number", "int64"),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -6496,6 +6702,109 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getSignalGroupingStrategy(
+    strategyId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getSignalGroupingStrategy'");
+    if (!_config.unstableOperations["v2.getSignalGroupingStrategy"]) {
+      throw new Error(
+        "Unstable operation 'getSignalGroupingStrategy' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError("strategyId", "getSignalGroupingStrategy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.getSignalGroupingStrategy")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getSignalGroupingStrategyConfiguration(
+    strategyId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getSignalGroupingStrategyConfiguration'"
+    );
+    if (
+      !_config.unstableOperations["v2.getSignalGroupingStrategyConfiguration"]
+    ) {
+      throw new Error(
+        "Unstable operation 'getSignalGroupingStrategyConfiguration' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError(
+        "strategyId",
+        "getSignalGroupingStrategyConfiguration"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.getSignalGroupingStrategyConfiguration"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getSignalNotificationRule(
     id: string,
     _options?: Configuration
@@ -8936,6 +9245,122 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "page[number]",
         ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listSignalGroupingStrategies(
+    pageNumber?: Int64Input,
+    pageSize?: Int64Input,
+    filterName?: string,
+    filterStrategyType?: SignalGroupingStrategyType,
+    filterQuery?: string,
+    filterId?: string,
+    filterUpdatedAtFrom?: Date,
+    filterUpdatedAtTo?: Date,
+    sort?: SignalGroupingStrategySort,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listSignalGroupingStrategies'");
+    if (!_config.unstableOperations["v2.listSignalGroupingStrategies"]) {
+      throw new Error(
+        "Unstable operation 'listSignalGroupingStrategies' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.listSignalGroupingStrategies")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page[number]",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+    if (filterName !== undefined) {
+      requestContext.setQueryParam(
+        "filter[name]",
+        ObjectSerializer.serialize(filterName, "string", ""),
+        ""
+      );
+    }
+    if (filterStrategyType !== undefined) {
+      requestContext.setQueryParam(
+        "filter[strategy_type]",
+        ObjectSerializer.serialize(
+          filterStrategyType,
+          "SignalGroupingStrategyType",
+          ""
+        ),
+        ""
+      );
+    }
+    if (filterQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[query]",
+        ObjectSerializer.serialize(filterQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[id]",
+        ObjectSerializer.serialize(filterId, "string", ""),
+        ""
+      );
+    }
+    if (filterUpdatedAtFrom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[updated_at][from]",
+        ObjectSerializer.serialize(filterUpdatedAtFrom, "Date", "date-time"),
+        ""
+      );
+    }
+    if (filterUpdatedAtTo !== undefined) {
+      requestContext.setQueryParam(
+        "filter[updated_at][to]",
+        ObjectSerializer.serialize(filterUpdatedAtTo, "Date", "date-time"),
+        ""
+      );
+    }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "SignalGroupingStrategySort", ""),
         ""
       );
     }
@@ -12070,6 +12495,158 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "SecurityMonitoringSuppressionUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateSignalGroupingStrategy(
+    strategyId: string,
+    body: SignalGroupingStrategyUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateSignalGroupingStrategy'");
+    if (!_config.unstableOperations["v2.updateSignalGroupingStrategy"]) {
+      throw new Error(
+        "Unstable operation 'updateSignalGroupingStrategy' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError("strategyId", "updateSignalGroupingStrategy");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateSignalGroupingStrategy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.updateSignalGroupingStrategy")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SignalGroupingStrategyUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateSignalGroupingStrategyConfiguration(
+    strategyId: string,
+    body: SignalGroupingStrategyConfigurationUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'updateSignalGroupingStrategyConfiguration'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.updateSignalGroupingStrategyConfiguration"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'updateSignalGroupingStrategyConfiguration' is disabled"
+      );
+    }
+
+    // verify required parameter 'strategyId' is not null or undefined
+    if (strategyId === null || strategyId === undefined) {
+      throw new RequiredError(
+        "strategyId",
+        "updateSignalGroupingStrategyConfiguration"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError(
+        "body",
+        "updateSignalGroupingStrategyConfiguration"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/signal_grouping/strategies/{strategy_id}/configuration".replace(
+        "{strategy_id}",
+        encodeURIComponent(String(strategyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.updateSignalGroupingStrategyConfiguration"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SignalGroupingStrategyConfigurationUpdateRequest",
         ""
       ),
       contentType,
@@ -16434,6 +17011,87 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createSignalGroupingStrategy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createSignalGroupingStrategy(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createSignalNotificationRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -18223,6 +18881,130 @@ export class SecurityMonitoringApiResponseProcessor {
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
     if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteSignalGroupingStrategy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteSignalGroupingStrategy(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteSignalGroupingStrategyConfiguration
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteSignalGroupingStrategyConfiguration(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -22896,6 +23678,170 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getSignalGroupingStrategy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSignalGroupingStrategy(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getSignalGroupingStrategyConfiguration
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSignalGroupingStrategyConfiguration(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyConfigurationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SignalGroupingStrategyConfigurationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyConfigurationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyConfigurationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyConfigurationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyConfigurationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyConfigurationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getSignalNotificationRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -26688,6 +27634,88 @@ export class SecurityMonitoringApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityMonitoringPaginatedSuppressionsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listSignalGroupingStrategies
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSignalGroupingStrategies(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SignalGroupingStrategyListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyListResponse;
       return body;
     }
 
@@ -30857,6 +31885,172 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateSignalGroupingStrategy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateSignalGroupingStrategy(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "SignalGroupingStrategyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as SignalGroupingStrategyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateSignalGroupingStrategyConfiguration
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateSignalGroupingStrategyConfiguration(
+    response: ResponseContext
+  ): Promise<SignalGroupingStrategyConfigurationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SignalGroupingStrategyConfigurationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyConfigurationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyConfigurationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SignalGroupingStrategyConfigurationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SignalGroupingStrategyConfigurationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SignalGroupingStrategyConfigurationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to validateSecurityMonitoringIntegrationConfig
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -31520,6 +32714,13 @@ export interface SecurityMonitoringApiCreateServiceNowTicketsRequest {
   body: CreateServiceNowTicketRequestArray;
 }
 
+export interface SecurityMonitoringApiCreateSignalGroupingStrategyRequest {
+  /**
+   * @type SignalGroupingStrategyCreateRequest
+   */
+  body: SignalGroupingStrategyCreateRequest;
+}
+
 export interface SecurityMonitoringApiCreateSignalNotificationRuleRequest {
   /**
    * The body of the create notification rule request is composed of the rule type and the rule attributes:
@@ -31711,6 +32912,32 @@ export interface SecurityMonitoringApiDeleteSecurityMonitoringSuppressionRequest
    * @type string
    */
   suppressionId: string;
+}
+
+export interface SecurityMonitoringApiDeleteSignalGroupingStrategyRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
+  /**
+   * The current stored strategy version.
+   * @type Int64Input
+   */
+  version: Int64Input;
+}
+
+export interface SecurityMonitoringApiDeleteSignalGroupingStrategyConfigurationRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
+  /**
+   * The current stored configuration version.
+   * @type Int64Input
+   */
+  version: Int64Input;
 }
 
 export interface SecurityMonitoringApiDeleteSignalNotificationRuleRequest {
@@ -32308,6 +33535,22 @@ export interface SecurityMonitoringApiGetSignalEntitiesRequest {
    * @type number
    */
   limit?: number;
+}
+
+export interface SecurityMonitoringApiGetSignalGroupingStrategyRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
+}
+
+export interface SecurityMonitoringApiGetSignalGroupingStrategyConfigurationRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
 }
 
 export interface SecurityMonitoringApiGetSignalNotificationRuleRequest {
@@ -32998,6 +34241,54 @@ export interface SecurityMonitoringApiListSecurityMonitoringSuppressionsRequest 
    * @type Int64Input
    */
   pageNumber?: Int64Input;
+}
+
+export interface SecurityMonitoringApiListSignalGroupingStrategiesRequest {
+  /**
+   * Zero-indexed page to return. Defaults to 0.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+  /**
+   * Strategies per page. Defaults to 25 and cannot exceed 100.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * Case-insensitive substring to match against the strategy name.
+   * @type string
+   */
+  filterName?: string;
+  /**
+   * Return only strategies of this type.
+   * @type SignalGroupingStrategyType
+   */
+  filterStrategyType?: SignalGroupingStrategyType;
+  /**
+   * Case-insensitive substring to match against the strategy name or description.
+   * @type string
+   */
+  filterQuery?: string;
+  /**
+   * Comma-separated strategy identifiers, up to 100. Sending more than 100 identifiers returns a 400 `invalid_field` error.
+   * @type string
+   */
+  filterId?: string;
+  /**
+   * Return only strategies updated at or after this time, in RFC 3339 format.
+   * @type Date
+   */
+  filterUpdatedAtFrom?: Date;
+  /**
+   * Return only strategies updated at or before this time, in RFC 3339 format. This time must not be earlier than `filter[updated_at][from]`.
+   * @type Date
+   */
+  filterUpdatedAtTo?: Date;
+  /**
+   * Field and direction used to sort strategies. A leading hyphen sorts in descending order.
+   * @type SignalGroupingStrategySort
+   */
+  sort?: SignalGroupingStrategySort;
 }
 
 export interface SecurityMonitoringApiListVulnerabilitiesRequest {
@@ -33755,6 +35046,30 @@ export interface SecurityMonitoringApiUpdateSecurityMonitoringSuppressionRequest
    * @type SecurityMonitoringSuppressionUpdateRequest
    */
   body: SecurityMonitoringSuppressionUpdateRequest;
+}
+
+export interface SecurityMonitoringApiUpdateSignalGroupingStrategyRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
+  /**
+   * @type SignalGroupingStrategyUpdateRequest
+   */
+  body: SignalGroupingStrategyUpdateRequest;
+}
+
+export interface SecurityMonitoringApiUpdateSignalGroupingStrategyConfigurationRequest {
+  /**
+   * The identifier of the signal grouping strategy.
+   * @type string
+   */
+  strategyId: string;
+  /**
+   * @type SignalGroupingStrategyConfigurationUpdateRequest
+   */
+  body: SignalGroupingStrategyConfigurationUpdateRequest;
 }
 
 export interface SecurityMonitoringApiValidateSecurityMonitoringIntegrationConfigRequest {
@@ -34957,6 +36272,27 @@ export class SecurityMonitoringApi {
   }
 
   /**
+   * Create a user-defined signal grouping strategy. An organization can have up to 50 user-defined strategies. Returns a 400 `strategy_limit_reached` error above this limit, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization. The API generates the strategy ID, and sending `data.id` returns a 403 error.
+   * @param param The request object
+   */
+  public createSignalGroupingStrategy(
+    param: SecurityMonitoringApiCreateSignalGroupingStrategyRequest,
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyResponse> {
+    const requestContextPromise =
+      this.requestFactory.createSignalGroupingStrategy(param.body, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createSignalGroupingStrategy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Create a new notification rule for security signals and return the created rule.
    * Set `selectors.trigger_source` to `security_signals`. The signal routes only return rules with that trigger
    * source, so a rule with `security_findings` is read through `GetVulnerabilityNotificationRules` instead.
@@ -35547,6 +36883,56 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteSecurityMonitoringSuppression(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete a user-defined signal grouping strategy. Returns a 400 `operation_not_supported` error for a system-defined strategy.
+   * @param param The request object
+   */
+  public deleteSignalGroupingStrategy(
+    param: SecurityMonitoringApiDeleteSignalGroupingStrategyRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteSignalGroupingStrategy(
+        param.strategyId,
+        param.version,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteSignalGroupingStrategy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete the stored configuration of a signal grouping strategy, so it uses the default values again. Returns a 204 response when no configuration is stored. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+   * @param param The request object
+   */
+  public deleteSignalGroupingStrategyConfiguration(
+    param: SecurityMonitoringApiDeleteSignalGroupingStrategyConfigurationRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteSignalGroupingStrategyConfiguration(
+        param.strategyId,
+        param.version,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteSignalGroupingStrategyConfiguration(
             responseContext
           );
         });
@@ -36771,6 +38157,53 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getSignalEntities(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get a signal grouping strategy by its ID. Works for both system and user-defined strategies.
+   * @param param The request object
+   */
+  public getSignalGroupingStrategy(
+    param: SecurityMonitoringApiGetSignalGroupingStrategyRequest,
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyResponse> {
+    const requestContextPromise = this.requestFactory.getSignalGroupingStrategy(
+      param.strategyId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSignalGroupingStrategy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the configuration of a signal grouping strategy. When no configuration is stored, returns the default values with `default` set to `true` and no `version`. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+   * @param param The request object
+   */
+  public getSignalGroupingStrategyConfiguration(
+    param: SecurityMonitoringApiGetSignalGroupingStrategyConfigurationRequest,
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyConfigurationResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSignalGroupingStrategyConfiguration(
+        param.strategyId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSignalGroupingStrategyConfiguration(
+            responseContext
+          );
         });
     });
   }
@@ -38173,6 +39606,38 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listSecurityMonitoringSuppressions(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List the signal grouping strategies of the organization, both system and user-defined. Results are paginated and can be filtered and sorted.
+   * @param param The request object
+   */
+  public listSignalGroupingStrategies(
+    param: SecurityMonitoringApiListSignalGroupingStrategiesRequest = {},
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSignalGroupingStrategies(
+        param.pageNumber,
+        param.pageSize,
+        param.filterName,
+        param.filterStrategyType,
+        param.filterQuery,
+        param.filterId,
+        param.filterUpdatedAtFrom,
+        param.filterUpdatedAtTo,
+        param.sort,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSignalGroupingStrategies(
             responseContext
           );
         });
@@ -39757,6 +41222,56 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateSecurityMonitoringSuppression(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Update a user-defined signal grouping strategy. Returns a 409 `version_conflict` error when `version` is not the stored version, a 400 `operation_not_supported` error for a system-defined strategy, and a 403 `feature_not_enabled` error when user-defined strategies are not enabled for the organization.
+   * @param param The request object
+   */
+  public updateSignalGroupingStrategy(
+    param: SecurityMonitoringApiUpdateSignalGroupingStrategyRequest,
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateSignalGroupingStrategy(
+        param.strategyId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateSignalGroupingStrategy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Create or update the configuration of a signal grouping strategy. `values` must match the `configuration_schema` of the strategy. Only system-defined strategies have a configuration. For a user-defined strategy, set `spec.related.lookback` on the strategy instead.
+   * @param param The request object
+   */
+  public updateSignalGroupingStrategyConfiguration(
+    param: SecurityMonitoringApiUpdateSignalGroupingStrategyConfigurationRequest,
+    options?: Configuration
+  ): Promise<SignalGroupingStrategyConfigurationResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateSignalGroupingStrategyConfiguration(
+        param.strategyId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateSignalGroupingStrategyConfiguration(
             responseContext
           );
         });
