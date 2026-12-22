@@ -1,5 +1,7 @@
 export {
   AIGatewayApiBulkCreateAiGatewayModelsRequest,
+  AIGatewayApiConfirmAIGatewayProviderDeletionRequest,
+  AIGatewayApiConfirmAIGatewayRoutingRuleDeletionRequest,
   AIGatewayApiCreateAiGatewayBudgetRequest,
   AIGatewayApiCreateAiGatewayDataCaptureOverrideRequest,
   AIGatewayApiCreateAiGatewayModelRequest,
@@ -36,6 +38,8 @@ export {
   AIGatewayApiListAiGatewayProviderModelsRequest,
   AIGatewayApiListAiGatewayRateLimitInstancesRequest,
   AIGatewayApiOverrideAiGatewayBudgetInstanceCapacityRequest,
+  AIGatewayApiPreviewAIGatewayProviderDeletionRequest,
+  AIGatewayApiPreviewAIGatewayRoutingRuleDeletionRequest,
   AIGatewayApiResetAiGatewayBudgetInstanceSpendRequest,
   AIGatewayApiUpdateAIGatewayModelByCanonicalRequest,
   AIGatewayApiUpdateAIGatewayModelPricingByCanonicalRequest,
@@ -2795,6 +2799,13 @@ export { AiGatewayCaptureUpdateRequestDataAttributesOperation } from "./models/A
 export { AiGatewayCaptureUpdateRequestDataType } from "./models/AiGatewayCaptureUpdateRequestDataType";
 export { AiGatewayCustomProviderSupportedOperation } from "./models/AiGatewayCustomProviderSupportedOperation";
 export { AiGatewayDataCaptureMode } from "./models/AiGatewayDataCaptureMode";
+export { AiGatewayDeletionEffect } from "./models/AiGatewayDeletionEffect";
+export { AiGatewayDeletionEffectAction } from "./models/AiGatewayDeletionEffectAction";
+export { AiGatewayDeletionEffectKind } from "./models/AiGatewayDeletionEffectKind";
+export { AiGatewayDeletionReviewAttributes } from "./models/AiGatewayDeletionReviewAttributes";
+export { AiGatewayDeletionReviewData } from "./models/AiGatewayDeletionReviewData";
+export { AiGatewayDeletionReviewResponse } from "./models/AiGatewayDeletionReviewResponse";
+export { AiGatewayDeletionReviewType } from "./models/AiGatewayDeletionReviewType";
 export { AiGatewayDiscoveredModelAttributes } from "./models/AiGatewayDiscoveredModelAttributes";
 export { AiGatewayDiscoveredModelListResponse } from "./models/AiGatewayDiscoveredModelListResponse";
 export { AiGatewayDiscoveredModelResource } from "./models/AiGatewayDiscoveredModelResource";
@@ -2958,6 +2969,7 @@ export { AiGatewayRestrictedDetailsMeta } from "./models/AiGatewayRestrictedDeta
 export { AiGatewayRoutingClassifier } from "./models/AiGatewayRoutingClassifier";
 export { AiGatewayRoutingClassifierRequest } from "./models/AiGatewayRoutingClassifierRequest";
 export { AiGatewayRoutingReasoningLevel } from "./models/AiGatewayRoutingReasoningLevel";
+export { AiGatewayRoutingRepairReason } from "./models/AiGatewayRoutingRepairReason";
 export { AiGatewayRoutingRuleAttributes } from "./models/AiGatewayRoutingRuleAttributes";
 export { AiGatewayRoutingRuleCreateAttributes } from "./models/AiGatewayRoutingRuleCreateAttributes";
 export { AiGatewayRoutingRuleCreateData } from "./models/AiGatewayRoutingRuleCreateData";

@@ -23,6 +23,10 @@ export class AiGatewayRoutingClassifier {
    */
   "model": string;
   /**
+   * The decision provider was deleted. An editor must select a replacement to resume this route.
+   */
+  "needsProvider"?: boolean;
+  /**
    * Viewable decision-model provider slug, or an empty string.
    */
   "provider": string;
@@ -57,6 +61,10 @@ export class AiGatewayRoutingClassifier {
       baseName: "model",
       type: "string",
       required: true,
+    },
+    needsProvider: {
+      baseName: "needs_provider",
+      type: "boolean",
     },
     provider: {
       baseName: "provider",

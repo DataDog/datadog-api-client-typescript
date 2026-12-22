@@ -34,6 +34,7 @@ import { AiGatewayCaptureCreateRequest } from "../models/AiGatewayCaptureCreateR
 import { AiGatewayCaptureDeleteRequest } from "../models/AiGatewayCaptureDeleteRequest";
 import { AiGatewayCaptureOverrideResponse } from "../models/AiGatewayCaptureOverrideResponse";
 import { AiGatewayCaptureUpdateRequest } from "../models/AiGatewayCaptureUpdateRequest";
+import { AiGatewayDeletionReviewResponse } from "../models/AiGatewayDeletionReviewResponse";
 import { AiGatewayDiscoveredModelListResponse } from "../models/AiGatewayDiscoveredModelListResponse";
 import { AiGatewayGovernanceReplaceRequest } from "../models/AiGatewayGovernanceReplaceRequest";
 import { AiGatewayGovernanceResponse } from "../models/AiGatewayGovernanceResponse";
@@ -126,6 +127,134 @@ export class AIGatewayApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async confirmAIGatewayProviderDeletion(
+    id: Int64Input,
+    version: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'confirmAIGatewayProviderDeletion'");
+    if (!_config.unstableOperations["v2.confirmAIGatewayProviderDeletion"]) {
+      throw new Error(
+        "Unstable operation 'confirmAIGatewayProviderDeletion' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "confirmAIGatewayProviderDeletion");
+    }
+
+    // verify required parameter 'version' is not null or undefined
+    if (version === null || version === undefined) {
+      throw new RequiredError("version", "confirmAIGatewayProviderDeletion");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/providers/{id}/deletion".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AIGatewayApi.confirmAIGatewayProviderDeletion")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (version !== undefined) {
+      requestContext.setQueryParam(
+        "version",
+        ObjectSerializer.serialize(version, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async confirmAIGatewayRoutingRuleDeletion(
+    slug: string,
+    version: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'confirmAIGatewayRoutingRuleDeletion'"
+    );
+    if (!_config.unstableOperations["v2.confirmAIGatewayRoutingRuleDeletion"]) {
+      throw new Error(
+        "Unstable operation 'confirmAIGatewayRoutingRuleDeletion' is disabled"
+      );
+    }
+
+    // verify required parameter 'slug' is not null or undefined
+    if (slug === null || slug === undefined) {
+      throw new RequiredError("slug", "confirmAIGatewayRoutingRuleDeletion");
+    }
+
+    // verify required parameter 'version' is not null or undefined
+    if (version === null || version === undefined) {
+      throw new RequiredError("version", "confirmAIGatewayRoutingRuleDeletion");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/routing-rules/deletion";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AIGatewayApi.confirmAIGatewayRoutingRuleDeletion")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (slug !== undefined) {
+      requestContext.setQueryParam(
+        "slug",
+        ObjectSerializer.serialize(slug, "string", ""),
+        ""
+      );
+    }
+    if (version !== undefined) {
+      requestContext.setQueryParam(
+        "version",
+        ObjectSerializer.serialize(version, "string", ""),
+        ""
+      );
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -2621,6 +2750,106 @@ export class AIGatewayApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async previewAIGatewayProviderDeletion(
+    id: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'previewAIGatewayProviderDeletion'");
+    if (!_config.unstableOperations["v2.previewAIGatewayProviderDeletion"]) {
+      throw new Error(
+        "Unstable operation 'previewAIGatewayProviderDeletion' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "previewAIGatewayProviderDeletion");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/providers/{id}/deletion".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AIGatewayApi.previewAIGatewayProviderDeletion")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async previewAIGatewayRoutingRuleDeletion(
+    slug: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'previewAIGatewayRoutingRuleDeletion'"
+    );
+    if (!_config.unstableOperations["v2.previewAIGatewayRoutingRuleDeletion"]) {
+      throw new Error(
+        "Unstable operation 'previewAIGatewayRoutingRuleDeletion' is disabled"
+      );
+    }
+
+    // verify required parameter 'slug' is not null or undefined
+    if (slug === null || slug === undefined) {
+      throw new RequiredError("slug", "previewAIGatewayRoutingRuleDeletion");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/routing-rules/deletion";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AIGatewayApi.previewAIGatewayRoutingRuleDeletion")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (slug !== undefined) {
+      requestContext.setQueryParam(
+        "slug",
+        ObjectSerializer.serialize(slug, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async resetAiGatewayBudgetInstanceSpend(
     id: string,
     body: AiGatewayBudgetInstanceResetRequest,
@@ -3606,6 +3835,128 @@ export class AIGatewayApiResponseProcessor {
           this.configuration?.preserveLargeIntegers
         ) as AiGatewayModelCatalogEntryListResponse;
       return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to confirmAIGatewayProviderDeletion
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async confirmAIGatewayProviderDeletion(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to confirmAIGatewayRoutingRuleDeletion
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async confirmAIGatewayRoutingRuleDeletion(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
     }
 
     const body = (await response.body.text()) || "";
@@ -7790,6 +8141,172 @@ export class AIGatewayApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to previewAIGatewayProviderDeletion
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async previewAIGatewayProviderDeletion(
+    response: ResponseContext
+  ): Promise<AiGatewayDeletionReviewResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: AiGatewayDeletionReviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AiGatewayDeletionReviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AiGatewayDeletionReviewResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: AiGatewayDeletionReviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AiGatewayDeletionReviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AiGatewayDeletionReviewResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to previewAIGatewayRoutingRuleDeletion
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async previewAIGatewayRoutingRuleDeletion(
+    response: ResponseContext
+  ): Promise<AiGatewayDeletionReviewResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: AiGatewayDeletionReviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AiGatewayDeletionReviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AiGatewayDeletionReviewResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: AiGatewayDeletionReviewResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "AiGatewayDeletionReviewResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as AiGatewayDeletionReviewResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to resetAiGatewayBudgetInstanceSpend
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -9124,6 +9641,32 @@ export interface AIGatewayApiBulkCreateAiGatewayModelsRequest {
   body: AiGatewayModelsBulkCreateRequest;
 }
 
+export interface AIGatewayApiConfirmAIGatewayProviderDeletionRequest {
+  /**
+   * Provider ID.
+   * @type Int64Input
+   */
+  id: Int64Input;
+  /**
+   * Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+   * @type string
+   */
+  version: string;
+}
+
+export interface AIGatewayApiConfirmAIGatewayRoutingRuleDeletionRequest {
+  /**
+   * Organization-unique routing rule slug.
+   * @type string
+   */
+  slug: string;
+  /**
+   * Opaque review version returned by the preview operation. An unrecognized version returns HTTP 409.
+   * @type string
+   */
+  version: string;
+}
+
 export interface AIGatewayApiCreateAiGatewayBudgetRequest {
   /**
    * @type AiGatewayBudgetCreateRequest
@@ -9583,6 +10126,22 @@ export interface AIGatewayApiOverrideAiGatewayBudgetInstanceCapacityRequest {
   body: AiGatewayBudgetInstanceCapacityOverrideRequest;
 }
 
+export interface AIGatewayApiPreviewAIGatewayProviderDeletionRequest {
+  /**
+   * Provider ID.
+   * @type Int64Input
+   */
+  id: Int64Input;
+}
+
+export interface AIGatewayApiPreviewAIGatewayRoutingRuleDeletionRequest {
+  /**
+   * Organization-unique routing rule slug.
+   * @type string
+   */
+  slug: string;
+}
+
 export interface AIGatewayApiResetAiGatewayBudgetInstanceSpendRequest {
   /**
    * Budget UUID.
@@ -9791,6 +10350,56 @@ export class AIGatewayApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.bulkCreateAiGatewayModels(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+   * @param param The request object
+   */
+  public confirmAIGatewayProviderDeletion(
+    param: AIGatewayApiConfirmAIGatewayProviderDeletionRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.confirmAIGatewayProviderDeletion(
+        param.id,
+        param.version,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.confirmAIGatewayProviderDeletion(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Recheck access and delete the selected resource only if the visible impact matches the reviewed version. If HTTP 409 returns `deletion_review_changed`, fetch the latest preview, show the changes and ask for confirmation again. Other conflicts may require changing the configuration. If HTTP 500 includes `meta.configuration_deleted=true`, the deletion succeeded but sharing-rule cleanup failed. Refresh the configuration without retrying deletion.
+   * @param param The request object
+   */
+  public confirmAIGatewayRoutingRuleDeletion(
+    param: AIGatewayApiConfirmAIGatewayRoutingRuleDeletionRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.confirmAIGatewayRoutingRuleDeletion(
+        param.slug,
+        param.version,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.confirmAIGatewayRoutingRuleDeletion(
             responseContext
           );
         });
@@ -10166,7 +10775,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Requires `ai_gateway_config_write` and provider View/Edit. Models and pricing inherit provider access. Every affected route and policy membership requires the corresponding Edit permission; force=true never bypasses authorization. Providers used by routing rules return provider_in_use with HTTP 409. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable; visible route entries contain id, slug, and editable. Hidden dependencies are omitted from every collection and reported only by restricted_dependencies. A blocked response changes no configuration; an authorized editor must first remove the blocking references. Retry with force=true to confirm an authorized cascade that removes provider targets and deletes rules left without targets. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted.
+   * Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
    * @param param The request object
    */
   public deleteAiGatewayProvider(
@@ -10213,7 +10822,7 @@ export class AIGatewayApi {
   }
 
   /**
-   * Delete a route with `ai_gateway_config_write` and route View/Edit. Every affected route and policy membership requires the corresponding Edit permission. The force=true parameter confirms impact and never bypasses authorization. A denied or unavailable check changes no configuration. Visible dependencies include editable; hidden dependencies are omitted and reported only by restricted_dependencies. A blocked response means an authorized editor must first remove blocking references. Each JSON:API error item's `meta` contains blocked, restricted_dependencies, policies, rules_to_delete, and rules_to_update. Visible policy entries contain id, name, and editable. Route deletion entries contain rule, reason, and editable; update entries contain rule, removed_tiers, and editable. Each rule contains route_id, slug, tiers, created_at, and updated_at with hidden nested selections redacted. The removed_tiers array identifies original tier numbers removed entirely by the cascade. Already-authorized in-flight operations may finish. Referenced rules require force=true. Surviving tiers keep their ordering and weights. A deletion that would rewrite a surviving tier with an unknown ordering_issue fails with HTTP 409 and code routing_rule_unknown_ordering until that rule is replaced or deleted. Restriction cleanup occurs only after confirmed deletion. Cleanup failure returns 500 with configuration_deleted=true and permissions_cleanup_failed=true; refresh instead of assuming the route still exists.
+   * Requires configuration write permission and View and Edit on the selected resource. Use force=true only when you can view and edit every affected resource. If a 409 response has `meta.blocked=true`, use the reviewed deletion operation to confirm the changes. The server removes lost selections, deletes routes without destinations, and preserves policies. A Smart route that loses its decision provider pauses for repair. Use the deletion review endpoints to confirm a specific set of visible changes. If a 500 response has `meta.configuration_deleted=true`, refresh the configuration without retrying deletion.
    * @param param The request object
    */
   public deleteAiGatewayRoutingRule(
@@ -10878,6 +11487,51 @@ export class AIGatewayApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.overrideAiGatewayBudgetInstanceCapacity(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Read the complete visible impact and its review version. This operation makes no changes.
+   * @param param The request object
+   */
+  public previewAIGatewayProviderDeletion(
+    param: AIGatewayApiPreviewAIGatewayProviderDeletionRequest,
+    options?: Configuration
+  ): Promise<AiGatewayDeletionReviewResponse> {
+    const requestContextPromise =
+      this.requestFactory.previewAIGatewayProviderDeletion(param.id, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.previewAIGatewayProviderDeletion(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Read the complete visible impact and its review version. This operation makes no changes.
+   * @param param The request object
+   */
+  public previewAIGatewayRoutingRuleDeletion(
+    param: AIGatewayApiPreviewAIGatewayRoutingRuleDeletionRequest,
+    options?: Configuration
+  ): Promise<AiGatewayDeletionReviewResponse> {
+    const requestContextPromise =
+      this.requestFactory.previewAIGatewayRoutingRuleDeletion(
+        param.slug,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.previewAIGatewayRoutingRuleDeletion(
             responseContext
           );
         });
