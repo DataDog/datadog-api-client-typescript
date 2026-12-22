@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { AiGatewayRoutingRepairReason } from "./AiGatewayRoutingRepairReason";
 import { AiGatewayRoutingRuleFallbackStatusCode } from "./AiGatewayRoutingRuleFallbackStatusCode";
 import { AiGatewayRoutingRuleTier } from "./AiGatewayRoutingRuleTier";
 
@@ -30,6 +31,10 @@ export class AiGatewayRoutingRuleAttributes {
    * API omit it, which also means none.
    */
   "fallbackStatusCodes"?: Array<AiGatewayRoutingRuleFallbackStatusCode>;
+  /**
+   * A route paused with `decision_provider_removed` needs a replacement decision provider. A route paused with `unsupported_ordering` needs a supported routing order. Saving a valid routing configuration resumes the route.
+   */
+  "repairReason"?: AiGatewayRoutingRepairReason;
   /**
    * Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
    */
@@ -73,6 +78,10 @@ export class AiGatewayRoutingRuleAttributes {
     fallbackStatusCodes: {
       baseName: "fallback_status_codes",
       type: "Array<AiGatewayRoutingRuleFallbackStatusCode>",
+    },
+    repairReason: {
+      baseName: "repair_reason",
+      type: "AiGatewayRoutingRepairReason",
     },
     routeId: {
       baseName: "route_id",

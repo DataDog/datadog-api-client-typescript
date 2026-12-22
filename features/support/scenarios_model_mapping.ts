@@ -4038,6 +4038,24 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "AiGatewayProviderResponse",
     },
+    "v2.PreviewAIGatewayProviderDeletion": {
+        "id": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "AiGatewayDeletionReviewResponse",
+    },
+    "v2.ConfirmAIGatewayProviderDeletion": {
+        "id": {
+            "type": "number",
+            "format": "int64",
+            },
+        "version": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.DeleteAIGatewayModelByCanonical": {
         "providerId": {
             "type": "number",
@@ -4296,6 +4314,24 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "force": {
             "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.PreviewAIGatewayRoutingRuleDeletion": {
+        "slug": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "AiGatewayDeletionReviewResponse",
+    },
+    "v2.ConfirmAIGatewayRoutingRuleDeletion": {
+        "slug": {
+            "type": "string",
+            "format": "",
+            },
+        "version": {
+            "type": "string",
             "format": "",
             },
         "operationResponseType": "{}",

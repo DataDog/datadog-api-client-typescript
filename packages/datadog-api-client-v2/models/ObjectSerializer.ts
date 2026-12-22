@@ -281,6 +281,10 @@ import { AiGatewayCaptureScope } from "./AiGatewayCaptureScope";
 import { AiGatewayCaptureUpdateRequest } from "./AiGatewayCaptureUpdateRequest";
 import { AiGatewayCaptureUpdateRequestData } from "./AiGatewayCaptureUpdateRequestData";
 import { AiGatewayCaptureUpdateRequestDataAttributes } from "./AiGatewayCaptureUpdateRequestDataAttributes";
+import { AiGatewayDeletionEffect } from "./AiGatewayDeletionEffect";
+import { AiGatewayDeletionReviewAttributes } from "./AiGatewayDeletionReviewAttributes";
+import { AiGatewayDeletionReviewData } from "./AiGatewayDeletionReviewData";
+import { AiGatewayDeletionReviewResponse } from "./AiGatewayDeletionReviewResponse";
 import { AiGatewayDiscoveredModelAttributes } from "./AiGatewayDiscoveredModelAttributes";
 import { AiGatewayDiscoveredModelListResponse } from "./AiGatewayDiscoveredModelListResponse";
 import { AiGatewayDiscoveredModelResource } from "./AiGatewayDiscoveredModelResource";
@@ -8344,6 +8348,9 @@ const enumsMap: { [key: string]: any[] } = {
     "SYSTEM_ONE",
   ],
   AiGatewayDataCaptureMode: ["metadata_only", "full_capture"],
+  AiGatewayDeletionEffectAction: ["delete", "pause", "update"],
+  AiGatewayDeletionEffectKind: ["route", "policy", "binding", "catalog"],
+  AiGatewayDeletionReviewType: ["deletion-reviews"],
   AiGatewayDiscoveredModelType: ["provider-models"],
   AiGatewayGovernanceType: ["governance"],
   AiGatewayKnownProvider: [
@@ -8471,6 +8478,10 @@ const enumsMap: { [key: string]: any[] } = {
     "high",
     "xhigh",
     "max",
+  ],
+  AiGatewayRoutingRepairReason: [
+    "decision_provider_removed",
+    "unsupported_ordering",
   ],
   AiGatewayRoutingRuleFallbackStatusCode: [400, 404, 409, 413, 422],
   AiGatewayRoutingRuleTargetType: ["model", "routing-rule"],
@@ -13492,6 +13503,10 @@ const typeMap: { [index: string]: any } = {
   AiGatewayCaptureUpdateRequestData: AiGatewayCaptureUpdateRequestData,
   AiGatewayCaptureUpdateRequestDataAttributes:
     AiGatewayCaptureUpdateRequestDataAttributes,
+  AiGatewayDeletionEffect: AiGatewayDeletionEffect,
+  AiGatewayDeletionReviewAttributes: AiGatewayDeletionReviewAttributes,
+  AiGatewayDeletionReviewData: AiGatewayDeletionReviewData,
+  AiGatewayDeletionReviewResponse: AiGatewayDeletionReviewResponse,
   AiGatewayDiscoveredModelAttributes: AiGatewayDiscoveredModelAttributes,
   AiGatewayDiscoveredModelListResponse: AiGatewayDiscoveredModelListResponse,
   AiGatewayDiscoveredModelResource: AiGatewayDiscoveredModelResource,
