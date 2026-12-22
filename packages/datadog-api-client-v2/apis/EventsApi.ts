@@ -632,7 +632,7 @@ export interface EventsApiCreateEventRequest {
 
 export interface EventsApiGetEventRequest {
   /**
-   * The UID of the event.
+   * The UID of the event. When present in a list or search result, the UID is at `attributes.attributes.evt.uid`.
    * @type string
    */
   eventId: string;
@@ -723,7 +723,7 @@ export class EventsApi {
   }
 
   /**
-   * Get the details of an event by `event_id`.
+   * Get the details of an event by `event_id`. Use `attributes.attributes.evt.uid` from a list or search result when that field is present. The top-level `id` of a list or search result is a different identifier and is not accepted here.
    * @param param The request object
    */
   public getEvent(
