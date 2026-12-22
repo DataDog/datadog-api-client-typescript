@@ -23155,6 +23155,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.ListTeamRemappings": {
+        "filterTeamId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "filterStatus": {
+            "type": "TeamRemappingStatusFilter",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "TeamRemappingsResponse",
+    },
+    "v2.GetTeamRemapping": {
+        "remappingId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "TeamRemappingResponse",
+    },
+    "v2.EndTeamRemapping": {
+        "remappingId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "TeamRemappingEndResponse",
+    },
     "v2.GetTeamSync": {
         "filterSource": {
             "type": "TeamSyncAttributesSource",

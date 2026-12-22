@@ -2414,6 +2414,7 @@ export {
   TeamsApiDeleteTeamLinkRequest,
   TeamsApiDeleteTeamMembershipRequest,
   TeamsApiDeleteTeamNotificationRuleRequest,
+  TeamsApiEndTeamRemappingRequest,
   TeamsApiGetTeamRequest,
   TeamsApiGetTeamHierarchyLinkRequest,
   TeamsApiGetTeamLinkRequest,
@@ -2422,12 +2423,14 @@ export {
   TeamsApiGetTeamNotificationRuleRequest,
   TeamsApiGetTeamNotificationRulesRequest,
   TeamsApiGetTeamPermissionSettingsRequest,
+  TeamsApiGetTeamRemappingRequest,
   TeamsApiGetTeamSyncRequest,
   TeamsApiGetUserMembershipsRequest,
   TeamsApiListMemberTeamsRequest,
   TeamsApiListTeamConnectionsRequest,
   TeamsApiListTeamHierarchyLinksRequest,
   TeamsApiListTeamHierarchyMembersRequest,
+  TeamsApiListTeamRemappingsRequest,
   TeamsApiListTeamsRequest,
   TeamsApiRemoveMemberTeamRequest,
   TeamsApiRemoveTeamHierarchyLinkRequest,
@@ -12404,6 +12407,19 @@ export { TeamReferenceAttributes } from "./models/TeamReferenceAttributes";
 export { TeamReferenceType } from "./models/TeamReferenceType";
 export { TeamRelationships } from "./models/TeamRelationships";
 export { TeamRelationshipsLinks } from "./models/TeamRelationshipsLinks";
+export { TeamRemapping } from "./models/TeamRemapping";
+export { TeamRemappingAttributes } from "./models/TeamRemappingAttributes";
+export { TeamRemappingEndResponse } from "./models/TeamRemappingEndResponse";
+export { TeamRemappingResponse } from "./models/TeamRemappingResponse";
+export { TeamRemappingResponseLinks } from "./models/TeamRemappingResponseLinks";
+export { TeamRemappingsOffsetPageType } from "./models/TeamRemappingsOffsetPageType";
+export { TeamRemappingsResponse } from "./models/TeamRemappingsResponse";
+export { TeamRemappingsResponseLinks } from "./models/TeamRemappingsResponseLinks";
+export { TeamRemappingsResponseMeta } from "./models/TeamRemappingsResponseMeta";
+export { TeamRemappingsResponseMetaPage } from "./models/TeamRemappingsResponseMetaPage";
+export { TeamRemappingStatus } from "./models/TeamRemappingStatus";
+export { TeamRemappingStatusFilter } from "./models/TeamRemappingStatusFilter";
+export { TeamRemappingType } from "./models/TeamRemappingType";
 export { TeamResponse } from "./models/TeamResponse";
 export { TeamRoutingRules } from "./models/TeamRoutingRules";
 export { TeamRoutingRulesData } from "./models/TeamRoutingRulesData";

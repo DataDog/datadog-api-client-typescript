@@ -7495,6 +7495,15 @@ import { TeamReference } from "./TeamReference";
 import { TeamReferenceAttributes } from "./TeamReferenceAttributes";
 import { TeamRelationships } from "./TeamRelationships";
 import { TeamRelationshipsLinks } from "./TeamRelationshipsLinks";
+import { TeamRemapping } from "./TeamRemapping";
+import { TeamRemappingAttributes } from "./TeamRemappingAttributes";
+import { TeamRemappingEndResponse } from "./TeamRemappingEndResponse";
+import { TeamRemappingResponse } from "./TeamRemappingResponse";
+import { TeamRemappingResponseLinks } from "./TeamRemappingResponseLinks";
+import { TeamRemappingsResponse } from "./TeamRemappingsResponse";
+import { TeamRemappingsResponseLinks } from "./TeamRemappingsResponseLinks";
+import { TeamRemappingsResponseMeta } from "./TeamRemappingsResponseMeta";
+import { TeamRemappingsResponseMetaPage } from "./TeamRemappingsResponseMetaPage";
 import { TeamResponse } from "./TeamResponse";
 import { TeamRoutingRules } from "./TeamRoutingRules";
 import { TeamRoutingRulesData } from "./TeamRoutingRulesData";
@@ -12711,6 +12720,10 @@ const enumsMap: { [key: string]: any[] } = {
   ],
   TeamRefDataType: ["team"],
   TeamReferenceType: ["teams"],
+  TeamRemappingStatus: ["active", "ended"],
+  TeamRemappingStatusFilter: ["active", "ended", "all"],
+  TeamRemappingType: ["team_remapping"],
+  TeamRemappingsOffsetPageType: ["offset_limit"],
   TeamRoutingRulesDataRelationshipsRulesDataItemsType: ["team_routing_rules"],
   TeamRoutingRulesDataType: ["team_routing_rules"],
   TeamRoutingRulesRequestDataType: ["team_routing_rules"],
@@ -22624,6 +22637,15 @@ const typeMap: { [index: string]: any } = {
   TeamReferenceAttributes: TeamReferenceAttributes,
   TeamRelationships: TeamRelationships,
   TeamRelationshipsLinks: TeamRelationshipsLinks,
+  TeamRemapping: TeamRemapping,
+  TeamRemappingAttributes: TeamRemappingAttributes,
+  TeamRemappingEndResponse: TeamRemappingEndResponse,
+  TeamRemappingResponse: TeamRemappingResponse,
+  TeamRemappingResponseLinks: TeamRemappingResponseLinks,
+  TeamRemappingsResponse: TeamRemappingsResponse,
+  TeamRemappingsResponseLinks: TeamRemappingsResponseLinks,
+  TeamRemappingsResponseMeta: TeamRemappingsResponseMeta,
+  TeamRemappingsResponseMetaPage: TeamRemappingsResponseMetaPage,
   TeamResponse: TeamResponse,
   TeamRoutingRules: TeamRoutingRules,
   TeamRoutingRulesData: TeamRoutingRulesData,
