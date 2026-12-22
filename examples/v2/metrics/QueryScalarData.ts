@@ -31,7 +31,14 @@ const params: v2.MetricsApiQueryScalarDataRequest = {
           {
             aggregator: "avg",
             dataSource: "metrics",
+            name: "a",
             query: "avg:system.cpu.user{*} by {env}",
+          },
+          {
+            aggregator: "avg",
+            dataSource: "metrics",
+            name: "b",
+            query: "avg:system.cpu.system{*} by {env}",
           },
         ],
         to: 1568923200000,
