@@ -44,6 +44,12 @@ export class MonitorFormulaAndFunctionDataQualityModelConfiguration {
    * lower bound. When unset, the monitor alerts on both.
    */
   "modelBoundsOverride"?: MonitorFormulaAndFunctionDataQualityModelBoundsOverride;
+  /**
+   * Monitor-specific context and instructions that tell the anomaly alert judge which
+   * patterns or conditions should not trigger alerts. Values longer than
+   * 2,000 bytes are truncated on a UTF-8 character boundary.
+   */
+  "modelInstructions"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -87,6 +93,10 @@ export class MonitorFormulaAndFunctionDataQualityModelConfiguration {
     modelBoundsOverride: {
       baseName: "model_bounds_override",
       type: "MonitorFormulaAndFunctionDataQualityModelBoundsOverride",
+    },
+    modelInstructions: {
+      baseName: "model_instructions",
+      type: "string",
     },
     additionalProperties: {
       baseName: "additionalProperties",
