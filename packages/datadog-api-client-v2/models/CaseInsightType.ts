@@ -7,7 +7,7 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
+ * The type of resource linked to the work item as contextual evidence. Each type corresponds to a Datadog product signal (for example, a security finding, a monitor alert, or an incident) or an external link. Use `EXTERNAL_URL` for GitHub pull requests and other external links, and `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
  */
 
 export type CaseInsightType =
