@@ -11,7 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.queryProductAnalyticsList"] = true;
 const apiInstance = new v2.ProductAnalyticsApi(configuration);
 
 const params: v2.ProductAnalyticsApiQueryProductAnalyticsListRequest = {
