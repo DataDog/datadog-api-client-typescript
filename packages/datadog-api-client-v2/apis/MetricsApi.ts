@@ -1294,6 +1294,7 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
   public async listTagConfigurations(
     filterConfigured?: boolean,
     filterIsConfigurable?: boolean,
+    filterIsCustom?: boolean,
     filterTagsConfigured?: string,
     filterMetricType?: MetricTagConfigurationMetricTypeCategory,
     filterIncludePercentiles?: boolean,
@@ -1339,6 +1340,13 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "filter[is_configurable]",
         ObjectSerializer.serialize(filterIsConfigurable, "boolean", ""),
+        ""
+      );
+    }
+    if (filterIsCustom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[is_custom]",
+        ObjectSerializer.serialize(filterIsCustom, "boolean", ""),
         ""
       );
     }
@@ -6111,6 +6119,11 @@ export interface MetricsApiListTagConfigurationsRequest {
    */
   filterIsConfigurable?: boolean;
   /**
+   * Only return custom metrics (`true`) or standard metrics (`false`).
+   * @type boolean
+   */
+  filterIsCustom?: boolean;
+  /**
    * Only return metrics that have the given tag key(s) in their Metrics Without Limits configuration (included or excluded).
    * @type string
    */
@@ -7129,6 +7142,7 @@ export class MetricsApi {
     const requestContextPromise = this.requestFactory.listTagConfigurations(
       param.filterConfigured,
       param.filterIsConfigurable,
+      param.filterIsCustom,
       param.filterTagsConfigured,
       param.filterMetricType,
       param.filterIncludePercentiles,
@@ -7170,6 +7184,7 @@ export class MetricsApi {
       const requestContext = await this.requestFactory.listTagConfigurations(
         param.filterConfigured,
         param.filterIsConfigurable,
+        param.filterIsCustom,
         param.filterTagsConfigured,
         param.filterMetricType,
         param.filterIncludePercentiles,

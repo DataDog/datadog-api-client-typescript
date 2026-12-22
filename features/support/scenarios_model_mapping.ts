@@ -16416,6 +16416,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "boolean",
             "format": "",
             },
+        "filterIsCustom": {
+            "type": "boolean",
+            "format": "",
+            },
         "filterTagsConfigured": {
             "type": "string",
             "format": "",
