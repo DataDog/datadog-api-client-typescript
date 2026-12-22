@@ -894,7 +894,6 @@ export function createConfiguration(
       "v2.queryProductAnalyticsJourneyList": false,
       "v2.queryProductAnalyticsJourneyScalar": false,
       "v2.queryProductAnalyticsJourneyTimeseries": false,
-      "v2.queryProductAnalyticsList": false,
       "v2.queryProductAnalyticsRetentionGrid": false,
       "v2.queryProductAnalyticsRetentionList": false,
       "v2.queryProductAnalyticsRetentionScalar": false,

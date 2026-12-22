@@ -294,13 +294,6 @@ export class ProductAnalyticsApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn("Using unstable operation 'queryProductAnalyticsList'");
-    if (!_config.unstableOperations["v2.queryProductAnalyticsList"]) {
-      throw new Error(
-        "Unstable operation 'queryProductAnalyticsList' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError("body", "queryProductAnalyticsList");
