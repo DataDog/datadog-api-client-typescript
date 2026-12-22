@@ -37,6 +37,10 @@ export class SpansAttributes {
    */
   "ingestionReason"?: string;
   /**
+   * The operation name of the span.
+   */
+  "operationName"?: string;
+  /**
    * Id of the span that's parent of this span.
    */
   "parentId"?: string;
@@ -70,6 +74,10 @@ export class SpansAttributes {
    * Start timestamp of your span.
    */
   "startTimestamp"?: Date;
+  /**
+   * The status of the span (`ok` or `error`).
+   */
+  "status"?: string;
   /**
    * Array of tags associated with your span.
    */
@@ -125,6 +133,10 @@ export class SpansAttributes {
       baseName: "ingestion_reason",
       type: "string",
     },
+    operationName: {
+      baseName: "operation_name",
+      type: "string",
+    },
     parentId: {
       baseName: "parent_id",
       type: "string",
@@ -157,6 +169,10 @@ export class SpansAttributes {
       baseName: "start_timestamp",
       type: "Date",
       format: "date-time",
+    },
+    status: {
+      baseName: "status",
+      type: "string",
     },
     tags: {
       baseName: "tags",
