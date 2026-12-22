@@ -22,8 +22,6 @@ const params: v2.ErrorTrackingApiGetErrorTrackingIssueImpactedUsersRequest = {
   issueId: ISSUE_ID,
   filterFrom: 1635333071000,
   filterTo: 1636629071000,
-  filterSegmentNames: ["Power Users"],
-  filterSegmentOnly: true,
 };
 
 apiInstance
