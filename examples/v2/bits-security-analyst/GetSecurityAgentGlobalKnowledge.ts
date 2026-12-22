@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.getSecurityAgentGlobalKnowledge"] = true;
-configuration.unstableOperations["v2.updateSecurityAgentGlobalKnowledge"] =
-  true;
 const apiInstance = new v2.BitsSecurityAnalystApi(configuration);
 
 apiInstance
