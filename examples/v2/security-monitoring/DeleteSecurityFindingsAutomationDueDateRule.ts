@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations[
-  "v2.deleteSecurityFindingsAutomationDueDateRule"
-] = true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 const params: v2.SecurityMonitoringApiDeleteSecurityFindingsAutomationDueDateRuleRequest =

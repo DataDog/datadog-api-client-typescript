@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations[
-  "v2.reorderSecurityFindingsAutomationInboxRules"
-] = true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 // there is a valid "valid_inbox_rule" in the system

@@ -1936,19 +1936,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'createSecurityFindingsAutomationDueDateRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.createSecurityFindingsAutomationDueDateRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityFindingsAutomationDueDateRule' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError(
@@ -2001,19 +1988,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'createSecurityFindingsAutomationInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.createSecurityFindingsAutomationInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityFindingsAutomationInboxRule' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -2068,17 +2042,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'createSecurityFindingsAutomationMuteRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.createSecurityFindingsAutomationMuteRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityFindingsAutomationMuteRule' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError(
@@ -2131,19 +2094,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'createSecurityFindingsAutomationSeverityModifierRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.createSecurityFindingsAutomationSeverityModifierRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityFindingsAutomationSeverityModifierRule' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -2198,19 +2148,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'createSecurityFindingsAutomationTicketCreationRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.createSecurityFindingsAutomationTicketCreationRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'createSecurityFindingsAutomationTicketCreationRule' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -3307,19 +3244,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'deleteSecurityFindingsAutomationDueDateRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.deleteSecurityFindingsAutomationDueDateRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityFindingsAutomationDueDateRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -3364,19 +3288,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'deleteSecurityFindingsAutomationInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.deleteSecurityFindingsAutomationInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityFindingsAutomationInboxRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -3423,17 +3334,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'deleteSecurityFindingsAutomationMuteRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.deleteSecurityFindingsAutomationMuteRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityFindingsAutomationMuteRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -3479,19 +3379,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'deleteSecurityFindingsAutomationSeverityModifierRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.deleteSecurityFindingsAutomationSeverityModifierRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityFindingsAutomationSeverityModifierRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -3536,19 +3423,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'deleteSecurityFindingsAutomationTicketCreationRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.deleteSecurityFindingsAutomationTicketCreationRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'deleteSecurityFindingsAutomationTicketCreationRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -4150,19 +4024,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'disableSecurityFindingsAutomationDefaultInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.disableSecurityFindingsAutomationDefaultInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'disableSecurityFindingsAutomationDefaultInboxRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -4465,19 +4326,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'enableSecurityFindingsAutomationDefaultInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.enableSecurityFindingsAutomationDefaultInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'enableSecurityFindingsAutomationDefaultInboxRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -5560,19 +5408,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationDefaultInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.getSecurityFindingsAutomationDefaultInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationDefaultInboxRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -5617,17 +5452,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationDueDateRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.getSecurityFindingsAutomationDueDateRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationDueDateRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -5674,17 +5498,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationInboxRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.getSecurityFindingsAutomationInboxRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationInboxRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -5729,17 +5542,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationMuteRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.getSecurityFindingsAutomationMuteRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationMuteRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -5786,19 +5588,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationSeverityModifierRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.getSecurityFindingsAutomationSeverityModifierRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationSeverityModifierRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -5843,19 +5632,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getSecurityFindingsAutomationTicketCreationRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.getSecurityFindingsAutomationTicketCreationRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'getSecurityFindingsAutomationTicketCreationRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -8174,19 +7950,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationDefaultInboxRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.listSecurityFindingsAutomationDefaultInboxRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationDefaultInboxRules' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath =
       "/api/v2/security/findings/automation/default_inbox_rules";
@@ -8221,19 +7984,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationDueDateRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.listSecurityFindingsAutomationDueDateRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationDueDateRules' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath = "/api/v2/security/findings/automation/due_date_rules";
@@ -8285,17 +8035,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationInboxRules'"
-    );
-    if (
-      !_config.unstableOperations["v2.listSecurityFindingsAutomationInboxRules"]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationInboxRules' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath = "/api/v2/security/findings/automation/inbox_rules";
 
@@ -8345,17 +8084,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationMuteRules'"
-    );
-    if (
-      !_config.unstableOperations["v2.listSecurityFindingsAutomationMuteRules"]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationMuteRules' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath = "/api/v2/security/findings/automation/mute_rules";
@@ -8407,19 +8135,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationSeverityModifierRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.listSecurityFindingsAutomationSeverityModifierRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationSeverityModifierRules' is disabled"
-      );
-    }
-
     // Path Params
     const localVarPath =
       "/api/v2/security/findings/automation/severity_modifier_rules";
@@ -8470,19 +8185,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'listSecurityFindingsAutomationTicketCreationRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.listSecurityFindingsAutomationTicketCreationRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'listSecurityFindingsAutomationTicketCreationRules' is disabled"
-      );
-    }
 
     // Path Params
     const localVarPath =
@@ -10220,19 +9922,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'reorderSecurityFindingsAutomationDueDateRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.reorderSecurityFindingsAutomationDueDateRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'reorderSecurityFindingsAutomationDueDateRules' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError(
@@ -10286,19 +9975,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'reorderSecurityFindingsAutomationInboxRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.reorderSecurityFindingsAutomationInboxRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'reorderSecurityFindingsAutomationInboxRules' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -10354,19 +10030,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'reorderSecurityFindingsAutomationMuteRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.reorderSecurityFindingsAutomationMuteRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'reorderSecurityFindingsAutomationMuteRules' is disabled"
-      );
-    }
-
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
       throw new RequiredError(
@@ -10420,19 +10083,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'reorderSecurityFindingsAutomationSeverityModifierRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.reorderSecurityFindingsAutomationSeverityModifierRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'reorderSecurityFindingsAutomationSeverityModifierRules' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -10491,19 +10141,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'reorderSecurityFindingsAutomationTicketCreationRules'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.reorderSecurityFindingsAutomationTicketCreationRules"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'reorderSecurityFindingsAutomationTicketCreationRules' is disabled"
-      );
-    }
 
     // verify required parameter 'body' is not null or undefined
     if (body === null || body === undefined) {
@@ -11535,19 +11172,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'updateSecurityFindingsAutomationDueDateRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.updateSecurityFindingsAutomationDueDateRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityFindingsAutomationDueDateRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -11613,19 +11237,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'updateSecurityFindingsAutomationInboxRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.updateSecurityFindingsAutomationInboxRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityFindingsAutomationInboxRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
@@ -11693,17 +11304,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'updateSecurityFindingsAutomationMuteRule'"
-    );
-    if (
-      !_config.unstableOperations["v2.updateSecurityFindingsAutomationMuteRule"]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityFindingsAutomationMuteRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -11770,19 +11370,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'updateSecurityFindingsAutomationSeverityModifierRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.updateSecurityFindingsAutomationSeverityModifierRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityFindingsAutomationSeverityModifierRule' is disabled"
-      );
-    }
-
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {
       throw new RequiredError(
@@ -11848,19 +11435,6 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'updateSecurityFindingsAutomationTicketCreationRule'"
-    );
-    if (
-      !_config.unstableOperations[
-        "v2.updateSecurityFindingsAutomationTicketCreationRule"
-      ]
-    ) {
-      throw new Error(
-        "Unstable operation 'updateSecurityFindingsAutomationTicketCreationRule' is disabled"
-      );
-    }
 
     // verify required parameter 'ruleId' is not null or undefined
     if (ruleId === null || ruleId === undefined) {

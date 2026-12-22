@@ -11,9 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations[
-  "v2.listSecurityFindingsAutomationTicketCreationRules"
-] = true;
 const apiInstance = new v2.SecurityMonitoringApi(configuration);
 
 apiInstance
