@@ -399,6 +399,7 @@ export function createConfiguration(
       "v2.listHistoricalJobs": false,
       "v2.listIndicatorsOfCompromise": false,
       "v2.listMultipleRulesets": false,
+      "v2.listMutedIndicators": false,
       "v2.listSampleLogGenerationSubscriptions": false,
       "v2.listScannedAssetsMetadata": false,
       "v2.listSecurityFindingsNotificationRules": false,

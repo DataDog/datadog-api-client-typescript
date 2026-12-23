@@ -2125,6 +2125,7 @@ export {
   SecurityMonitoringApiListHistoricalJobsRequest,
   SecurityMonitoringApiListIndicatorsOfCompromiseRequest,
   SecurityMonitoringApiListMultipleRulesetsRequest,
+  SecurityMonitoringApiListMutedIndicatorsRequest,
   SecurityMonitoringApiListSampleLogGenerationSubscriptionsRequest,
   SecurityMonitoringApiListScannedAssetsMetadataRequest,
   SecurityMonitoringApiListSecurityFindingsRequest,
@@ -8606,6 +8607,15 @@ export { MonthlyResourceType } from "./models/MonthlyResourceType";
 export { MSTeamsIntegrationMetadata } from "./models/MSTeamsIntegrationMetadata";
 export { MSTeamsIntegrationMetadataTeamsItem } from "./models/MSTeamsIntegrationMetadataTeamsItem";
 export { MuteDataType } from "./models/MuteDataType";
+export { MutedIndicatorAttributes } from "./models/MutedIndicatorAttributes";
+export { MutedIndicatorData } from "./models/MutedIndicatorData";
+export { MutedIndicatorScope } from "./models/MutedIndicatorScope";
+export { MutedIndicatorsListMeta } from "./models/MutedIndicatorsListMeta";
+export { MutedIndicatorsListResponse } from "./models/MutedIndicatorsListResponse";
+export { MutedIndicatorSortField } from "./models/MutedIndicatorSortField";
+export { MutedIndicatorSortOrder } from "./models/MutedIndicatorSortOrder";
+export { MutedIndicatorsTotals } from "./models/MutedIndicatorsTotals";
+export { MutedIndicatorType } from "./models/MutedIndicatorType";
 export { MuteFindingsMuteAttributes } from "./models/MuteFindingsMuteAttributes";
 export { MuteFindingsReason } from "./models/MuteFindingsReason";
 export { MuteFindingsRequest } from "./models/MuteFindingsRequest";
