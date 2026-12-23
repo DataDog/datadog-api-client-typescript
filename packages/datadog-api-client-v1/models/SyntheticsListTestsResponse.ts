@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { SyntheticsListTestsResponseMeta } from "./SyntheticsListTestsResponseMeta";
 import { SyntheticsTestDetailsWithoutSteps } from "./SyntheticsTestDetailsWithoutSteps";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -15,6 +16,11 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  * `response.additionalProperties?.facets`.
  */
 export class SyntheticsListTestsResponse {
+  /**
+   * Metadata for paginated responses from the Get the list of all Synthetic tests endpoint.
+   * The Search Synthetic tests with filters endpoint does not return this metadata.
+   */
+  "meta"?: SyntheticsListTestsResponseMeta;
   /**
    * Array of Synthetic tests configuration.
    */
@@ -36,6 +42,10 @@ export class SyntheticsListTestsResponse {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    meta: {
+      baseName: "meta",
+      type: "SyntheticsListTestsResponseMeta",
+    },
     tests: {
       baseName: "tests",
       type: "Array<SyntheticsTestDetailsWithoutSteps>",
