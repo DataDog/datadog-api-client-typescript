@@ -21411,6 +21411,35 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "STIXIngestResponse",
     },
+    "v2.ListSecurityAgentDetectionRules": {
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "SecurityAgentDetectionRuleListResponse",
+    },
+    "v2.GetSecurityAgentDetectionRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentDetectionRuleResponse",
+    },
+    "v2.UpdateSecurityAgentDetectionRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentDetectionRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentDetectionRuleResponse",
+    },
     "v2.GetSecurityAgentGlobalKnowledge": {
         "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
     },
