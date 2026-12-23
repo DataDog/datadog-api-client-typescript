@@ -18,6 +18,9 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
+import { SecurityAgentDetectionRuleListResponse } from "../models/SecurityAgentDetectionRuleListResponse";
+import { SecurityAgentDetectionRuleResponse } from "../models/SecurityAgentDetectionRuleResponse";
+import { SecurityAgentDetectionRuleUpdateRequest } from "../models/SecurityAgentDetectionRuleUpdateRequest";
 import { SecurityAgentGlobalKnowledgeResponse } from "../models/SecurityAgentGlobalKnowledgeResponse";
 import { SecurityAgentGlobalKnowledgeUpdateRequest } from "../models/SecurityAgentGlobalKnowledgeUpdateRequest";
 import { SecurityAgentInvestigationCountField } from "../models/SecurityAgentInvestigationCountField";
@@ -484,6 +487,46 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     return requestContext;
   }
 
+  public async getSecurityAgentDetectionRule(
+    ruleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "getSecurityAgentDetectionRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.BitsSecurityAnalystApi.getSecurityAgentDetectionRule")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getSecurityAgentGlobalKnowledge(
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -683,6 +726,55 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listSecurityAgentDetectionRules(
+    pageNumber?: Int64Input,
+    pageSize?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/security_agent/detection_rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.BitsSecurityAnalystApi.listSecurityAgentDetectionRules")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page[number]",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -1068,6 +1160,68 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateSecurityAgentDetectionRule(
+    ruleId: string,
+    body: SecurityAgentDetectionRuleUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "updateSecurityAgentDetectionRule");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateSecurityAgentDetectionRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/security_agent/detection_rules/{rule_id}".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.BitsSecurityAnalystApi.updateSecurityAgentDetectionRule")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "SecurityAgentDetectionRuleUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -1928,6 +2082,88 @@ export class BitsSecurityAnalystApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getSecurityAgentDetectionRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityAgentDetectionRule(
+    response: ResponseContext
+  ): Promise<SecurityAgentDetectionRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentDetectionRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentDetectionRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getSecurityAgentGlobalKnowledge
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2330,6 +2566,87 @@ export class BitsSecurityAnalystApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listSecurityAgentDetectionRules
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSecurityAgentDetectionRules(
+    response: ResponseContext
+  ): Promise<SecurityAgentDetectionRuleListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentDetectionRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleListResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentDetectionRuleListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listSecurityAgentInvestigations
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2640,6 +2957,89 @@ export class BitsSecurityAnalystApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityAgentOutreachPolicyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to updateSecurityAgentDetectionRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateSecurityAgentDetectionRule(
+    response: ResponseContext
+  ): Promise<SecurityAgentDetectionRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityAgentDetectionRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityAgentDetectionRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityAgentDetectionRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityAgentDetectionRuleResponse;
       return body;
     }
 
@@ -3177,6 +3577,16 @@ export interface BitsSecurityAnalystApiDeleteSecurityAgentSkillRequest {
   knowledgeId: string;
 }
 
+export interface BitsSecurityAnalystApiGetSecurityAgentDetectionRuleRequest {
+  /**
+   * The ID of the detection rule, as the Detection Rules API returns it. A default rule's
+   * `defaultRuleId`, when it differs from the rule's ID, returns `400`. An ID that matches no rule in the
+   * list returns `404`.
+   * @type string
+   */
+  ruleId: string;
+}
+
 export interface BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest {
   /**
    * The ID of the investigation, as returned by the list.
@@ -3205,6 +3615,19 @@ export interface BitsSecurityAnalystApiGetSecurityAgentSkillRequest {
    * @type string
    */
   knowledgeId: string;
+}
+
+export interface BitsSecurityAnalystApiListSecurityAgentDetectionRulesRequest {
+  /**
+   * Page number, starting at 1.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+  /**
+   * Number of rules per page, at most 100. Larger values return `400`.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
 }
 
 export interface BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest {
@@ -3372,6 +3795,21 @@ export interface BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRe
    * @type string
    */
   domain: string;
+}
+
+export interface BitsSecurityAnalystApiUpdateSecurityAgentDetectionRuleRequest {
+  /**
+   * The ID of the detection rule, as the Detection Rules API returns it. A default rule's
+   * `defaultRuleId`, when it differs from the rule's ID, returns `400`. An ID that matches no rule in the
+   * list returns `404`.
+   * @type string
+   */
+  ruleId: string;
+  /**
+   * The new setting.
+   * @type SecurityAgentDetectionRuleUpdateRequest
+   */
+  body: SecurityAgentDetectionRuleUpdateRequest;
 }
 
 export interface BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest {
@@ -3634,6 +4072,27 @@ export class BitsSecurityAnalystApi {
   }
 
   /**
+   * Get whether Bits Security Analyst is turned on for a detection rule, and whether the rule is eligible.
+   * @param param The request object
+   */
+  public getSecurityAgentDetectionRule(
+    param: BitsSecurityAnalystApiGetSecurityAgentDetectionRuleRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentDetectionRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityAgentDetectionRule(param.ruleId, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityAgentDetectionRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that
    * Bits Security Analyst reads in every investigation.
    * @param param The request object
@@ -3746,6 +4205,34 @@ export class BitsSecurityAnalystApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getSecurityAgentSkill(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List the detection rules shown in the Rules section of the Bits Security Analyst settings, with whether
+   * each rule is eligible and whether Bits Security Analyst is turned on for it. The list holds the
+   * organization's Cloud SIEM detection rules, and its Workload Protection rules where Bits Security Analyst
+   * covers Workload Protection.
+   * @param param The request object
+   */
+  public listSecurityAgentDetectionRules(
+    param: BitsSecurityAnalystApiListSecurityAgentDetectionRulesRequest = {},
+    options?: Configuration
+  ): Promise<SecurityAgentDetectionRuleListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSecurityAgentDetectionRules(
+        param.pageNumber,
+        param.pageSize,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSecurityAgentDetectionRules(
+            responseContext
+          );
         });
     });
   }
@@ -3869,6 +4356,32 @@ export class BitsSecurityAnalystApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.removeSecurityAgentOutreachPolicyDomain(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Turn Bits Security Analyst on or off for a detection rule, like the rule's toggle in the Rules section of
+   * the Bits Security Analyst settings. The value sent is stored as the rule's toggle.
+   * @param param The request object
+   */
+  public updateSecurityAgentDetectionRule(
+    param: BitsSecurityAnalystApiUpdateSecurityAgentDetectionRuleRequest,
+    options?: Configuration
+  ): Promise<SecurityAgentDetectionRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateSecurityAgentDetectionRule(
+        param.ruleId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateSecurityAgentDetectionRule(
             responseContext
           );
         });

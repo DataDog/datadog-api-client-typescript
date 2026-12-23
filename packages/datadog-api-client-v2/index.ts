@@ -333,13 +333,16 @@ export {
   BitsSecurityAnalystApiCreateSecurityAgentSkillRequest,
   BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiDeleteSecurityAgentSkillRequest,
+  BitsSecurityAnalystApiGetSecurityAgentDetectionRuleRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiGetSecurityAgentSkillRequest,
+  BitsSecurityAnalystApiListSecurityAgentDetectionRulesRequest,
   BitsSecurityAnalystApiListSecurityAgentInvestigationsRequest,
   BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiListSecurityAgentSkillsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentDetectionRuleRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
@@ -10979,6 +10982,16 @@ export { SecureEmbedUpdateResponseData } from "./models/SecureEmbedUpdateRespons
 export { SecureEmbedUpdateResponseType } from "./models/SecureEmbedUpdateResponseType";
 export { SecureEmbedViewingPreferences } from "./models/SecureEmbedViewingPreferences";
 export { SecureEmbedViewingPreferencesTheme } from "./models/SecureEmbedViewingPreferencesTheme";
+export { SecurityAgentDetectionRuleAttributes } from "./models/SecurityAgentDetectionRuleAttributes";
+export { SecurityAgentDetectionRuleData } from "./models/SecurityAgentDetectionRuleData";
+export { SecurityAgentDetectionRuleListMeta } from "./models/SecurityAgentDetectionRuleListMeta";
+export { SecurityAgentDetectionRuleListPage } from "./models/SecurityAgentDetectionRuleListPage";
+export { SecurityAgentDetectionRuleListResponse } from "./models/SecurityAgentDetectionRuleListResponse";
+export { SecurityAgentDetectionRuleResponse } from "./models/SecurityAgentDetectionRuleResponse";
+export { SecurityAgentDetectionRuleType } from "./models/SecurityAgentDetectionRuleType";
+export { SecurityAgentDetectionRuleUpdateAttributes } from "./models/SecurityAgentDetectionRuleUpdateAttributes";
+export { SecurityAgentDetectionRuleUpdateData } from "./models/SecurityAgentDetectionRuleUpdateData";
+export { SecurityAgentDetectionRuleUpdateRequest } from "./models/SecurityAgentDetectionRuleUpdateRequest";
 export { SecurityAgentGlobalKnowledgeAttributes } from "./models/SecurityAgentGlobalKnowledgeAttributes";
 export { SecurityAgentGlobalKnowledgeData } from "./models/SecurityAgentGlobalKnowledgeData";
 export { SecurityAgentGlobalKnowledgeResponse } from "./models/SecurityAgentGlobalKnowledgeResponse";
