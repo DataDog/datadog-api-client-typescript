@@ -16,18 +16,18 @@ const apiInstance = new v2.AgentObservabilityApi(configuration);
 const params: v2.AgentObservabilityApiCreateLLMObsPromptRequest = {
   body: {
     data: {
+      type: "prompt-templates",
       attributes: {
+        promptId: "customer-support-assistant",
+        template: "You are a helpful assistant for {{audience}}.",
         config: {
           model: "provider-model",
-          response_format: "{'type': 'json_object'}",
           temperature: "0.2",
+          response_format: "{'type': 'json_object'}",
         },
-        envIds: [],
         labels: ["production"],
-        promptId: "customer-support-assistant",
-        template: "You are a helpful assistant for .",
+        envIds: [],
       },
-      type: "prompt-templates",
     },
   },
 };

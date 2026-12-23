@@ -20,26 +20,26 @@ const params: v2.SecurityMonitoringApiUpdateSecurityMonitoringIntegrationConfigR
   {
     body: {
       data: {
+        type: "integration_config",
         attributes: {
+          integrationType: "GOOGLE_WORKSPACE",
           domain: "siem-test.com",
           enabled: true,
-          integrationType: "GOOGLE_WORKSPACE",
           name: "My GWS Integration (renamed)",
           secrets: {
-            adminEmail: "admin@example.com",
             serviceAccountJson: {
-              clientEmail: "svc@my-project.iam.gserviceaccount.com",
+              type: "service_account",
+              projectId: "my-project",
               privateKey:
                 "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----",
-              projectId: "my-project",
-              type: "service_account",
+              clientEmail: "svc@my-project.iam.gserviceaccount.com",
             },
+            adminEmail: "admin@example.com",
           },
           settings: {
             setting1: "value1",
           },
         },
-        type: "integration_config",
       },
     },
     integrationConfigId: "integration_config_id",

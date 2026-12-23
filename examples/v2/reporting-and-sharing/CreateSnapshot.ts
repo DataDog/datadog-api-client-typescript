@@ -17,7 +17,18 @@ const apiInstance = new v2.ReportingAndSharingApi(configuration);
 const params: v2.ReportingAndSharingApiCreateSnapshotRequest = {
   body: {
     data: {
+      type: "create_snapshot",
       attributes: {
+        widgetDefinition: {
+          type: "timeseries",
+          requests: "[{'q': 'avg:system.cpu.user{*}'}]",
+        },
+        start: 1692464000000,
+        end: 1692464800000,
+        isAuthenticated: false,
+        ttl: "60d",
+        height: 185,
+        width: 300,
         additionalConfig: {
           templateVariables: [
             {
@@ -29,18 +40,7 @@ const params: v2.ReportingAndSharingApiCreateSnapshotRequest = {
           timeseriesLegendType: "expanded",
           timezoneOffsetMinutes: 300,
         },
-        end: 1692464800000,
-        height: 185,
-        isAuthenticated: false,
-        start: 1692464000000,
-        ttl: "60d",
-        widgetDefinition: {
-          requests: "[{'q': 'avg:system.cpu.user{*}'}]",
-          type: "timeseries",
-        },
-        width: 300,
       },
-      type: "create_snapshot",
     },
   },
 };

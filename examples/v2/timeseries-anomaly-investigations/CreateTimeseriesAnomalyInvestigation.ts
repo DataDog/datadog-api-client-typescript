@@ -19,6 +19,7 @@ const params: v2.TimeseriesAnomalyInvestigationsApiCreateTimeseriesAnomalyInvest
   {
     body: {
       data: {
+        type: "timeseries_anomaly_investigation",
         attributes: {
           requests: [
             {
@@ -28,6 +29,7 @@ const params: v2.TimeseriesAnomalyInvestigationsApiCreateTimeseriesAnomalyInvest
                 },
               ],
               from: 1754406000000,
+              to: 1754423940000,
               queries: [
                 {
                   dataSource: "metrics",
@@ -35,11 +37,9 @@ const params: v2.TimeseriesAnomalyInvestigationsApiCreateTimeseriesAnomalyInvest
                   query: "avg:system.cpu.user{env:prod} by {service}",
                 },
               ],
-              to: 1754423940000,
             },
           ],
         },
-        type: "timeseries_anomaly_investigation",
       },
     },
   };
