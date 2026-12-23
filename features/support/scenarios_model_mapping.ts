@@ -15460,6 +15460,53 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "LLMObsAnnotationQueueLabelSchemaResponse",
     },
+    "v2.ListLLMObsCustomPricingCatalog": {
+        "providerId": {
+            "type": "string",
+            "format": "",
+            },
+        "modelId": {
+            "type": "string",
+            "format": "",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "pageLimit": {
+            "type": "number",
+            "format": "int64",
+            },
+        "operationResponseType": "LLMObsCustomPricingCatalogResponse",
+    },
+    "v2.ListLLMObsCustomPricingRules": {
+        "operationResponseType": "LLMObsCustomPricingRulesResponse",
+    },
+    "v2.CreateLLMObsCustomPricingRule": {
+        "body": {
+            "type": "LLMObsCustomPricingRuleCreateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsCustomPricingRuleResponse",
+    },
+    "v2.DeleteLLMObsCustomPricingRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateLLMObsCustomPricingRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "LLMObsCustomPricingRuleUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "LLMObsCustomPricingRuleResponse",
+    },
     "v2.ListLLMObsCustomEvalConfigs": {
         "operationResponseType": "LLMObsCustomEvalConfigListResponse",
     },
