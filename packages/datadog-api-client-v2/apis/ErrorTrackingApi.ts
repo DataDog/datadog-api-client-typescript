@@ -240,17 +240,6 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
 
-    logger.warn(
-      "Using unstable operation 'getErrorTrackingIssueImpactedAccounts'"
-    );
-    if (
-      !_config.unstableOperations["v2.getErrorTrackingIssueImpactedAccounts"]
-    ) {
-      throw new Error(
-        "Unstable operation 'getErrorTrackingIssueImpactedAccounts' is disabled"
-      );
-    }
-
     // verify required parameter 'issueId' is not null or undefined
     if (issueId === null || issueId === undefined) {
       throw new RequiredError(
@@ -367,15 +356,6 @@ export class ErrorTrackingApiRequestFactory extends BaseAPIRequestFactory {
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
-
-    logger.warn(
-      "Using unstable operation 'getErrorTrackingIssueImpactedUsers'"
-    );
-    if (!_config.unstableOperations["v2.getErrorTrackingIssueImpactedUsers"]) {
-      throw new Error(
-        "Unstable operation 'getErrorTrackingIssueImpactedUsers' is disabled"
-      );
-    }
 
     // verify required parameter 'issueId' is not null or undefined
     if (issueId === null || issueId === undefined) {

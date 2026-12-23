@@ -11,8 +11,6 @@ const configuration = client.createConfiguration({
     },
   },
 });
-configuration.unstableOperations["v2.getErrorTrackingIssueImpactedAccounts"] =
-  true;
 const apiInstance = new v2.ErrorTrackingApi(configuration);
 
 // there is a valid "issue" in the system
