@@ -9867,6 +9867,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "DeploymentGateRuleEvaluationsResponse",
     },
+    "v2.ListDeploymentGateEvaluationFeedback": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "DeploymentGateEvaluationFeedbackListResponse",
+    },
+    "v2.CreateDeploymentGateEvaluationFeedback": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "CreateDeploymentGateEvaluationFeedbackRequest",
+            "format": "",
+            },
+        "operationResponseType": "DeploymentGateFeedbackResponse",
+    },
+    "v2.UpdateDeploymentGateEvaluationFeedback": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "feedbackId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "UpdateDeploymentGateEvaluationFeedbackRequest",
+            "format": "",
+            },
+        "operationResponseType": "DeploymentGateFeedbackResponse",
+    },
     "v2.GetDeploymentGateRules": {
         "gateId": {
             "type": "string",
@@ -9946,6 +9979,21 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "format": "",
             },
         "operationResponseType": "{}",
+    },
+    "v2.ListDeploymentGateFeedback": {
+        "id": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageCursor": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "DeploymentGateFeedbackListResponse",
     },
     "v2.TriggerDeploymentGatesEvaluation": {
         "body": {
