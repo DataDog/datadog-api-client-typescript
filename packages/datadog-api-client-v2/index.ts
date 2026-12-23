@@ -796,6 +796,7 @@ export {
 
 export {
   DeploymentGatesApiCreateDeploymentGateRequest,
+  DeploymentGatesApiCreateDeploymentGateEvaluationFeedbackRequest,
   DeploymentGatesApiCreateDeploymentRuleRequest,
   DeploymentGatesApiDeleteDeploymentGateRequest,
   DeploymentGatesApiDeleteDeploymentRuleRequest,
@@ -803,11 +804,14 @@ export {
   DeploymentGatesApiGetDeploymentGateRulesRequest,
   DeploymentGatesApiGetDeploymentGatesEvaluationResultRequest,
   DeploymentGatesApiGetDeploymentRuleRequest,
+  DeploymentGatesApiListDeploymentGateEvaluationFeedbackRequest,
   DeploymentGatesApiListDeploymentGateEvaluationsRequest,
+  DeploymentGatesApiListDeploymentGateFeedbackRequest,
   DeploymentGatesApiListDeploymentGatesRequest,
   DeploymentGatesApiListDeploymentRuleEvaluationsRequest,
   DeploymentGatesApiTriggerDeploymentGatesEvaluationRequest,
   DeploymentGatesApiUpdateDeploymentGateRequest,
+  DeploymentGatesApiUpdateDeploymentGateEvaluationFeedbackRequest,
   DeploymentGatesApiUpdateDeploymentRuleRequest,
   DeploymentGatesApi,
 } from "./apis/DeploymentGatesApi";
@@ -4502,6 +4506,11 @@ export { CreateDegradationTemplateRequestData } from "./models/CreateDegradation
 export { CreateDegradationTemplateRequestDataAttributes } from "./models/CreateDegradationTemplateRequestDataAttributes";
 export { CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems } from "./models/CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems";
 export { CreateDegradationTemplateRequestDataAttributesUpdatesItems } from "./models/CreateDegradationTemplateRequestDataAttributesUpdatesItems";
+export { CreateDeploymentGateEvaluationFeedbackAttributes } from "./models/CreateDeploymentGateEvaluationFeedbackAttributes";
+export { CreateDeploymentGateEvaluationFeedbackData } from "./models/CreateDeploymentGateEvaluationFeedbackData";
+export { CreateDeploymentGateEvaluationFeedbackRequest } from "./models/CreateDeploymentGateEvaluationFeedbackRequest";
+export { CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes } from "./models/CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes";
+export { CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes } from "./models/CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes";
 export { CreateDeploymentGateParams } from "./models/CreateDeploymentGateParams";
 export { CreateDeploymentGateParamsData } from "./models/CreateDeploymentGateParamsData";
 export { CreateDeploymentGateParamsDataAttributes } from "./models/CreateDeploymentGateParamsDataAttributes";
@@ -5132,9 +5141,21 @@ export { DeploymentGateDataType } from "./models/DeploymentGateDataType";
 export { DeploymentGateEvaluationAttributes } from "./models/DeploymentGateEvaluationAttributes";
 export { DeploymentGateEvaluationData } from "./models/DeploymentGateEvaluationData";
 export { DeploymentGateEvaluationDataType } from "./models/DeploymentGateEvaluationDataType";
+export { DeploymentGateEvaluationFeedbackListResponse } from "./models/DeploymentGateEvaluationFeedbackListResponse";
+export { DeploymentGateEvaluationFeedbackRequestDataType } from "./models/DeploymentGateEvaluationFeedbackRequestDataType";
 export { DeploymentGateEvaluationListMeta } from "./models/DeploymentGateEvaluationListMeta";
 export { DeploymentGateEvaluationPage } from "./models/DeploymentGateEvaluationPage";
 export { DeploymentGateEvaluationsResponse } from "./models/DeploymentGateEvaluationsResponse";
+export { DeploymentGateFeedbackAttributes } from "./models/DeploymentGateFeedbackAttributes";
+export { DeploymentGateFeedbackData } from "./models/DeploymentGateFeedbackData";
+export { DeploymentGateFeedbackDataType } from "./models/DeploymentGateFeedbackDataType";
+export { DeploymentGateFeedbackLegacyValue } from "./models/DeploymentGateFeedbackLegacyValue";
+export { DeploymentGateFeedbackListMeta } from "./models/DeploymentGateFeedbackListMeta";
+export { DeploymentGateFeedbackListResponse } from "./models/DeploymentGateFeedbackListResponse";
+export { DeploymentGateFeedbackNotificationKind } from "./models/DeploymentGateFeedbackNotificationKind";
+export { DeploymentGateFeedbackPage } from "./models/DeploymentGateFeedbackPage";
+export { DeploymentGateFeedbackResponse } from "./models/DeploymentGateFeedbackResponse";
+export { DeploymentGateFeedbackVerdict } from "./models/DeploymentGateFeedbackVerdict";
 export { DeploymentGateResponse } from "./models/DeploymentGateResponse";
 export { DeploymentGateResponseData } from "./models/DeploymentGateResponseData";
 export { DeploymentGateResponseDataAttributes } from "./models/DeploymentGateResponseDataAttributes";
@@ -12911,6 +12932,9 @@ export { UpdateConnectionRequestDataAttributesFieldsToUpdateItems } from "./mode
 export { UpdateConnectionRequestDataType } from "./models/UpdateConnectionRequestDataType";
 export { UpdateCustomFrameworkRequest } from "./models/UpdateCustomFrameworkRequest";
 export { UpdateCustomFrameworkResponse } from "./models/UpdateCustomFrameworkResponse";
+export { UpdateDeploymentGateEvaluationFeedbackAttributes } from "./models/UpdateDeploymentGateEvaluationFeedbackAttributes";
+export { UpdateDeploymentGateEvaluationFeedbackData } from "./models/UpdateDeploymentGateEvaluationFeedbackData";
+export { UpdateDeploymentGateEvaluationFeedbackRequest } from "./models/UpdateDeploymentGateEvaluationFeedbackRequest";
 export { UpdateDeploymentGateParams } from "./models/UpdateDeploymentGateParams";
 export { UpdateDeploymentGateParamsData } from "./models/UpdateDeploymentGateParamsData";
 export { UpdateDeploymentGateParamsDataAttributes } from "./models/UpdateDeploymentGateParamsDataAttributes";
