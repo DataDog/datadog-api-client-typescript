@@ -36846,6 +36846,10 @@ export class SecurityMonitoringApi {
 
   /**
    * Delete an existing rule. Default rules cannot be deleted.
+   * Deletion is permanent and cannot be undone. To stop a rule temporarily, or to turn off a
+   * default rule, disable it instead with `UpdateSecurityMonitoringRule` and `isEnabled: false`.
+   * Before deleting, get the rule with `GetSecurityMonitoringRule` to confirm its name and
+   * check `isDefault`.
    * @param param The request object
    */
   public deleteSecurityMonitoringRule(
