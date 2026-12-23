@@ -8,7 +8,7 @@ import { TimeRestriction } from "./TimeRestriction";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Support hours during which the escalation policy will be executed. Outside of these hours, the escalation policy will be on hold and triggered once the next support hours window starts. This is mutually exclusive with the top-level `time_restriction` field on the routing rule.
+ * Support hours during which this routing action can execute its escalation policy. Outside these windows, policy execution is held until the next window unless a user releases it earlier. Other routing actions can run immediately. The policy is not skipped in favor of a later rule. Windows use local days and times in `time_zone`, not UTC. This is mutually exclusive with the top-level `time_restriction` field on the routing rule.
  */
 export class RoutingRuleEscalationPolicyActionSupportHours {
   /**
@@ -16,7 +16,7 @@ export class RoutingRuleEscalationPolicyActionSupportHours {
    */
   "restrictions"?: Array<TimeRestriction>;
   /**
-   * The time zone in which the support hours are expressed.
+   * The IANA time zone in which the support-hours days and times are expressed, for example `America/New_York`. Convert the timestamp to this zone before comparing it with a window.
    */
   "timeZone": string;
 
