@@ -18,23 +18,23 @@ const apiInstance = new v2.IncidentsApi(configuration);
 const params: v2.IncidentsApiCreateIncidentPostmortemAttachmentRequest = {
   body: {
     data: {
+      type: "incident_attachments",
       attributes: {
-        cells: [
-          {
-            attributes: {
-              definition: {
-                text: "## Incident Summary\nThis incident was caused by...",
-                type: "markdown",
-              },
-            },
-            type: "notebook_cells",
-          },
-        ],
-        content: "# Incident Report - IR-123\n[...]",
         postmortemTemplateId: "93645509-874e-45c4-adfa-623bfeaead89-123",
         title: "Postmortem-IR-123",
+        content: "# Incident Report - IR-123\n[...]",
+        cells: [
+          {
+            type: "notebook_cells",
+            attributes: {
+              definition: {
+                type: "markdown",
+                text: "## Incident Summary\nThis incident was caused by...",
+              },
+            },
+          },
+        ],
       },
-      type: "incident_attachments",
     },
   },
   incidentId: "00000000-0000-0000-0000-000000000000",

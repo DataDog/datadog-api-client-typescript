@@ -17,23 +17,24 @@ const apiInstance = new v2.IncidentsApi(configuration);
 const params: v2.IncidentsApiCreateIncidentPostmortemTemplateRequest = {
   body: {
     data: {
+      id: "00000000-0000-0000-0000-000000000000",
+      type: "postmortem_templates",
       attributes: {
-        confluencePostmortemSettings: {
-          accountId: "123456",
-          parentId: "345678",
-          spaceId: "789012",
-        },
+        name: "Standard Postmortem Template",
         content:
           "# Overview\n\n# What Happened\n\n# Timeline\n\n# Action Items",
+        isDefault: new Date(2024, 1, 1, 0, 0, 0, 0),
+        location: "datadog_notebooks",
+        confluencePostmortemSettings: {
+          accountId: "123456",
+          spaceId: "789012",
+          parentId: "345678",
+        },
         googleDocsPostmortemSettings: {
           accountId: "123456",
           parentFolderId: "789012",
         },
-        isDefault: new Date(2024, 1, 1, 0, 0, 0, 0),
-        location: "datadog_notebooks",
-        name: "Standard Postmortem Template",
       },
-      id: "00000000-0000-0000-0000-000000000000",
       relationships: {
         incidentType: {
           data: {
@@ -42,7 +43,6 @@ const params: v2.IncidentsApiCreateIncidentPostmortemTemplateRequest = {
           },
         },
       },
-      type: "postmortem_templates",
     },
   },
 };

@@ -20,21 +20,21 @@ const params: v2.SecurityMonitoringApiValidateSecurityMonitoringIntegrationCrede
   {
     body: {
       data: {
+        type: "integration_config",
         attributes: {
-          domain: "siem-test.com",
           integrationType: "GOOGLE_WORKSPACE",
+          domain: "siem-test.com",
           secrets: {
-            adminEmail: "admin@example.com",
             serviceAccountJson: {
-              clientEmail: "svc@my-project.iam.gserviceaccount.com",
+              type: "service_account",
+              projectId: "my-project",
               privateKey:
                 "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----",
-              projectId: "my-project",
-              type: "service_account",
+              clientEmail: "svc@my-project.iam.gserviceaccount.com",
             },
+            adminEmail: "admin@example.com",
           },
         },
-        type: "integration_config",
       },
     },
   };
