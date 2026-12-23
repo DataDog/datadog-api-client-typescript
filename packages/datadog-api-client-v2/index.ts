@@ -7013,6 +7013,8 @@ export { IncidentFieldAttributesMultipleValue } from "./models/IncidentFieldAttr
 export { IncidentFieldAttributesSingleValue } from "./models/IncidentFieldAttributesSingleValue";
 export { IncidentFieldAttributesSingleValueType } from "./models/IncidentFieldAttributesSingleValueType";
 export { IncidentFieldAttributesValueType } from "./models/IncidentFieldAttributesValueType";
+export { IncidentFollowUpMode } from "./models/IncidentFollowUpMode";
+export { IncidentFollowUpModeMeta } from "./models/IncidentFollowUpModeMeta";
 export { IncidentGoogleChatConfigurationDataAttributesRequest } from "./models/IncidentGoogleChatConfigurationDataAttributesRequest";
 export { IncidentGoogleChatConfigurationDataAttributesResponse } from "./models/IncidentGoogleChatConfigurationDataAttributesResponse";
 export { IncidentGoogleChatConfigurationDataRequest } from "./models/IncidentGoogleChatConfigurationDataRequest";
@@ -7264,6 +7266,7 @@ export { IncidentTodoAssignee } from "./models/IncidentTodoAssignee";
 export { IncidentTodoAttributes } from "./models/IncidentTodoAttributes";
 export { IncidentTodoCreateData } from "./models/IncidentTodoCreateData";
 export { IncidentTodoCreateRequest } from "./models/IncidentTodoCreateRequest";
+export { IncidentTodoExpectedFollowUpMode } from "./models/IncidentTodoExpectedFollowUpMode";
 export { IncidentTodoListResponse } from "./models/IncidentTodoListResponse";
 export { IncidentTodoPatchData } from "./models/IncidentTodoPatchData";
 export { IncidentTodoPatchRequest } from "./models/IncidentTodoPatchRequest";

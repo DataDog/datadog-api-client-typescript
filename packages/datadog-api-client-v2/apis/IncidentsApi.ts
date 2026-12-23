@@ -85,6 +85,7 @@ import { IncidentTimestampOverrideRequest } from "../models/IncidentTimestampOve
 import { IncidentTimestampOverrideResponse } from "../models/IncidentTimestampOverrideResponse";
 import { IncidentTimestampOverridesResponse } from "../models/IncidentTimestampOverridesResponse";
 import { IncidentTodoCreateRequest } from "../models/IncidentTodoCreateRequest";
+import { IncidentTodoExpectedFollowUpMode } from "../models/IncidentTodoExpectedFollowUpMode";
 import { IncidentTodoListResponse } from "../models/IncidentTodoListResponse";
 import { IncidentTodoPatchRequest } from "../models/IncidentTodoPatchRequest";
 import { IncidentTodoResponse } from "../models/IncidentTodoResponse";
@@ -1119,6 +1120,7 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
   public async createIncidentTodo(
     incidentId: string,
     body: IncidentTodoCreateRequest,
+    expectedFollowUpMode?: IncidentTodoExpectedFollowUpMode,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -1155,6 +1157,19 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (expectedFollowUpMode !== undefined) {
+      requestContext.setQueryParam(
+        "expected_follow_up_mode",
+        ObjectSerializer.serialize(
+          expectedFollowUpMode,
+          "IncidentTodoExpectedFollowUpMode",
+          ""
+        ),
+        ""
+      );
     }
 
     // Body Params
@@ -2395,6 +2410,7 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
   public async getIncident(
     incidentId: string,
     include?: Array<IncidentRelatedObject>,
+    includeFollowUpMode?: boolean,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -2433,6 +2449,13 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
         "include",
         ObjectSerializer.serialize(include, "Array<IncidentRelatedObject>", ""),
         "csv"
+      );
+    }
+    if (includeFollowUpMode !== undefined) {
+      requestContext.setQueryParam(
+        "include_follow_up_mode",
+        ObjectSerializer.serialize(includeFollowUpMode, "boolean", ""),
+        ""
       );
     }
 
@@ -5226,6 +5249,9 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     incidentId: string,
     todoId: string,
     body: IncidentTodoPatchRequest,
+    expectedFollowUpMode?: IncidentTodoExpectedFollowUpMode,
+    updateFields?: string,
+    preserveCompletionTime?: boolean,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -5266,6 +5292,33 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (expectedFollowUpMode !== undefined) {
+      requestContext.setQueryParam(
+        "expected_follow_up_mode",
+        ObjectSerializer.serialize(
+          expectedFollowUpMode,
+          "IncidentTodoExpectedFollowUpMode",
+          ""
+        ),
+        ""
+      );
+    }
+    if (updateFields !== undefined) {
+      requestContext.setQueryParam(
+        "update_fields",
+        ObjectSerializer.serialize(updateFields, "string", ""),
+        ""
+      );
+    }
+    if (preserveCompletionTime !== undefined) {
+      requestContext.setQueryParam(
+        "preserve_completion_time",
+        ObjectSerializer.serialize(preserveCompletionTime, "boolean", ""),
+        ""
+      );
     }
 
     // Body Params
@@ -7214,7 +7267,7 @@ export class IncidentsApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 409 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -13869,7 +13922,7 @@ export class IncidentsApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 409 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -14495,6 +14548,11 @@ export interface IncidentsApiCreateIncidentTodoRequest {
    * @type IncidentTodoCreateRequest
    */
   body: IncidentTodoCreateRequest;
+  /**
+   * Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+   * @type IncidentTodoExpectedFollowUpMode
+   */
+  expectedFollowUpMode?: IncidentTodoExpectedFollowUpMode;
 }
 
 export interface IncidentsApiCreateIncidentTypeRequest {
@@ -14748,6 +14806,11 @@ export interface IncidentsApiGetIncidentRequest {
    * @type Array<IncidentRelatedObject>
    */
   include?: Array<IncidentRelatedObject>;
+  /**
+   * Include the incident organization's follow-up mode in `meta.follow_up_mode` when available.
+   * @type boolean
+   */
+  includeFollowUpMode?: boolean;
 }
 
 export interface IncidentsApiGetIncidentAIPostmortemRequest {
@@ -15397,6 +15460,21 @@ export interface IncidentsApiUpdateIncidentTodoRequest {
    * @type IncidentTodoPatchRequest
    */
   body: IncidentTodoPatchRequest;
+  /**
+   * Set to `legacy` to write the todo only if the incident's organization still uses legacy follow-ups. If the organization uses external follow-ups, the request returns a `409` error.
+   * @type IncidentTodoExpectedFollowUpMode
+   */
+  expectedFollowUpMode?: IncidentTodoExpectedFollowUpMode;
+  /**
+   * Comma-separated fields to update. Supported fields are `content`, `assignees`, `completed`, and `due_date`. Other request body fields keep their current values.
+   * @type string
+   */
+  updateFields?: string;
+  /**
+   * Keep an existing completion timestamp when the request supplies a timestamp. A null completion value still reopens the todo.
+   * @type boolean
+   */
+  preserveCompletionTime?: boolean;
 }
 
 export interface IncidentsApiUpdateIncidentTypeRequest {
@@ -15873,6 +15951,7 @@ export class IncidentsApi {
     const requestContextPromise = this.requestFactory.createIncidentTodo(
       param.incidentId,
       param.body,
+      param.expectedFollowUpMode,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -16428,6 +16507,7 @@ export class IncidentsApi {
     const requestContextPromise = this.requestFactory.getIncident(
       param.incidentId,
       param.include,
+      param.includeFollowUpMode,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -17637,6 +17717,9 @@ export class IncidentsApi {
       param.incidentId,
       param.todoId,
       param.body,
+      param.expectedFollowUpMode,
+      param.updateFields,
+      param.preserveCompletionTime,
       options
     );
     return requestContextPromise.then((requestContext) => {
