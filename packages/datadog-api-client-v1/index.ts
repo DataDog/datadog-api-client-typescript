@@ -759,6 +759,11 @@ export { MonitorFormulaAndFunctionAggregateFilterQuery } from "./models/MonitorF
 export { MonitorFormulaAndFunctionAggregateQueryFilter } from "./models/MonitorFormulaAndFunctionAggregateQueryFilter";
 export { MonitorFormulaAndFunctionAggregateQueryJoinCondition } from "./models/MonitorFormulaAndFunctionAggregateQueryJoinCondition";
 export { MonitorFormulaAndFunctionAggregateQueryJoinType } from "./models/MonitorFormulaAndFunctionAggregateQueryJoinType";
+export { MonitorFormulaAndFunctionApmMetricDataSource } from "./models/MonitorFormulaAndFunctionApmMetricDataSource";
+export { MonitorFormulaAndFunctionApmMetricOperationMode } from "./models/MonitorFormulaAndFunctionApmMetricOperationMode";
+export { MonitorFormulaAndFunctionApmMetricQueryDefinition } from "./models/MonitorFormulaAndFunctionApmMetricQueryDefinition";
+export { MonitorFormulaAndFunctionApmMetricSpanKind } from "./models/MonitorFormulaAndFunctionApmMetricSpanKind";
+export { MonitorFormulaAndFunctionApmMetricStat } from "./models/MonitorFormulaAndFunctionApmMetricStat";
 export { MonitorFormulaAndFunctionCostAggregator } from "./models/MonitorFormulaAndFunctionCostAggregator";
 export { MonitorFormulaAndFunctionCostDataSource } from "./models/MonitorFormulaAndFunctionCostDataSource";
 export { MonitorFormulaAndFunctionCostQueryDefinition } from "./models/MonitorFormulaAndFunctionCostQueryDefinition";
