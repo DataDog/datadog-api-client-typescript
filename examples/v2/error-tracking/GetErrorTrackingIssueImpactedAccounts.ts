@@ -23,7 +23,6 @@ const params: v2.ErrorTrackingApiGetErrorTrackingIssueImpactedAccountsRequest =
     issueId: ISSUE_ID,
     filterFrom: 1635333071000,
     filterTo: 1636629071000,
-    filterSegmentNames: ["VIP Customers"],
   };
 
 apiInstance
