@@ -1228,6 +1228,7 @@ export {
   IncidentsApiGetIncidentUserDefinedRoleRequest,
   IncidentsApiGetOrgSettingsByIncidentTypeRequest,
   IncidentsApiImportIncidentRequest,
+  IncidentsApiImportIncidentUserDefinedFieldValuesRequest,
   IncidentsApiLinkPageToIncidentRequest,
   IncidentsApiListGlobalIncidentHandlesRequest,
   IncidentsApiListIncidentAttachmentsRequest,
@@ -7313,6 +7314,7 @@ export { IncidentUserDefinedFieldType } from "./models/IncidentUserDefinedFieldT
 export { IncidentUserDefinedFieldUpdateData } from "./models/IncidentUserDefinedFieldUpdateData";
 export { IncidentUserDefinedFieldUpdateRequest } from "./models/IncidentUserDefinedFieldUpdateRequest";
 export { IncidentUserDefinedFieldValidValue } from "./models/IncidentUserDefinedFieldValidValue";
+export { IncidentUserDefinedFieldValuesImportFormData } from "./models/IncidentUserDefinedFieldValuesImportFormData";
 export { IncidentUserDefinedRoleDataAttributesRequest } from "./models/IncidentUserDefinedRoleDataAttributesRequest";
 export { IncidentUserDefinedRoleDataAttributesResponse } from "./models/IncidentUserDefinedRoleDataAttributesResponse";
 export { IncidentUserDefinedRoleDataRequest } from "./models/IncidentUserDefinedRoleDataRequest";

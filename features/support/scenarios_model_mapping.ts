@@ -12743,6 +12743,29 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IncidentResponse",
     },
+    "v2.ImportIncidentUserDefinedFieldValues": {
+        "fieldId": {
+            "type": "string",
+            "format": "",
+            },
+        "columnIdx": {
+            "type": "number",
+            "format": "int64",
+            },
+        "columnName": {
+            "type": "string",
+            "format": "",
+            },
+        "file": {
+            "type": "HttpFile",
+            "format": "binary",
+            },
+        "replaceValues": {
+            "type": "boolean",
+            "format": "",
+            },
+        "operationResponseType": "IncidentUserDefinedFieldResponse",
+    },
     "v2.ListGlobalIncidentHandles": {
         "include": {
             "type": "string",

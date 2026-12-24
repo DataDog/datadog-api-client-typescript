@@ -3643,6 +3643,7 @@ import { IncidentUserDefinedFieldResponseData } from "./IncidentUserDefinedField
 import { IncidentUserDefinedFieldUpdateData } from "./IncidentUserDefinedFieldUpdateData";
 import { IncidentUserDefinedFieldUpdateRequest } from "./IncidentUserDefinedFieldUpdateRequest";
 import { IncidentUserDefinedFieldValidValue } from "./IncidentUserDefinedFieldValidValue";
+import { IncidentUserDefinedFieldValuesImportFormData } from "./IncidentUserDefinedFieldValuesImportFormData";
 import { IncidentUserDefinedRoleDataAttributesRequest } from "./IncidentUserDefinedRoleDataAttributesRequest";
 import { IncidentUserDefinedRoleDataAttributesResponse } from "./IncidentUserDefinedRoleDataAttributesResponse";
 import { IncidentUserDefinedRoleDataRequest } from "./IncidentUserDefinedRoleDataRequest";
@@ -17736,6 +17737,8 @@ const typeMap: { [index: string]: any } = {
   IncidentUserDefinedFieldUpdateData: IncidentUserDefinedFieldUpdateData,
   IncidentUserDefinedFieldUpdateRequest: IncidentUserDefinedFieldUpdateRequest,
   IncidentUserDefinedFieldValidValue: IncidentUserDefinedFieldValidValue,
+  IncidentUserDefinedFieldValuesImportFormData:
+    IncidentUserDefinedFieldValuesImportFormData,
   IncidentUserDefinedRoleDataAttributesRequest:
     IncidentUserDefinedRoleDataAttributesRequest,
   IncidentUserDefinedRoleDataAttributesResponse:
