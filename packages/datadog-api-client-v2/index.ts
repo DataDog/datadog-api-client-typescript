@@ -2269,6 +2269,7 @@ export {
   SoftwareCatalogApiListCatalogEntityRequest,
   SoftwareCatalogApiListCatalogKindRequest,
   SoftwareCatalogApiListCatalogRelationRequest,
+  SoftwareCatalogApiUpdateCatalogEntityRequest,
   SoftwareCatalogApiUpsertCatalogEntityRequest,
   SoftwareCatalogApiUpsertCatalogKindRequest,
   SoftwareCatalogApi,
@@ -9702,6 +9703,8 @@ export { PatchAttachmentRequest } from "./models/PatchAttachmentRequest";
 export { PatchAttachmentRequestData } from "./models/PatchAttachmentRequestData";
 export { PatchAttachmentRequestDataAttributes } from "./models/PatchAttachmentRequestDataAttributes";
 export { PatchAttachmentRequestDataAttributesAttachment } from "./models/PatchAttachmentRequestDataAttributesAttachment";
+export { PatchCatalogEntityRequest } from "./models/PatchCatalogEntityRequest";
+export { PatchCatalogEntityRequestMetadata } from "./models/PatchCatalogEntityRequestMetadata";
 export { PatchComponentRequest } from "./models/PatchComponentRequest";
 export { PatchComponentRequestData } from "./models/PatchComponentRequestData";
 export { PatchComponentRequestDataAttributes } from "./models/PatchComponentRequestDataAttributes";

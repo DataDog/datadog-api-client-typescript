@@ -5146,6 +5146,13 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "UpsertCatalogEntityResponse",
     },
+    "v2.UpdateCatalogEntity": {
+        "body": {
+            "type": "PatchCatalogEntityRequest",
+            "format": "",
+            },
+        "operationResponseType": "UpsertCatalogEntityResponse",
+    },
     "v2.PreviewCatalogEntities": {
         "operationResponseType": "EntityResponseArray",
     },

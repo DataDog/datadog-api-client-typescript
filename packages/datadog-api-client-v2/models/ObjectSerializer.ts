@@ -5409,6 +5409,8 @@ import { PatchAttachmentRequest } from "./PatchAttachmentRequest";
 import { PatchAttachmentRequestData } from "./PatchAttachmentRequestData";
 import { PatchAttachmentRequestDataAttributes } from "./PatchAttachmentRequestDataAttributes";
 import { PatchAttachmentRequestDataAttributesAttachment } from "./PatchAttachmentRequestDataAttributesAttachment";
+import { PatchCatalogEntityRequest } from "./PatchCatalogEntityRequest";
+import { PatchCatalogEntityRequestMetadata } from "./PatchCatalogEntityRequestMetadata";
 import { PatchComponentRequest } from "./PatchComponentRequest";
 import { PatchComponentRequestData } from "./PatchComponentRequestData";
 import { PatchComponentRequestDataAttributes } from "./PatchComponentRequestDataAttributes";
@@ -20070,6 +20072,8 @@ const typeMap: { [index: string]: any } = {
   PatchAttachmentRequestDataAttributes: PatchAttachmentRequestDataAttributes,
   PatchAttachmentRequestDataAttributesAttachment:
     PatchAttachmentRequestDataAttributesAttachment,
+  PatchCatalogEntityRequest: PatchCatalogEntityRequest,
+  PatchCatalogEntityRequestMetadata: PatchCatalogEntityRequestMetadata,
   PatchComponentRequest: PatchComponentRequest,
   PatchComponentRequestData: PatchComponentRequestData,
   PatchComponentRequestDataAttributes: PatchComponentRequestDataAttributes,
