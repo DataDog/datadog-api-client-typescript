@@ -3609,6 +3609,21 @@ import { IncidentTodoPatchRequest } from "./IncidentTodoPatchRequest";
 import { IncidentTodoRelationships } from "./IncidentTodoRelationships";
 import { IncidentTodoResponse } from "./IncidentTodoResponse";
 import { IncidentTodoResponseData } from "./IncidentTodoResponseData";
+import { IncidentTransitionFormDataAttributesRequest } from "./IncidentTransitionFormDataAttributesRequest";
+import { IncidentTransitionFormDataAttributesResponse } from "./IncidentTransitionFormDataAttributesResponse";
+import { IncidentTransitionFormDataRequest } from "./IncidentTransitionFormDataRequest";
+import { IncidentTransitionFormDataResponse } from "./IncidentTransitionFormDataResponse";
+import { IncidentTransitionFormElement } from "./IncidentTransitionFormElement";
+import { IncidentTransitionFormIncidentTypeRelationship } from "./IncidentTransitionFormIncidentTypeRelationship";
+import { IncidentTransitionFormIncidentTypeRelationshipData } from "./IncidentTransitionFormIncidentTypeRelationshipData";
+import { IncidentTransitionFormPatchDataAttributesRequest } from "./IncidentTransitionFormPatchDataAttributesRequest";
+import { IncidentTransitionFormPatchDataRequest } from "./IncidentTransitionFormPatchDataRequest";
+import { IncidentTransitionFormPatchRequest } from "./IncidentTransitionFormPatchRequest";
+import { IncidentTransitionFormRelationshipsRequest } from "./IncidentTransitionFormRelationshipsRequest";
+import { IncidentTransitionFormRelationshipsResponse } from "./IncidentTransitionFormRelationshipsResponse";
+import { IncidentTransitionFormRequest } from "./IncidentTransitionFormRequest";
+import { IncidentTransitionFormResponse } from "./IncidentTransitionFormResponse";
+import { IncidentTransitionFormsResponse } from "./IncidentTransitionFormsResponse";
 import { IncidentTrigger } from "./IncidentTrigger";
 import { IncidentTriggerWrapper } from "./IncidentTriggerWrapper";
 import { IncidentTypeAttributes } from "./IncidentTypeAttributes";
@@ -10267,6 +10282,8 @@ const enumsMap: { [key: string]: any[] } = {
   IncidentTimestampType: ["detected", "resolved", "declared"],
   IncidentTodoAnonymousAssigneeSource: ["slack", "microsoft_teams"],
   IncidentTodoType: ["incident_todos"],
+  IncidentTransitionFormElementType: ["user_defined_field", "responder_role"],
+  IncidentTransitionFormType: ["transition_forms"],
   IncidentType: ["incidents"],
   IncidentTypeSlugSource: ["default", "servicenow"],
   IncidentTypeType: ["incident_types"],
@@ -17698,6 +17715,29 @@ const typeMap: { [index: string]: any } = {
   IncidentTodoRelationships: IncidentTodoRelationships,
   IncidentTodoResponse: IncidentTodoResponse,
   IncidentTodoResponseData: IncidentTodoResponseData,
+  IncidentTransitionFormDataAttributesRequest:
+    IncidentTransitionFormDataAttributesRequest,
+  IncidentTransitionFormDataAttributesResponse:
+    IncidentTransitionFormDataAttributesResponse,
+  IncidentTransitionFormDataRequest: IncidentTransitionFormDataRequest,
+  IncidentTransitionFormDataResponse: IncidentTransitionFormDataResponse,
+  IncidentTransitionFormElement: IncidentTransitionFormElement,
+  IncidentTransitionFormIncidentTypeRelationship:
+    IncidentTransitionFormIncidentTypeRelationship,
+  IncidentTransitionFormIncidentTypeRelationshipData:
+    IncidentTransitionFormIncidentTypeRelationshipData,
+  IncidentTransitionFormPatchDataAttributesRequest:
+    IncidentTransitionFormPatchDataAttributesRequest,
+  IncidentTransitionFormPatchDataRequest:
+    IncidentTransitionFormPatchDataRequest,
+  IncidentTransitionFormPatchRequest: IncidentTransitionFormPatchRequest,
+  IncidentTransitionFormRelationshipsRequest:
+    IncidentTransitionFormRelationshipsRequest,
+  IncidentTransitionFormRelationshipsResponse:
+    IncidentTransitionFormRelationshipsResponse,
+  IncidentTransitionFormRequest: IncidentTransitionFormRequest,
+  IncidentTransitionFormResponse: IncidentTransitionFormResponse,
+  IncidentTransitionFormsResponse: IncidentTransitionFormsResponse,
   IncidentTrigger: IncidentTrigger,
   IncidentTriggerWrapper: IncidentTriggerWrapper,
   IncidentTypeAttributes: IncidentTypeAttributes,
