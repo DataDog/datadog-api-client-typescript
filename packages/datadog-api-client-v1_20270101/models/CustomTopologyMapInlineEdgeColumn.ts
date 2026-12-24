@@ -1,0 +1,62 @@
+/**
+ * Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+ * This product includes software developed at Datadog (https://www.datadoghq.com/).
+ * Copyright 2020-Present Datadog, Inc.
+ */
+import { CustomTopologyMapInlineEdgeColumnId } from "./CustomTopologyMapInlineEdgeColumnId";
+import { CustomTopologyMapInlineStringColumnKind } from "./CustomTopologyMapInlineStringColumnKind";
+
+import { AttributeTypeMap } from "../../datadog-api-client-common/util";
+
+/**
+ * Node-ID column of a table containing edges.
+ */
+export class CustomTopologyMapInlineEdgeColumn {
+  /**
+   * Unique identifier.
+   */
+  "id": CustomTopologyMapInlineEdgeColumnId;
+  /**
+   * String column kind discriminator for custom topology map columns.
+   */
+  "kind": CustomTopologyMapInlineStringColumnKind;
+  /**
+   * Values.
+   */
+  "values": Array<string>;
+
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    id: {
+      baseName: "id",
+      type: "CustomTopologyMapInlineEdgeColumnId",
+      required: true,
+    },
+    kind: {
+      baseName: "kind",
+      type: "CustomTopologyMapInlineStringColumnKind",
+      required: true,
+    },
+    values: {
+      baseName: "values",
+      type: "Array<string>",
+      required: true,
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return CustomTopologyMapInlineEdgeColumn.attributeTypeMap;
+  }
+
+  public constructor() {}
+}
