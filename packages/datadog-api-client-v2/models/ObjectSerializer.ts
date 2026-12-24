@@ -10415,6 +10415,7 @@ const enumsMap: { [key: string]: any[] } = {
     "IMPACTED_SESSIONS",
     "PRIORITY",
     "IMPACTED_ACCOUNTS",
+    "IMPACTED_USERS",
   ],
   IssuesSearchRequestDataAttributesPersona: [
     "ALL",
