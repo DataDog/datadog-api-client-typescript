@@ -16263,6 +16263,27 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "LogsListResponse",
     },
+    "v2.CreateLogsPatternsQuery": {
+        "body": {
+            "type": "LogsPatternsQueryRequest",
+            "format": "",
+            },
+        "operationResponseType": "LogsPatternsQueryResponse",
+    },
+    "v2.GetLogsPatternsQuery": {
+        "requestId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "LogsPatternsQueryResponse",
+    },
+    "v2.DeleteLogsPatternsQuery": {
+        "requestId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListArchiveSearches": {
         "operationResponseType": "ArchiveSearchListResponse",
     },
