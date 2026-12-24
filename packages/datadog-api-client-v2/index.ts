@@ -1191,6 +1191,7 @@ export {
   IncidentsApiCreateIncidentResponderRequest,
   IncidentsApiCreateIncidentRuleRequest,
   IncidentsApiCreateIncidentServiceNowRecordRequest,
+  IncidentsApiCreateIncidentStatusRequest,
   IncidentsApiCreateIncidentTodoRequest,
   IncidentsApiCreateIncidentTypeRequest,
   IncidentsApiCreateIncidentUserDefinedFieldRequest,
@@ -1209,6 +1210,7 @@ export {
   IncidentsApiDeleteIncidentPostmortemTemplateRequest,
   IncidentsApiDeleteIncidentResponderRequest,
   IncidentsApiDeleteIncidentRuleRequest,
+  IncidentsApiDeleteIncidentStatusRequest,
   IncidentsApiDeleteIncidentTodoRequest,
   IncidentsApiDeleteIncidentTypeRequest,
   IncidentsApiDeleteIncidentUserDefinedFieldRequest,
@@ -1222,6 +1224,7 @@ export {
   IncidentsApiGetIncidentPostmortemTemplateRequest,
   IncidentsApiGetIncidentResponderRequest,
   IncidentsApiGetIncidentRuleRequest,
+  IncidentsApiGetIncidentStatusRequest,
   IncidentsApiGetIncidentTodoRequest,
   IncidentsApiGetIncidentTypeRequest,
   IncidentsApiGetIncidentUserDefinedFieldRequest,
@@ -1238,6 +1241,7 @@ export {
   IncidentsApiListIncidentPostmortemTemplatesRequest,
   IncidentsApiListIncidentRespondersRequest,
   IncidentsApiListIncidentRulesRequest,
+  IncidentsApiListIncidentStatusesRequest,
   IncidentsApiListIncidentTodosRequest,
   IncidentsApiListIncidentTypesRequest,
   IncidentsApiListIncidentUserDefinedFieldsRequest,
@@ -1260,6 +1264,7 @@ export {
   IncidentsApiUpdateIncidentNotificationTemplateRequest,
   IncidentsApiUpdateIncidentPostmortemTemplateRequest,
   IncidentsApiUpdateIncidentRuleRequest,
+  IncidentsApiUpdateIncidentStatusRequest,
   IncidentsApiUpdateIncidentTodoRequest,
   IncidentsApiUpdateIncidentTypeRequest,
   IncidentsApiUpdateIncidentUserDefinedFieldRequest,
@@ -7240,6 +7245,24 @@ export { IncidentServiceNowRecordPromptType } from "./models/IncidentServiceNowR
 export { IncidentServiceNowRecordRequest } from "./models/IncidentServiceNowRecordRequest";
 export { IncidentSeverity } from "./models/IncidentSeverity";
 export { IncidentsResponse } from "./models/IncidentsResponse";
+export { IncidentStatusCategory } from "./models/IncidentStatusCategory";
+export { IncidentStatusColor } from "./models/IncidentStatusColor";
+export { IncidentStatusDataAttributesRequest } from "./models/IncidentStatusDataAttributesRequest";
+export { IncidentStatusDataAttributesResponse } from "./models/IncidentStatusDataAttributesResponse";
+export { IncidentStatusDataRequest } from "./models/IncidentStatusDataRequest";
+export { IncidentStatusDataResponse } from "./models/IncidentStatusDataResponse";
+export { IncidentStatusesResponse } from "./models/IncidentStatusesResponse";
+export { IncidentStatusIncidentTypeRelationship } from "./models/IncidentStatusIncidentTypeRelationship";
+export { IncidentStatusIncidentTypeRelationshipData } from "./models/IncidentStatusIncidentTypeRelationshipData";
+export { IncidentStatusIncludedItem } from "./models/IncidentStatusIncludedItem";
+export { IncidentStatusPatchDataAttributesRequest } from "./models/IncidentStatusPatchDataAttributesRequest";
+export { IncidentStatusPatchDataRequest } from "./models/IncidentStatusPatchDataRequest";
+export { IncidentStatusPatchRequest } from "./models/IncidentStatusPatchRequest";
+export { IncidentStatusRelationshipsRequest } from "./models/IncidentStatusRelationshipsRequest";
+export { IncidentStatusRelationshipsResponse } from "./models/IncidentStatusRelationshipsResponse";
+export { IncidentStatusRequest } from "./models/IncidentStatusRequest";
+export { IncidentStatusResponse } from "./models/IncidentStatusResponse";
+export { IncidentStatusType } from "./models/IncidentStatusType";
 export { IncidentTagValue } from "./models/IncidentTagValue";
 export { IncidentTimelineCellCreateAttributes } from "./models/IncidentTimelineCellCreateAttributes";
 export { IncidentTimelineCellMarkdownContentType } from "./models/IncidentTimelineCellMarkdownContentType";
