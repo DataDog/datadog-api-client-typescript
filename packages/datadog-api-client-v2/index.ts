@@ -1304,6 +1304,9 @@ export {
 
 export {
   LogsApiAggregateLogsRequest,
+  LogsApiCreateLogsPatternsQueryRequest,
+  LogsApiDeleteLogsPatternsQueryRequest,
+  LogsApiGetLogsPatternsQueryRequest,
   LogsApiListLogsRequest,
   LogsApiListLogsGetRequest,
   LogsApiSubmitLogRequest,
@@ -8191,6 +8194,23 @@ export { LogsMetricUpdateAttributes } from "./models/LogsMetricUpdateAttributes"
 export { LogsMetricUpdateCompute } from "./models/LogsMetricUpdateCompute";
 export { LogsMetricUpdateData } from "./models/LogsMetricUpdateData";
 export { LogsMetricUpdateRequest } from "./models/LogsMetricUpdateRequest";
+export { LogsPattern } from "./models/LogsPattern";
+export { LogsPatternCountEstimate } from "./models/LogsPatternCountEstimate";
+export { LogsPatternCountEstimateKind } from "./models/LogsPatternCountEstimateKind";
+export { LogsPatternSample } from "./models/LogsPatternSample";
+export { LogsPatternsQueryAttributes } from "./models/LogsPatternsQueryAttributes";
+export { LogsPatternsQueryData } from "./models/LogsPatternsQueryData";
+export { LogsPatternsQueryMeta } from "./models/LogsPatternsQueryMeta";
+export { LogsPatternsQueryOptions } from "./models/LogsPatternsQueryOptions";
+export { LogsPatternsQueryRequest } from "./models/LogsPatternsQueryRequest";
+export { LogsPatternsQueryRequestAttributes } from "./models/LogsPatternsQueryRequestAttributes";
+export { LogsPatternsQueryRequestData } from "./models/LogsPatternsQueryRequestData";
+export { LogsPatternsQueryResponse } from "./models/LogsPatternsQueryResponse";
+export { LogsPatternsQuerySampling } from "./models/LogsPatternsQuerySampling";
+export { LogsPatternsQueryStatus } from "./models/LogsPatternsQueryStatus";
+export { LogsPatternsQueryTimeRange } from "./models/LogsPatternsQueryTimeRange";
+export { LogsPatternsQueryType } from "./models/LogsPatternsQueryType";
+export { LogsPatternTopIndex } from "./models/LogsPatternTopIndex";
 export { LogsQueryFilter } from "./models/LogsQueryFilter";
 export { LogsQueryOptions } from "./models/LogsQueryOptions";
 export { LogsResponseMetadata } from "./models/LogsResponseMetadata";
