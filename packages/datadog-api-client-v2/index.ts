@@ -121,6 +121,17 @@ export {
 } from "./apis/ActionConnectionApi";
 
 export {
+  ActionPlatformApiCreateActionPlatformSavedActionRequest,
+  ActionPlatformApiDeleteActionPlatformSavedActionRequest,
+  ActionPlatformApiGetActionPlatformBundleRequest,
+  ActionPlatformApiListActionConnectionsRequest,
+  ActionPlatformApiListActionPlatformBundlesRequest,
+  ActionPlatformApiListActionPlatformSavedActionsRequest,
+  ActionPlatformApiUpdateActionPlatformSavedActionRequest,
+  ActionPlatformApi,
+} from "./apis/ActionPlatformApi";
+
+export {
   ActionsDatastoresApiBulkDeleteDatastoreItemsRequest,
   ActionsDatastoresApiBulkWriteDatastoreItemsRequest,
   ActionsDatastoresApiCreateDatastoreRequest,
@@ -2625,6 +2636,33 @@ export { ActionConnectionDataType } from "./models/ActionConnectionDataType";
 export { ActionConnectionDataUpdate } from "./models/ActionConnectionDataUpdate";
 export { ActionConnectionIntegration } from "./models/ActionConnectionIntegration";
 export { ActionConnectionIntegrationUpdate } from "./models/ActionConnectionIntegrationUpdate";
+export { ActionPlatformCatalogBundle } from "./models/ActionPlatformCatalogBundle";
+export { ActionPlatformCatalogBundleAttributes } from "./models/ActionPlatformCatalogBundleAttributes";
+export { ActionPlatformCatalogBundleResponse } from "./models/ActionPlatformCatalogBundleResponse";
+export { ActionPlatformCatalogBundleType } from "./models/ActionPlatformCatalogBundleType";
+export { ActionPlatformCatalogResponse } from "./models/ActionPlatformCatalogResponse";
+export { ActionPlatformConnection } from "./models/ActionPlatformConnection";
+export { ActionPlatformConnectionAttributes } from "./models/ActionPlatformConnectionAttributes";
+export { ActionPlatformConnectionsMeta } from "./models/ActionPlatformConnectionsMeta";
+export { ActionPlatformConnectionsResponse } from "./models/ActionPlatformConnectionsResponse";
+export { ActionPlatformCreateSavedActionRequest } from "./models/ActionPlatformCreateSavedActionRequest";
+export { ActionPlatformCreateSavedActionRequestAttributes } from "./models/ActionPlatformCreateSavedActionRequestAttributes";
+export { ActionPlatformCreateSavedActionRequestData } from "./models/ActionPlatformCreateSavedActionRequestData";
+export { ActionPlatformIntegrationCount } from "./models/ActionPlatformIntegrationCount";
+export { ActionPlatformSavedAction } from "./models/ActionPlatformSavedAction";
+export { ActionPlatformSavedActionAttributes } from "./models/ActionPlatformSavedActionAttributes";
+export { ActionPlatformSavedActionAttributesVisibility } from "./models/ActionPlatformSavedActionAttributesVisibility";
+export { ActionPlatformSavedActionInput } from "./models/ActionPlatformSavedActionInput";
+export { ActionPlatformSavedActionPage } from "./models/ActionPlatformSavedActionPage";
+export { ActionPlatformSavedActionRequestSnippet } from "./models/ActionPlatformSavedActionRequestSnippet";
+export { ActionPlatformSavedActionResponse } from "./models/ActionPlatformSavedActionResponse";
+export { ActionPlatformSavedActionsMeta } from "./models/ActionPlatformSavedActionsMeta";
+export { ActionPlatformSavedActionSnippet } from "./models/ActionPlatformSavedActionSnippet";
+export { ActionPlatformSavedActionsResponse } from "./models/ActionPlatformSavedActionsResponse";
+export { ActionPlatformSavedActionType } from "./models/ActionPlatformSavedActionType";
+export { ActionPlatformUpdateSavedActionRequest } from "./models/ActionPlatformUpdateSavedActionRequest";
+export { ActionPlatformUpdateSavedActionRequestAttributes } from "./models/ActionPlatformUpdateSavedActionRequestAttributes";
+export { ActionPlatformUpdateSavedActionRequestData } from "./models/ActionPlatformUpdateSavedActionRequestData";
 export { ActionQuery } from "./models/ActionQuery";
 export { ActionQueryCondition } from "./models/ActionQueryCondition";
 export { ActionQueryDebounceInMs } from "./models/ActionQueryDebounceInMs";

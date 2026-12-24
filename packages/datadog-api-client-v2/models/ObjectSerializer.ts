@@ -160,6 +160,30 @@ import { ActionConnectionAttributes } from "./ActionConnectionAttributes";
 import { ActionConnectionAttributesUpdate } from "./ActionConnectionAttributesUpdate";
 import { ActionConnectionData } from "./ActionConnectionData";
 import { ActionConnectionDataUpdate } from "./ActionConnectionDataUpdate";
+import { ActionPlatformCatalogBundle } from "./ActionPlatformCatalogBundle";
+import { ActionPlatformCatalogBundleAttributes } from "./ActionPlatformCatalogBundleAttributes";
+import { ActionPlatformCatalogBundleResponse } from "./ActionPlatformCatalogBundleResponse";
+import { ActionPlatformCatalogResponse } from "./ActionPlatformCatalogResponse";
+import { ActionPlatformConnection } from "./ActionPlatformConnection";
+import { ActionPlatformConnectionAttributes } from "./ActionPlatformConnectionAttributes";
+import { ActionPlatformConnectionsMeta } from "./ActionPlatformConnectionsMeta";
+import { ActionPlatformConnectionsResponse } from "./ActionPlatformConnectionsResponse";
+import { ActionPlatformCreateSavedActionRequest } from "./ActionPlatformCreateSavedActionRequest";
+import { ActionPlatformCreateSavedActionRequestAttributes } from "./ActionPlatformCreateSavedActionRequestAttributes";
+import { ActionPlatformCreateSavedActionRequestData } from "./ActionPlatformCreateSavedActionRequestData";
+import { ActionPlatformIntegrationCount } from "./ActionPlatformIntegrationCount";
+import { ActionPlatformSavedAction } from "./ActionPlatformSavedAction";
+import { ActionPlatformSavedActionAttributes } from "./ActionPlatformSavedActionAttributes";
+import { ActionPlatformSavedActionInput } from "./ActionPlatformSavedActionInput";
+import { ActionPlatformSavedActionPage } from "./ActionPlatformSavedActionPage";
+import { ActionPlatformSavedActionRequestSnippet } from "./ActionPlatformSavedActionRequestSnippet";
+import { ActionPlatformSavedActionResponse } from "./ActionPlatformSavedActionResponse";
+import { ActionPlatformSavedActionSnippet } from "./ActionPlatformSavedActionSnippet";
+import { ActionPlatformSavedActionsMeta } from "./ActionPlatformSavedActionsMeta";
+import { ActionPlatformSavedActionsResponse } from "./ActionPlatformSavedActionsResponse";
+import { ActionPlatformUpdateSavedActionRequest } from "./ActionPlatformUpdateSavedActionRequest";
+import { ActionPlatformUpdateSavedActionRequestAttributes } from "./ActionPlatformUpdateSavedActionRequestAttributes";
+import { ActionPlatformUpdateSavedActionRequestData } from "./ActionPlatformUpdateSavedActionRequestData";
 import { ActionQuery } from "./ActionQuery";
 import { ActionQueryMockedOutputsObject } from "./ActionQueryMockedOutputsObject";
 import { ActionQueryProperties } from "./ActionQueryProperties";
@@ -8258,6 +8282,9 @@ const enumsMap: { [key: string]: any[] } = {
   AccountFiltersType: ["account_filters"],
   ActionConnectionAWSSecretsManagerType: ["aws_secrets_manager"],
   ActionConnectionDataType: ["action_connection"],
+  ActionPlatformCatalogBundleType: ["action_bundle"],
+  ActionPlatformSavedActionAttributesVisibility: ["USER", "ORG"],
+  ActionPlatformSavedActionType: ["saved_actions"],
   ActionQueryType: ["action"],
   ActiveBillingDimensionsType: ["billing_dimensions"],
   AgentHealthAgentType: ["node", "cluster"],
@@ -13362,6 +13389,37 @@ const typeMap: { [index: string]: any } = {
   ActionConnectionAttributesUpdate: ActionConnectionAttributesUpdate,
   ActionConnectionData: ActionConnectionData,
   ActionConnectionDataUpdate: ActionConnectionDataUpdate,
+  ActionPlatformCatalogBundle: ActionPlatformCatalogBundle,
+  ActionPlatformCatalogBundleAttributes: ActionPlatformCatalogBundleAttributes,
+  ActionPlatformCatalogBundleResponse: ActionPlatformCatalogBundleResponse,
+  ActionPlatformCatalogResponse: ActionPlatformCatalogResponse,
+  ActionPlatformConnection: ActionPlatformConnection,
+  ActionPlatformConnectionAttributes: ActionPlatformConnectionAttributes,
+  ActionPlatformConnectionsMeta: ActionPlatformConnectionsMeta,
+  ActionPlatformConnectionsResponse: ActionPlatformConnectionsResponse,
+  ActionPlatformCreateSavedActionRequest:
+    ActionPlatformCreateSavedActionRequest,
+  ActionPlatformCreateSavedActionRequestAttributes:
+    ActionPlatformCreateSavedActionRequestAttributes,
+  ActionPlatformCreateSavedActionRequestData:
+    ActionPlatformCreateSavedActionRequestData,
+  ActionPlatformIntegrationCount: ActionPlatformIntegrationCount,
+  ActionPlatformSavedAction: ActionPlatformSavedAction,
+  ActionPlatformSavedActionAttributes: ActionPlatformSavedActionAttributes,
+  ActionPlatformSavedActionInput: ActionPlatformSavedActionInput,
+  ActionPlatformSavedActionPage: ActionPlatformSavedActionPage,
+  ActionPlatformSavedActionRequestSnippet:
+    ActionPlatformSavedActionRequestSnippet,
+  ActionPlatformSavedActionResponse: ActionPlatformSavedActionResponse,
+  ActionPlatformSavedActionSnippet: ActionPlatformSavedActionSnippet,
+  ActionPlatformSavedActionsMeta: ActionPlatformSavedActionsMeta,
+  ActionPlatformSavedActionsResponse: ActionPlatformSavedActionsResponse,
+  ActionPlatformUpdateSavedActionRequest:
+    ActionPlatformUpdateSavedActionRequest,
+  ActionPlatformUpdateSavedActionRequestAttributes:
+    ActionPlatformUpdateSavedActionRequestAttributes,
+  ActionPlatformUpdateSavedActionRequestData:
+    ActionPlatformUpdateSavedActionRequestData,
   ActionQuery: ActionQuery,
   ActionQueryMockedOutputsObject: ActionQueryMockedOutputsObject,
   ActionQueryProperties: ActionQueryProperties,

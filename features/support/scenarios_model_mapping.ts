@@ -2423,6 +2423,119 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "UpdateActionConnectionResponse",
     },
+    "v2.ListActionConnections": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterIntegration": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterSearch": {
+            "type": "string",
+            "format": "",
+            },
+        "filterTags": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterEnvironment": {
+            "type": "string",
+            "format": "",
+            },
+        "filterConnectionIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "filterCreatorIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "sort": {
+            "type": "Array<string>",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformConnectionsResponse",
+    },
+    "v2.ListActionPlatformSavedActions": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageNumber": {
+            "type": "number",
+            "format": "int64",
+            },
+        "filterSearchTextLike": {
+            "type": "string",
+            "format": "",
+            },
+        "client": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformSavedActionsResponse",
+    },
+    "v2.CreateActionPlatformSavedAction": {
+        "body": {
+            "type": "ActionPlatformCreateSavedActionRequest",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformSavedActionResponse",
+    },
+    "v2.DeleteActionPlatformSavedAction": {
+        "savedActionId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateActionPlatformSavedAction": {
+        "savedActionId": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "ActionPlatformUpdateSavedActionRequest",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformSavedActionResponse",
+    },
+    "v2.ListActionPlatformBundles": {
+        "client": {
+            "type": "string",
+            "format": "",
+            },
+        "filterIntegrations": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEnvironments": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformCatalogResponse",
+    },
+    "v2.GetActionPlatformBundle": {
+        "bundleName": {
+            "type": "string",
+            "format": "",
+            },
+        "client": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "ActionPlatformCatalogBundleResponse",
+    },
     "v2.ListExecutionPolicies": {
         "pageSize": {
             "type": "number",
