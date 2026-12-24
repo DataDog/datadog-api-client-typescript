@@ -26,6 +26,7 @@ import { KindData } from "../models/KindData";
 import { ListEntityCatalogResponse } from "../models/ListEntityCatalogResponse";
 import { ListKindCatalogResponse } from "../models/ListKindCatalogResponse";
 import { ListRelationCatalogResponse } from "../models/ListRelationCatalogResponse";
+import { PatchCatalogEntityRequest } from "../models/PatchCatalogEntityRequest";
 import { RelationIncludeType } from "../models/RelationIncludeType";
 import { RelationResponse } from "../models/RelationResponse";
 import { RelationType } from "../models/RelationType";
@@ -404,6 +405,54 @@ export class SoftwareCatalogApiRequestFactory extends BaseAPIRequestFactory {
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateCatalogEntity(
+    body: PatchCatalogEntityRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateCatalogEntity");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/catalog/entity";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SoftwareCatalogApi.updateCatalogEntity")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "PatchCatalogEntityRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -1052,6 +1101,108 @@ export class SoftwareCatalogApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateCatalogEntity
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateCatalogEntity(
+    response: ResponseContext
+  ): Promise<UpsertCatalogEntityResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 202) {
+      const body: UpsertCatalogEntityResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "UpsertCatalogEntityResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as UpsertCatalogEntityResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: UpsertCatalogEntityResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "UpsertCatalogEntityResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as UpsertCatalogEntityResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to upsertCatalogEntity
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1380,6 +1531,14 @@ export interface SoftwareCatalogApiListCatalogRelationRequest {
   includeDiscovered?: boolean;
 }
 
+export interface SoftwareCatalogApiUpdateCatalogEntityRequest {
+  /**
+   * Partial entity JSON. `apiVersion`, `kind`, and `metadata.name` identify the entity.
+   * @type PatchCatalogEntityRequest
+   */
+  body: PatchCatalogEntityRequest;
+}
+
 export interface SoftwareCatalogApiUpsertCatalogEntityRequest {
   /**
    * Entity YAML or JSON.
@@ -1699,6 +1858,44 @@ export class SoftwareCatalogApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.previewCatalogEntities(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Change only some fields of an existing entity in Software Catalog.
+   * Use `POST` to replace the whole entity.
+   *
+   * This endpoint follows these rules:
+   *
+   * 1. Only the fields in the request change. A field that the entity does not have yet is added.
+   * 2. Objects merge key by key. Lists and single values are replaced as a whole.
+   *    - `metadata.tags: ["a"]` replaces the whole tag list. To add one tag, send the full list.
+   *    - Each `extensions.<name>` is replaced as a whole. A patch to one extension does not change the others.
+   *    - `spec.interface.definition` is replaced as a whole.
+   * 3. `null` removes a field. If a parent object becomes empty, it is removed too.
+   *    - `null` on `apiVersion`, `kind`, or `metadata.name` returns `400`.
+   *    - `null` does not remove a value that the entity inherits from its parent (`metadata.inheritFrom`).
+   *      Software Catalog applies the parent value again. To change an inherited value, change the parent.
+   * 4. The server validates the merged entity with the same rules as `POST`. It does not validate the patch alone.
+   * 5. This endpoint supports only v3 entities that have a stored raw document. Other entities return `400`.
+   * 6. This endpoint never creates an entity. If the entity does not exist, it returns `404`.
+   * 7. The write is asynchronous. The response is `202` and contains the merged entity, like `POST`.
+   * @param param The request object
+   */
+  public updateCatalogEntity(
+    param: SoftwareCatalogApiUpdateCatalogEntityRequest,
+    options?: Configuration
+  ): Promise<UpsertCatalogEntityResponse> {
+    const requestContextPromise = this.requestFactory.updateCatalogEntity(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateCatalogEntity(responseContext);
         });
     });
   }
