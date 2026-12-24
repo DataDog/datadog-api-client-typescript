@@ -80,6 +80,10 @@ import { IncidentSearchResponseIncidentsData } from "../models/IncidentSearchRes
 import { IncidentSearchSortOrder } from "../models/IncidentSearchSortOrder";
 import { IncidentServiceNowRecordRequest } from "../models/IncidentServiceNowRecordRequest";
 import { IncidentsResponse } from "../models/IncidentsResponse";
+import { IncidentStatusesResponse } from "../models/IncidentStatusesResponse";
+import { IncidentStatusPatchRequest } from "../models/IncidentStatusPatchRequest";
+import { IncidentStatusRequest } from "../models/IncidentStatusRequest";
+import { IncidentStatusResponse } from "../models/IncidentStatusResponse";
 import { IncidentTimestampOverridePatchRequest } from "../models/IncidentTimestampOverridePatchRequest";
 import { IncidentTimestampOverrideRequest } from "../models/IncidentTimestampOverrideRequest";
 import { IncidentTimestampOverrideResponse } from "../models/IncidentTimestampOverrideResponse";
@@ -1116,6 +1120,69 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async createIncidentStatus(
+    body: IncidentStatusRequest,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createIncidentStatus'");
+    if (!_config.unstableOperations["v2.createIncidentStatus"]) {
+      throw new Error("Unstable operation 'createIncidentStatus' is disabled");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createIncidentStatus");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/config/statuses";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.createIncidentStatus")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "IncidentStatusRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createIncidentTodo(
     incidentId: string,
     body: IncidentTodoCreateRequest,
@@ -2114,6 +2181,51 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteIncidentStatus(
+    statusId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteIncidentStatus'");
+    if (!_config.unstableOperations["v2.deleteIncidentStatus"]) {
+      throw new Error("Unstable operation 'deleteIncidentStatus' is disabled");
+    }
+
+    // verify required parameter 'statusId' is not null or undefined
+    if (statusId === null || statusId === undefined) {
+      throw new RequiredError("statusId", "deleteIncidentStatus");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/incidents/config/statuses/{status_id}".replace(
+        "{status_id}",
+        encodeURIComponent(String(statusId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.deleteIncidentStatus")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteIncidentTodo(
     incidentId: string,
     todoId: string,
@@ -2794,6 +2906,61 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getIncidentStatus(
+    statusId: string,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getIncidentStatus'");
+    if (!_config.unstableOperations["v2.getIncidentStatus"]) {
+      throw new Error("Unstable operation 'getIncidentStatus' is disabled");
+    }
+
+    // verify required parameter 'statusId' is not null or undefined
+    if (statusId === null || statusId === undefined) {
+      throw new RequiredError("statusId", "getIncidentStatus");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/incidents/config/statuses/{status_id}".replace(
+        "{status_id}",
+        encodeURIComponent(String(statusId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.getIncidentStatus")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -3790,6 +3957,75 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "page[offset]",
         ObjectSerializer.serialize(pageOffset, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listIncidentStatuses(
+    filterIncidentType?: string,
+    filterEnabled?: boolean,
+    filterWithArchived?: boolean,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listIncidentStatuses'");
+    if (!_config.unstableOperations["v2.listIncidentStatuses"]) {
+      throw new Error("Unstable operation 'listIncidentStatuses' is disabled");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/incidents/config/statuses";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.listIncidentStatuses")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (filterIncidentType !== undefined) {
+      requestContext.setQueryParam(
+        "filter[incident-type]",
+        ObjectSerializer.serialize(filterIncidentType, "string", "uuid"),
+        ""
+      );
+    }
+    if (filterEnabled !== undefined) {
+      requestContext.setQueryParam(
+        "filter[enabled]",
+        ObjectSerializer.serialize(filterEnabled, "boolean", ""),
+        ""
+      );
+    }
+    if (filterWithArchived !== undefined) {
+      requestContext.setQueryParam(
+        "filter[with_archived]",
+        ObjectSerializer.serialize(filterWithArchived, "boolean", ""),
+        ""
+      );
+    }
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
         ""
       );
     }
@@ -5207,6 +5443,79 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
       ObjectSerializer.serialize(body, "IncidentRulePatchRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async updateIncidentStatus(
+    statusId: string,
+    body: IncidentStatusPatchRequest,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateIncidentStatus'");
+    if (!_config.unstableOperations["v2.updateIncidentStatus"]) {
+      throw new Error("Unstable operation 'updateIncidentStatus' is disabled");
+    }
+
+    // verify required parameter 'statusId' is not null or undefined
+    if (statusId === null || statusId === undefined) {
+      throw new RequiredError("statusId", "updateIncidentStatus");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateIncidentStatus");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/incidents/config/statuses/{status_id}".replace(
+        "{status_id}",
+        encodeURIComponent(String(statusId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.updateIncidentStatus")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "IncidentStatusPatchRequest", ""),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -7164,6 +7473,87 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createIncidentStatus
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createIncidentStatus(
+    response: ResponseContext
+  ): Promise<IncidentStatusResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createIncidentTodo
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -8723,6 +9113,65 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteIncidentStatus
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteIncidentStatus(response: ResponseContext): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteIncidentTodo
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -9972,6 +10421,86 @@ export class IncidentsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as IncidentRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getIncidentStatus
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getIncidentStatus(
+    response: ResponseContext
+  ): Promise<IncidentStatusResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
       return body;
     }
 
@@ -11744,6 +12273,86 @@ export class IncidentsApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as IncidentsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listIncidentStatuses
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listIncidentStatuses(
+    response: ResponseContext
+  ): Promise<IncidentStatusesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentStatusesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentStatusesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusesResponse;
       return body;
     }
 
@@ -13819,6 +14428,87 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateIncidentStatus
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateIncidentStatus(
+    response: ResponseContext
+  ): Promise<IncidentStatusResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentStatusResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "IncidentStatusResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as IncidentStatusResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateIncidentTodo
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -14484,6 +15174,18 @@ export interface IncidentsApiCreateIncidentServiceNowRecordRequest {
   body: IncidentServiceNowRecordRequest;
 }
 
+export interface IncidentsApiCreateIncidentStatusRequest {
+  /**
+   * @type IncidentStatusRequest
+   */
+  body: IncidentStatusRequest;
+  /**
+   * Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+   * @type string
+   */
+  include?: string;
+}
+
 export interface IncidentsApiCreateIncidentTodoRequest {
   /**
    * The UUID of the incident.
@@ -14687,6 +15389,14 @@ export interface IncidentsApiDeleteIncidentRuleRequest {
   ruleId: string;
 }
 
+export interface IncidentsApiDeleteIncidentStatusRequest {
+  /**
+   * The UUID of the incident status.
+   * @type string
+   */
+  statusId: string;
+}
+
 export interface IncidentsApiDeleteIncidentTodoRequest {
   /**
    * The UUID of the incident.
@@ -14824,6 +15534,19 @@ export interface IncidentsApiGetIncidentRuleRequest {
    * @type string
    */
   ruleId: string;
+}
+
+export interface IncidentsApiGetIncidentStatusRequest {
+  /**
+   * The UUID of the incident status.
+   * @type string
+   */
+  statusId: string;
+  /**
+   * Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+   * @type string
+   */
+  include?: string;
 }
 
 export interface IncidentsApiGetIncidentTodoRequest {
@@ -15050,6 +15773,29 @@ export interface IncidentsApiListIncidentsRequest {
    * @type Int64Input
    */
   pageOffset?: Int64Input;
+}
+
+export interface IncidentsApiListIncidentStatusesRequest {
+  /**
+   * Only return statuses that belong to this incident type.
+   * @type string
+   */
+  filterIncidentType?: string;
+  /**
+   * Only return statuses that are enabled (`true`) or disabled (`false`).
+   * @type boolean
+   */
+  filterEnabled?: boolean;
+  /**
+   * Whether to include deleted statuses.
+   * @type boolean
+   */
+  filterWithArchived?: boolean;
+  /**
+   * Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+   * @type string
+   */
+  include?: string;
 }
 
 export interface IncidentsApiListIncidentTodosRequest {
@@ -15379,6 +16125,23 @@ export interface IncidentsApiUpdateIncidentRuleRequest {
    * @type IncidentRulePatchRequest
    */
   body: IncidentRulePatchRequest;
+}
+
+export interface IncidentsApiUpdateIncidentStatusRequest {
+  /**
+   * The UUID of the incident status.
+   * @type string
+   */
+  statusId: string;
+  /**
+   * @type IncidentStatusPatchRequest
+   */
+  body: IncidentStatusPatchRequest;
+  /**
+   * Comma-separated list of related resources to include in the response. Supported values are `incident_type`, `created_by_user`, and `last_modified_by_user`.
+   * @type string
+   */
+  include?: string;
 }
 
 export interface IncidentsApiUpdateIncidentTodoRequest {
@@ -15863,6 +16626,28 @@ export class IncidentsApi {
   }
 
   /**
+   * Create a status for an incident type. An incident type can have at most 30 statuses, and at most 10 in each category.
+   * @param param The request object
+   */
+  public createIncidentStatus(
+    param: IncidentsApiCreateIncidentStatusRequest,
+    options?: Configuration
+  ): Promise<IncidentStatusResponse> {
+    const requestContextPromise = this.requestFactory.createIncidentStatus(
+      param.body,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createIncidentStatus(responseContext);
+        });
+    });
+  }
+
+  /**
    * Create an incident todo.
    * @param param The request object
    */
@@ -16286,6 +17071,27 @@ export class IncidentsApi {
   }
 
   /**
+   * Delete an incident status. The status is archived and is only listed when `filter[with_archived]` is `true`. The default status, and statuses that incidents currently use, cannot be deleted.
+   * @param param The request object
+   */
+  public deleteIncidentStatus(
+    param: IncidentsApiDeleteIncidentStatusRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteIncidentStatus(
+      param.statusId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteIncidentStatus(responseContext);
+        });
+    });
+  }
+
+  /**
    * Delete an incident todo.
    * @param param The request object
    */
@@ -16597,6 +17403,28 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getIncidentRule(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get a single incident status. Deleted statuses are not returned.
+   * @param param The request object
+   */
+  public getIncidentStatus(
+    param: IncidentsApiGetIncidentStatusRequest,
+    options?: Configuration
+  ): Promise<IncidentStatusResponse> {
+    const requestContextPromise = this.requestFactory.getIncidentStatus(
+      param.statusId,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getIncidentStatus(responseContext);
         });
     });
   }
@@ -17062,6 +17890,30 @@ export class IncidentsApi {
         param.pageOffset = Number(param.pageOffset) + pageSize;
       }
     }
+  }
+
+  /**
+   * List the statuses that incidents can be in. Each incident type has its own set of statuses, grouped into the `live`, `resolved`, and `completed` categories. Deleted statuses are excluded unless `filter[with_archived]` is `true`.
+   * @param param The request object
+   */
+  public listIncidentStatuses(
+    param: IncidentsApiListIncidentStatusesRequest = {},
+    options?: Configuration
+  ): Promise<IncidentStatusesResponse> {
+    const requestContextPromise = this.requestFactory.listIncidentStatuses(
+      param.filterIncidentType,
+      param.filterEnabled,
+      param.filterWithArchived,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listIncidentStatuses(responseContext);
+        });
+    });
   }
 
   /**
@@ -17621,6 +18473,29 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateIncidentRule(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Update an incident status. Only the attributes in the request are changed. A status's name and category cannot be changed; to change them, delete the status and create a new one.
+   * @param param The request object
+   */
+  public updateIncidentStatus(
+    param: IncidentsApiUpdateIncidentStatusRequest,
+    options?: Configuration
+  ): Promise<IncidentStatusResponse> {
+    const requestContextPromise = this.requestFactory.updateIncidentStatus(
+      param.statusId,
+      param.body,
+      param.include,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateIncidentStatus(responseContext);
         });
     });
   }

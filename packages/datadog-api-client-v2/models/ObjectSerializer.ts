@@ -3585,6 +3585,20 @@ import { IncidentSearchResponseUserFacetData } from "./IncidentSearchResponseUse
 import { IncidentServiceNowRecordDataAttributesRequest } from "./IncidentServiceNowRecordDataAttributesRequest";
 import { IncidentServiceNowRecordDataRequest } from "./IncidentServiceNowRecordDataRequest";
 import { IncidentServiceNowRecordRequest } from "./IncidentServiceNowRecordRequest";
+import { IncidentStatusDataAttributesRequest } from "./IncidentStatusDataAttributesRequest";
+import { IncidentStatusDataAttributesResponse } from "./IncidentStatusDataAttributesResponse";
+import { IncidentStatusDataRequest } from "./IncidentStatusDataRequest";
+import { IncidentStatusDataResponse } from "./IncidentStatusDataResponse";
+import { IncidentStatusIncidentTypeRelationship } from "./IncidentStatusIncidentTypeRelationship";
+import { IncidentStatusIncidentTypeRelationshipData } from "./IncidentStatusIncidentTypeRelationshipData";
+import { IncidentStatusPatchDataAttributesRequest } from "./IncidentStatusPatchDataAttributesRequest";
+import { IncidentStatusPatchDataRequest } from "./IncidentStatusPatchDataRequest";
+import { IncidentStatusPatchRequest } from "./IncidentStatusPatchRequest";
+import { IncidentStatusRelationshipsRequest } from "./IncidentStatusRelationshipsRequest";
+import { IncidentStatusRelationshipsResponse } from "./IncidentStatusRelationshipsResponse";
+import { IncidentStatusRequest } from "./IncidentStatusRequest";
+import { IncidentStatusResponse } from "./IncidentStatusResponse";
+import { IncidentStatusesResponse } from "./IncidentStatusesResponse";
 import { IncidentTagValue } from "./IncidentTagValue";
 import { IncidentTimelineCellMarkdownCreateAttributes } from "./IncidentTimelineCellMarkdownCreateAttributes";
 import { IncidentTimelineCellMarkdownCreateAttributesContent } from "./IncidentTimelineCellMarkdownCreateAttributesContent";
@@ -10262,6 +10276,17 @@ const enumsMap: { [key: string]: any[] } = {
     "SEV-4",
     "SEV-5",
   ],
+  IncidentStatusCategory: ["live", "resolved", "completed"],
+  IncidentStatusColor: [
+    "red",
+    "amber",
+    "orange",
+    "yellow",
+    "green",
+    "purple",
+    "grey",
+  ],
+  IncidentStatusType: ["incident_statuses"],
   IncidentTimelineCellMarkdownContentType: ["markdown"],
   IncidentTimestampOverrideType: ["incidents_timestamp_overrides"],
   IncidentTimestampType: ["detected", "resolved", "declared"],
@@ -17667,6 +17692,23 @@ const typeMap: { [index: string]: any } = {
     IncidentServiceNowRecordDataAttributesRequest,
   IncidentServiceNowRecordDataRequest: IncidentServiceNowRecordDataRequest,
   IncidentServiceNowRecordRequest: IncidentServiceNowRecordRequest,
+  IncidentStatusDataAttributesRequest: IncidentStatusDataAttributesRequest,
+  IncidentStatusDataAttributesResponse: IncidentStatusDataAttributesResponse,
+  IncidentStatusDataRequest: IncidentStatusDataRequest,
+  IncidentStatusDataResponse: IncidentStatusDataResponse,
+  IncidentStatusIncidentTypeRelationship:
+    IncidentStatusIncidentTypeRelationship,
+  IncidentStatusIncidentTypeRelationshipData:
+    IncidentStatusIncidentTypeRelationshipData,
+  IncidentStatusPatchDataAttributesRequest:
+    IncidentStatusPatchDataAttributesRequest,
+  IncidentStatusPatchDataRequest: IncidentStatusPatchDataRequest,
+  IncidentStatusPatchRequest: IncidentStatusPatchRequest,
+  IncidentStatusRelationshipsRequest: IncidentStatusRelationshipsRequest,
+  IncidentStatusRelationshipsResponse: IncidentStatusRelationshipsResponse,
+  IncidentStatusRequest: IncidentStatusRequest,
+  IncidentStatusResponse: IncidentStatusResponse,
+  IncidentStatusesResponse: IncidentStatusesResponse,
   IncidentTagValue: IncidentTagValue,
   IncidentTimelineCellMarkdownCreateAttributes:
     IncidentTimelineCellMarkdownCreateAttributes,
@@ -24265,6 +24307,7 @@ const oneOfMap: { [index: string]: string[] } = {
     "IncidentRoleAssignmentDataResponse",
   ],
   IncidentResponseIncludedItem: ["IncidentUserData", "AttachmentData"],
+  IncidentStatusIncludedItem: ["IncidentUserData", "IncidentTypeObject"],
   IncidentTimelineCellCreateAttributes: [
     "IncidentTimelineCellMarkdownCreateAttributes",
   ],
