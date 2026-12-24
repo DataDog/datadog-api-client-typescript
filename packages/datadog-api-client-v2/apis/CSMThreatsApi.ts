@@ -2002,6 +2002,8 @@ export class CSMThreatsApi {
    * The query is always scoped to Workload Protection agent events. Internal agent events are excluded
    * unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.
    *
+   * This endpoint is rate limited to `60` requests per minute per organization.
+   *
    * [1]: https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
    * @param param The request object
    */
