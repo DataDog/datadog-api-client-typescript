@@ -651,6 +651,7 @@ export function createConfiguration(
       "v2.getIncidentUserDefinedRole": false,
       "v2.getOrgSettingsByIncidentType": false,
       "v2.importIncident": false,
+      "v2.importIncidentUserDefinedFieldValues": false,
       "v2.linkPageToIncident": false,
       "v2.listGlobalIncidentHandles": false,
       "v2.listIncidentAttachments": false,
