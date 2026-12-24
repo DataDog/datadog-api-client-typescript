@@ -13049,6 +13049,31 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IncidentRuleResponse",
     },
+    "v2.ListIncidentTransitionForms": {
+        "filterIncidentType": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "IncidentTransitionFormsResponse",
+    },
+    "v2.CreateIncidentTransitionForm": {
+        "body": {
+            "type": "IncidentTransitionFormRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentTransitionFormResponse",
+    },
+    "v2.UpdateIncidentTransitionForm": {
+        "transitionFormId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "body": {
+            "type": "IncidentTransitionFormPatchRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentTransitionFormResponse",
+    },
     "v2.ListIncidentTypes": {
         "includeDeleted": {
             "type": "boolean",
