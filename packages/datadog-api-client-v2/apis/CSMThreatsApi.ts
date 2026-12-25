@@ -228,6 +228,7 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
   }
 
   public async downloadCSMThreatsPolicy(
+    policyIds?: Array<string>,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -248,6 +249,15 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (policyIds !== undefined) {
+      requestContext.setQueryParam(
+        "policy_ids",
+        ObjectSerializer.serialize(policyIds, "Array<string>", ""),
+        "multi"
+      );
     }
 
     // Apply auth methods
@@ -351,6 +361,7 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
   }
 
   public async listCSMThreatsAgentPolicies(
+    query?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -370,6 +381,15 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
+    // Query Params
+    if (query !== undefined) {
+      requestContext.setQueryParam(
+        "query",
+        ObjectSerializer.serialize(query, "string", ""),
+        ""
+      );
+    }
+
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
       "apiKeyAuth",
@@ -382,6 +402,7 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
 
   public async listCSMThreatsAgentRules(
     policyId?: string,
+    query?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -406,6 +427,13 @@ export class CSMThreatsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "policy_id",
         ObjectSerializer.serialize(policyId, "string", ""),
+        ""
+      );
+    }
+    if (query !== undefined) {
+      requestContext.setQueryParam(
+        "query",
+        ObjectSerializer.serialize(query, "string", ""),
         ""
       );
     }
@@ -744,6 +772,7 @@ export class CSMThreatsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
       response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
@@ -809,10 +838,14 @@ export class CSMThreatsApiResponseProcessor {
     const contentType = ObjectSerializer.normalizeMediaType(
       response.headers["content-type"]
     );
-    if (response.httpStatusCode === 202 || response.httpStatusCode === 204) {
+    if (response.httpStatusCode === 204) {
       return;
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -835,7 +868,7 @@ export class CSMThreatsApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 423 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -891,6 +924,7 @@ export class CSMThreatsApiResponseProcessor {
       return;
     }
     if (
+      response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
       response.httpStatusCode === 429
@@ -950,7 +984,7 @@ export class CSMThreatsApiResponseProcessor {
       const body: HttpFile = (await response.getBodyAsFile()) as HttpFile;
       return body;
     }
-    if (response.httpStatusCode === 403) {
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -1222,7 +1256,7 @@ export class CSMThreatsApiResponseProcessor {
         ) as CloudWorkloadSecurityAgentPoliciesListResponse;
       return body;
     }
-    if (response.httpStatusCode === 403) {
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -1322,7 +1356,12 @@ export class CSMThreatsApiResponseProcessor {
         ) as CloudWorkloadSecurityAgentRulesListResponse;
       return body;
     }
-    if (response.httpStatusCode === 403 || response.httpStatusCode === 429) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -1525,7 +1564,7 @@ export class CSMThreatsApiResponseProcessor {
       }
       throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
     }
-    if (response.httpStatusCode === 429) {
+    if (response.httpStatusCode === 423 || response.httpStatusCode === 429) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -1607,6 +1646,7 @@ export class CSMThreatsApiResponseProcessor {
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
       response.httpStatusCode === 409 ||
+      response.httpStatusCode === 423 ||
       response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -1690,10 +1730,21 @@ export interface CSMThreatsApiDeleteCSMThreatsAgentRuleRequest {
    */
   agentRuleId: string;
   /**
-   * The ID of the Agent policy
+   * Deprecated and ignored. The rule is deleted from every policy that contains it.
    * @type string
    */
   policyId?: string;
+}
+
+export interface CSMThreatsApiDownloadCSMThreatsPolicyRequest {
+  /**
+   * The IDs of the policies to download. Repeat the parameter to download several policies.
+   * Without it, the `CWS_CUSTOM-canary` policy (or, if it does not exist, the legacy custom policy) and the
+   * Datadog-managed policies are downloaded.
+   * An unknown policy ID returns a `404` error.
+   * @type Array<string>
+   */
+  policyIds?: Array<string>;
 }
 
 export interface CSMThreatsApiGetCSMThreatsAgentPolicyRequest {
@@ -1717,12 +1768,33 @@ export interface CSMThreatsApiGetCSMThreatsAgentRuleRequest {
   policyId?: string;
 }
 
+export interface CSMThreatsApiListCSMThreatsAgentPoliciesRequest {
+  /**
+   * A search query to filter the Agent policies: free text, `attribute:value` terms such as `enabled:true`
+   * (negated with `-`, several values with `attribute:(a OR b)`), or both.
+   * Supported attributes are `enabled`, `datadogManaged`, `policyId`, `name`, `creator`, `policyType`, and
+   * `automatedResponse`.
+   * An unknown attribute or an invalid value returns a `400` error.
+   * @type string
+   */
+  query?: string;
+}
+
 export interface CSMThreatsApiListCSMThreatsAgentRulesRequest {
   /**
    * The ID of the Agent policy
    * @type string
    */
   policyId?: string;
+  /**
+   * A search query to filter the Agent rules: free text, `attribute:value` terms such as `name:my_agent_rule`
+   * (negated with `-`, several values with `attribute:(a OR b)`), or both.
+   * Supported attributes are `agentRuleId`, `name`, `description`, `category`, `defaultRule`, `automatedResponse`,
+   * `agentPlatform`, `policyName`, `policyId`, `creator`, `tag`, `tactic`, and `technique`.
+   * An unknown attribute or an invalid value returns a `400` error.
+   * @type string
+   */
+  query?: string;
 }
 
 export interface CSMThreatsApiSearchCSMThreatsAgentEventsRequest {
@@ -1757,7 +1829,7 @@ export interface CSMThreatsApiUpdateCSMThreatsAgentRuleRequest {
    */
   body: CloudWorkloadSecurityAgentRuleUpdateRequest;
   /**
-   * The ID of the Agent policy
+   * Deprecated and ignored. To choose the policies to update, set the `policy_id`, `monitoring`, or `disabled` attributes of the request body instead.
    * @type string
    */
   policyId?: string;
@@ -1782,6 +1854,9 @@ export class CSMThreatsApi {
 
   /**
    * Create a new Workload Protection policy with the given parameters.
+   *
+   * The policy name must be unique: a name already used by another policy returns a `400` error.
+   * A `409` error means the policies were changed by another request at the same time; retry the request.
    * @param param The request object
    */
   public createCSMThreatsAgentPolicy(
@@ -1810,6 +1885,16 @@ export class CSMThreatsApi {
    *
    * If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
    * To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
+   * An unknown `policy_id` returns a `404` error. Instead of `policy_id`, `monitoring` and `disabled` can list the
+   * policies
+   * where the rule is enabled or disabled; they cannot be combined with `policy_id`.
+   * Without `monitoring` or `disabled`, the rule is created disabled unless `enabled` is `true`, or `enabled` is
+   * not set and the rule has a `kill` or `network_filter` action that is not disabled.
+   * With them, the rule is enabled in the `monitoring` policies even when `enabled` is not set;
+   * set `enabled` to `false` to create the rule disabled in every listed policy.
+   *
+   * The rule name must be unique: a name already used by another rule returns a `400` error.
+   * A `409` error means the policies were changed by another request at the same time; retry the request.
    *
    * To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
    * Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
@@ -1837,7 +1922,8 @@ export class CSMThreatsApi {
   /**
    * Delete a specific Workload Protection policy.
    *
-   * Datadog-managed policies cannot be deleted. This action cannot be undone.
+   * Datadog-managed policies cannot be deleted: the request returns a `400` error. This action cannot be undone.
+   * While a deployment impacting the policy is ongoing, the request returns a `423` error.
    * @param param The request object
    */
   public deleteCSMThreatsAgentPolicy(
@@ -1860,7 +1946,8 @@ export class CSMThreatsApi {
   /**
    * Delete a specific Workload Protection agent rule.
    *
-   * The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.
+   * The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted: the request
+   * returns a `400` error.
    * This action cannot be undone.
    * @param param The request object
    */
@@ -1885,14 +1972,22 @@ export class CSMThreatsApi {
   }
 
   /**
-   * The download endpoint generates a Workload Protection policy file from your currently active
-   * Workload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to
+   * The download endpoint generates Workload Protection policy files from your currently active
+   * Workload Protection agent rules, and downloads them as a ZIP archive of `.policy` files. These files can then be
+   * deployed to
    * your agents to update the policy running in your environment.
+   *
+   * Set `policy_ids` to choose the policies to download.
    * @param param The request object
    */
-  public downloadCSMThreatsPolicy(options?: Configuration): Promise<HttpFile> {
-    const requestContextPromise =
-      this.requestFactory.downloadCSMThreatsPolicy(options);
+  public downloadCSMThreatsPolicy(
+    param: CSMThreatsApiDownloadCSMThreatsPolicyRequest = {},
+    options?: Configuration
+  ): Promise<HttpFile> {
+    const requestContextPromise = this.requestFactory.downloadCSMThreatsPolicy(
+      param.policyIds,
+      options
+    );
     return requestContextPromise.then((requestContext) => {
       return this.configuration.httpApi
         .send(requestContext)
@@ -1951,13 +2046,16 @@ export class CSMThreatsApi {
 
   /**
    * Get the list of Workload Protection policies.
+   *
+   * Set `query` to only return the policies that match a search query.
    * @param param The request object
    */
   public listCSMThreatsAgentPolicies(
+    param: CSMThreatsApiListCSMThreatsAgentPoliciesRequest = {},
     options?: Configuration
   ): Promise<CloudWorkloadSecurityAgentPoliciesListResponse> {
     const requestContextPromise =
-      this.requestFactory.listCSMThreatsAgentPolicies(options);
+      this.requestFactory.listCSMThreatsAgentPolicies(param.query, options);
     return requestContextPromise.then((requestContext) => {
       return this.configuration.httpApi
         .send(requestContext)
@@ -1973,6 +2071,8 @@ export class CSMThreatsApi {
    * Get the list of Workload Protection agent rules.
    *
    * Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
+   * An unknown `policy_id` returns a `404` error.
+   * Set `query` to only return the rules that match a search query.
    * @param param The request object
    */
   public listCSMThreatsAgentRules(
@@ -1981,6 +2081,7 @@ export class CSMThreatsApi {
   ): Promise<CloudWorkloadSecurityAgentRulesListResponse> {
     const requestContextPromise = this.requestFactory.listCSMThreatsAgentRules(
       param.policyId,
+      param.query,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -2084,6 +2185,13 @@ export class CSMThreatsApi {
   /**
    * Update a specific Workload Protection policy.
    * Returns the policy object when the request is successful.
+   *
+   * Datadog-managed policies cannot be updated: the request returns a `400` error.
+   * The policy name must be unique: a name already used by another policy returns a `400` error.
+   * Use `rules` to change the status of rules in the policy. Making a rule `blocking` without the
+   * `security_monitoring_cws_agent_rules_actions` permission returns a `403` error.
+   * While a deployment impacting the policy is ongoing, the request returns a `423` error.
+   * A `409` error means the policies were changed by another request at the same time; retry the request.
    * @param param The request object
    */
   public updateCSMThreatsAgentPolicy(
@@ -2116,6 +2224,12 @@ export class CSMThreatsApi {
    *
    * To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
    * Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
+   *
+   * The request body `data.id` is required and must match the `agent_rule_id` path parameter, otherwise the request
+   * returns a `400` error.
+   * The `policy_id` attribute cannot be combined with `monitoring` or `disabled`.
+   * While a deployment impacting the rule's policies is ongoing, the request returns a `423` error.
+   * A `409` error means the policies were changed by another request at the same time; retry the request.
    * @param param The request object
    */
   public updateCSMThreatsAgentRule(

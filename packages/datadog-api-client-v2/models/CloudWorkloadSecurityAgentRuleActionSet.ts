@@ -40,7 +40,7 @@ export class CloudWorkloadSecurityAgentRuleActionSet {
    */
   "_private"?: boolean;
   /**
-   * The scope of the set action.
+   * The scope of the set action: `process`, `container`, or `cgroup`.
    */
   "scope"?: string;
   /**
@@ -56,7 +56,7 @@ export class CloudWorkloadSecurityAgentRuleActionSet {
    */
   "ttl"?: Int64;
   /**
-   * The value of the set action
+   * The value of the set action. An array of strings sets a list of values.
    */
   "value"?: CloudWorkloadSecurityAgentRuleActionSetValue;
 

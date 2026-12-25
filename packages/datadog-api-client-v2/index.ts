@@ -405,8 +405,10 @@ export {
   CSMThreatsApiCreateCSMThreatsAgentRuleRequest,
   CSMThreatsApiDeleteCSMThreatsAgentPolicyRequest,
   CSMThreatsApiDeleteCSMThreatsAgentRuleRequest,
+  CSMThreatsApiDownloadCSMThreatsPolicyRequest,
   CSMThreatsApiGetCSMThreatsAgentPolicyRequest,
   CSMThreatsApiGetCSMThreatsAgentRuleRequest,
+  CSMThreatsApiListCSMThreatsAgentPoliciesRequest,
   CSMThreatsApiListCSMThreatsAgentRulesRequest,
   CSMThreatsApiSearchCSMThreatsAgentEventsRequest,
   CSMThreatsApiUpdateCSMThreatsAgentPolicyRequest,
@@ -4128,6 +4130,8 @@ export { CloudWorkloadSecurityAgentPolicyCreateData } from "./models/CloudWorklo
 export { CloudWorkloadSecurityAgentPolicyCreateRequest } from "./models/CloudWorkloadSecurityAgentPolicyCreateRequest";
 export { CloudWorkloadSecurityAgentPolicyData } from "./models/CloudWorkloadSecurityAgentPolicyData";
 export { CloudWorkloadSecurityAgentPolicyResponse } from "./models/CloudWorkloadSecurityAgentPolicyResponse";
+export { CloudWorkloadSecurityAgentPolicyRuleStatus } from "./models/CloudWorkloadSecurityAgentPolicyRuleStatus";
+export { CloudWorkloadSecurityAgentPolicyRuleStatusUpdate } from "./models/CloudWorkloadSecurityAgentPolicyRuleStatusUpdate";
 export { CloudWorkloadSecurityAgentPolicyType } from "./models/CloudWorkloadSecurityAgentPolicyType";
 export { CloudWorkloadSecurityAgentPolicyUpdateAttributes } from "./models/CloudWorkloadSecurityAgentPolicyUpdateAttributes";
 export { CloudWorkloadSecurityAgentPolicyUpdateData } from "./models/CloudWorkloadSecurityAgentPolicyUpdateData";

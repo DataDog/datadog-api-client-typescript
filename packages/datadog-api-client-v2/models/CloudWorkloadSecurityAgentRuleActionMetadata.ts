@@ -7,21 +7,23 @@
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The metadata action applied on the scope matching the rule
+ * The metadata action applied on the scope matching the rule.
+ * It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+ * `network_filter`.
  */
 export class CloudWorkloadSecurityAgentRuleActionMetadata {
   /**
-   * The image tag of the metadata action
+   * The image tags of the metadata action
    */
-  "imageTag"?: string;
+  "imageTag"?: Array<string>;
   /**
-   * The service of the metadata action
+   * The services of the metadata action
    */
-  "service"?: string;
+  "service"?: Array<string>;
   /**
-   * The short image of the metadata action
+   * The short images of the metadata action
    */
-  "shortImage"?: string;
+  "shortImage"?: Array<string>;
 
   /**
    * A container for additional, undeclared properties.
@@ -41,15 +43,15 @@ export class CloudWorkloadSecurityAgentRuleActionMetadata {
   static readonly attributeTypeMap: AttributeTypeMap = {
     imageTag: {
       baseName: "image_tag",
-      type: "string",
+      type: "Array<string>",
     },
     service: {
       baseName: "service",
-      type: "string",
+      type: "Array<string>",
     },
     shortImage: {
       baseName: "short_image",
-      type: "string",
+      type: "Array<string>",
     },
     additionalProperties: {
       baseName: "additionalProperties",
