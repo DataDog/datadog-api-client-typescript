@@ -15,11 +15,11 @@ export class CloudWorkloadSecurityAgentRuleActionNetworkFilter {
    */
   "filter"?: string;
   /**
-   * The policy of the network filter action.
+   * The policy of the network filter action: `drop` or `allow`.
    */
   "policy"?: string;
   /**
-   * The scope of the network filter action.
+   * The scope of the network filter action: `process` or `cgroup`.
    */
   "scope"?: string;
 

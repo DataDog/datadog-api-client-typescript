@@ -19,7 +19,7 @@ export class CloudWorkloadSecurityAgentRuleKill {
    */
   "disableExecutableDisarmer"?: boolean;
   /**
-   * The scope of the kill action.
+   * The scope of the kill action: `process`, `container`, or `cgroup`.
    */
   "scope"?: string;
   /**

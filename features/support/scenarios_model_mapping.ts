@@ -19456,6 +19456,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "query": {
+            "type": "string",
+            "format": "",
+            },
         "operationResponseType": "CloudWorkloadSecurityAgentRulesListResponse",
     },
     "v2.CreateCSMThreatsAgentRule": {
@@ -19503,6 +19507,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "CloudWorkloadSecurityAgentRuleResponse",
     },
     "v2.ListCSMThreatsAgentPolicies": {
+        "query": {
+            "type": "string",
+            "format": "",
+            },
         "operationResponseType": "CloudWorkloadSecurityAgentPoliciesListResponse",
     },
     "v2.CreateCSMThreatsAgentPolicy": {
@@ -19513,6 +19521,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "CloudWorkloadSecurityAgentPolicyResponse",
     },
     "v2.DownloadCSMThreatsPolicy": {
+        "policyIds": {
+            "type": "Array<string>",
+            "format": "",
+            },
         "operationResponseType": "HttpFile",
     },
     "v2.GetCSMThreatsAgentPolicy": {

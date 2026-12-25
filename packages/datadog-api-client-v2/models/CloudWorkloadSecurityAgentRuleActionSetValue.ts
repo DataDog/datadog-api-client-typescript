@@ -7,11 +7,12 @@
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 /**
- * The value of the set action
+ * The value of the set action. An array of strings sets a list of values.
  */
 
 export type CloudWorkloadSecurityAgentRuleActionSetValue =
   | string
   | number
   | boolean
+  | Array<string>
   | UnparsedObject;

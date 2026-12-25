@@ -18,7 +18,7 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
    */
   "actions"?: Array<CloudWorkloadSecurityAgentRuleAction>;
   /**
-   * The version of the Agent
+   * The version of the Agent. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
    */
   "agentConstraint"?: string;
   /**
@@ -30,7 +30,7 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
    */
   "category"?: string;
   /**
-   * The ID of the user who created the rule
+   * The ID of the user who created the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
    */
   "creationAuthorUuId"?: string;
   /**
@@ -90,7 +90,7 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
    */
   "silent"?: boolean;
   /**
-   * The ID of the user who updated the rule
+   * The ID of the user who updated the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
    */
   "updateAuthorUuId"?: string;
   /**
@@ -98,15 +98,11 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
    */
   "updateDate"?: Int64;
   /**
-   * When the Agent rule was last updated, timestamp in milliseconds
-   */
-  "updatedAt"?: Int64;
-  /**
    * The attributes of the user who last updated the Agent rule
    */
   "updater"?: CloudWorkloadSecurityAgentRuleUpdaterAttributes;
   /**
-   * The version of the Agent rule
+   * The version of the Agent rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
    */
   "version"?: Int64;
 
@@ -210,11 +206,6 @@ export class CloudWorkloadSecurityAgentRuleAttributes {
     },
     updateDate: {
       baseName: "updateDate",
-      type: "number",
-      format: "int64",
-    },
-    updatedAt: {
-      baseName: "updatedAt",
       type: "number",
       format: "int64",
     },

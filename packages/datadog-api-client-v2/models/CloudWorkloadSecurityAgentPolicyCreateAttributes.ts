@@ -11,23 +11,32 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class CloudWorkloadSecurityAgentPolicyCreateAttributes {
   /**
+   * The ID of a custom policy to copy. The new policy starts with the rules of that policy and, unless
+   * `hostTags` or `hostTagsLists` is set, its host tags.
+   * Datadog-managed policies cannot be cloned.
+   */
+  "clones"?: string;
+  /**
    * The description of the policy
    */
   "description"?: string;
   /**
-   * Whether the policy is enabled
+   * Whether the policy is enabled. Defaults to `true`. A policy created with `clones` is always created disabled.
    */
   "enabled"?: boolean;
   /**
-   * The host tags defining where this policy is deployed
+   * The host tags defining where this policy is deployed.
+   * Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
    */
   "hostTags"?: Array<string>;
   /**
-   * The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+   * The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+   * are linked with OR.
+   * `hostTags` and `hostTagsLists` cannot both be set.
    */
   "hostTagsLists"?: Array<Array<string>>;
   /**
-   * The name of the policy
+   * The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
    */
   "name": string;
 
@@ -47,6 +56,10 @@ export class CloudWorkloadSecurityAgentPolicyCreateAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    clones: {
+      baseName: "clones",
+      type: "string",
+    },
     description: {
       baseName: "description",
       type: "string",

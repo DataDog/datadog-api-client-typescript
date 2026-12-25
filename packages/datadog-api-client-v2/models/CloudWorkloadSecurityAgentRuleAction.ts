@@ -14,7 +14,9 @@ import { CloudWorkloadSecurityAgentRuleKill } from "./CloudWorkloadSecurityAgent
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The action the rule can perform if triggered
+ * The action the rule can perform if triggered. Each action must set one of `kill`, `set`, `hash`, `coredump`, or
+ * `network_filter`:
+ * an action with only `log`, `metadata`, or `filter` returns a `400` error.
  */
 export class CloudWorkloadSecurityAgentRuleAction {
   /**
@@ -42,7 +44,9 @@ export class CloudWorkloadSecurityAgentRuleAction {
    */
   "log"?: CloudWorkloadSecurityAgentRuleActionLog;
   /**
-   * The metadata action applied on the scope matching the rule
+   * The metadata action applied on the scope matching the rule.
+   * It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+   * `network_filter`.
    */
   "metadata"?: CloudWorkloadSecurityAgentRuleActionMetadata;
   /**
