@@ -14,11 +14,11 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class OktaAPITokenUpdate {
   /**
-   * The `OktaAPITokenUpdate` `api_token`.
+   * Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
    */
   "apiToken"?: OktaAPITokenUpdateApiToken;
   /**
-   * The `OktaAPITokenUpdate` `domain`.
+   * [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
    */
   "domain"?: OktaAPITokenUpdateDomain;
   /**
