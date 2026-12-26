@@ -6752,24 +6752,6 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
-    "v2.ActivateIntegration": {
-        "integrationType": {
-            "type": "string",
-            "format": "",
-            },
-        "body": {
-            "type": "SecurityMonitoringIntegrationActivateRequest",
-            "format": "",
-            },
-        "operationResponseType": "SecurityMonitoringIntegrationConfigResponse",
-    },
-    "v2.DeactivateIntegration": {
-        "integrationType": {
-            "type": "string",
-            "format": "",
-            },
-        "operationResponseType": "SecurityMonitoringIntegrationConfigResponse",
-    },
     "v2.SendSecurityMonitoringNotificationPreview": {
         "body": {
             "type": "CreateNotificationRuleParameters",

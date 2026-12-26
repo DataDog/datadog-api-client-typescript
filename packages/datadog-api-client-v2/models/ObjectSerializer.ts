@@ -6640,9 +6640,6 @@ import { SecurityMonitoringFilter } from "./SecurityMonitoringFilter";
 import { SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes } from "./SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes";
 import { SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes } from "./SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes";
 import { SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes } from "./SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes";
-import { SecurityMonitoringIntegrationActivateAttributes } from "./SecurityMonitoringIntegrationActivateAttributes";
-import { SecurityMonitoringIntegrationActivateData } from "./SecurityMonitoringIntegrationActivateData";
-import { SecurityMonitoringIntegrationActivateRequest } from "./SecurityMonitoringIntegrationActivateRequest";
 import { SecurityMonitoringIntegrationConfigAttributes } from "./SecurityMonitoringIntegrationConfigAttributes";
 import { SecurityMonitoringIntegrationConfigCreateData } from "./SecurityMonitoringIntegrationConfigCreateData";
 import { SecurityMonitoringIntegrationConfigCreateRequest } from "./SecurityMonitoringIntegrationConfigCreateRequest";
@@ -12276,9 +12273,6 @@ const enumsMap: { [key: string]: any[] } = {
     "entra_id_azure_app_registrations",
   ],
   SecurityMonitoringFilterAction: ["require", "suppress"],
-  SecurityMonitoringIntegrationActivateResourceType: [
-    "activate_entra_id_request",
-  ],
   SecurityMonitoringIntegrationConfigResourceType: ["integration_config"],
   SecurityMonitoringIntegrationConfigState: [
     "valid",
@@ -21619,12 +21613,6 @@ const typeMap: { [index: string]: any } = {
     SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes,
   SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes:
     SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes,
-  SecurityMonitoringIntegrationActivateAttributes:
-    SecurityMonitoringIntegrationActivateAttributes,
-  SecurityMonitoringIntegrationActivateData:
-    SecurityMonitoringIntegrationActivateData,
-  SecurityMonitoringIntegrationActivateRequest:
-    SecurityMonitoringIntegrationActivateRequest,
   SecurityMonitoringIntegrationConfigAttributes:
     SecurityMonitoringIntegrationConfigAttributes,
   SecurityMonitoringIntegrationConfigCreateData:
