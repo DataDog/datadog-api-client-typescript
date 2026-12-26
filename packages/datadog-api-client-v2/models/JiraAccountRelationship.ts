@@ -3,7 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
-import { JiraAccountData } from "./JiraAccountData";
+import { JiraAccountReference } from "./JiraAccountReference";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -12,9 +12,9 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class JiraAccountRelationship {
   /**
-   * Data object for a Jira account
+   * Reference to a Jira account resource
    */
-  "data": JiraAccountData;
+  "data": JiraAccountReference;
 
   /**
    * A container for additional, undeclared properties.
@@ -34,7 +34,7 @@ export class JiraAccountRelationship {
   static readonly attributeTypeMap: AttributeTypeMap = {
     data: {
       baseName: "data",
-      type: "JiraAccountData",
+      type: "JiraAccountReference",
       required: true,
     },
     additionalProperties: {
