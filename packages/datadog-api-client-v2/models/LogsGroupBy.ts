@@ -15,7 +15,9 @@ import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
  */
 export class LogsGroupBy {
   /**
-   * The name of the facet to use (required)
+   * The name of the facet to use (required).
+   * Grouping by a facet with very long values, such as full log messages, can fail with
+   * "group by key too large". Group by a shorter attribute instead.
    */
   "facet": string;
   /**
@@ -29,7 +31,10 @@ export class LogsGroupBy {
    */
   "limit"?: Int64;
   /**
-   * The value to use for logs that don't have the facet used to group by
+   * The value to use for logs that don't have the facet used to group by.
+   * Logs that lack the facet are left out of the results unless this is set.
+   * With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+   * so a combined grouping can come back empty.
    */
   "missing"?: LogsGroupByMissing;
   /**

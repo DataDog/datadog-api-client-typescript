@@ -9,7 +9,12 @@ import { LogsComputeType } from "./LogsComputeType";
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * A compute rule to compute metrics or timeseries
+ * A compute rule to compute metrics or timeseries.
+ * In a timeseries compute, time buckets with no matching logs are omitted rather than returned as zero,
+ * and a query that matches nothing returns no bucket.
+ * A measure compute over logs that do not carry the measure, including a misspelled measure name,
+ * returns no bucket and no error; add a `count` compute to tell the two apart: buckets then come back
+ * with their count, and the measure's value is left out of `computes` for groups that lack it.
  */
 export class LogsCompute {
   /**

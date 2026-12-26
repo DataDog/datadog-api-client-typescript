@@ -29,6 +29,8 @@ export class LogsListRequest {
   "page"?: LogsListRequestPage;
   /**
    * Sort parameters when querying logs.
+   * The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+   * so one page may not reach the end of the time range.
    */
   "sort"?: LogsSort;
 
