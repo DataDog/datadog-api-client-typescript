@@ -266,6 +266,8 @@ export function createConfiguration(
       "v2.getOpenAPI": false,
       "v2.listAPIs": false,
       "v2.updateOpenAPI": false,
+      "v2.resumeInvestigation": false,
+      "v2.steerInvestigation": false,
       "v2.bulkCreateAiGatewayModels": false,
       "v2.confirmAIGatewayProviderDeletion": false,
       "v2.confirmAIGatewayRoutingRuleDeletion": false,
