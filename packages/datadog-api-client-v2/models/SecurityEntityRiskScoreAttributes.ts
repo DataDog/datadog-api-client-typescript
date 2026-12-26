@@ -87,6 +87,10 @@ export class SecurityEntityRiskScoreAttributes {
    */
   "resolvedEntityName"?: string;
   /**
+   * Identifiers of the cloud resources tied to the entity, collected from its security signals and from its misconfiguration and identity-risk findings. Omitted when the entity has no linked resources.
+   */
+  "resourceIDs"?: Array<string>;
+  /**
    * Current risk score for the entity.
    */
   "riskScore": number;
@@ -206,6 +210,10 @@ export class SecurityEntityRiskScoreAttributes {
     resolvedEntityName: {
       baseName: "resolvedEntityName",
       type: "string",
+    },
+    resourceIDs: {
+      baseName: "resourceIDs",
+      type: "Array<string>",
     },
     riskScore: {
       baseName: "riskScore",
