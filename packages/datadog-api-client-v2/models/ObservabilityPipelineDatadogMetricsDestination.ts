@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { ObservabilityPipelineBufferOptions } from "./ObservabilityPipelineBufferOptions";
+import { ObservabilityPipelineDatadogMetricsDestinationRoute } from "./ObservabilityPipelineDatadogMetricsDestinationRoute";
 import { ObservabilityPipelineDatadogMetricsDestinationType } from "./ObservabilityPipelineDatadogMetricsDestinationType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -26,6 +27,14 @@ export class ObservabilityPipelineDatadogMetricsDestination {
    * A list of component IDs whose output is used as the input for this component.
    */
   "inputs": Array<string>;
+  /**
+   * A list of routing rules that forward matching metrics to Datadog organizations
+   * using dedicated API keys. Each metric is sent to every route whose `include` query
+   * it matches. When one or more routes are configured, metrics that match no route are
+   * dropped and are not sent to the Worker's own organization.
+   * Requires Observability Pipelines Worker 2.27.0 or later.
+   */
+  "routes"?: Array<ObservabilityPipelineDatadogMetricsDestinationRoute>;
   /**
    * The destination type. The value should always be `datadog_metrics`.
    */
@@ -60,6 +69,10 @@ export class ObservabilityPipelineDatadogMetricsDestination {
       baseName: "inputs",
       type: "Array<string>",
       required: true,
+    },
+    routes: {
+      baseName: "routes",
+      type: "Array<ObservabilityPipelineDatadogMetricsDestinationRoute>",
     },
     type: {
       baseName: "type",
