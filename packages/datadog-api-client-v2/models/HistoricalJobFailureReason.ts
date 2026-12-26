@@ -12,9 +12,9 @@ import { UnparsedObject } from "../../datadog-api-client-common/util";
 
 export type HistoricalJobFailureReason =
   | typeof RULE_CONFIGURATION
-  | typeof QUERY_TOO_EXPENSIVE
+  | typeof QUERY_RESULT_TOO_LARGE
   | typeof INTERNAL_ERROR
   | UnparsedObject;
 export const RULE_CONFIGURATION = "rule_configuration";
-export const QUERY_TOO_EXPENSIVE = "query_too_expensive";
+export const QUERY_RESULT_TOO_LARGE = "query_result_too_large";
 export const INTERNAL_ERROR = "internal_error";

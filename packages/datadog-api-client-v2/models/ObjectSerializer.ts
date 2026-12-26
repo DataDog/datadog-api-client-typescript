@@ -6636,6 +6636,9 @@ import { SecurityMonitoringEntraIdAzureAppRegistrationsResponse } from "./Securi
 import { SecurityMonitoringEntraIdIntegrationConfigCreateAttributes } from "./SecurityMonitoringEntraIdIntegrationConfigCreateAttributes";
 import { SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes } from "./SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes";
 import { SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes } from "./SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes";
+import { SecurityMonitoringFailedScheduledRuleAttributes } from "./SecurityMonitoringFailedScheduledRuleAttributes";
+import { SecurityMonitoringFailedScheduledRuleData } from "./SecurityMonitoringFailedScheduledRuleData";
+import { SecurityMonitoringFailedScheduledRulesResponse } from "./SecurityMonitoringFailedScheduledRulesResponse";
 import { SecurityMonitoringFilter } from "./SecurityMonitoringFilter";
 import { SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes } from "./SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes";
 import { SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes } from "./SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes";
@@ -6727,6 +6730,12 @@ import { SecurityMonitoringRuleTestRequest } from "./SecurityMonitoringRuleTestR
 import { SecurityMonitoringRuleTestResponse } from "./SecurityMonitoringRuleTestResponse";
 import { SecurityMonitoringRuleThirdPartyOptions } from "./SecurityMonitoringRuleThirdPartyOptions";
 import { SecurityMonitoringRuleUpdatePayload } from "./SecurityMonitoringRuleUpdatePayload";
+import { SecurityMonitoringScheduledRuleExecutionCount } from "./SecurityMonitoringScheduledRuleExecutionCount";
+import { SecurityMonitoringScheduledRuleExecutionsAttributes } from "./SecurityMonitoringScheduledRuleExecutionsAttributes";
+import { SecurityMonitoringScheduledRuleExecutionsData } from "./SecurityMonitoringScheduledRuleExecutionsData";
+import { SecurityMonitoringScheduledRuleExecutionsResponse } from "./SecurityMonitoringScheduledRuleExecutionsResponse";
+import { SecurityMonitoringScheduledRuleFailedExecution } from "./SecurityMonitoringScheduledRuleFailedExecution";
+import { SecurityMonitoringScheduledRuleLastFailure } from "./SecurityMonitoringScheduledRuleLastFailure";
 import { SecurityMonitoringSchedulingOptions } from "./SecurityMonitoringSchedulingOptions";
 import { SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes } from "./SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes";
 import { SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributes } from "./SecurityMonitoringSentinelOneIntegrationConfigUpdateAttributes";
@@ -10151,7 +10160,7 @@ const enumsMap: { [key: string]: any[] } = {
   HistoricalJobDataType: ["historicalDetectionsJob"],
   HistoricalJobFailureReason: [
     "rule_configuration",
-    "query_too_expensive",
+    "query_result_too_large",
     "internal_error",
   ],
   HistoricalMetricsConfigurationType: ["historical_metrics_configurations"],
@@ -12275,6 +12284,7 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityMonitoringEntraIdAzureAppRegistrationsResourceType: [
     "entra_id_azure_app_registrations",
   ],
+  SecurityMonitoringFailedScheduledRuleType: ["failed_scheduled_rule"],
   SecurityMonitoringFilterAction: ["require", "suppress"],
   SecurityMonitoringIntegrationActivateResourceType: [
     "activate_entra_id_request",
@@ -12428,6 +12438,14 @@ const enumsMap: { [key: string]: any[] } = {
     "standalone_indexed",
     "unknown",
   ],
+  SecurityMonitoringScheduledRuleExecutionsType: ["scheduled_rule_executions"],
+  SecurityMonitoringScheduledRuleFailureReason: [
+    "rule_configuration",
+    "query_result_too_large",
+    "internal_error",
+    "unknown",
+  ],
+  SecurityMonitoringScheduledRuleLastStatus: ["success", "failed"],
   SecurityMonitoringSignalArchiveReason: [
     "none",
     "false_positive",
@@ -21612,6 +21630,12 @@ const typeMap: { [index: string]: any } = {
     SecurityMonitoringEntraIdIntegrationConfigUpdateAttributes,
   SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes:
     SecurityMonitoringEntraIdIntegrationCredentialsValidateAttributes,
+  SecurityMonitoringFailedScheduledRuleAttributes:
+    SecurityMonitoringFailedScheduledRuleAttributes,
+  SecurityMonitoringFailedScheduledRuleData:
+    SecurityMonitoringFailedScheduledRuleData,
+  SecurityMonitoringFailedScheduledRulesResponse:
+    SecurityMonitoringFailedScheduledRulesResponse,
   SecurityMonitoringFilter: SecurityMonitoringFilter,
   SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes:
     SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes,
@@ -21774,6 +21798,18 @@ const typeMap: { [index: string]: any } = {
   SecurityMonitoringRuleThirdPartyOptions:
     SecurityMonitoringRuleThirdPartyOptions,
   SecurityMonitoringRuleUpdatePayload: SecurityMonitoringRuleUpdatePayload,
+  SecurityMonitoringScheduledRuleExecutionCount:
+    SecurityMonitoringScheduledRuleExecutionCount,
+  SecurityMonitoringScheduledRuleExecutionsAttributes:
+    SecurityMonitoringScheduledRuleExecutionsAttributes,
+  SecurityMonitoringScheduledRuleExecutionsData:
+    SecurityMonitoringScheduledRuleExecutionsData,
+  SecurityMonitoringScheduledRuleExecutionsResponse:
+    SecurityMonitoringScheduledRuleExecutionsResponse,
+  SecurityMonitoringScheduledRuleFailedExecution:
+    SecurityMonitoringScheduledRuleFailedExecution,
+  SecurityMonitoringScheduledRuleLastFailure:
+    SecurityMonitoringScheduledRuleLastFailure,
   SecurityMonitoringSchedulingOptions: SecurityMonitoringSchedulingOptions,
   SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes:
     SecurityMonitoringSentinelOneIntegrationConfigCreateAttributes,

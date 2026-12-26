@@ -165,6 +165,7 @@ import { SecurityMonitoringDatasetsListResponse } from "../models/SecurityMonito
 import { SecurityMonitoringDatasetUpdateRequest } from "../models/SecurityMonitoringDatasetUpdateRequest";
 import { SecurityMonitoringDatasetVersionHistoryResponse } from "../models/SecurityMonitoringDatasetVersionHistoryResponse";
 import { SecurityMonitoringEntraIdAzureAppRegistrationsResponse } from "../models/SecurityMonitoringEntraIdAzureAppRegistrationsResponse";
+import { SecurityMonitoringFailedScheduledRulesResponse } from "../models/SecurityMonitoringFailedScheduledRulesResponse";
 import { SecurityMonitoringIntegrationActivateRequest } from "../models/SecurityMonitoringIntegrationActivateRequest";
 import { SecurityMonitoringIntegrationConfigCreateRequest } from "../models/SecurityMonitoringIntegrationConfigCreateRequest";
 import { SecurityMonitoringIntegrationConfigResponse } from "../models/SecurityMonitoringIntegrationConfigResponse";
@@ -198,6 +199,7 @@ import { SecurityMonitoringRuleTestRequest } from "../models/SecurityMonitoringR
 import { SecurityMonitoringRuleTestResponse } from "../models/SecurityMonitoringRuleTestResponse";
 import { SecurityMonitoringRuleUpdatePayload } from "../models/SecurityMonitoringRuleUpdatePayload";
 import { SecurityMonitoringRuleValidatePayload } from "../models/SecurityMonitoringRuleValidatePayload";
+import { SecurityMonitoringScheduledRuleExecutionsResponse } from "../models/SecurityMonitoringScheduledRuleExecutionsResponse";
 import { SecurityMonitoringSignal } from "../models/SecurityMonitoringSignal";
 import { SecurityMonitoringSignalAssigneeUpdateRequest } from "../models/SecurityMonitoringSignalAssigneeUpdateRequest";
 import { SecurityMonitoringSignalIncidentsUpdateRequest } from "../models/SecurityMonitoringSignalIncidentsUpdateRequest";
@@ -6564,6 +6566,64 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async getSecurityMonitoringScheduledRuleExecutions(
+    ruleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'getSecurityMonitoringScheduledRuleExecutions'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.getSecurityMonitoringScheduledRuleExecutions"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'getSecurityMonitoringScheduledRuleExecutions' is disabled"
+      );
+    }
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError(
+        "ruleId",
+        "getSecurityMonitoringScheduledRuleExecutions"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/{rule_id}/scheduled_executions".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.getSecurityMonitoringScheduledRuleExecutions"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async getSecurityMonitoringSignal(
     signalId: string,
     _options?: Configuration
@@ -8845,6 +8905,52 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(filterQuery, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listSecurityMonitoringFailedScheduledRules(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listSecurityMonitoringFailedScheduledRules'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.listSecurityMonitoringFailedScheduledRules"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'listSecurityMonitoringFailedScheduledRules' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/security_monitoring/rules/scheduled_executions/failed";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer(
+        "v2.SecurityMonitoringApi.listSecurityMonitoringFailedScheduledRules"
+      )
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -23376,6 +23482,110 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to getSecurityMonitoringScheduledRuleExecutions
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getSecurityMonitoringScheduledRuleExecutions(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringScheduledRuleExecutionsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringScheduledRuleExecutionsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringScheduledRuleExecutionsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringScheduledRuleExecutionsResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringScheduledRuleExecutionsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringScheduledRuleExecutionsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringScheduledRuleExecutionsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to getSecurityMonitoringSignal
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -27048,6 +27258,106 @@ export class SecurityMonitoringApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as SecurityMonitoringDatasetsListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listSecurityMonitoringFailedScheduledRules
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listSecurityMonitoringFailedScheduledRules(
+    response: ResponseContext
+  ): Promise<SecurityMonitoringFailedScheduledRulesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: SecurityMonitoringFailedScheduledRulesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringFailedScheduledRulesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringFailedScheduledRulesResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: SecurityMonitoringFailedScheduledRulesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "SecurityMonitoringFailedScheduledRulesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as SecurityMonitoringFailedScheduledRulesResponse;
       return body;
     }
 
@@ -33508,6 +33818,14 @@ export interface SecurityMonitoringApiGetSecurityMonitoringRuleProposalRequest {
   proposalId: string;
 }
 
+export interface SecurityMonitoringApiGetSecurityMonitoringScheduledRuleExecutionsRequest {
+  /**
+   * The ID of the scheduled rule.
+   * @type string
+   */
+  ruleId: string;
+}
+
 export interface SecurityMonitoringApiGetSecurityMonitoringSignalRequest {
   /**
    * The ID of the signal.
@@ -38095,6 +38413,34 @@ export class SecurityMonitoringApi {
   }
 
   /**
+   * Get execution counts and the most recent outcome for a scheduled rule on its current compatible version, even if the rule is disabled. The compatible version is the rule version at which its detection logic last changed.
+   *
+   * The counts cover a rolling window of 14 UTC dates: today and the previous 13 dates.
+   *
+   * The failure history includes up to 100 failures, newest first, including those from earlier compatible versions. Non-scheduled rules return `400` with error code `unsupported_rule_type`.
+   * @param param The request object
+   */
+  public getSecurityMonitoringScheduledRuleExecutions(
+    param: SecurityMonitoringApiGetSecurityMonitoringScheduledRuleExecutionsRequest,
+    options?: Configuration
+  ): Promise<SecurityMonitoringScheduledRuleExecutionsResponse> {
+    const requestContextPromise =
+      this.requestFactory.getSecurityMonitoringScheduledRuleExecutions(
+        param.ruleId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getSecurityMonitoringScheduledRuleExecutions(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Get a signal's details.
    * @param param The request object
    */
@@ -39370,6 +39716,26 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listSecurityMonitoringDatasets(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List enabled scheduled rules in your organization whose most recent execution failed. Results are sorted by most recent failure first.
+   * @param param The request object
+   */
+  public listSecurityMonitoringFailedScheduledRules(
+    options?: Configuration
+  ): Promise<SecurityMonitoringFailedScheduledRulesResponse> {
+    const requestContextPromise =
+      this.requestFactory.listSecurityMonitoringFailedScheduledRules(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listSecurityMonitoringFailedScheduledRules(
             responseContext
           );
         });
