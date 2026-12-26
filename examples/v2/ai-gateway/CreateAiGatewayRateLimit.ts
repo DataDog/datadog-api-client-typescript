@@ -21,6 +21,7 @@ const params: v2.AIGatewayApiCreateAiGatewayRateLimitRequest = {
         costMicrocentsPerMinute: 100000000,
         inputTokensPerMinute: undefined,
         mode: "ALERT",
+        monitorTags: ["team:ml-platform", "env:prod"],
         name: "Default rate limit",
         outputTokensPerMinute: undefined,
         requestsPerMinute: 600,
