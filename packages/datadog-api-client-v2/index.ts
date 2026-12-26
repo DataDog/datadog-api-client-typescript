@@ -8220,6 +8220,7 @@ export { MaintenanceDataRelationshipsStatusPage } from "./models/MaintenanceData
 export { MaintenanceDataRelationshipsStatusPageData } from "./models/MaintenanceDataRelationshipsStatusPageData";
 export { MaintenanceDataRelationshipsTemplate } from "./models/MaintenanceDataRelationshipsTemplate";
 export { MaintenanceDataRelationshipsTemplateData } from "./models/MaintenanceDataRelationshipsTemplateData";
+export { MaintenanceRequestMeta } from "./models/MaintenanceRequestMeta";
 export { MaintenanceTemplate } from "./models/MaintenanceTemplate";
 export { MaintenanceTemplateArray } from "./models/MaintenanceTemplateArray";
 export { MaintenanceTemplateData } from "./models/MaintenanceTemplateData";

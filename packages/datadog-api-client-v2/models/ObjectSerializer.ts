@@ -4367,6 +4367,7 @@ import { MaintenanceDataRelationshipsStatusPage } from "./MaintenanceDataRelatio
 import { MaintenanceDataRelationshipsStatusPageData } from "./MaintenanceDataRelationshipsStatusPageData";
 import { MaintenanceDataRelationshipsTemplate } from "./MaintenanceDataRelationshipsTemplate";
 import { MaintenanceDataRelationshipsTemplateData } from "./MaintenanceDataRelationshipsTemplateData";
+import { MaintenanceRequestMeta } from "./MaintenanceRequestMeta";
 import { MaintenanceTemplate } from "./MaintenanceTemplate";
 import { MaintenanceTemplateArray } from "./MaintenanceTemplateArray";
 import { MaintenanceTemplateData } from "./MaintenanceTemplateData";
@@ -18585,6 +18586,7 @@ const typeMap: { [index: string]: any } = {
   MaintenanceDataRelationshipsTemplate: MaintenanceDataRelationshipsTemplate,
   MaintenanceDataRelationshipsTemplateData:
     MaintenanceDataRelationshipsTemplateData,
+  MaintenanceRequestMeta: MaintenanceRequestMeta,
   MaintenanceTemplate: MaintenanceTemplate,
   MaintenanceTemplateArray: MaintenanceTemplateArray,
   MaintenanceTemplateData: MaintenanceTemplateData,
