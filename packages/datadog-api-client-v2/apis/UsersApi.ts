@@ -447,6 +447,7 @@ export class UsersApiRequestFactory extends BaseAPIRequestFactory {
     sortDir?: QuerySortOrder,
     filter?: string,
     filterStatus?: string,
+    filterHandle?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -506,6 +507,13 @@ export class UsersApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "filter[status]",
         ObjectSerializer.serialize(filterStatus, "string", ""),
+        ""
+      );
+    }
+    if (filterHandle !== undefined) {
+      requestContext.setQueryParam(
+        "filter[handle]",
+        ObjectSerializer.serialize(filterHandle, "string", ""),
         ""
       );
     }
@@ -2264,6 +2272,12 @@ export interface UsersApiListUsersRequest {
    * @type string
    */
   filterStatus?: string;
+  /**
+   * Filter on the exact user handle. This filter also returns Datadog-managed users,
+   * which the list otherwise excludes. Defaults to no filtering.
+   * @type string
+   */
+  filterHandle?: string;
 }
 
 export interface UsersApiSendInvitationsRequest {
@@ -2553,6 +2567,7 @@ export class UsersApi {
       param.sortDir,
       param.filter,
       param.filterStatus,
+      param.filterHandle,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -2585,6 +2600,7 @@ export class UsersApi {
         param.sortDir,
         param.filter,
         param.filterStatus,
+        param.filterHandle,
         options
       );
       const responseContext = await this.configuration.httpApi.send(
