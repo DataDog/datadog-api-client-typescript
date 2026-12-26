@@ -18,6 +18,14 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
+import { ConfigurationPoliciesResponse } from "../models/ConfigurationPoliciesResponse";
+import { ConfigurationPolicyCreateRequest } from "../models/ConfigurationPolicyCreateRequest";
+import { ConfigurationPolicyResponse } from "../models/ConfigurationPolicyResponse";
+import { ConfigurationPolicyUpdateRequest } from "../models/ConfigurationPolicyUpdateRequest";
+import { ConfigurationPolicyValidationRequest } from "../models/ConfigurationPolicyValidationRequest";
+import { ConfigurationPolicyValidationResponse } from "../models/ConfigurationPolicyValidationResponse";
+import { ConfigurationPolicyViolationGroupBy } from "../models/ConfigurationPolicyViolationGroupBy";
+import { ConfigurationPolicyViolationGroupsResponse } from "../models/ConfigurationPolicyViolationGroupsResponse";
 import { CreateOnCallNotificationRuleRequest } from "../models/CreateOnCallNotificationRuleRequest";
 import { CreateOnCallPageCommentRequest } from "../models/CreateOnCallPageCommentRequest";
 import { CreateOverridesRequest } from "../models/CreateOverridesRequest";
@@ -52,8 +60,74 @@ import { TeamOnCallResponders } from "../models/TeamOnCallResponders";
 import { TeamRoutingRules } from "../models/TeamRoutingRules";
 import { TeamRoutingRulesRequest } from "../models/TeamRoutingRulesRequest";
 import { UpdateOnCallNotificationRuleRequest } from "../models/UpdateOnCallNotificationRuleRequest";
+import { UserConfigurationPoliciesResponse } from "../models/UserConfigurationPoliciesResponse";
 
 export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
+  public async createOnCallConfigurationPolicy(
+    body: ConfigurationPolicyCreateRequest,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createOnCallConfigurationPolicy'");
+    if (!_config.unstableOperations["v2.createOnCallConfigurationPolicy"]) {
+      throw new Error(
+        "Unstable operation 'createOnCallConfigurationPolicy' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createOnCallConfigurationPolicy");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/on-call/configuration-policies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.createOnCallConfigurationPolicy")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "ConfigurationPolicyCreateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async createOnCallEscalationPolicy(
     body: EscalationPolicyCreateRequest,
     include?: string,
@@ -419,6 +493,53 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteOnCallConfigurationPolicy(
+    policyId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteOnCallConfigurationPolicy'");
+    if (!_config.unstableOperations["v2.deleteOnCallConfigurationPolicy"]) {
+      throw new Error(
+        "Unstable operation 'deleteOnCallConfigurationPolicy' is disabled"
+      );
+    }
+
+    // verify required parameter 'policyId' is not null or undefined
+    if (policyId === null || policyId === undefined) {
+      throw new RequiredError("policyId", "deleteOnCallConfigurationPolicy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/configuration-policies/{policy_id}".replace(
+        "{policy_id}",
+        encodeURIComponent(String(policyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.deleteOnCallConfigurationPolicy")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteOnCallEscalationPolicy(
     policyId: string,
     _options?: Configuration
@@ -621,6 +742,63 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     // Set IaC header
     if (_config.isIaC) {
       requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getOnCallConfigurationPolicy(
+    policyId: string,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getOnCallConfigurationPolicy'");
+    if (!_config.unstableOperations["v2.getOnCallConfigurationPolicy"]) {
+      throw new Error(
+        "Unstable operation 'getOnCallConfigurationPolicy' is disabled"
+      );
+    }
+
+    // verify required parameter 'policyId' is not null or undefined
+    if (policyId === null || policyId === undefined) {
+      throw new RequiredError("policyId", "getOnCallConfigurationPolicy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/configuration-policies/{policy_id}".replace(
+        "{policy_id}",
+        encodeURIComponent(String(policyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.getOnCallConfigurationPolicy")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
     }
 
     // Apply auth methods
@@ -1133,6 +1311,145 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listOnCallConfigurationPolicies(
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listOnCallConfigurationPolicies'");
+    if (!_config.unstableOperations["v2.listOnCallConfigurationPolicies"]) {
+      throw new Error(
+        "Unstable operation 'listOnCallConfigurationPolicies' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/on-call/configuration-policies";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.listOnCallConfigurationPolicies")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listOnCallConfigurationPolicyViolations(
+    policyId: string,
+    groupBy?: ConfigurationPolicyViolationGroupBy,
+    filterTeamIds?: string,
+    pageSize?: Int64Input,
+    pageNumber?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listOnCallConfigurationPolicyViolations'"
+    );
+    if (
+      !_config.unstableOperations["v2.listOnCallConfigurationPolicyViolations"]
+    ) {
+      throw new Error(
+        "Unstable operation 'listOnCallConfigurationPolicyViolations' is disabled"
+      );
+    }
+
+    // verify required parameter 'policyId' is not null or undefined
+    if (policyId === null || policyId === undefined) {
+      throw new RequiredError(
+        "policyId",
+        "listOnCallConfigurationPolicyViolations"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/configuration-policies/{policy_id}/violations".replace(
+        "{policy_id}",
+        encodeURIComponent(String(policyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.listOnCallConfigurationPolicyViolations")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (groupBy !== undefined) {
+      requestContext.setQueryParam(
+        "group_by",
+        ObjectSerializer.serialize(
+          groupBy,
+          "ConfigurationPolicyViolationGroupBy",
+          ""
+        ),
+        ""
+      );
+    }
+    if (filterTeamIds !== undefined) {
+      requestContext.setQueryParam(
+        "filter[team_ids]",
+        ObjectSerializer.serialize(filterTeamIds, "string", ""),
+        ""
+      );
+    }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+    if (pageNumber !== undefined) {
+      requestContext.setQueryParam(
+        "page[number]",
+        ObjectSerializer.serialize(pageNumber, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listOnCallEscalationPolicies(
     pageSize?: Int64Input,
     pageNumber?: Int64Input,
@@ -1395,6 +1712,131 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listOnCallUserConfigurationPolicies(
+    userId: string,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listOnCallUserConfigurationPolicies'"
+    );
+    if (!_config.unstableOperations["v2.listOnCallUserConfigurationPolicies"]) {
+      throw new Error(
+        "Unstable operation 'listOnCallUserConfigurationPolicies' is disabled"
+      );
+    }
+
+    // verify required parameter 'userId' is not null or undefined
+    if (userId === null || userId === undefined) {
+      throw new RequiredError("userId", "listOnCallUserConfigurationPolicies");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/users/{user_id}/configuration-policies".replace(
+        "{user_id}",
+        encodeURIComponent(String(userId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.listOnCallUserConfigurationPolicies")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listOnCallUserConfigurationPolicyViolations(
+    userId: string,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listOnCallUserConfigurationPolicyViolations'"
+    );
+    if (
+      !_config.unstableOperations[
+        "v2.listOnCallUserConfigurationPolicyViolations"
+      ]
+    ) {
+      throw new Error(
+        "Unstable operation 'listOnCallUserConfigurationPolicyViolations' is disabled"
+      );
+    }
+
+    // verify required parameter 'userId' is not null or undefined
+    if (userId === null || userId === undefined) {
+      throw new RequiredError(
+        "userId",
+        "listOnCallUserConfigurationPolicyViolations"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/users/{user_id}/configuration-policies/violations".replace(
+        "{user_id}",
+        encodeURIComponent(String(userId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.listOnCallUserConfigurationPolicyViolations")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listScheduleOverrides(
     scheduleId: string,
     filterStart: Date,
@@ -1645,6 +2087,81 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateOnCallConfigurationPolicy(
+    policyId: string,
+    body: ConfigurationPolicyUpdateRequest,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateOnCallConfigurationPolicy'");
+    if (!_config.unstableOperations["v2.updateOnCallConfigurationPolicy"]) {
+      throw new Error(
+        "Unstable operation 'updateOnCallConfigurationPolicy' is disabled"
+      );
+    }
+
+    // verify required parameter 'policyId' is not null or undefined
+    if (policyId === null || policyId === undefined) {
+      throw new RequiredError("policyId", "updateOnCallConfigurationPolicy");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateOnCallConfigurationPolicy");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/on-call/configuration-policies/{policy_id}".replace(
+        "{policy_id}",
+        encodeURIComponent(String(policyId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.updateOnCallConfigurationPolicy")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "ConfigurationPolicyUpdateRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateOnCallEscalationPolicy(
     policyId: string,
     body: EscalationPolicyUpdateRequest,
@@ -1856,6 +2373,77 @@ export class OnCallApiRequestFactory extends BaseAPIRequestFactory {
 
     return requestContext;
   }
+
+  public async validateOnCallConfigurationPolicies(
+    body: ConfigurationPolicyValidationRequest,
+    include?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'validateOnCallConfigurationPolicies'"
+    );
+    if (!_config.unstableOperations["v2.validateOnCallConfigurationPolicies"]) {
+      throw new Error(
+        "Unstable operation 'validateOnCallConfigurationPolicies' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "validateOnCallConfigurationPolicies");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/on-call/configuration-policies/validate";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.OnCallApi.validateOnCallConfigurationPolicies")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "ConfigurationPolicyValidationRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
 }
 
 export class OnCallApiResponseProcessor {
@@ -1863,6 +2451,108 @@ export class OnCallApiResponseProcessor {
 
   public constructor(configuration?: Configuration) {
     this.configuration = configuration;
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createOnCallConfigurationPolicy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createOnCallConfigurationPolicy(
+    response: ResponseContext
+  ): Promise<ConfigurationPolicyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
   }
 
   /**
@@ -2464,6 +3154,89 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteOnCallConfigurationPolicy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteOnCallConfigurationPolicy(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteOnCallEscalationPolicy
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2862,6 +3635,109 @@ export class OnCallApiResponseProcessor {
     // Work around for missing responses in specification, e.g. for petstore.yaml
     if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
       return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getOnCallConfigurationPolicy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getOnCallConfigurationPolicy(
+    response: ResponseContext
+  ): Promise<ConfigurationPolicyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
     }
 
     const body = (await response.body.text()) || "";
@@ -3868,6 +4744,213 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listOnCallConfigurationPolicies
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOnCallConfigurationPolicies(
+    response: ResponseContext
+  ): Promise<ConfigurationPoliciesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPoliciesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPoliciesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPoliciesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPoliciesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPoliciesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPoliciesResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listOnCallConfigurationPolicyViolations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOnCallConfigurationPolicyViolations(
+    response: ResponseContext
+  ): Promise<ConfigurationPolicyViolationGroupsResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPolicyViolationGroupsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ConfigurationPolicyViolationGroupsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ConfigurationPolicyViolationGroupsResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPolicyViolationGroupsResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ConfigurationPolicyViolationGroupsResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ConfigurationPolicyViolationGroupsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listOnCallEscalationPolicies
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4272,6 +5355,212 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listOnCallUserConfigurationPolicies
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOnCallUserConfigurationPolicies(
+    response: ResponseContext
+  ): Promise<UserConfigurationPoliciesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: UserConfigurationPoliciesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "UserConfigurationPoliciesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as UserConfigurationPoliciesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: UserConfigurationPoliciesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "UserConfigurationPoliciesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as UserConfigurationPoliciesResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listOnCallUserConfigurationPolicyViolations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listOnCallUserConfigurationPolicyViolations(
+    response: ResponseContext
+  ): Promise<ConfigurationPoliciesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPoliciesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPoliciesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPoliciesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPoliciesResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPoliciesResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPoliciesResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listScheduleOverrides
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4660,6 +5949,109 @@ export class OnCallApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateOnCallConfigurationPolicy
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateOnCallConfigurationPolicy(
+    response: ResponseContext
+  ): Promise<ConfigurationPolicyResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPolicyResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "ConfigurationPolicyResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as ConfigurationPolicyResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateOnCallEscalationPolicy
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -4964,6 +6356,123 @@ export class OnCallApiResponseProcessor {
       'Unknown API Status Code!\nBody: "' + body + '"'
     );
   }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to validateOnCallConfigurationPolicies
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async validateOnCallConfigurationPolicies(
+    response: ResponseContext
+  ): Promise<ConfigurationPolicyValidationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ConfigurationPolicyValidationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ConfigurationPolicyValidationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ConfigurationPolicyValidationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ConfigurationPolicyValidationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ConfigurationPolicyValidationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ConfigurationPolicyValidationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+}
+
+export interface OnCallApiCreateOnCallConfigurationPolicyRequest {
+  /**
+   * @type ConfigurationPolicyCreateRequest
+   */
+  body: ConfigurationPolicyCreateRequest;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
 }
 
 export interface OnCallApiCreateOnCallEscalationPolicyRequest {
@@ -5043,6 +6552,14 @@ export interface OnCallApiCreateUserNotificationRuleRequest {
   body: CreateOnCallNotificationRuleRequest;
 }
 
+export interface OnCallApiDeleteOnCallConfigurationPolicyRequest {
+  /**
+   * The configuration policy ID
+   * @type string
+   */
+  policyId: string;
+}
+
 export interface OnCallApiDeleteOnCallEscalationPolicyRequest {
   /**
    * The ID of the escalation policy
@@ -5096,6 +6613,19 @@ export interface OnCallApiDeleteUserNotificationRuleRequest {
    * @type string
    */
   ruleId: string;
+}
+
+export interface OnCallApiGetOnCallConfigurationPolicyRequest {
+  /**
+   * The configuration policy ID
+   * @type string
+   */
+  policyId: string;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
 }
 
 export interface OnCallApiGetOnCallEscalationPolicyRequest {
@@ -5238,6 +6768,42 @@ export interface OnCallApiGetUserNotificationRuleRequest {
   include?: string;
 }
 
+export interface OnCallApiListOnCallConfigurationPoliciesRequest {
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
+}
+
+export interface OnCallApiListOnCallConfigurationPolicyViolationsRequest {
+  /**
+   * The configuration policy ID
+   * @type string
+   */
+  policyId: string;
+  /**
+   * How to group violations.
+   * @type ConfigurationPolicyViolationGroupBy
+   */
+  groupBy?: ConfigurationPolicyViolationGroupBy;
+  /**
+   * Comma-separated list of team IDs. Only violations for these teams are returned.
+   * @type string
+   */
+  filterTeamIds?: string;
+  /**
+   * Number of groups per page. Defaults to 50, maximum 200.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * Page number, starting at 0.
+   * @type Int64Input
+   */
+  pageNumber?: Int64Input;
+}
+
 export interface OnCallApiListOnCallEscalationPoliciesRequest {
   /**
    * Number of escalation policies to return per page. The maximum allowed value is 50.
@@ -5332,6 +6898,32 @@ export interface OnCallApiListOnCallSchedulesRequest {
   include?: string;
 }
 
+export interface OnCallApiListOnCallUserConfigurationPoliciesRequest {
+  /**
+   * The user ID
+   * @type string
+   */
+  userId: string;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
+}
+
+export interface OnCallApiListOnCallUserConfigurationPolicyViolationsRequest {
+  /**
+   * The user ID
+   * @type string
+   */
+  userId: string;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
+}
+
 export interface OnCallApiListScheduleOverridesRequest {
   /**
    * The ID of the schedule.
@@ -5403,6 +6995,23 @@ export interface OnCallApiSetOnCallTeamRoutingRulesRequest {
   include?: string;
 }
 
+export interface OnCallApiUpdateOnCallConfigurationPolicyRequest {
+  /**
+   * The configuration policy ID
+   * @type string
+   */
+  policyId: string;
+  /**
+   * @type ConfigurationPolicyUpdateRequest
+   */
+  body: ConfigurationPolicyUpdateRequest;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
+}
+
 export interface OnCallApiUpdateOnCallEscalationPolicyRequest {
   /**
    * The ID of the escalation policy
@@ -5459,6 +7068,18 @@ export interface OnCallApiUpdateUserNotificationRuleRequest {
   include?: string;
 }
 
+export interface OnCallApiValidateOnCallConfigurationPoliciesRequest {
+  /**
+   * @type ConfigurationPolicyValidationRequest
+   */
+  body: ConfigurationPolicyValidationRequest;
+  /**
+   * Comma-separated list of included relationships to be returned. Allowed values: `teams`.
+   * @type string
+   */
+  include?: string;
+}
+
 export class OnCallApi {
   private requestFactory: OnCallApiRequestFactory;
   private responseProcessor: OnCallApiResponseProcessor;
@@ -5474,6 +7095,32 @@ export class OnCallApi {
       requestFactory || new OnCallApiRequestFactory(configuration);
     this.responseProcessor =
       responseProcessor || new OnCallApiResponseProcessor(configuration);
+  }
+
+  /**
+   * Create a configuration policy. Responders on the policy's teams, or on every team with routing rules when no teams are set, must keep a notification rule that satisfies the policy's scope.
+   * Returns `400` when the organization has reached its configuration policy limit.
+   * @param param The request object
+   */
+  public createOnCallConfigurationPolicy(
+    param: OnCallApiCreateOnCallConfigurationPolicyRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPolicyResponse> {
+    const requestContextPromise =
+      this.requestFactory.createOnCallConfigurationPolicy(
+        param.body,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createOnCallConfigurationPolicy(
+            responseContext
+          );
+        });
+    });
   }
 
   /**
@@ -5623,6 +7270,30 @@ export class OnCallApi {
   }
 
   /**
+   * Delete a configuration policy.
+   * @param param The request object
+   */
+  public deleteOnCallConfigurationPolicy(
+    param: OnCallApiDeleteOnCallConfigurationPolicyRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteOnCallConfigurationPolicy(
+        param.policyId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteOnCallConfigurationPolicy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete an On-Call escalation policy
    * @param param The request object
    */
@@ -5730,6 +7401,31 @@ export class OnCallApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteUserNotificationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get a configuration policy, with its compliance score as of its last evaluation.
+   * @param param The request object
+   */
+  public getOnCallConfigurationPolicy(
+    param: OnCallApiGetOnCallConfigurationPolicyRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPolicyResponse> {
+    const requestContextPromise =
+      this.requestFactory.getOnCallConfigurationPolicy(
+        param.policyId,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getOnCallConfigurationPolicy(
             responseContext
           );
         });
@@ -5971,6 +7667,59 @@ export class OnCallApi {
   }
 
   /**
+   * List the configuration policies in the organization, with each policy's compliance score as of its last evaluation.
+   * Returns `403` until configuration policies are enabled for the organization.
+   * @param param The request object
+   */
+  public listOnCallConfigurationPolicies(
+    param: OnCallApiListOnCallConfigurationPoliciesRequest = {},
+    options?: Configuration
+  ): Promise<ConfigurationPoliciesResponse> {
+    const requestContextPromise =
+      this.requestFactory.listOnCallConfigurationPolicies(
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOnCallConfigurationPolicies(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List the responders who don't comply with a configuration policy, grouped by user or by team, as of the policy's last evaluation.
+   * @param param The request object
+   */
+  public listOnCallConfigurationPolicyViolations(
+    param: OnCallApiListOnCallConfigurationPolicyViolationsRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPolicyViolationGroupsResponse> {
+    const requestContextPromise =
+      this.requestFactory.listOnCallConfigurationPolicyViolations(
+        param.policyId,
+        param.groupBy,
+        param.filterTeamIds,
+        param.pageSize,
+        param.pageNumber,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOnCallConfigurationPolicyViolations(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Retrieve a paginated list of On-Call escalation policies, sorted by name.
    * @param param The request object
    */
@@ -6204,6 +7953,56 @@ export class OnCallApi {
   }
 
   /**
+   * List the configuration policies that apply to a user, with whether the user's current notification rules comply with each one.
+   * @param param The request object
+   */
+  public listOnCallUserConfigurationPolicies(
+    param: OnCallApiListOnCallUserConfigurationPoliciesRequest,
+    options?: Configuration
+  ): Promise<UserConfigurationPoliciesResponse> {
+    const requestContextPromise =
+      this.requestFactory.listOnCallUserConfigurationPolicies(
+        param.userId,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOnCallUserConfigurationPolicies(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List the configuration policies a user violates as of each policy's last evaluation.
+   * @param param The request object
+   */
+  public listOnCallUserConfigurationPolicyViolations(
+    param: OnCallApiListOnCallUserConfigurationPolicyViolationsRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPoliciesResponse> {
+    const requestContextPromise =
+      this.requestFactory.listOnCallUserConfigurationPolicyViolations(
+        param.userId,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listOnCallUserConfigurationPolicyViolations(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Retrieve a list of overrides for the specified On-Call schedule within a given time range.
    * @param param The request object
    */
@@ -6345,6 +8144,32 @@ export class OnCallApi {
   }
 
   /**
+   * Replace a configuration policy. Every attribute must be sent. When `data.id` is set, it must match `policy_id`.
+   * @param param The request object
+   */
+  public updateOnCallConfigurationPolicy(
+    param: OnCallApiUpdateOnCallConfigurationPolicyRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPolicyResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateOnCallConfigurationPolicy(
+        param.policyId,
+        param.body,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateOnCallConfigurationPolicy(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Update an On-Call escalation policy
    * @param param The request object
    */
@@ -6414,6 +8239,32 @@ export class OnCallApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateUserNotificationRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Check a pending change to the caller's own notification rules against the configuration policies that apply to the caller, without saving it.
+   * This endpoint never blocks: it returns `200` with the enforced policies the change would break in `data` and the suggested ones in `meta.unenforced_policies`.
+   * @param param The request object
+   */
+  public validateOnCallConfigurationPolicies(
+    param: OnCallApiValidateOnCallConfigurationPoliciesRequest,
+    options?: Configuration
+  ): Promise<ConfigurationPolicyValidationResponse> {
+    const requestContextPromise =
+      this.requestFactory.validateOnCallConfigurationPolicies(
+        param.body,
+        param.include,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.validateOnCallConfigurationPolicies(
             responseContext
           );
         });
