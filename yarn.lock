@@ -4297,9 +4297,9 @@ path-parse@^1.0.7:
   integrity sha512-LDJzPVEEEPR+y48z93A0Ed0yXb8pAByGWo/k5YYdYgpY2/2EsOsksJrq7lOHxryrVOn1ejG6oAp8ahvOIQD8sw==
 
 path-to-regexp@0.1.10, path-to-regexp@>=0.1.13, path-to-regexp@^0.1.2:
-  version "9.0.0"
-  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-9.0.0.tgz#f6b516e6b5dbfbe9034a6fc1289bc687b26b70c7"
-  integrity sha512-kfo5HIFCfEH24bcHSWEFIfrwiCsm/DXR+j1fc0696VIdWkICdAcKH2LxRClvz5HQcG4iCQpb4qBZ7pttGPG/dA==
+  version "9.0.1"
+  resolved "https://registry.yarnpkg.com/path-to-regexp/-/path-to-regexp-9.0.1.tgz#e59d139be59a5912a2fc7cd77222a396e837f172"
+  integrity sha512-chr6hUVY0v3a2i2VfLvSNuMYXG31fKOc/eTay7y1JqemLvtnHhCY7l6VoF83Q6OZOHajiEOD+P68nn5myU0R7g==
 
 path-type@^4.0.0:
   version "4.0.0"
