@@ -4485,6 +4485,12 @@ import { MetricNotebookAsset } from "./MetricNotebookAsset";
 import { MetricOrigin } from "./MetricOrigin";
 import { MetricPaginationMeta } from "./MetricPaginationMeta";
 import { MetricPayload } from "./MetricPayload";
+import { MetricPercentileAggregationRequest } from "./MetricPercentileAggregationRequest";
+import { MetricPercentileAggregationRequestAttributes } from "./MetricPercentileAggregationRequestAttributes";
+import { MetricPercentileAggregationRequestData } from "./MetricPercentileAggregationRequestData";
+import { MetricPercentileAggregationResponse } from "./MetricPercentileAggregationResponse";
+import { MetricPercentileAggregationResponseAttributes } from "./MetricPercentileAggregationResponseAttributes";
+import { MetricPercentileAggregationResponseData } from "./MetricPercentileAggregationResponseData";
 import { MetricPoint } from "./MetricPoint";
 import { MetricRelationships } from "./MetricRelationships";
 import { MetricResource } from "./MetricResource";
@@ -10661,6 +10667,7 @@ const enumsMap: { [key: string]: any[] } = {
   MetricMetadataType: ["metric_metadata"],
   MetricMonitorType: ["monitors"],
   MetricNotebookType: ["notebooks"],
+  MetricPercentileAggregationType: ["percentile_aggregations"],
   MetricSLOType: ["slos"],
   MetricServerFilteringEntryType: [
     "metric_server_filtering_metric_names",
@@ -18721,6 +18728,16 @@ const typeMap: { [index: string]: any } = {
   MetricOrigin: MetricOrigin,
   MetricPaginationMeta: MetricPaginationMeta,
   MetricPayload: MetricPayload,
+  MetricPercentileAggregationRequest: MetricPercentileAggregationRequest,
+  MetricPercentileAggregationRequestAttributes:
+    MetricPercentileAggregationRequestAttributes,
+  MetricPercentileAggregationRequestData:
+    MetricPercentileAggregationRequestData,
+  MetricPercentileAggregationResponse: MetricPercentileAggregationResponse,
+  MetricPercentileAggregationResponseAttributes:
+    MetricPercentileAggregationResponseAttributes,
+  MetricPercentileAggregationResponseData:
+    MetricPercentileAggregationResponseData,
   MetricPoint: MetricPoint,
   MetricRelationships: MetricRelationships,
   MetricResource: MetricResource,

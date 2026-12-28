@@ -30,6 +30,8 @@ import { MetricContentEncoding } from "../models/MetricContentEncoding";
 import { MetricEstimateResponse } from "../models/MetricEstimateResponse";
 import { MetricMetadataListResponse } from "../models/MetricMetadataListResponse";
 import { MetricPayload } from "../models/MetricPayload";
+import { MetricPercentileAggregationRequest } from "../models/MetricPercentileAggregationRequest";
+import { MetricPercentileAggregationResponse } from "../models/MetricPercentileAggregationResponse";
 import { MetricsAndMetricTagConfigurations } from "../models/MetricsAndMetricTagConfigurations";
 import { MetricsAndMetricTagConfigurationsResponse } from "../models/MetricsAndMetricTagConfigurationsResponse";
 import { MetricSuggestedTagsAndAggregationsResponse } from "../models/MetricSuggestedTagsAndAggregationsResponse";
@@ -482,6 +484,48 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async deleteMetricPercentileAggregations(
+    metricName: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'metricName' is not null or undefined
+    if (metricName === null || metricName === undefined) {
+      throw new RequiredError(
+        "metricName",
+        "deleteMetricPercentileAggregations"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/metrics/{metric_name}/percentile-aggregations".replace(
+        "{metric_name}",
+        encodeURIComponent(String(metricName))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.deleteMetricPercentileAggregations")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+    ]);
+
+    return requestContext;
+  }
+
   public async deleteTagAggregationRule(
     id: string,
     _options?: Configuration
@@ -820,6 +864,45 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
       "apiKeyAuth",
       "appKeyAuth",
       "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getMetricPercentileAggregations(
+    metricName: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'metricName' is not null or undefined
+    if (metricName === null || metricName === undefined) {
+      throw new RequiredError("metricName", "getMetricPercentileAggregations");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/metrics/{metric_name}/percentile-aggregations".replace(
+        "{metric_name}",
+        encodeURIComponent(String(metricName))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.getMetricPercentileAggregations")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
     ]);
 
     return requestContext;
@@ -2043,6 +2126,70 @@ export class MetricsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateMetricPercentileAggregations(
+    metricName: string,
+    body: MetricPercentileAggregationRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'metricName' is not null or undefined
+    if (metricName === null || metricName === undefined) {
+      throw new RequiredError(
+        "metricName",
+        "updateMetricPercentileAggregations"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateMetricPercentileAggregations");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/metrics/{metric_name}/percentile-aggregations".replace(
+        "{metric_name}",
+        encodeURIComponent(String(metricName))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.MetricsApi.updateMetricPercentileAggregations")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "MetricPercentileAggregationRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateTagAggregationRule(
     id: string,
     body: MetricTagAggregationRuleUpdateRequest,
@@ -2987,6 +3134,84 @@ export class MetricsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to deleteMetricPercentileAggregations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteMetricPercentileAggregations(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to deleteTagAggregationRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3530,6 +3755,110 @@ export class MetricsApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as HistoricalMetricsConfigurationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getMetricPercentileAggregations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getMetricPercentileAggregations(
+    response: ResponseContext
+  ): Promise<MetricPercentileAggregationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricPercentileAggregationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricPercentileAggregationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricPercentileAggregationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricPercentileAggregationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricPercentileAggregationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricPercentileAggregationResponse;
       return body;
     }
 
@@ -5485,6 +5814,110 @@ export class MetricsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateMetricPercentileAggregations
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateMetricPercentileAggregations(
+    response: ResponseContext
+  ): Promise<MetricPercentileAggregationResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MetricPercentileAggregationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricPercentileAggregationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricPercentileAggregationResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MetricPercentileAggregationResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "MetricPercentileAggregationResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as MetricPercentileAggregationResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateTagAggregationRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -5919,6 +6352,14 @@ export interface MetricsApiDeleteHistoricalMetricsConfigurationRequest {
   metricName: string;
 }
 
+export interface MetricsApiDeleteMetricPercentileAggregationsRequest {
+  /**
+   * The name of the metric.
+   * @type string
+   */
+  metricName: string;
+}
+
 export interface MetricsApiDeleteTagAggregationRuleRequest {
   /**
    * Tag aggregation rule ID.
@@ -6000,6 +6441,14 @@ export interface MetricsApiGetDerivedMetricRequest {
 }
 
 export interface MetricsApiGetHistoricalMetricsConfigurationRequest {
+  /**
+   * The name of the metric.
+   * @type string
+   */
+  metricName: string;
+}
+
+export interface MetricsApiGetMetricPercentileAggregationsRequest {
   /**
    * The name of the metric.
    * @type string
@@ -6382,6 +6831,18 @@ export interface MetricsApiUpdateDerivedMetricRequest {
   body: DerivedMetricCreateRequest;
 }
 
+export interface MetricsApiUpdateMetricPercentileAggregationsRequest {
+  /**
+   * The name of the metric.
+   * @type string
+   */
+  metricName: string;
+  /**
+   * @type MetricPercentileAggregationRequest
+   */
+  body: MetricPercentileAggregationRequest;
+}
+
 export interface MetricsApiUpdateTagAggregationRuleRequest {
   /**
    * Tag aggregation rule ID.
@@ -6658,6 +7119,45 @@ export class MetricsApi {
   }
 
   /**
+   * Disable percentile aggregations for one metric without deleting the metric or its tag
+   * configuration. Existing tag keys, allow-list or deny-list mode, and tag indexing rule
+   * ownership are preserved. A tag configuration is not required or created.
+   *
+   * Returns `204 No Content` with an empty response body when disabling succeeds, when
+   * percentiles are already disabled, when the metric or its distribution aggregation
+   * configuration is missing or deleted, or when the metric is no longer a distribution metric.
+   * Unlike PUT with `enabled: false`, DELETE treats a non-distribution metric as a successful
+   * no-op. Derived and other ineligible distribution metrics are still rejected with `400 Bad Request`;
+   * other failures are not treated as successful cleanup.
+   *
+   * Subsequent GET requests are eventually consistent and can temporarily contain the previous setting.
+   * Errors use an `errors` array of strings.
+   * Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+   * Grant `metric_percentiles_write` alone for least-privilege percentile management
+   * without metric tag write access.
+   * @param param The request object
+   */
+  public deleteMetricPercentileAggregations(
+    param: MetricsApiDeleteMetricPercentileAggregationsRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteMetricPercentileAggregations(
+        param.metricName,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteMetricPercentileAggregations(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Delete one tag aggregation rule.
    * @param param The request object
    */
@@ -6832,6 +7332,40 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.getHistoricalMetricsConfiguration(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the percentile aggregation setting for one distribution metric.
+   * A tag configuration is not required. A distribution metric with disabled percentile
+   * aggregations returns `200 OK` with `enabled: false`, not `404 Not Found`.
+   *
+   * Returns `404 Not Found` if the metric or its distribution aggregation configuration is
+   * missing or deleted, or if the metric is no longer a distribution metric.
+   * Reads are eventually consistent: after a PUT or DELETE, this response can temporarily
+   * contain the previous setting.
+   *
+   * Errors use an `errors` array of strings.
+   * Requires the `metrics_read` permission.
+   * @param param The request object
+   */
+  public getMetricPercentileAggregations(
+    param: MetricsApiGetMetricPercentileAggregationsRequest,
+    options?: Configuration
+  ): Promise<MetricPercentileAggregationResponse> {
+    const requestContextPromise =
+      this.requestFactory.getMetricPercentileAggregations(
+        param.metricName,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getMetricPercentileAggregations(
             responseContext
           );
         });
@@ -7566,6 +8100,47 @@ export class MetricsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateDerivedMetric(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Enable or disable percentile aggregations for one existing distribution metric.
+   * Set the required `enabled` attribute to `true` to enable them or `false` to disable them.
+   * A tag configuration is not required or created. Existing tag keys, allow-list or deny-list
+   * mode, and tag indexing rule ownership are preserved.
+   *
+   * Standard and integration distribution metrics are supported. Non-distribution metrics,
+   * derived metrics, and other metrics ineligible for percentile configuration are rejected
+   * with `400 Bad Request`.
+   * A missing metric or distribution aggregation configuration returns `404 Not Found`.
+   * These checks also apply when `enabled` is `false`; use DELETE for idempotent cleanup.
+   *
+   * A successful response contains the committed setting. Subsequent GET requests are
+   * eventually consistent and can temporarily contain the previous setting.
+   * Errors use an `errors` array of strings.
+   * Requires either the `metric_percentiles_write` or `metric_tags_write` permission.
+   * Grant `metric_percentiles_write` alone for least-privilege percentile management
+   * without metric tag write access.
+   * @param param The request object
+   */
+  public updateMetricPercentileAggregations(
+    param: MetricsApiUpdateMetricPercentileAggregationsRequest,
+    options?: Configuration
+  ): Promise<MetricPercentileAggregationResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateMetricPercentileAggregations(
+        param.metricName,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateMetricPercentileAggregations(
+            responseContext
+          );
         });
     });
   }
