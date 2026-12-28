@@ -2535,6 +2535,9 @@ import { ExperimentsMetricCollectionV2DTODataAttributes } from "./ExperimentsMet
 import { ExperimentsMetricCollectionV2DTODataAttributesMetricsItems } from "./ExperimentsMetricCollectionV2DTODataAttributesMetricsItems";
 import { ExperimentsMetricPropertyFilter } from "./ExperimentsMetricPropertyFilter";
 import { ExperimentsMetricSQLModelPropertyInput } from "./ExperimentsMetricSQLModelPropertyInput";
+import { ExperimentsMetricSQLModelPropertyValueV2DTOArray } from "./ExperimentsMetricSQLModelPropertyValueV2DTOArray";
+import { ExperimentsMetricSQLModelPropertyValueV2DTOData } from "./ExperimentsMetricSQLModelPropertyValueV2DTOData";
+import { ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes } from "./ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes";
 import { ExperimentsMetricSQLModelV2DTO } from "./ExperimentsMetricSQLModelV2DTO";
 import { ExperimentsMetricSQLModelV2DTOArray } from "./ExperimentsMetricSQLModelV2DTOArray";
 import { ExperimentsMetricSQLModelV2DTOData } from "./ExperimentsMetricSQLModelV2DTOData";
@@ -9705,6 +9708,9 @@ const enumsMap: { [key: string]: any[] } = {
     "<=",
   ],
   ExperimentsMeasureRangeFilterInputOperation: ["BETWEEN"],
+  ExperimentsMetricSQLModelPropertyValueV2DTODataType: [
+    "metric-sql-model-property-values",
+  ],
   ExperimentsMetricV2DTODataAttributesDataSourceType: [
     "DATADOG",
     "DATADOG_REFERENCE_TABLE",
@@ -16378,6 +16384,12 @@ const typeMap: { [index: string]: any } = {
   ExperimentsMetricPropertyFilter: ExperimentsMetricPropertyFilter,
   ExperimentsMetricSQLModelPropertyInput:
     ExperimentsMetricSQLModelPropertyInput,
+  ExperimentsMetricSQLModelPropertyValueV2DTOArray:
+    ExperimentsMetricSQLModelPropertyValueV2DTOArray,
+  ExperimentsMetricSQLModelPropertyValueV2DTOData:
+    ExperimentsMetricSQLModelPropertyValueV2DTOData,
+  ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes:
+    ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes,
   ExperimentsMetricSQLModelV2DTO: ExperimentsMetricSQLModelV2DTO,
   ExperimentsMetricSQLModelV2DTOArray: ExperimentsMetricSQLModelV2DTOArray,
   ExperimentsMetricSQLModelV2DTOData: ExperimentsMetricSQLModelV2DTOData,

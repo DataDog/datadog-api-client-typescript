@@ -952,6 +952,7 @@ export {
   ExperimentsApiListHoldoutExperimentsRequest,
   ExperimentsApiListHoldoutsRequest,
   ExperimentsApiListMetricCollectionsRequest,
+  ExperimentsApiListMetricSQLModelPropertyValuesRequest,
   ExperimentsApiListMetricSQLModelsRequest,
   ExperimentsApiListMetricsRequest,
   ExperimentsApiListSubjectTypesRequest,
@@ -5899,6 +5900,10 @@ export { ExperimentsMetricCollectionV2DTODataAttributes } from "./models/Experim
 export { ExperimentsMetricCollectionV2DTODataAttributesMetricsItems } from "./models/ExperimentsMetricCollectionV2DTODataAttributesMetricsItems";
 export { ExperimentsMetricPropertyFilter } from "./models/ExperimentsMetricPropertyFilter";
 export { ExperimentsMetricSQLModelPropertyInput } from "./models/ExperimentsMetricSQLModelPropertyInput";
+export { ExperimentsMetricSQLModelPropertyValueV2DTOArray } from "./models/ExperimentsMetricSQLModelPropertyValueV2DTOArray";
+export { ExperimentsMetricSQLModelPropertyValueV2DTOData } from "./models/ExperimentsMetricSQLModelPropertyValueV2DTOData";
+export { ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes } from "./models/ExperimentsMetricSQLModelPropertyValueV2DTODataAttributes";
+export { ExperimentsMetricSQLModelPropertyValueV2DTODataType } from "./models/ExperimentsMetricSQLModelPropertyValueV2DTODataType";
 export { ExperimentsMetricSQLModelV2DTO } from "./models/ExperimentsMetricSQLModelV2DTO";
 export { ExperimentsMetricSQLModelV2DTOArray } from "./models/ExperimentsMetricSQLModelV2DTOArray";
 export { ExperimentsMetricSQLModelV2DTOData } from "./models/ExperimentsMetricSQLModelV2DTOData";
