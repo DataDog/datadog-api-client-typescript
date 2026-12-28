@@ -22071,6 +22071,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "number",
             "format": "int32",
             },
+        "includeFields": {
+            "type": "Array<string>",
+            "format": "",
+            },
         "operationResponseType": "SpansListResponse",
     },
     "v2.ListSpans": {

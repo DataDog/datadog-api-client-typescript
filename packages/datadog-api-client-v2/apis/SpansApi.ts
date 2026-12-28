@@ -132,6 +132,7 @@ export class SpansApiRequestFactory extends BaseAPIRequestFactory {
     sort?: SpansSort,
     pageCursor?: string,
     pageLimit?: number,
+    includeFields?: Array<string>,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -192,6 +193,13 @@ export class SpansApiRequestFactory extends BaseAPIRequestFactory {
         "page[limit]",
         ObjectSerializer.serialize(pageLimit, "number", "int32"),
         ""
+      );
+    }
+    if (includeFields !== undefined) {
+      requestContext.setQueryParam(
+        "include_fields",
+        ObjectSerializer.serialize(includeFields, "Array<string>", ""),
+        "multi"
       );
     }
 
@@ -533,6 +541,17 @@ export interface SpansApiListSpansGetRequest {
    * @type number
    */
   pageLimit?: number;
+  /**
+   * Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+   * paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+   * Selecting a parent such as `error` or `http` returns its whole object.
+   * The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+   * `resource_name`, `status`, and timestamps are always returned.
+   * When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+   * Values may be passed as repeated query parameters or as a single comma-separated value.
+   * @type Array<string>
+   */
+  includeFields?: Array<string>;
 }
 
 export class SpansApi {
@@ -692,6 +711,7 @@ export class SpansApi {
       param.sort,
       param.pageCursor,
       param.pageLimit,
+      param.includeFields,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -723,6 +743,7 @@ export class SpansApi {
         param.sort,
         param.pageCursor,
         param.pageLimit,
+        param.includeFields,
         options
       );
       const responseContext = await this.configuration.httpApi.send(
