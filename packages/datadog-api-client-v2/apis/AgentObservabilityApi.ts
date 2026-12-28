@@ -41,6 +41,11 @@ import { LLMObsCreatePromptVersionRequest } from "../models/LLMObsCreatePromptVe
 import { LLMObsCustomEvalConfigListResponse } from "../models/LLMObsCustomEvalConfigListResponse";
 import { LLMObsCustomEvalConfigResponse } from "../models/LLMObsCustomEvalConfigResponse";
 import { LLMObsCustomEvalConfigUpdateRequest } from "../models/LLMObsCustomEvalConfigUpdateRequest";
+import { LLMObsCustomPricingCatalogResponse } from "../models/LLMObsCustomPricingCatalogResponse";
+import { LLMObsCustomPricingRuleCreateRequest } from "../models/LLMObsCustomPricingRuleCreateRequest";
+import { LLMObsCustomPricingRuleResponse } from "../models/LLMObsCustomPricingRuleResponse";
+import { LLMObsCustomPricingRulesResponse } from "../models/LLMObsCustomPricingRulesResponse";
+import { LLMObsCustomPricingRuleUpdateRequest } from "../models/LLMObsCustomPricingRuleUpdateRequest";
 import { LLMObsDatasetBatchUpdateRequest } from "../models/LLMObsDatasetBatchUpdateRequest";
 import { LLMObsDatasetCloneRequest } from "../models/LLMObsDatasetCloneRequest";
 import { LLMObsDatasetDraftStateResponse } from "../models/LLMObsDatasetDraftStateResponse";
@@ -386,6 +391,65 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
       ObjectSerializer.serialize(
         body,
         "LLMObsAnnotationQueueInteractionsRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createLLMObsCustomPricingRule(
+    body: LLMObsCustomPricingRuleCreateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createLLMObsCustomPricingRule'");
+    if (!_config.unstableOperations["v2.createLLMObsCustomPricingRule"]) {
+      throw new Error(
+        "Unstable operation 'createLLMObsCustomPricingRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createLLMObsCustomPricingRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AgentObservabilityApi.createLLMObsCustomPricingRule")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "LLMObsCustomPricingRuleCreateRequest",
         ""
       ),
       contentType,
@@ -1038,6 +1102,53 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     // Make Request Context
     const requestContext = _config
       .getServer("v2.AgentObservabilityApi.deleteLLMObsCustomEvalConfig")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteLLMObsCustomPricingRule(
+    ruleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteLLMObsCustomPricingRule'");
+    if (!_config.unstableOperations["v2.deleteLLMObsCustomPricingRule"]) {
+      throw new Error(
+        "Unstable operation 'deleteLLMObsCustomPricingRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "deleteLLMObsCustomPricingRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AgentObservabilityApi.deleteLLMObsCustomPricingRule")
       .makeRequestContext(localVarPath, HttpMethod.DELETE);
     requestContext.setHeaderParam("Accept", "*/*");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -1938,6 +2049,114 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     // Make Request Context
     const requestContext = _config
       .getServer("v2.AgentObservabilityApi.listLLMObsCustomEvalConfigs")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listLLMObsCustomPricingCatalog(
+    providerId?: string,
+    modelId?: string,
+    pageCursor?: string,
+    pageLimit?: Int64Input,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listLLMObsCustomPricingCatalog'");
+    if (!_config.unstableOperations["v2.listLLMObsCustomPricingCatalog"]) {
+      throw new Error(
+        "Unstable operation 'listLLMObsCustomPricingCatalog' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/llm-obs/v1/custom-pricing/catalog";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AgentObservabilityApi.listLLMObsCustomPricingCatalog")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (providerId !== undefined) {
+      requestContext.setQueryParam(
+        "provider_id",
+        ObjectSerializer.serialize(providerId, "string", ""),
+        ""
+      );
+    }
+    if (modelId !== undefined) {
+      requestContext.setQueryParam(
+        "model_id",
+        ObjectSerializer.serialize(modelId, "string", ""),
+        ""
+      );
+    }
+    if (pageCursor !== undefined) {
+      requestContext.setQueryParam(
+        "page[cursor]",
+        ObjectSerializer.serialize(pageCursor, "string", ""),
+        ""
+      );
+    }
+    if (pageLimit !== undefined) {
+      requestContext.setQueryParam(
+        "page[limit]",
+        ObjectSerializer.serialize(pageLimit, "number", "int64"),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listLLMObsCustomPricingRules(
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listLLMObsCustomPricingRules'");
+    if (!_config.unstableOperations["v2.listLLMObsCustomPricingRules"]) {
+      throw new Error(
+        "Unstable operation 'listLLMObsCustomPricingRules' is disabled"
+      );
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/llm-obs/v1/custom-pricing/rules";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AgentObservabilityApi.listLLMObsCustomPricingRules")
       .makeRequestContext(localVarPath, HttpMethod.GET);
     requestContext.setHeaderParam("Accept", "application/json");
     requestContext.setHttpConfig(_config.httpConfig);
@@ -3603,6 +3822,75 @@ export class AgentObservabilityApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateLLMObsCustomPricingRule(
+    ruleId: string,
+    body: LLMObsCustomPricingRuleUpdateRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'updateLLMObsCustomPricingRule'");
+    if (!_config.unstableOperations["v2.updateLLMObsCustomPricingRule"]) {
+      throw new Error(
+        "Unstable operation 'updateLLMObsCustomPricingRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "updateLLMObsCustomPricingRule");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateLLMObsCustomPricingRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/llm-obs/v1/custom-pricing/rules/{rule_id}".replace(
+        "{rule_id}",
+        encodeURIComponent(String(ruleId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.AgentObservabilityApi.updateLLMObsCustomPricingRule")
+      .makeRequestContext(localVarPath, HttpMethod.PATCH);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "LLMObsCustomPricingRuleUpdateRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateLLMObsDataset(
     projectId: string,
     datasetId: string,
@@ -4582,6 +4870,91 @@ export class AgentObservabilityApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createLLMObsCustomPricingRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createLLMObsCustomPricingRule(
+    response: ResponseContext
+  ): Promise<LLMObsCustomPricingRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: LLMObsCustomPricingRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 413 ||
+      response.httpStatusCode === 422 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LLMObsCustomPricingRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to createLLMObsDataset
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -5430,6 +5803,66 @@ export class AgentObservabilityApiResponseProcessor {
     }
     if (
       response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteLLMObsCustomPricingRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteLLMObsCustomPricingRule(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
       response.httpStatusCode === 401 ||
       response.httpStatusCode === 403 ||
       response.httpStatusCode === 404 ||
@@ -6908,6 +7341,169 @@ export class AgentObservabilityApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as LLMObsCustomEvalConfigListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listLLMObsCustomPricingCatalog
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listLLMObsCustomPricingCatalog(
+    response: ResponseContext
+  ): Promise<LLMObsCustomPricingCatalogResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: LLMObsCustomPricingCatalogResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingCatalogResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingCatalogResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LLMObsCustomPricingCatalogResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingCatalogResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingCatalogResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listLLMObsCustomPricingRules
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listLLMObsCustomPricingRules(
+    response: ResponseContext
+  ): Promise<LLMObsCustomPricingRulesResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: LLMObsCustomPricingRulesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRulesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRulesResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LLMObsCustomPricingRulesResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRulesResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRulesResponse;
       return body;
     }
 
@@ -9231,6 +9827,90 @@ export class AgentObservabilityApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateLLMObsCustomPricingRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateLLMObsCustomPricingRule(
+    response: ResponseContext
+  ): Promise<LLMObsCustomPricingRuleResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: LLMObsCustomPricingRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRuleResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 413 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LLMObsCustomPricingRuleResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "LLMObsCustomPricingRuleResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as LLMObsCustomPricingRuleResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateLLMObsDataset
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -10006,6 +10686,14 @@ export interface AgentObservabilityApiCreateLLMObsAnnotationQueueInteractionsReq
   body: LLMObsAnnotationQueueInteractionsRequest;
 }
 
+export interface AgentObservabilityApiCreateLLMObsCustomPricingRuleRequest {
+  /**
+   * Custom pricing rule to create.
+   * @type LLMObsCustomPricingRuleCreateRequest
+   */
+  body: LLMObsCustomPricingRuleCreateRequest;
+}
+
 export interface AgentObservabilityApiCreateLLMObsDatasetRequest {
   /**
    * The ID of the Agent Observability project.
@@ -10145,6 +10833,15 @@ export interface AgentObservabilityApiDeleteLLMObsCustomEvalConfigRequest {
    * @type string
    */
   evalName: string;
+}
+
+export interface AgentObservabilityApiDeleteLLMObsCustomPricingRuleRequest {
+  /**
+   * The ID of the custom pricing rule. An ID that is not a UUID returns `404`,
+   * the same as a rule that does not exist.
+   * @type string
+   */
+  ruleId: string;
 }
 
 export interface AgentObservabilityApiDeleteLLMObsDatasetRecordsRequest {
@@ -10356,6 +11053,31 @@ export interface AgentObservabilityApiListLLMObsAnnotationQueuesRequest {
    * @type Array<string>
    */
   queueIds?: Array<string>;
+}
+
+export interface AgentObservabilityApiListLLMObsCustomPricingCatalogRequest {
+  /**
+   * Provider to search, such as `openai`.
+   * @type string
+   */
+  providerId?: string;
+  /**
+   * Model to search for. Uses fuzzy matching against catalog model IDs.
+   * @type string
+   */
+  modelId?: string;
+  /**
+   * Cursor from `meta.after` of the previous page. A malformed cursor returns `400`.
+   * @type string
+   */
+  pageCursor?: string;
+  /**
+   * Maximum number of models to return. Values above 100 are capped at 100.
+   * If not set, a search returns 25 models, and a request with neither `provider_id`
+   * nor `model_id` returns the whole catalog in one page.
+   * @type Int64Input
+   */
+  pageLimit?: Int64Input;
 }
 
 export interface AgentObservabilityApiListLLMObsDatasetRecordsRequest {
@@ -10823,6 +11545,20 @@ export interface AgentObservabilityApiUpdateLLMObsCustomEvalConfigRequest {
   body: LLMObsCustomEvalConfigUpdateRequest;
 }
 
+export interface AgentObservabilityApiUpdateLLMObsCustomPricingRuleRequest {
+  /**
+   * The ID of the custom pricing rule. An ID that is not a UUID returns `404`,
+   * the same as a rule that does not exist.
+   * @type string
+   */
+  ruleId: string;
+  /**
+   * Fields to change on the custom pricing rule.
+   * @type LLMObsCustomPricingRuleUpdateRequest
+   */
+  body: LLMObsCustomPricingRuleUpdateRequest;
+}
+
 export interface AgentObservabilityApiUpdateLLMObsDatasetRequest {
   /**
    * The ID of the Agent Observability project.
@@ -11125,6 +11861,42 @@ export class AgentObservabilityApi {
   }
 
   /**
+   * Create a custom pricing rule. The required fields depend on `rule_type`:
+   *
+   * - `multiplier_for_model`: `provider_id`, `model_id`, and `multiplier`.
+   * - `multiplier_for_provider`: `provider_id` and `multiplier`. `model_id` must not be set.
+   * - `custom_catalog_rates`: `provider_id`, `model_id`, and at least one rate or tier.
+   * - `custom_model`: `provider_id`, `model_id`, `non_cached_input_mtok`, and `output_mtok`.
+   *
+   * Provider and model IDs are stored lowercase and match catalog IDs regardless of case.
+   * Catalog rules must name a provider or model in the public pricing catalog. An organization
+   * can have one rule per provider, model, and service tier, one `multiplier_for_provider` rule
+   * per provider, and at most 500 rules. Request bodies are limited to 64 KiB.
+   *
+   * The response can include `warnings`. For example, a `custom_model` rule whose model the
+   * catalog already prices under another ID replaces that price, and a `custom_catalog_rates`
+   * rule that sets base input or output rates without `extra_tiers` on a model with public
+   * long-context tiers also applies those rates to long-context spans.
+   * @param param The request object
+   */
+  public createLLMObsCustomPricingRule(
+    param: AgentObservabilityApiCreateLLMObsCustomPricingRuleRequest,
+    options?: Configuration
+  ): Promise<LLMObsCustomPricingRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.createLLMObsCustomPricingRule(param.body, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createLLMObsCustomPricingRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Create a new Agent Observability dataset within the specified project.
    * @param param The request object
    */
@@ -11399,6 +12171,28 @@ export class AgentObservabilityApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.deleteLLMObsCustomEvalConfig(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Delete a custom pricing rule. After the rule is deleted, spans are priced at the next matching rule or
+   * the public rate.
+   * @param param The request object
+   */
+  public deleteLLMObsCustomPricingRule(
+    param: AgentObservabilityApiDeleteLLMObsCustomPricingRuleRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.deleteLLMObsCustomPricingRule(param.ruleId, options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteLLMObsCustomPricingRule(
             responseContext
           );
         });
@@ -11904,6 +12698,63 @@ export class AgentObservabilityApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listLLMObsCustomEvalConfigs(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Search the public pricing catalog for models that a custom pricing rule can name, joined
+   * with the organization's rules. Each model includes its public pricing tiers, the
+   * organization's `custom_catalog_rates` or `multiplier_for_model` rule for it (`model_rule`),
+   * and the organization's `multiplier_for_provider` rule for its provider (`provider_rule`).
+   *
+   * Set `provider_id`, `model_id`, or both to search. `model_id` is a fuzzy query, and
+   * `provider_id` scopes the search to that provider. With neither set, the whole catalog is
+   * listed. Results are paginated with `page[cursor]` and `page[limit]`.
+   * @param param The request object
+   */
+  public listLLMObsCustomPricingCatalog(
+    param: AgentObservabilityApiListLLMObsCustomPricingCatalogRequest = {},
+    options?: Configuration
+  ): Promise<LLMObsCustomPricingCatalogResponse> {
+    const requestContextPromise =
+      this.requestFactory.listLLMObsCustomPricingCatalog(
+        param.providerId,
+        param.modelId,
+        param.pageCursor,
+        param.pageLimit,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listLLMObsCustomPricingCatalog(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * List the organization's custom pricing rules. Custom pricing rules replace or scale the
+   * public model rates that Agent Observability uses to estimate span costs. Each rule includes
+   * its `status`: `unmatched` rules name a provider or model that is no longer in the public
+   * pricing catalog, so no span resolves to them.
+   * @param param The request object
+   */
+  public listLLMObsCustomPricingRules(
+    options?: Configuration
+  ): Promise<LLMObsCustomPricingRulesResponse> {
+    const requestContextPromise =
+      this.requestFactory.listLLMObsCustomPricingRules(options);
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listLLMObsCustomPricingRules(
             responseContext
           );
         });
@@ -12626,6 +13477,34 @@ export class AgentObservabilityApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateLLMObsCustomEvalConfig(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Update a custom pricing rule with a JSON merge patch: a field left out keeps its value, and
+   * `null` clears it. The merged rule is validated the same way as on create.
+   * `rule_type`, `provider_id`, `model_id`, and `service_tier` can't change. To change them,
+   * delete the rule and create a new one. Request bodies are limited to 64 KiB.
+   * @param param The request object
+   */
+  public updateLLMObsCustomPricingRule(
+    param: AgentObservabilityApiUpdateLLMObsCustomPricingRuleRequest,
+    options?: Configuration
+  ): Promise<LLMObsCustomPricingRuleResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateLLMObsCustomPricingRule(
+        param.ruleId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateLLMObsCustomPricingRule(
             responseContext
           );
         });
