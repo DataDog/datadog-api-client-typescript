@@ -13049,6 +13049,69 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IncidentRuleResponse",
     },
+    "v2.ListIncidentStatuses": {
+        "filterIncidentType": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "filterEnabled": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterWithArchived": {
+            "type": "boolean",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "IncidentStatusesResponse",
+    },
+    "v2.CreateIncidentStatus": {
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "IncidentStatusRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentStatusResponse",
+    },
+    "v2.GetIncidentStatus": {
+        "statusId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "IncidentStatusResponse",
+    },
+    "v2.DeleteIncidentStatus": {
+        "statusId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.UpdateIncidentStatus": {
+        "statusId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "IncidentStatusPatchRequest",
+            "format": "",
+            },
+        "operationResponseType": "IncidentStatusResponse",
+    },
     "v2.ListIncidentTypes": {
         "includeDeleted": {
             "type": "boolean",
