@@ -1242,7 +1242,8 @@ export interface UsageMeteringApiGetUsageSummaryRequest {
    */
   endMonth?: Date;
   /**
-   * Include usage summaries for each sub-org.
+   * Include per-organization usage summaries.
+   * Includes the calling organization and its descendants.
    * @type boolean
    */
   includeOrgDetails?: boolean;
@@ -1452,7 +1453,9 @@ export class UsageMeteringApi {
    * [Get available fields for usage summary](https://docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)
    * to enumerate every available key at each response level.
    *
-   * This endpoint is only accessible for [parent-level organizations](https://docs.datadoghq.com/account_management/multi_organization/).
+   * Requires the `usage_read` permission. Returns usage for the calling organization and its
+   * descendants, including when the calling organization is a child organization.
+   * Calling from a child organization does not grant access to its parent or siblings.
    * @param param The request object
    */
   public getUsageSummary(
