@@ -127,6 +127,7 @@ export class APMTraceApiRequestFactory extends BaseAPIRequestFactory {
   public async getTraceByID(
     traceId: string,
     includeFields?: Array<string>,
+    timeHint?: number,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -165,6 +166,13 @@ export class APMTraceApiRequestFactory extends BaseAPIRequestFactory {
         "include_fields",
         ObjectSerializer.serialize(includeFields, "Array<string>", ""),
         "multi"
+      );
+    }
+    if (timeHint !== undefined) {
+      requestContext.setQueryParam(
+        "time_hint",
+        ObjectSerializer.serialize(timeHint, "number", "int32"),
+        ""
       );
     }
 
@@ -423,6 +431,12 @@ export interface APMTraceApiGetTraceByIDRequest {
    * @type Array<string>
    */
   includeFields?: Array<string>;
+  /**
+   * Optional Unix time hint, in seconds, used to optimize the lookup of the trace
+   * in long-term storage.
+   * @type number
+   */
+  timeHint?: number;
 }
 
 export class APMTraceApi {
@@ -491,6 +505,7 @@ export class APMTraceApi {
     const requestContextPromise = this.requestFactory.getTraceByID(
       param.traceId,
       param.includeFields,
+      param.timeHint,
       options
     );
     return requestContextPromise.then((requestContext) => {
