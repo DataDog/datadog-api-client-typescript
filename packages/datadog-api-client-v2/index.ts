@@ -2269,6 +2269,7 @@ export {
   SoftwareCatalogApiListCatalogEntityRequest,
   SoftwareCatalogApiListCatalogKindRequest,
   SoftwareCatalogApiListCatalogRelationRequest,
+  SoftwareCatalogApiUpdateCatalogEntityRequest,
   SoftwareCatalogApiUpsertCatalogEntityRequest,
   SoftwareCatalogApiUpsertCatalogKindRequest,
   SoftwareCatalogApi,
@@ -12904,6 +12905,9 @@ export { UpdateAppVersionNameRequestDataAttributes } from "./models/UpdateAppVer
 export { UpdateCampaignRequest } from "./models/UpdateCampaignRequest";
 export { UpdateCampaignRequestAttributes } from "./models/UpdateCampaignRequestAttributes";
 export { UpdateCampaignRequestData } from "./models/UpdateCampaignRequestData";
+export { UpdateCatalogEntityRequest } from "./models/UpdateCatalogEntityRequest";
+export { UpdateCatalogEntityRequestMetadata } from "./models/UpdateCatalogEntityRequestMetadata";
+export { UpdateCatalogEntityResponse } from "./models/UpdateCatalogEntityResponse";
 export { UpdateConnectionRequest } from "./models/UpdateConnectionRequest";
 export { UpdateConnectionRequestData } from "./models/UpdateConnectionRequestData";
 export { UpdateConnectionRequestDataAttributes } from "./models/UpdateConnectionRequestDataAttributes";
