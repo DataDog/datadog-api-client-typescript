@@ -13371,6 +13371,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "Array<IncidentRelatedObject>",
             "format": "",
             },
+        "includeFollowUpMode": {
+            "type": "boolean",
+            "format": "",
+            },
         "operationResponseType": "IncidentResponse",
     },
     "v2.DeleteIncident": {
@@ -13651,6 +13655,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "expectedFollowUpMode": {
+            "type": "IncidentTodoExpectedFollowUpMode",
+            "format": "",
+            },
         "body": {
             "type": "IncidentTodoCreateRequest",
             "format": "",
@@ -13686,6 +13694,18 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "todoId": {
             "type": "string",
+            "format": "",
+            },
+        "expectedFollowUpMode": {
+            "type": "IncidentTodoExpectedFollowUpMode",
+            "format": "",
+            },
+        "updateFields": {
+            "type": "string",
+            "format": "",
+            },
+        "preserveCompletionTime": {
+            "type": "boolean",
             "format": "",
             },
         "body": {
