@@ -2850,6 +2850,7 @@ import { FleetDeploymentPackage } from "./FleetDeploymentPackage";
 import { FleetDeploymentPackageUpgradeV2Attributes } from "./FleetDeploymentPackageUpgradeV2Attributes";
 import { FleetDeploymentPackageUpgradeV2Create } from "./FleetDeploymentPackageUpgradeV2Create";
 import { FleetDeploymentPackageUpgradeV2CreateRequest } from "./FleetDeploymentPackageUpgradeV2CreateRequest";
+import { FleetDeploymentPackageUpgradeV2DryRunResult } from "./FleetDeploymentPackageUpgradeV2DryRunResult";
 import { FleetDeploymentResponse } from "./FleetDeploymentResponse";
 import { FleetDeploymentResponseMeta } from "./FleetDeploymentResponseMeta";
 import { FleetDeploymentV2 } from "./FleetDeploymentV2";
@@ -16787,6 +16788,8 @@ const typeMap: { [index: string]: any } = {
   FleetDeploymentPackageUpgradeV2Create: FleetDeploymentPackageUpgradeV2Create,
   FleetDeploymentPackageUpgradeV2CreateRequest:
     FleetDeploymentPackageUpgradeV2CreateRequest,
+  FleetDeploymentPackageUpgradeV2DryRunResult:
+    FleetDeploymentPackageUpgradeV2DryRunResult,
   FleetDeploymentResponse: FleetDeploymentResponse,
   FleetDeploymentResponseMeta: FleetDeploymentResponseMeta,
   FleetDeploymentV2: FleetDeploymentV2,

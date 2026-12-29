@@ -6297,6 +6297,7 @@ export { FleetDeploymentPackage } from "./models/FleetDeploymentPackage";
 export { FleetDeploymentPackageUpgradeV2Attributes } from "./models/FleetDeploymentPackageUpgradeV2Attributes";
 export { FleetDeploymentPackageUpgradeV2Create } from "./models/FleetDeploymentPackageUpgradeV2Create";
 export { FleetDeploymentPackageUpgradeV2CreateRequest } from "./models/FleetDeploymentPackageUpgradeV2CreateRequest";
+export { FleetDeploymentPackageUpgradeV2DryRunResult } from "./models/FleetDeploymentPackageUpgradeV2DryRunResult";
 export { FleetDeploymentResourceType } from "./models/FleetDeploymentResourceType";
 export { FleetDeploymentResponse } from "./models/FleetDeploymentResponse";
 export { FleetDeploymentResponseMeta } from "./models/FleetDeploymentResponseMeta";
