@@ -18,6 +18,7 @@ export type SecurityMonitoringContentPackStatus =
   | typeof WARNING
   | typeof BROKEN
   | typeof NOT_CONFIGURED
+  | typeof UNRESOLVED
   | UnparsedObject;
 export const INSTALL = "install";
 export const ACTIVATE = "activate";
@@ -26,3 +27,4 @@ export const ACTIVE = "active";
 export const WARNING = "warning";
 export const BROKEN = "broken";
 export const NOT_CONFIGURED = "not_configured";
+export const UNRESOLVED = "unresolved";

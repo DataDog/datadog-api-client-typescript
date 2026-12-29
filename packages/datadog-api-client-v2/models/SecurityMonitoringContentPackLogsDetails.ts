@@ -21,7 +21,7 @@ export class SecurityMonitoringContentPackLogsDetails {
   /**
    * Timestamp bucket indicating when logs were last collected.
    */
-  "dataLastSeen": SecurityMonitoringContentPackTimestampBucket;
+  "dataLastSeen": SecurityMonitoringContentPackTimestampBucket | null;
   /**
    * Whether filters (Security Filters or Index Query depending on the pricing model) are
    * present and correctly configured to route logs into Cloud SIEM.
@@ -30,11 +30,11 @@ export class SecurityMonitoringContentPackLogsDetails {
   /**
    * The installation status of the related integration.
    */
-  "integrationInstalledStatus": SecurityMonitoringContentPackIntegrationStatus;
+  "integrationInstalledStatus": SecurityMonitoringContentPackIntegrationStatus | null;
   /**
    * Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
    */
-  "logsSeenFromAnyIndex": boolean;
+  "logsSeenFromAnyIndex": boolean | null;
   /**
    * Whether the Cloud SIEM index configuration is incorrect (only applies to certain pricing models).
    */

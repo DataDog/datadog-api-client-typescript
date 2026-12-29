@@ -12269,6 +12269,7 @@ const enumsMap: { [key: string]: any[] } = {
     "warning",
     "broken",
     "not_configured",
+    "unresolved",
   ],
   SecurityMonitoringContentPackThreatIntelDetailsType: ["threat_intel"],
   SecurityMonitoringContentPackTimestampBucket: [
