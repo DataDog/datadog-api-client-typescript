@@ -10113,7 +10113,7 @@ export interface CaseManagementApiSearchCasesRequest {
    */
   pageSize?: Int64Input;
   /**
-   * Specific page number to return.
+   * Page number to return, starting at 1.
    * @type Int64Input
    */
   pageNumber?: Int64Input;
