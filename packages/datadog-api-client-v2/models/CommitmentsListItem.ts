@@ -8,7 +8,9 @@ import { CommitmentsAwsElasticacheRICommitment } from "./CommitmentsAwsElasticac
 import { CommitmentsAwsRDSRICommitment } from "./CommitmentsAwsRDSRICommitment";
 import { CommitmentsAwsSPCommitment } from "./CommitmentsAwsSPCommitment";
 import { CommitmentsAzureComputeSPCommitment } from "./CommitmentsAzureComputeSPCommitment";
+import { CommitmentsAzurePrePurchasePlanCommitment } from "./CommitmentsAzurePrePurchasePlanCommitment";
 import { CommitmentsAzureVMRICommitment } from "./CommitmentsAzureVMRICommitment";
+import { CommitmentsGcpFlexCUDCommitment } from "./CommitmentsGcpFlexCUDCommitment";
 
 import { UnparsedObject } from "../../datadog-api-client-common/util";
 
@@ -23,4 +25,6 @@ export type CommitmentsListItem =
   | CommitmentsAwsSPCommitment
   | CommitmentsAzureVMRICommitment
   | CommitmentsAzureComputeSPCommitment
+  | CommitmentsAzurePrePurchasePlanCommitment
+  | CommitmentsGcpFlexCUDCommitment
   | UnparsedObject;

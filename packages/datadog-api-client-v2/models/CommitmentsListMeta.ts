@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CommitmentsGcpMetadataExportStatus } from "./CommitmentsGcpMetadataExportStatus";
 import { CommitmentsUnit } from "./CommitmentsUnit";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -15,6 +16,14 @@ export class CommitmentsListMeta {
    * Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown.
    */
   "committedSpendUnit"?: CommitmentsUnit;
+  /**
+   * Unit metadata for a numeric metric. Unset fields are omitted, and the unit is `null` when it is unknown.
+   */
+  "costUnit"?: CommitmentsUnit;
+  /**
+   * Metadata export health of each GCP billing account tied to the returned commitments.
+   */
+  "metadataExports"?: Array<CommitmentsGcpMetadataExportStatus>;
   /**
    * Whether Azure cost data lacks the unused cost of some commitments, for example when an export is
    * scoped below the billing profile. When `true`, utilization is overstated.
@@ -40,6 +49,14 @@ export class CommitmentsListMeta {
     committedSpendUnit: {
       baseName: "committed_spend_unit",
       type: "CommitmentsUnit",
+    },
+    costUnit: {
+      baseName: "cost_unit",
+      type: "CommitmentsUnit",
+    },
+    metadataExports: {
+      baseName: "metadata_exports",
+      type: "Array<CommitmentsGcpMetadataExportStatus>",
     },
     unusedCostUnavailable: {
       baseName: "unused_cost_unavailable",

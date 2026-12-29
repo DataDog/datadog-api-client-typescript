@@ -4175,6 +4175,9 @@ export { CommitmentsAwsElasticacheRICommitment } from "./models/CommitmentsAwsEl
 export { CommitmentsAwsRDSRICommitment } from "./models/CommitmentsAwsRDSRICommitment";
 export { CommitmentsAwsSPCommitment } from "./models/CommitmentsAwsSPCommitment";
 export { CommitmentsAzureComputeSPCommitment } from "./models/CommitmentsAzureComputeSPCommitment";
+export { CommitmentsAzurePrePurchasePlanCommitment } from "./models/CommitmentsAzurePrePurchasePlanCommitment";
+export { CommitmentsAzurePrePurchasePlanStatus } from "./models/CommitmentsAzurePrePurchasePlanStatus";
+export { CommitmentsAzureSPStatus } from "./models/CommitmentsAzureSPStatus";
 export { CommitmentsAzureVMRICommitment } from "./models/CommitmentsAzureVMRICommitment";
 export { CommitmentsAzureVMRIStatus } from "./models/CommitmentsAzureVMRIStatus";
 export { CommitmentsCommitmentType } from "./models/CommitmentsCommitmentType";
@@ -4186,6 +4189,9 @@ export { CommitmentsCoverageTimeseriesResponse } from "./models/CommitmentsCover
 export { CommitmentsCoverageTimeseriesResponseAttributes } from "./models/CommitmentsCoverageTimeseriesResponseAttributes";
 export { CommitmentsCoverageTimeseriesResponseData } from "./models/CommitmentsCoverageTimeseriesResponseData";
 export { CommitmentsCoverageTimeseriesResponseType } from "./models/CommitmentsCoverageTimeseriesResponseType";
+export { CommitmentsGcpFlexCUDCommitment } from "./models/CommitmentsGcpFlexCUDCommitment";
+export { CommitmentsGcpMetadataExportState } from "./models/CommitmentsGcpMetadataExportState";
+export { CommitmentsGcpMetadataExportStatus } from "./models/CommitmentsGcpMetadataExportStatus";
 export { CommitmentsListItem } from "./models/CommitmentsListItem";
 export { CommitmentsListMeta } from "./models/CommitmentsListMeta";
 export { CommitmentsListResponse } from "./models/CommitmentsListResponse";
@@ -4195,6 +4201,7 @@ export { CommitmentsListResponseType } from "./models/CommitmentsListResponseTyp
 export { CommitmentsOnDemandHotspotsScalarResponse } from "./models/CommitmentsOnDemandHotspotsScalarResponse";
 export { CommitmentsOnDemandHotspotsScalarResponseAttributes } from "./models/CommitmentsOnDemandHotspotsScalarResponseAttributes";
 export { CommitmentsOnDemandHotspotsScalarResponseData } from "./models/CommitmentsOnDemandHotspotsScalarResponseData";
+export { CommitmentsProductScope } from "./models/CommitmentsProductScope";
 export { CommitmentsProvider } from "./models/CommitmentsProvider";
 export { CommitmentsQueryDefinition } from "./models/CommitmentsQueryDefinition";
 export { CommitmentsQueryDefinitionAggregator } from "./models/CommitmentsQueryDefinitionAggregator";

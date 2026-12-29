@@ -16,7 +16,6 @@ const apiInstance = new v2.CloudCostManagementApi(configuration);
 
 const params: v2.CloudCostManagementApiGetCommitmentsSavingsScalarRequest = {
   provider: "aws",
-  product: "product",
   start: 9223372036854775807,
   end: 9223372036854775807,
 };
