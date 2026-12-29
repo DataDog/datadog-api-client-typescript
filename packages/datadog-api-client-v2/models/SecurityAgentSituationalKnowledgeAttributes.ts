@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { SecurityAgentSituationalKnowledgeAuthorType } from "./SecurityAgentSituationalKnowledgeAuthorType";
 import { SecurityAgentSituationalKnowledgeStatus } from "./SecurityAgentSituationalKnowledgeStatus";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
@@ -16,7 +17,13 @@ export class SecurityAgentSituationalKnowledgeAttributes {
    */
   "applicableDatasource": string | null;
   /**
-   * The UUID of the user who saved this version.
+   * Who saved this version: `bits` when Bits Security Analyst wrote the entry and no person has changed it since,
+   * otherwise `user`.
+   */
+  "authorType"?: SecurityAgentSituationalKnowledgeAuthorType;
+  /**
+   * The UUID of the user who saved this version. `00000000-0000-0000-0000-000000000000` when Bits Security
+   * Analyst saved it (see `author_type`).
    */
   "authorUuid": string;
   /**
@@ -27,6 +34,10 @@ export class SecurityAgentSituationalKnowledgeAttributes {
    * When the entry expires. `null` when it never expires.
    */
   "expirationTime": Date | null;
+  /**
+   * Whether Bits Security Analyst learned the entry. Stays `true` after a person edits it.
+   */
+  "learnedByBits"?: boolean;
   /**
    * When this version was saved.
    */
@@ -71,6 +82,10 @@ export class SecurityAgentSituationalKnowledgeAttributes {
       type: "string",
       required: true,
     },
+    authorType: {
+      baseName: "author_type",
+      type: "SecurityAgentSituationalKnowledgeAuthorType",
+    },
     authorUuid: {
       baseName: "author_uuid",
       type: "string",
@@ -86,6 +101,10 @@ export class SecurityAgentSituationalKnowledgeAttributes {
       type: "Date",
       required: true,
       format: "date-time",
+    },
+    learnedByBits: {
+      baseName: "learned_by_bits",
+      type: "boolean",
     },
     modifiedAt: {
       baseName: "modified_at",

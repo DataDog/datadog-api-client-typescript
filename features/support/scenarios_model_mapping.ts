@@ -21605,6 +21605,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "Date",
             "format": "date-time",
             },
+        "filterLearnedByBits": {
+            "type": "boolean",
+            "format": "",
+            },
         "sort": {
             "type": "SecurityAgentSituationalKnowledgeSort",
             "format": "",

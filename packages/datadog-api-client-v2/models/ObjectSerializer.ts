@@ -12078,6 +12078,7 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentSituationalKnowledgeAuthorType: ["user", "bits"],
   SecurityAgentSituationalKnowledgeSort: [
     "modified_at",
     "-modified_at",

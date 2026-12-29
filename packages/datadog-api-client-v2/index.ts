@@ -11046,6 +11046,7 @@ export { SecurityAgentOutreachRulesUpdateRequestData } from "./models/SecurityAg
 export { SecurityAgentOutreachRulesUpdateType } from "./models/SecurityAgentOutreachRulesUpdateType";
 export { SecurityAgentOutreachRuleUpdate } from "./models/SecurityAgentOutreachRuleUpdate";
 export { SecurityAgentSituationalKnowledgeAttributes } from "./models/SecurityAgentSituationalKnowledgeAttributes";
+export { SecurityAgentSituationalKnowledgeAuthorType } from "./models/SecurityAgentSituationalKnowledgeAuthorType";
 export { SecurityAgentSituationalKnowledgeCreateAttributes } from "./models/SecurityAgentSituationalKnowledgeCreateAttributes";
 export { SecurityAgentSituationalKnowledgeCreateData } from "./models/SecurityAgentSituationalKnowledgeCreateData";
 export { SecurityAgentSituationalKnowledgeCreateRequest } from "./models/SecurityAgentSituationalKnowledgeCreateRequest";
