@@ -1193,6 +1193,7 @@ export {
   IncidentsApiCreateIncidentServiceNowRecordRequest,
   IncidentsApiCreateIncidentStatusRequest,
   IncidentsApiCreateIncidentTodoRequest,
+  IncidentsApiCreateIncidentTransitionFormRequest,
   IncidentsApiCreateIncidentTypeRequest,
   IncidentsApiCreateIncidentUserDefinedFieldRequest,
   IncidentsApiCreateIncidentUserDefinedRoleRequest,
@@ -1243,6 +1244,7 @@ export {
   IncidentsApiListIncidentRulesRequest,
   IncidentsApiListIncidentStatusesRequest,
   IncidentsApiListIncidentTodosRequest,
+  IncidentsApiListIncidentTransitionFormsRequest,
   IncidentsApiListIncidentTypesRequest,
   IncidentsApiListIncidentUserDefinedFieldsRequest,
   IncidentsApiListIncidentUserDefinedRolesRequest,
@@ -1266,6 +1268,7 @@ export {
   IncidentsApiUpdateIncidentRuleRequest,
   IncidentsApiUpdateIncidentStatusRequest,
   IncidentsApiUpdateIncidentTodoRequest,
+  IncidentsApiUpdateIncidentTransitionFormRequest,
   IncidentsApiUpdateIncidentTypeRequest,
   IncidentsApiUpdateIncidentUserDefinedFieldRequest,
   IncidentsApiUpdateIncidentUserDefinedRoleRequest,
@@ -7293,6 +7296,23 @@ export { IncidentTodoResponse } from "./models/IncidentTodoResponse";
 export { IncidentTodoResponseData } from "./models/IncidentTodoResponseData";
 export { IncidentTodoResponseIncludedItem } from "./models/IncidentTodoResponseIncludedItem";
 export { IncidentTodoType } from "./models/IncidentTodoType";
+export { IncidentTransitionFormDataAttributesRequest } from "./models/IncidentTransitionFormDataAttributesRequest";
+export { IncidentTransitionFormDataAttributesResponse } from "./models/IncidentTransitionFormDataAttributesResponse";
+export { IncidentTransitionFormDataRequest } from "./models/IncidentTransitionFormDataRequest";
+export { IncidentTransitionFormDataResponse } from "./models/IncidentTransitionFormDataResponse";
+export { IncidentTransitionFormElement } from "./models/IncidentTransitionFormElement";
+export { IncidentTransitionFormElementType } from "./models/IncidentTransitionFormElementType";
+export { IncidentTransitionFormIncidentTypeRelationship } from "./models/IncidentTransitionFormIncidentTypeRelationship";
+export { IncidentTransitionFormIncidentTypeRelationshipData } from "./models/IncidentTransitionFormIncidentTypeRelationshipData";
+export { IncidentTransitionFormPatchDataAttributesRequest } from "./models/IncidentTransitionFormPatchDataAttributesRequest";
+export { IncidentTransitionFormPatchDataRequest } from "./models/IncidentTransitionFormPatchDataRequest";
+export { IncidentTransitionFormPatchRequest } from "./models/IncidentTransitionFormPatchRequest";
+export { IncidentTransitionFormRelationshipsRequest } from "./models/IncidentTransitionFormRelationshipsRequest";
+export { IncidentTransitionFormRelationshipsResponse } from "./models/IncidentTransitionFormRelationshipsResponse";
+export { IncidentTransitionFormRequest } from "./models/IncidentTransitionFormRequest";
+export { IncidentTransitionFormResponse } from "./models/IncidentTransitionFormResponse";
+export { IncidentTransitionFormsResponse } from "./models/IncidentTransitionFormsResponse";
+export { IncidentTransitionFormType } from "./models/IncidentTransitionFormType";
 export { IncidentTrigger } from "./models/IncidentTrigger";
 export { IncidentTriggerWrapper } from "./models/IncidentTriggerWrapper";
 export { IncidentType } from "./models/IncidentType";
