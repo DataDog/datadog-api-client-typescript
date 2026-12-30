@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { RuleResponseIncludedItem } from "./RuleResponseIncludedItem";
 import { UpdateRuleResponseData } from "./UpdateRuleResponseData";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -15,6 +16,11 @@ export class UpdateRuleResponse {
    * The data for a rule update response.
    */
   "data"?: UpdateRuleResponseData;
+  /**
+   * Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+   * On list, it holds the resources requested with `include`.
+   */
+  "included"?: Array<RuleResponseIncludedItem>;
 
   /**
    * A container for additional, undeclared properties.
@@ -35,6 +41,10 @@ export class UpdateRuleResponse {
     data: {
       baseName: "data",
       type: "UpdateRuleResponseData",
+    },
+    included: {
+      baseName: "included",
+      type: "Array<RuleResponseIncludedItem>",
     },
     additionalProperties: {
       baseName: "additionalProperties",

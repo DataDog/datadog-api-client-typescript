@@ -3,11 +3,14 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CampaignPriority } from "./CampaignPriority";
+import { ScorecardPolicyScope } from "./ScorecardPolicyScope";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes for updating a campaign.
+ * Attributes for updating a campaign. The update replaces the campaign: `name`, `owner_id`, `status`, `start_date`, and `rule_ids` are required, and an omitted `description`, `guidance`, `policy_scope`, `entity_scope`, `due_date`, or `priority` is cleared.
+ * Unknown rule IDs in `rule_ids` return 400.
  */
 export class UpdateCampaignRequestAttributes {
   /**
@@ -19,15 +22,15 @@ export class UpdateCampaignRequestAttributes {
    */
   "dueDate"?: Date;
   /**
-   * Entity scope query to filter entities for this campaign.
+   * The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use `policy_scope` instead.
    */
   "entityScope"?: string;
   /**
-   * Guidance for the campaign.
+   * Guidance for the campaign, up to 20,000 characters.
    */
   "guidance"?: string;
   /**
-   * The unique key for the campaign.
+   * Ignored. The key of a campaign cannot be changed.
    */
   "key"?: string;
   /**
@@ -35,9 +38,17 @@ export class UpdateCampaignRequestAttributes {
    */
   "name": string;
   /**
-   * The UUID of the campaign owner.
+   * The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
    */
   "ownerId": string;
+  /**
+   * The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+   */
+  "policyScope"?: ScorecardPolicyScope;
+  /**
+   * The priority of the campaign.
+   */
+  "priority"?: CampaignPriority;
   /**
    * Array of rule IDs associated with this campaign.
    */
@@ -47,7 +58,7 @@ export class UpdateCampaignRequestAttributes {
    */
   "startDate": Date;
   /**
-   * The status of the campaign.
+   * The status of the campaign. One of `not_started`, `in_progress`, or `completed`; other values return 400.
    */
   "status": string;
 
@@ -97,6 +108,14 @@ export class UpdateCampaignRequestAttributes {
       baseName: "owner_id",
       type: "string",
       required: true,
+    },
+    policyScope: {
+      baseName: "policy_scope",
+      type: "ScorecardPolicyScope",
+    },
+    priority: {
+      baseName: "priority",
+      type: "CampaignPriority",
     },
     ruleIds: {
       baseName: "rule_ids",

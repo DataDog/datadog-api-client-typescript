@@ -15,6 +15,10 @@ export class PaginatedResponseMeta {
    */
   "count": Int64;
   /**
+   * On campaign lists, the number of campaigns that match the filters. `total` is then the number of campaigns in the organization.
+   */
+  "filteredTotal"?: Int64;
+  /**
    * Pagination limit.
    */
   "limit": Int64;
@@ -47,6 +51,11 @@ export class PaginatedResponseMeta {
       baseName: "count",
       type: "number",
       required: true,
+      format: "int64",
+    },
+    filteredTotal: {
+      baseName: "filtered_total",
+      type: "number",
       format: "int64",
     },
     limit: {

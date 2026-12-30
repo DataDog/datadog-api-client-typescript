@@ -23,7 +23,7 @@ export class CampaignResponseAttributes {
    */
   "dueDate"?: Date;
   /**
-   * Entity scope query to filter entities for this campaign.
+   * The legacy entity query that filters the entities of the campaign. Read the `policy_scope` resource in `included` instead.
    */
   "entityScope"?: string;
   /**
@@ -35,23 +35,27 @@ export class CampaignResponseAttributes {
    */
   "key": string;
   /**
-   * Time of last campaign modification.
+   * Time of last campaign modification. Omitted until the campaign is first modified.
    */
-  "modifiedAt": Date;
+  "modifiedAt"?: Date;
   /**
    * The name of the campaign.
    */
   "name": string;
   /**
-   * The UUID of the campaign owner.
+   * The ID of the team that owns the campaign.
    */
   "owner": string;
+  /**
+   * The priority of the campaign, such as `high`, `medium`, or `low`. Omitted when not set; `no_priority` in a request clears it.
+   */
+  "priority"?: string;
   /**
    * The start date of the campaign.
    */
   "startDate": Date;
   /**
-   * The status of the campaign.
+   * The status of the campaign, such as `not_started`, `in_progress`, or `completed`.
    */
   "status": string;
 
@@ -102,7 +106,6 @@ export class CampaignResponseAttributes {
     modifiedAt: {
       baseName: "modified_at",
       type: "Date",
-      required: true,
       format: "date-time",
     },
     name: {
@@ -114,6 +117,10 @@ export class CampaignResponseAttributes {
       baseName: "owner",
       type: "string",
       required: true,
+    },
+    priority: {
+      baseName: "priority",
+      type: "string",
     },
     startDate: {
       baseName: "start_date",

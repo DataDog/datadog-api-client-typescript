@@ -918,6 +918,17 @@ import { CSMThreatsAgentEventsSearchRequest } from "./CSMThreatsAgentEventsSearc
 import { CSMThreatsAgentEventsWarning } from "./CSMThreatsAgentEventsWarning";
 import { CVSS } from "./CVSS";
 import { CalculatedField } from "./CalculatedField";
+import { CampaignIncludedScore } from "./CampaignIncludedScore";
+import { CampaignIncludedScoreAttributes } from "./CampaignIncludedScoreAttributes";
+import { CampaignMeta } from "./CampaignMeta";
+import { CampaignRelationshipPolicyScope } from "./CampaignRelationshipPolicyScope";
+import { CampaignRelationshipPolicyScopeData } from "./CampaignRelationshipPolicyScopeData";
+import { CampaignRelationshipRuleData } from "./CampaignRelationshipRuleData";
+import { CampaignRelationshipRules } from "./CampaignRelationshipRules";
+import { CampaignRelationshipScore } from "./CampaignRelationshipScore";
+import { CampaignRelationshipScoreData } from "./CampaignRelationshipScoreData";
+import { CampaignRelationshipScores } from "./CampaignRelationshipScores";
+import { CampaignRelationships } from "./CampaignRelationships";
 import { CampaignResponse } from "./CampaignResponse";
 import { CampaignResponseAttributes } from "./CampaignResponseAttributes";
 import { CampaignResponseData } from "./CampaignResponseData";
@@ -5365,6 +5376,13 @@ import { OrgSAMLPreferencesUpdateRequest } from "./OrgSAMLPreferencesUpdateReque
 import { Organization } from "./Organization";
 import { OrganizationAttributes } from "./OrganizationAttributes";
 import { OutboundEdge } from "./OutboundEdge";
+import { OutcomeIncludedEntity } from "./OutcomeIncludedEntity";
+import { OutcomeIncludedEntityAttributes } from "./OutcomeIncludedEntityAttributes";
+import { OutcomeIncludedRuleExecutionState } from "./OutcomeIncludedRuleExecutionState";
+import { OutcomeIncludedRuleExecutionStateData } from "./OutcomeIncludedRuleExecutionStateData";
+import { OutcomeIncludedRuleRelationships } from "./OutcomeIncludedRuleRelationships";
+import { OutcomeRelationshipEntity } from "./OutcomeRelationshipEntity";
+import { OutcomeRelationshipEntityData } from "./OutcomeRelationshipEntityData";
 import { OutcomesBatchAttributes } from "./OutcomesBatchAttributes";
 import { OutcomesBatchRequest } from "./OutcomesBatchRequest";
 import { OutcomesBatchRequestData } from "./OutcomesBatchRequestData";
@@ -6212,7 +6230,20 @@ import { RuleBasedViewData } from "./RuleBasedViewData";
 import { RuleBasedViewResponse } from "./RuleBasedViewResponse";
 import { RuleBasedViewRule } from "./RuleBasedViewRule";
 import { RuleBasedViewRuleStats } from "./RuleBasedViewRuleStats";
+import { RuleExecutionLifecycle } from "./RuleExecutionLifecycle";
+import { RuleIncludedEntityScope } from "./RuleIncludedEntityScope";
+import { RuleIncludedEntityScopeAttributes } from "./RuleIncludedEntityScopeAttributes";
+import { RuleIncludedExecutionState } from "./RuleIncludedExecutionState";
+import { RuleIncludedExecutionStateAttributes } from "./RuleIncludedExecutionStateAttributes";
+import { RuleIncludedPolicyScopeDiagnostics } from "./RuleIncludedPolicyScopeDiagnostics";
+import { RuleIncludedPolicyScopeDiagnosticsAttributes } from "./RuleIncludedPolicyScopeDiagnosticsAttributes";
+import { RuleIncludedScorecard } from "./RuleIncludedScorecard";
+import { RuleIncludedScorecardAttributes } from "./RuleIncludedScorecardAttributes";
+import { RuleIncludedTemplate } from "./RuleIncludedTemplate";
+import { RuleIncludedTemplateAttributes } from "./RuleIncludedTemplateAttributes";
 import { RuleOutcomeRelationships } from "./RuleOutcomeRelationships";
+import { RulePolicyScopeDiagnosticsEntry } from "./RulePolicyScopeDiagnosticsEntry";
+import { RulePolicyScopeDiagnosticsTerm } from "./RulePolicyScopeDiagnosticsTerm";
 import { RuleUser } from "./RuleUser";
 import { RuleVersionHistory } from "./RuleVersionHistory";
 import { RuleVersions } from "./RuleVersions";
@@ -6387,8 +6418,12 @@ import { ScheduleUserAttributes } from "./ScheduleUserAttributes";
 import { Schedules } from "./Schedules";
 import { SchedulesResponseMeta } from "./SchedulesResponseMeta";
 import { SchedulesResponseMetaPage } from "./SchedulesResponseMetaPage";
+import { ScorecardIncludedPolicyScope } from "./ScorecardIncludedPolicyScope";
+import { ScorecardIncludedPolicyScopeAttributes } from "./ScorecardIncludedPolicyScopeAttributes";
 import { ScorecardListResponseAttributes } from "./ScorecardListResponseAttributes";
 import { ScorecardListResponseData } from "./ScorecardListResponseData";
+import { ScorecardPolicyScope } from "./ScorecardPolicyScope";
+import { ScorecardPolicyScopeEntry } from "./ScorecardPolicyScopeEntry";
 import { ScorecardScoreAttributes } from "./ScorecardScoreAttributes";
 import { ScorecardScoreData } from "./ScorecardScoreData";
 import { ScorecardScoreRelationshipData } from "./ScorecardScoreRelationshipData";
@@ -8937,6 +8972,7 @@ const enumsMap: { [key: string]: any[] } = {
   CSMThreatsAgentEventType: ["secruntime"],
   CSMThreatsAgentEventsResponseStatus: ["done", "timeout"],
   CSMThreatsAgentEventsSort: ["timestamp", "-timestamp"],
+  CampaignPriority: ["high", "medium", "low", "no_priority"],
   CampaignStatus: ["in_progress", "not_started", "completed"],
   CampaignType: ["campaign"],
   Case3rdPartyTicketStatus: ["IN_PROGRESS", "COMPLETED", "FAILED"],
@@ -11418,6 +11454,7 @@ const enumsMap: { [key: string]: any[] } = {
   OrgResourceType: ["orgs"],
   OrgSAMLPreferencesType: ["saml_preferences"],
   OrganizationsType: ["orgs"],
+  OutcomeState: ["pass", "fail", "skip", "n/a"],
   OutcomeType: ["outcome"],
   OutcomesBatchType: ["batched-outcome"],
   OutputSchemaParametersType: [
@@ -11912,6 +11949,11 @@ const enumsMap: { [key: string]: any[] } = {
     "api_security",
   ],
   RuleBasedViewType: ["rule_based_view"],
+  RuleIncludedEntityScopeType: ["entity-scope"],
+  RuleIncludedExecutionStateType: ["execution_state"],
+  RuleIncludedPolicyScopeDiagnosticsType: ["policy-scope-diagnostics"],
+  RuleIncludedTemplateType: ["template"],
+  RulePolicyType: ["ddsql", "manual"],
   RuleSeverity: ["critical", "high", "medium", "low", "unknown", "info"],
   RuleType: ["rule"],
   RuleTypesItems: [
@@ -12042,6 +12084,7 @@ const enumsMap: { [key: string]: any[] } = {
   ScheduleTriggerOverlapBehavior: ["EXCLUSIVE_RUN", "OVERLAP_ALLOWED"],
   ScheduleUpdateRequestDataType: ["schedules"],
   ScheduleUserType: ["users"],
+  ScorecardIncludedPolicyScopeType: ["policy-scope"],
   ScorecardListType: ["scorecard"],
   ScorecardScoreDataType: ["score"],
   ScorecardScoresAggregation: [
@@ -14340,6 +14383,17 @@ const typeMap: { [index: string]: any } = {
   CSMThreatsAgentEventsWarning: CSMThreatsAgentEventsWarning,
   CVSS: CVSS,
   CalculatedField: CalculatedField,
+  CampaignIncludedScore: CampaignIncludedScore,
+  CampaignIncludedScoreAttributes: CampaignIncludedScoreAttributes,
+  CampaignMeta: CampaignMeta,
+  CampaignRelationshipPolicyScope: CampaignRelationshipPolicyScope,
+  CampaignRelationshipPolicyScopeData: CampaignRelationshipPolicyScopeData,
+  CampaignRelationshipRuleData: CampaignRelationshipRuleData,
+  CampaignRelationshipRules: CampaignRelationshipRules,
+  CampaignRelationshipScore: CampaignRelationshipScore,
+  CampaignRelationshipScoreData: CampaignRelationshipScoreData,
+  CampaignRelationshipScores: CampaignRelationshipScores,
+  CampaignRelationships: CampaignRelationships,
   CampaignResponse: CampaignResponse,
   CampaignResponseAttributes: CampaignResponseAttributes,
   CampaignResponseData: CampaignResponseData,
@@ -20087,6 +20141,13 @@ const typeMap: { [index: string]: any } = {
   Organization: Organization,
   OrganizationAttributes: OrganizationAttributes,
   OutboundEdge: OutboundEdge,
+  OutcomeIncludedEntity: OutcomeIncludedEntity,
+  OutcomeIncludedEntityAttributes: OutcomeIncludedEntityAttributes,
+  OutcomeIncludedRuleExecutionState: OutcomeIncludedRuleExecutionState,
+  OutcomeIncludedRuleExecutionStateData: OutcomeIncludedRuleExecutionStateData,
+  OutcomeIncludedRuleRelationships: OutcomeIncludedRuleRelationships,
+  OutcomeRelationshipEntity: OutcomeRelationshipEntity,
+  OutcomeRelationshipEntityData: OutcomeRelationshipEntityData,
   OutcomesBatchAttributes: OutcomesBatchAttributes,
   OutcomesBatchRequest: OutcomesBatchRequest,
   OutcomesBatchRequestData: OutcomesBatchRequestData,
@@ -21061,7 +21122,21 @@ const typeMap: { [index: string]: any } = {
   RuleBasedViewResponse: RuleBasedViewResponse,
   RuleBasedViewRule: RuleBasedViewRule,
   RuleBasedViewRuleStats: RuleBasedViewRuleStats,
+  RuleExecutionLifecycle: RuleExecutionLifecycle,
+  RuleIncludedEntityScope: RuleIncludedEntityScope,
+  RuleIncludedEntityScopeAttributes: RuleIncludedEntityScopeAttributes,
+  RuleIncludedExecutionState: RuleIncludedExecutionState,
+  RuleIncludedExecutionStateAttributes: RuleIncludedExecutionStateAttributes,
+  RuleIncludedPolicyScopeDiagnostics: RuleIncludedPolicyScopeDiagnostics,
+  RuleIncludedPolicyScopeDiagnosticsAttributes:
+    RuleIncludedPolicyScopeDiagnosticsAttributes,
+  RuleIncludedScorecard: RuleIncludedScorecard,
+  RuleIncludedScorecardAttributes: RuleIncludedScorecardAttributes,
+  RuleIncludedTemplate: RuleIncludedTemplate,
+  RuleIncludedTemplateAttributes: RuleIncludedTemplateAttributes,
   RuleOutcomeRelationships: RuleOutcomeRelationships,
+  RulePolicyScopeDiagnosticsEntry: RulePolicyScopeDiagnosticsEntry,
+  RulePolicyScopeDiagnosticsTerm: RulePolicyScopeDiagnosticsTerm,
   RuleUser: RuleUser,
   RuleVersionHistory: RuleVersionHistory,
   RuleVersions: RuleVersions,
@@ -21283,8 +21358,13 @@ const typeMap: { [index: string]: any } = {
   Schedules: Schedules,
   SchedulesResponseMeta: SchedulesResponseMeta,
   SchedulesResponseMetaPage: SchedulesResponseMetaPage,
+  ScorecardIncludedPolicyScope: ScorecardIncludedPolicyScope,
+  ScorecardIncludedPolicyScopeAttributes:
+    ScorecardIncludedPolicyScopeAttributes,
   ScorecardListResponseAttributes: ScorecardListResponseAttributes,
   ScorecardListResponseData: ScorecardListResponseData,
+  ScorecardPolicyScope: ScorecardPolicyScope,
+  ScorecardPolicyScopeEntry: ScorecardPolicyScopeEntry,
   ScorecardScoreAttributes: ScorecardScoreAttributes,
   ScorecardScoreData: ScorecardScoreData,
   ScorecardScoreRelationshipData: ScorecardScoreRelationshipData,
@@ -23862,6 +23942,10 @@ const oneOfMap: { [index: string]: string[] } = {
     "CIAppPipelineEventInProgressPipeline",
   ],
   CILogAttributeValue: ["string", "number", "boolean"],
+  CampaignResponseIncludedItem: [
+    "ScorecardIncludedPolicyScope",
+    "CampaignIncludedScore",
+  ],
   ChatGPTEnterpriseIntegrationAccountAuthenticationRequest: [
     "ChatGPTEnterpriseIntegrationAccountBearerTokenAuthRequest",
   ],
@@ -24803,6 +24887,13 @@ const oneOfMap: { [index: string]: string[] } = {
   OpenAIUsageAndCostsIntegrationAccountAuthenticationUpdate: [
     "OpenAIUsageAndCostsIntegrationAccountBearerTokenAuthUpdate",
   ],
+  OutcomesResponseIncludedResource: [
+    "OutcomesResponseIncludedItem",
+    "OutcomeIncludedEntity",
+    "RuleIncludedScorecard",
+    "RuleIncludedExecutionState",
+    "RuleIncludedEntityScope",
+  ],
   OverrideIncluded: ["ScheduleUser"],
   PatchSavedFilterConflictResponse: [
     "SavedFilterJSONAPIErrorResponse",
@@ -24874,6 +24965,14 @@ const oneOfMap: { [index: string]: string[] } = {
     "RoutingRulePrependTransformation",
     "RoutingRuleReplaceTransformation",
     "RoutingRuleAppendTransformation",
+  ],
+  RuleResponseIncludedItem: [
+    "RuleIncludedScorecard",
+    "ScorecardIncludedPolicyScope",
+    "RuleIncludedPolicyScopeDiagnostics",
+    "RuleIncludedEntityScope",
+    "RuleIncludedTemplate",
+    "RuleIncludedExecutionState",
   ],
   ScalarColumn: ["GroupScalarColumn", "DataScalarColumn"],
   ScalarQuery: [

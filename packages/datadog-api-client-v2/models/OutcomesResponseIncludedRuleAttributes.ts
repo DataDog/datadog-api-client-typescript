@@ -11,9 +11,37 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class OutcomesResponseIncludedRuleAttributes {
   /**
+   * The scorecard name to which this rule belongs. Use `scorecard_name` instead.
+   */
+  "category"?: string;
+  /**
+   * Defines if the rule is a custom rule.
+   */
+  "custom"?: boolean;
+  /**
+   * Explanation of the rule.
+   */
+  "description"?: string;
+  /**
+   * If enabled, the rule is calculated as part of the score.
+   */
+  "enabled"?: boolean;
+  /**
+   * The maturity level of the rule, from 1 to 3, or 0 when not set.
+   */
+  "level"?: number;
+  /**
    * Name of the rule.
    */
   "name"?: string;
+  /**
+   * Handle of the team that owns the rule.
+   */
+  "owner"?: string;
+  /**
+   * The legacy query that filters which entities this rule applies to.
+   */
+  "scopeQuery"?: string;
   /**
    * The scorecard name to which this rule must belong.
    */
@@ -35,8 +63,37 @@ export class OutcomesResponseIncludedRuleAttributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    category: {
+      baseName: "category",
+      type: "string",
+    },
+    custom: {
+      baseName: "custom",
+      type: "boolean",
+    },
+    description: {
+      baseName: "description",
+      type: "string",
+    },
+    enabled: {
+      baseName: "enabled",
+      type: "boolean",
+    },
+    level: {
+      baseName: "level",
+      type: "number",
+      format: "int32",
+    },
     name: {
       baseName: "name",
+      type: "string",
+    },
+    owner: {
+      baseName: "owner",
+      type: "string",
+    },
+    scopeQuery: {
+      baseName: "scope_query",
       type: "string",
     },
     scorecardName: {

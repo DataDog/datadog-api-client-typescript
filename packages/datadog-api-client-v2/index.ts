@@ -1980,11 +1980,13 @@ export {
   ScorecardsApiDeleteScorecardCampaignRequest,
   ScorecardsApiDeleteScorecardRuleRequest,
   ScorecardsApiGetScorecardCampaignRequest,
+  ScorecardsApiLinkWorkflowToScorecardRuleRequest,
   ScorecardsApiListScorecardCampaignsRequest,
   ScorecardsApiListScorecardOutcomesRequest,
   ScorecardsApiListScorecardRulesRequest,
   ScorecardsApiListScorecardScoresRequest,
   ScorecardsApiListScorecardsRequest,
+  ScorecardsApiUnlinkWorkflowFromScorecardRuleRequest,
   ScorecardsApiUpdateScorecardCampaignRequest,
   ScorecardsApiUpdateScorecardOutcomesRequest,
   ScorecardsApiUpdateScorecardRuleRequest,
@@ -3743,9 +3745,22 @@ export { BulkPutAppsDatastoreItemsRequest } from "./models/BulkPutAppsDatastoreI
 export { BulkPutAppsDatastoreItemsRequestData } from "./models/BulkPutAppsDatastoreItemsRequestData";
 export { BulkPutAppsDatastoreItemsRequestDataAttributes } from "./models/BulkPutAppsDatastoreItemsRequestDataAttributes";
 export { CalculatedField } from "./models/CalculatedField";
+export { CampaignIncludedScore } from "./models/CampaignIncludedScore";
+export { CampaignIncludedScoreAttributes } from "./models/CampaignIncludedScoreAttributes";
+export { CampaignMeta } from "./models/CampaignMeta";
+export { CampaignPriority } from "./models/CampaignPriority";
+export { CampaignRelationshipPolicyScope } from "./models/CampaignRelationshipPolicyScope";
+export { CampaignRelationshipPolicyScopeData } from "./models/CampaignRelationshipPolicyScopeData";
+export { CampaignRelationshipRuleData } from "./models/CampaignRelationshipRuleData";
+export { CampaignRelationshipRules } from "./models/CampaignRelationshipRules";
+export { CampaignRelationships } from "./models/CampaignRelationships";
+export { CampaignRelationshipScore } from "./models/CampaignRelationshipScore";
+export { CampaignRelationshipScoreData } from "./models/CampaignRelationshipScoreData";
+export { CampaignRelationshipScores } from "./models/CampaignRelationshipScores";
 export { CampaignResponse } from "./models/CampaignResponse";
 export { CampaignResponseAttributes } from "./models/CampaignResponseAttributes";
 export { CampaignResponseData } from "./models/CampaignResponseData";
+export { CampaignResponseIncludedItem } from "./models/CampaignResponseIncludedItem";
 export { CampaignStatus } from "./models/CampaignStatus";
 export { CampaignType } from "./models/CampaignType";
 export { CancelDataDeletionResponseBody } from "./models/CancelDataDeletionResponseBody";
@@ -9657,6 +9672,13 @@ export { OrgSAMLPreferencesData } from "./models/OrgSAMLPreferencesData";
 export { OrgSAMLPreferencesType } from "./models/OrgSAMLPreferencesType";
 export { OrgSAMLPreferencesUpdateRequest } from "./models/OrgSAMLPreferencesUpdateRequest";
 export { OutboundEdge } from "./models/OutboundEdge";
+export { OutcomeIncludedEntity } from "./models/OutcomeIncludedEntity";
+export { OutcomeIncludedEntityAttributes } from "./models/OutcomeIncludedEntityAttributes";
+export { OutcomeIncludedRuleExecutionState } from "./models/OutcomeIncludedRuleExecutionState";
+export { OutcomeIncludedRuleExecutionStateData } from "./models/OutcomeIncludedRuleExecutionStateData";
+export { OutcomeIncludedRuleRelationships } from "./models/OutcomeIncludedRuleRelationships";
+export { OutcomeRelationshipEntity } from "./models/OutcomeRelationshipEntity";
+export { OutcomeRelationshipEntityData } from "./models/OutcomeRelationshipEntityData";
 export { OutcomesBatchAttributes } from "./models/OutcomesBatchAttributes";
 export { OutcomesBatchRequest } from "./models/OutcomesBatchRequest";
 export { OutcomesBatchRequestData } from "./models/OutcomesBatchRequestData";
@@ -9668,8 +9690,10 @@ export { OutcomesBatchType } from "./models/OutcomesBatchType";
 export { OutcomesResponse } from "./models/OutcomesResponse";
 export { OutcomesResponseDataItem } from "./models/OutcomesResponseDataItem";
 export { OutcomesResponseIncludedItem } from "./models/OutcomesResponseIncludedItem";
+export { OutcomesResponseIncludedResource } from "./models/OutcomesResponseIncludedResource";
 export { OutcomesResponseIncludedRuleAttributes } from "./models/OutcomesResponseIncludedRuleAttributes";
 export { OutcomesResponseLinks } from "./models/OutcomesResponseLinks";
+export { OutcomeState } from "./models/OutcomeState";
 export { OutcomeType } from "./models/OutcomeType";
 export { OutputSchema } from "./models/OutputSchema";
 export { OutputSchemaParameters } from "./models/OutputSchemaParameters";
@@ -10475,7 +10499,26 @@ export { RuleBasedViewRule } from "./models/RuleBasedViewRule";
 export { RuleBasedViewRuleCategory } from "./models/RuleBasedViewRuleCategory";
 export { RuleBasedViewRuleStats } from "./models/RuleBasedViewRuleStats";
 export { RuleBasedViewType } from "./models/RuleBasedViewType";
+export { RuleExecutionLifecycle } from "./models/RuleExecutionLifecycle";
+export { RuleIncludedEntityScope } from "./models/RuleIncludedEntityScope";
+export { RuleIncludedEntityScopeAttributes } from "./models/RuleIncludedEntityScopeAttributes";
+export { RuleIncludedEntityScopeType } from "./models/RuleIncludedEntityScopeType";
+export { RuleIncludedExecutionState } from "./models/RuleIncludedExecutionState";
+export { RuleIncludedExecutionStateAttributes } from "./models/RuleIncludedExecutionStateAttributes";
+export { RuleIncludedExecutionStateType } from "./models/RuleIncludedExecutionStateType";
+export { RuleIncludedPolicyScopeDiagnostics } from "./models/RuleIncludedPolicyScopeDiagnostics";
+export { RuleIncludedPolicyScopeDiagnosticsAttributes } from "./models/RuleIncludedPolicyScopeDiagnosticsAttributes";
+export { RuleIncludedPolicyScopeDiagnosticsType } from "./models/RuleIncludedPolicyScopeDiagnosticsType";
+export { RuleIncludedScorecard } from "./models/RuleIncludedScorecard";
+export { RuleIncludedScorecardAttributes } from "./models/RuleIncludedScorecardAttributes";
+export { RuleIncludedTemplate } from "./models/RuleIncludedTemplate";
+export { RuleIncludedTemplateAttributes } from "./models/RuleIncludedTemplateAttributes";
+export { RuleIncludedTemplateType } from "./models/RuleIncludedTemplateType";
 export { RuleOutcomeRelationships } from "./models/RuleOutcomeRelationships";
+export { RulePolicyScopeDiagnosticsEntry } from "./models/RulePolicyScopeDiagnosticsEntry";
+export { RulePolicyScopeDiagnosticsTerm } from "./models/RulePolicyScopeDiagnosticsTerm";
+export { RulePolicyType } from "./models/RulePolicyType";
+export { RuleResponseIncludedItem } from "./models/RuleResponseIncludedItem";
 export { RulesetResp } from "./models/RulesetResp";
 export { RulesetRespArray } from "./models/RulesetRespArray";
 export { RulesetRespData } from "./models/RulesetRespData";
@@ -10974,9 +11017,14 @@ export { ScheduleUpdateRequestDataType } from "./models/ScheduleUpdateRequestDat
 export { ScheduleUser } from "./models/ScheduleUser";
 export { ScheduleUserAttributes } from "./models/ScheduleUserAttributes";
 export { ScheduleUserType } from "./models/ScheduleUserType";
+export { ScorecardIncludedPolicyScope } from "./models/ScorecardIncludedPolicyScope";
+export { ScorecardIncludedPolicyScopeAttributes } from "./models/ScorecardIncludedPolicyScopeAttributes";
+export { ScorecardIncludedPolicyScopeType } from "./models/ScorecardIncludedPolicyScopeType";
 export { ScorecardListResponseAttributes } from "./models/ScorecardListResponseAttributes";
 export { ScorecardListResponseData } from "./models/ScorecardListResponseData";
 export { ScorecardListType } from "./models/ScorecardListType";
+export { ScorecardPolicyScope } from "./models/ScorecardPolicyScope";
+export { ScorecardPolicyScopeEntry } from "./models/ScorecardPolicyScopeEntry";
 export { ScorecardScoreAttributes } from "./models/ScorecardScoreAttributes";
 export { ScorecardScoreData } from "./models/ScorecardScoreData";
 export { ScorecardScoreDataType } from "./models/ScorecardScoreDataType";

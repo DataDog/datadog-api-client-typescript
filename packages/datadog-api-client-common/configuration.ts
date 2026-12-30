@@ -935,6 +935,8 @@ export function createConfiguration(
       "v2.getRUMConfig": false,
       "v2.updateRUMConfig": false,
       "v2.createScorecardOutcomesBatch": false,
+      "v2.linkWorkflowToScorecardRule": false,
+      "v2.unlinkWorkflowFromScorecardRule": false,
       "v2.getEntityRiskContributors": false,
       "v2.getEntityRiskScore": false,
       "v2.listEntityRiskScores": false,

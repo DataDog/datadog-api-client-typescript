@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { CampaignResponseData } from "./CampaignResponseData";
+import { CampaignResponseIncludedItem } from "./CampaignResponseIncludedItem";
 import { PaginatedResponseMeta } from "./PaginatedResponseMeta";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
@@ -16,6 +17,10 @@ export class ListCampaignsResponse {
    * Array of campaigns.
    */
   "data": Array<CampaignResponseData>;
+  /**
+   * Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with `include=scores`.
+   */
+  "included"?: Array<CampaignResponseIncludedItem>;
   /**
    * Metadata for scores response.
    */
@@ -41,6 +46,10 @@ export class ListCampaignsResponse {
       baseName: "data",
       type: "Array<CampaignResponseData>",
       required: true,
+    },
+    included: {
+      baseName: "included",
+      type: "Array<CampaignResponseIncludedItem>",
     },
     meta: {
       baseName: "meta",

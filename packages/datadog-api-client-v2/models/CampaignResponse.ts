@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { CampaignResponseData } from "./CampaignResponseData";
+import { CampaignResponseIncludedItem } from "./CampaignResponseIncludedItem";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -15,6 +16,10 @@ export class CampaignResponse {
    * Campaign data.
    */
   "data": CampaignResponseData;
+  /**
+   * Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with `include=scores`.
+   */
+  "included"?: Array<CampaignResponseIncludedItem>;
 
   /**
    * A container for additional, undeclared properties.
@@ -36,6 +41,10 @@ export class CampaignResponse {
       baseName: "data",
       type: "CampaignResponseData",
       required: true,
+    },
+    included: {
+      baseName: "included",
+      type: "Array<CampaignResponseIncludedItem>",
     },
     additionalProperties: {
       baseName: "additionalProperties",

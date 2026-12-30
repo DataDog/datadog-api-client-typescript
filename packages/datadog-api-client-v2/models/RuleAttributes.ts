@@ -11,9 +11,13 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class RuleAttributes {
   /**
-   * The scorecard name to which this rule must belong.
+   * The scorecard name to which this rule must belong. Use `scorecard_name` instead.
    */
   "category"?: string;
+  /**
+   * Commit of the Git repository the rule was last ingested from. Set for rules managed in Git.
+   */
+  "commitSha"?: string;
   /**
    * Creation time of the rule outcome.
    */
@@ -31,6 +35,10 @@ export class RuleAttributes {
    */
   "enabled"?: boolean;
   /**
+   * How a rule defined in a Git repository was ingested. Omitted for rules managed through the API or the UI.
+   */
+  "ingestionSource"?: string;
+  /**
    * The maturity level of the rule (1, 2, or 3).
    */
   "level"?: number;
@@ -43,17 +51,35 @@ export class RuleAttributes {
    */
   "name"?: string;
   /**
-   * Owner of the rule.
+   * Handle of the team that owns the rule. Datadog does not check that the team exists.
    */
   "owner"?: string;
   /**
-   * A query to filter which entities this rule applies to.
+   * The DDSQL query that evaluates a `ddsql` rule. See `policy_definition` in the create request for the query contract.
+   */
+  "policyDefinition"?: string;
+  /**
+   * How the rule is evaluated: `ddsql` for a rule evaluated by the DDSQL query in `policy_definition`, or `manual` for a rule whose outcomes come from a linked workflow or from the outcomes API.
+   * Omitted for a manual rule created without a policy type. Built-in rules can return other values, such as `com.datadoghq.*` types.
+   */
+  "policyType"?: string;
+  /**
+   * The legacy query that filters which entities this rule applies to.
+   * Read the `policy_scope` resource instead, returned in `included` on create and update, and with `include=policy_scope` on list.
    */
   "scopeQuery"?: string;
   /**
    * The scorecard name to which this rule must belong.
    */
   "scorecardName"?: string;
+  /**
+   * Path of the file that defines the rule in its Git repository. Set for rules managed in Git.
+   */
+  "sourceFilePath"?: string;
+  /**
+   * ID of the Git repository that defines the rule. Set for rules managed in Git, whose policy and scope cannot be changed through the API.
+   */
+  "sourceRepoId"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -75,6 +101,10 @@ export class RuleAttributes {
       baseName: "category",
       type: "string",
     },
+    commitSha: {
+      baseName: "commit_sha",
+      type: "string",
+    },
     createdAt: {
       baseName: "created_at",
       type: "Date",
@@ -91,6 +121,10 @@ export class RuleAttributes {
     enabled: {
       baseName: "enabled",
       type: "boolean",
+    },
+    ingestionSource: {
+      baseName: "ingestion_source",
+      type: "string",
     },
     level: {
       baseName: "level",
@@ -109,12 +143,28 @@ export class RuleAttributes {
       baseName: "owner",
       type: "string",
     },
+    policyDefinition: {
+      baseName: "policy_definition",
+      type: "string",
+    },
+    policyType: {
+      baseName: "policy_type",
+      type: "string",
+    },
     scopeQuery: {
       baseName: "scope_query",
       type: "string",
     },
     scorecardName: {
       baseName: "scorecard_name",
+      type: "string",
+    },
+    sourceFilePath: {
+      baseName: "source_file_path",
+      type: "string",
+    },
+    sourceRepoId: {
+      baseName: "source_repo_id",
       type: "string",
     },
     additionalProperties: {

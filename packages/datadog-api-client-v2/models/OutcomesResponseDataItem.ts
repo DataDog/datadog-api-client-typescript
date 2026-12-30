@@ -22,7 +22,7 @@ export class OutcomesResponseDataItem {
    */
   "id"?: string;
   /**
-   * The JSON:API relationship to a scorecard rule.
+   * The JSON:API relationships of an outcome.
    */
   "relationships"?: RuleOutcomeRelationships;
   /**

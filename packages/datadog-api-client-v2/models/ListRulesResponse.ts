@@ -5,6 +5,7 @@
  */
 import { ListRulesResponseDataItem } from "./ListRulesResponseDataItem";
 import { ListRulesResponseLinks } from "./ListRulesResponseLinks";
+import { RuleResponseIncludedItem } from "./RuleResponseIncludedItem";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -16,6 +17,11 @@ export class ListRulesResponse {
    * Array of rule details.
    */
   "data"?: Array<ListRulesResponseDataItem>;
+  /**
+   * Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+   * On list, it holds the resources requested with `include`.
+   */
+  "included"?: Array<RuleResponseIncludedItem>;
   /**
    * Links attributes.
    */
@@ -40,6 +46,10 @@ export class ListRulesResponse {
     data: {
       baseName: "data",
       type: "Array<ListRulesResponseDataItem>",
+    },
+    included: {
+      baseName: "included",
+      type: "Array<RuleResponseIncludedItem>",
     },
     links: {
       baseName: "links",

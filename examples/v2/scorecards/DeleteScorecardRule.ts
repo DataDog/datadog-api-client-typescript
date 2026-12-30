@@ -13,12 +13,12 @@ const configuration = client.createConfiguration({
 });
 const apiInstance = new v2.ScorecardsApi(configuration);
 
-// there is a valid "create_scorecard_rule" in the system
-const CREATE_SCORECARD_RULE_DATA_ID = process.env
-  .CREATE_SCORECARD_RULE_DATA_ID as string;
+// there is a valid "rule_in_new_scorecard" in the system
+const RULE_IN_NEW_SCORECARD_DATA_ID = process.env
+  .RULE_IN_NEW_SCORECARD_DATA_ID as string;
 
 const params: v2.ScorecardsApiDeleteScorecardRuleRequest = {
-  ruleId: CREATE_SCORECARD_RULE_DATA_ID,
+  ruleId: RULE_IN_NEW_SCORECARD_DATA_ID,
 };
 
 apiInstance

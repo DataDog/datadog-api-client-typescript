@@ -4,7 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { OutcomesResponseDataItem } from "./OutcomesResponseDataItem";
-import { OutcomesResponseIncludedItem } from "./OutcomesResponseIncludedItem";
+import { OutcomesResponseIncludedResource } from "./OutcomesResponseIncludedResource";
 import { OutcomesResponseLinks } from "./OutcomesResponseLinks";
 import { PaginatedResponseMeta } from "./PaginatedResponseMeta";
 
@@ -19,9 +19,9 @@ export class OutcomesResponse {
    */
   "data"?: Array<OutcomesResponseDataItem>;
   /**
-   * Array of rule details.
+   * Resources related to the returned outcomes, requested with `include`. Sparse fieldsets (`fields[<type>]`) can remove their attributes.
    */
-  "included"?: Array<OutcomesResponseIncludedItem>;
+  "included"?: Array<OutcomesResponseIncludedResource>;
   /**
    * Pagination links for rule outcomes.
    */
@@ -53,7 +53,7 @@ export class OutcomesResponse {
     },
     included: {
       baseName: "included",
-      type: "Array<OutcomesResponseIncludedItem>",
+      type: "Array<OutcomesResponseIncludedResource>",
     },
     links: {
       baseName: "links",

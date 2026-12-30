@@ -21069,6 +21069,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
         "operationResponseType": "ViewershipHistorySessionArray",
     },
     "v2.ListScorecardCampaigns": {
+        "pageSize": {
+            "type": "number",
+            "format": "int64",
+            },
         "pageLimit": {
             "type": "number",
             "format": "int64",
@@ -21087,6 +21091,50 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "filterCampaignOwner": {
             "type": "string",
+            "format": "",
+            },
+        "filterCampaignId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleLevel": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleOwner": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleScorecardId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleEnabled": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterRuleCustom": {
+            "type": "boolean",
+            "format": "",
+            },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
+        "include": {
+            "type": "string",
+            "format": "",
+            },
+        "includeMeta": {
+            "type": "boolean",
             "format": "",
             },
         "operationResponseType": "ListCampaignsResponse",
@@ -21144,6 +21192,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "sort": {
+            "type": "string",
+            "format": "",
+            },
         "fieldsOutcome": {
             "type": "string",
             "format": "",
@@ -21164,11 +21216,47 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "boolean",
             "format": "",
             },
+        "filterRuleIsEnabled": {
+            "type": "boolean",
+            "format": "",
+            },
+        "filterRuleIsCustom": {
+            "type": "boolean",
+            "format": "",
+            },
         "filterRuleId": {
             "type": "string",
             "format": "",
             },
         "filterRuleName": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleLevel": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleOwner": {
+            "type": "string",
+            "format": "",
+            },
+        "filterRuleScorecardId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterCampaignId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityReference": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityTags": {
             "type": "string",
             "format": "",
             },
@@ -21256,6 +21344,24 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "{}",
     },
+    "v2.UnlinkWorkflowFromScorecardRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
+    "v2.LinkWorkflowToScorecardRule": {
+        "ruleId": {
+            "type": "string",
+            "format": "",
+            },
+        "workflowId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListScorecards": {
         "pageOffset": {
             "type": "number",
@@ -21308,11 +21414,39 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "boolean",
             "format": "",
             },
+        "filterRuleOwner": {
+            "type": "string",
+            "format": "",
+            },
+        "filterCampaignId": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityReference": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityQuery": {
+            "type": "string",
+            "format": "",
+            },
+        "filterEntityTags": {
+            "type": "string",
+            "format": "",
+            },
+        "fieldsScore": {
+            "type": "string",
+            "format": "",
+            },
         "sort": {
             "type": "string",
             "format": "",
             },
         "pageOffset": {
+            "type": "number",
+            "format": "int64",
+            },
+        "pageSize": {
             "type": "number",
             "format": "int64",
             },
