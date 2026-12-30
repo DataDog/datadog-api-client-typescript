@@ -6423,6 +6423,15 @@ import { SecureEmbedUpdateResponse } from "./SecureEmbedUpdateResponse";
 import { SecureEmbedUpdateResponseAttributes } from "./SecureEmbedUpdateResponseAttributes";
 import { SecureEmbedUpdateResponseData } from "./SecureEmbedUpdateResponseData";
 import { SecureEmbedViewingPreferences } from "./SecureEmbedViewingPreferences";
+import { SecurityAgentDetectionRuleAttributes } from "./SecurityAgentDetectionRuleAttributes";
+import { SecurityAgentDetectionRuleData } from "./SecurityAgentDetectionRuleData";
+import { SecurityAgentDetectionRuleListMeta } from "./SecurityAgentDetectionRuleListMeta";
+import { SecurityAgentDetectionRuleListPage } from "./SecurityAgentDetectionRuleListPage";
+import { SecurityAgentDetectionRuleListResponse } from "./SecurityAgentDetectionRuleListResponse";
+import { SecurityAgentDetectionRuleResponse } from "./SecurityAgentDetectionRuleResponse";
+import { SecurityAgentDetectionRuleUpdateAttributes } from "./SecurityAgentDetectionRuleUpdateAttributes";
+import { SecurityAgentDetectionRuleUpdateData } from "./SecurityAgentDetectionRuleUpdateData";
+import { SecurityAgentDetectionRuleUpdateRequest } from "./SecurityAgentDetectionRuleUpdateRequest";
 import { SecurityAgentGlobalKnowledgeAttributes } from "./SecurityAgentGlobalKnowledgeAttributes";
 import { SecurityAgentGlobalKnowledgeData } from "./SecurityAgentGlobalKnowledgeData";
 import { SecurityAgentGlobalKnowledgeResponse } from "./SecurityAgentGlobalKnowledgeResponse";
@@ -12084,6 +12093,7 @@ const enumsMap: { [key: string]: any[] } = {
   SecureEmbedUpdateRequestType: ["secure_embed_update_request"],
   SecureEmbedUpdateResponseType: ["secure_embed_update_response"],
   SecureEmbedViewingPreferencesTheme: ["system", "light", "dark"],
+  SecurityAgentDetectionRuleType: ["security_agent_detection_rule"],
   SecurityAgentGlobalKnowledgeType: ["global_knowledge"],
   SecurityAgentInvestigationCountField: [
     "verdict",
@@ -21322,6 +21332,18 @@ const typeMap: { [index: string]: any } = {
   SecureEmbedUpdateResponseAttributes: SecureEmbedUpdateResponseAttributes,
   SecureEmbedUpdateResponseData: SecureEmbedUpdateResponseData,
   SecureEmbedViewingPreferences: SecureEmbedViewingPreferences,
+  SecurityAgentDetectionRuleAttributes: SecurityAgentDetectionRuleAttributes,
+  SecurityAgentDetectionRuleData: SecurityAgentDetectionRuleData,
+  SecurityAgentDetectionRuleListMeta: SecurityAgentDetectionRuleListMeta,
+  SecurityAgentDetectionRuleListPage: SecurityAgentDetectionRuleListPage,
+  SecurityAgentDetectionRuleListResponse:
+    SecurityAgentDetectionRuleListResponse,
+  SecurityAgentDetectionRuleResponse: SecurityAgentDetectionRuleResponse,
+  SecurityAgentDetectionRuleUpdateAttributes:
+    SecurityAgentDetectionRuleUpdateAttributes,
+  SecurityAgentDetectionRuleUpdateData: SecurityAgentDetectionRuleUpdateData,
+  SecurityAgentDetectionRuleUpdateRequest:
+    SecurityAgentDetectionRuleUpdateRequest,
   SecurityAgentGlobalKnowledgeAttributes:
     SecurityAgentGlobalKnowledgeAttributes,
   SecurityAgentGlobalKnowledgeData: SecurityAgentGlobalKnowledgeData,
