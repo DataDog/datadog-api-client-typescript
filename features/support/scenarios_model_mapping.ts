@@ -21700,6 +21700,16 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityAgentOutreachPolicyResponse",
     },
+    "v2.GetSecurityAgentSettings": {
+        "operationResponseType": "SecurityAgentSettingsResponse",
+    },
+    "v2.UpdateSecurityAgentSettings": {
+        "body": {
+            "type": "SecurityAgentSettingsUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentSettingsResponse",
+    },
     "v2.ListSecurityAgentSituationalKnowledge": {
         "filterQuery": {
             "type": "string",

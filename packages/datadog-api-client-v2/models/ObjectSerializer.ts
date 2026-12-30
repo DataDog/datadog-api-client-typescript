@@ -6476,6 +6476,12 @@ import { SecurityAgentOutreachRuleUpdate } from "./SecurityAgentOutreachRuleUpda
 import { SecurityAgentOutreachRulesUpdateAttributes } from "./SecurityAgentOutreachRulesUpdateAttributes";
 import { SecurityAgentOutreachRulesUpdateRequest } from "./SecurityAgentOutreachRulesUpdateRequest";
 import { SecurityAgentOutreachRulesUpdateRequestData } from "./SecurityAgentOutreachRulesUpdateRequestData";
+import { SecurityAgentSettingsAttributes } from "./SecurityAgentSettingsAttributes";
+import { SecurityAgentSettingsData } from "./SecurityAgentSettingsData";
+import { SecurityAgentSettingsResponse } from "./SecurityAgentSettingsResponse";
+import { SecurityAgentSettingsUpdateAttributes } from "./SecurityAgentSettingsUpdateAttributes";
+import { SecurityAgentSettingsUpdateData } from "./SecurityAgentSettingsUpdateData";
+import { SecurityAgentSettingsUpdateRequest } from "./SecurityAgentSettingsUpdateRequest";
 import { SecurityAgentSituationalKnowledgeAttributes } from "./SecurityAgentSituationalKnowledgeAttributes";
 import { SecurityAgentSituationalKnowledgeCreateAttributes } from "./SecurityAgentSituationalKnowledgeCreateAttributes";
 import { SecurityAgentSituationalKnowledgeCreateData } from "./SecurityAgentSituationalKnowledgeCreateData";
@@ -12127,10 +12133,12 @@ const enumsMap: { [key: string]: any[] } = {
   SecurityAgentInvestigationState: ["investigating", "completed", "failed"],
   SecurityAgentInvestigationType: ["investigations"],
   SecurityAgentInvestigationVerdict: ["benign", "suspicious", "malicious"],
+  SecurityAgentMinimumSeverity: ["info", "low", "medium", "high", "critical"],
   SecurityAgentOutreachDomainAddType: ["outreach_policy_domain_add"],
   SecurityAgentOutreachMode: ["off", "manual", "automated"],
   SecurityAgentOutreachPolicyType: ["outreach_policy"],
   SecurityAgentOutreachRulesUpdateType: ["outreach_policy_rules_update"],
+  SecurityAgentSettingsType: ["settings"],
   SecurityAgentSituationalKnowledgeSort: [
     "modified_at",
     "-modified_at",
@@ -21401,6 +21409,12 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentOutreachRulesUpdateRequest,
   SecurityAgentOutreachRulesUpdateRequestData:
     SecurityAgentOutreachRulesUpdateRequestData,
+  SecurityAgentSettingsAttributes: SecurityAgentSettingsAttributes,
+  SecurityAgentSettingsData: SecurityAgentSettingsData,
+  SecurityAgentSettingsResponse: SecurityAgentSettingsResponse,
+  SecurityAgentSettingsUpdateAttributes: SecurityAgentSettingsUpdateAttributes,
+  SecurityAgentSettingsUpdateData: SecurityAgentSettingsUpdateData,
+  SecurityAgentSettingsUpdateRequest: SecurityAgentSettingsUpdateRequest,
   SecurityAgentSituationalKnowledgeAttributes:
     SecurityAgentSituationalKnowledgeAttributes,
   SecurityAgentSituationalKnowledgeCreateAttributes:
