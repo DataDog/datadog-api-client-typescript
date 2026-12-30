@@ -19,6 +19,7 @@ export class ApplicationSecurityWafCustomRuleTags {
   "category": ApplicationSecurityWafCustomRuleTagsCategory;
   /**
    * The type of the WAF rule, associated with the category will form the security activity.
+   * Set it to `_auto` to let Datadog infer the type from the endpoint (method and route) of the matched request.
    */
   "type": string;
 
