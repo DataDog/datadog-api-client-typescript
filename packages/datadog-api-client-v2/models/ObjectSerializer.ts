@@ -3407,6 +3407,7 @@ import { IncidentCreatedTrigger } from "./IncidentCreatedTrigger";
 import { IncidentCreatedTriggerWrapper } from "./IncidentCreatedTriggerWrapper";
 import { IncidentFieldAttributesMultipleValue } from "./IncidentFieldAttributesMultipleValue";
 import { IncidentFieldAttributesSingleValue } from "./IncidentFieldAttributesSingleValue";
+import { IncidentFollowUpModeMeta } from "./IncidentFollowUpModeMeta";
 import { IncidentGoogleChatConfigurationDataAttributesRequest } from "./IncidentGoogleChatConfigurationDataAttributesRequest";
 import { IncidentGoogleChatConfigurationDataAttributesResponse } from "./IncidentGoogleChatConfigurationDataAttributesResponse";
 import { IncidentGoogleChatConfigurationDataRequest } from "./IncidentGoogleChatConfigurationDataRequest";
@@ -10212,6 +10213,7 @@ const enumsMap: { [key: string]: any[] } = {
     "metrictag",
     "autocomplete",
   ],
+  IncidentFollowUpMode: ["legacy", "external"],
   IncidentGoogleChatConfigurationType: ["google_chat_configurations"],
   IncidentGoogleMeetConfigurationType: ["google_meet_configurations"],
   IncidentHandleType: ["incidents_handles"],
@@ -10317,6 +10319,7 @@ const enumsMap: { [key: string]: any[] } = {
   IncidentTimestampOverrideType: ["incidents_timestamp_overrides"],
   IncidentTimestampType: ["detected", "resolved", "declared"],
   IncidentTodoAnonymousAssigneeSource: ["slack", "microsoft_teams"],
+  IncidentTodoExpectedFollowUpMode: ["legacy"],
   IncidentTodoType: ["incident_todos"],
   IncidentTransitionFormElementType: ["user_defined_field", "responder_role"],
   IncidentTransitionFormType: ["transition_forms"],
@@ -17482,6 +17485,7 @@ const typeMap: { [index: string]: any } = {
   IncidentCreatedTriggerWrapper: IncidentCreatedTriggerWrapper,
   IncidentFieldAttributesMultipleValue: IncidentFieldAttributesMultipleValue,
   IncidentFieldAttributesSingleValue: IncidentFieldAttributesSingleValue,
+  IncidentFollowUpModeMeta: IncidentFollowUpModeMeta,
   IncidentGoogleChatConfigurationDataAttributesRequest:
     IncidentGoogleChatConfigurationDataAttributesRequest,
   IncidentGoogleChatConfigurationDataAttributesResponse:

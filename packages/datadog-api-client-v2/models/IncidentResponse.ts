@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { IncidentFollowUpModeMeta } from "./IncidentFollowUpModeMeta";
 import { IncidentResponseData } from "./IncidentResponseData";
 import { IncidentResponseIncludedItem } from "./IncidentResponseIncludedItem";
 
@@ -20,6 +21,10 @@ export class IncidentResponse {
    * Included related resources that the user requested.
    */
   "included"?: Array<IncidentResponseIncludedItem>;
+  /**
+   * Follow-up routing information for the incident's organization.
+   */
+  "meta"?: IncidentFollowUpModeMeta;
 
   /**
    * A container for additional, undeclared properties.
@@ -45,6 +50,10 @@ export class IncidentResponse {
     included: {
       baseName: "included",
       type: "Array<IncidentResponseIncludedItem>",
+    },
+    meta: {
+      baseName: "meta",
+      type: "IncidentFollowUpModeMeta",
     },
     additionalProperties: {
       baseName: "additionalProperties",
