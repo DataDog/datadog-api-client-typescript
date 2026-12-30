@@ -1193,6 +1193,7 @@ import { CommitmentsAwsElasticacheRICommitment } from "./CommitmentsAwsElasticac
 import { CommitmentsAwsRDSRICommitment } from "./CommitmentsAwsRDSRICommitment";
 import { CommitmentsAwsSPCommitment } from "./CommitmentsAwsSPCommitment";
 import { CommitmentsAzureComputeSPCommitment } from "./CommitmentsAzureComputeSPCommitment";
+import { CommitmentsAzurePrePurchasePlanCommitment } from "./CommitmentsAzurePrePurchasePlanCommitment";
 import { CommitmentsAzureVMRICommitment } from "./CommitmentsAzureVMRICommitment";
 import { CommitmentsCoverageScalarResponse } from "./CommitmentsCoverageScalarResponse";
 import { CommitmentsCoverageScalarResponseAttributes } from "./CommitmentsCoverageScalarResponseAttributes";
@@ -1201,6 +1202,8 @@ import { CommitmentsCoverageTimeseriesMetric } from "./CommitmentsCoverageTimese
 import { CommitmentsCoverageTimeseriesResponse } from "./CommitmentsCoverageTimeseriesResponse";
 import { CommitmentsCoverageTimeseriesResponseAttributes } from "./CommitmentsCoverageTimeseriesResponseAttributes";
 import { CommitmentsCoverageTimeseriesResponseData } from "./CommitmentsCoverageTimeseriesResponseData";
+import { CommitmentsGcpFlexCUDCommitment } from "./CommitmentsGcpFlexCUDCommitment";
+import { CommitmentsGcpMetadataExportStatus } from "./CommitmentsGcpMetadataExportStatus";
 import { CommitmentsListMeta } from "./CommitmentsListMeta";
 import { CommitmentsListResponse } from "./CommitmentsListResponse";
 import { CommitmentsListResponseAttributes } from "./CommitmentsListResponseAttributes";
@@ -9027,10 +9030,20 @@ const enumsMap: { [key: string]: any[] } = {
   CloudflareIntegrationType: ["Cloudflare"],
   ClusterAutoscalingRecommendationType: ["recommendation"],
   CommitCoverageSummaryRequestType: ["ci_app_coverage_commit_summary_request"],
+  CommitmentsAzurePrePurchasePlanStatus: ["active", "expired"],
+  CommitmentsAzureSPStatus: ["active", "expired"],
   CommitmentsAzureVMRIStatus: ["running", "expired", "cancelled"],
-  CommitmentsCommitmentType: ["ri", "sp"],
+  CommitmentsCommitmentType: ["ri", "sp", "ppp", "flex-cud"],
   CommitmentsCoverageTimeseriesResponseType: ["coverage_timeseries_response"],
+  CommitmentsGcpMetadataExportState: [
+    "missing",
+    "opted_out",
+    "pending",
+    "ok",
+    "error",
+  ],
   CommitmentsListResponseType: ["commitments_list_response"],
+  CommitmentsProductScope: ["single", "all"],
   CommitmentsProvider: ["aws", "azure", "gcp"],
   CommitmentsQueryDefinitionAggregator: ["sum", "avg", "min", "max"],
   CommitmentsQueryDefinitionDataSource: ["cloud_cost", "metrics"],
@@ -14688,6 +14701,8 @@ const typeMap: { [index: string]: any } = {
   CommitmentsAwsRDSRICommitment: CommitmentsAwsRDSRICommitment,
   CommitmentsAwsSPCommitment: CommitmentsAwsSPCommitment,
   CommitmentsAzureComputeSPCommitment: CommitmentsAzureComputeSPCommitment,
+  CommitmentsAzurePrePurchasePlanCommitment:
+    CommitmentsAzurePrePurchasePlanCommitment,
   CommitmentsAzureVMRICommitment: CommitmentsAzureVMRICommitment,
   CommitmentsCoverageScalarResponse: CommitmentsCoverageScalarResponse,
   CommitmentsCoverageScalarResponseAttributes:
@@ -14699,6 +14714,8 @@ const typeMap: { [index: string]: any } = {
     CommitmentsCoverageTimeseriesResponseAttributes,
   CommitmentsCoverageTimeseriesResponseData:
     CommitmentsCoverageTimeseriesResponseData,
+  CommitmentsGcpFlexCUDCommitment: CommitmentsGcpFlexCUDCommitment,
+  CommitmentsGcpMetadataExportStatus: CommitmentsGcpMetadataExportStatus,
   CommitmentsListMeta: CommitmentsListMeta,
   CommitmentsListResponse: CommitmentsListResponse,
   CommitmentsListResponseAttributes: CommitmentsListResponseAttributes,
@@ -23920,6 +23937,8 @@ const oneOfMap: { [index: string]: string[] } = {
     "CommitmentsAwsSPCommitment",
     "CommitmentsAzureVMRICommitment",
     "CommitmentsAzureComputeSPCommitment",
+    "CommitmentsAzurePrePurchasePlanCommitment",
+    "CommitmentsGcpFlexCUDCommitment",
   ],
   ComponentGridPropertiesIsVisible: ["string", "boolean"],
   ComponentPropertiesIsVisible: ["boolean", "string"],

@@ -3,6 +3,7 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CommitmentsAzureSPStatus } from "./CommitmentsAzureSPStatus";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
@@ -36,6 +37,10 @@ export class CommitmentsAzureComputeSPCommitment {
    */
   "startDate"?: string;
   /**
+   * Status of an Azure Savings Plan.
+   */
+  "status": CommitmentsAzureSPStatus;
+  /**
    * The commitment term in whole months. Omitted when the term is unknown.
    */
   "termLengthMonths"?: Int64;
@@ -43,13 +48,6 @@ export class CommitmentsAzureComputeSPCommitment {
    * The utilization percentage of the commitment, from 0 to 100.
    */
   "utilization"?: number;
-
-  /**
-   * A container for additional, undeclared properties.
-   * This is a holder for any undeclared properties as specified with
-   * the 'additionalProperties' keyword in the OAS document.
-   */
-  "additionalProperties"?: { [key: string]: any };
 
   /**
    * @ignore
@@ -87,6 +85,11 @@ export class CommitmentsAzureComputeSPCommitment {
       baseName: "start_date",
       type: "string",
     },
+    status: {
+      baseName: "status",
+      type: "CommitmentsAzureSPStatus",
+      required: true,
+    },
     termLengthMonths: {
       baseName: "term_length_months",
       type: "number",
@@ -96,10 +99,6 @@ export class CommitmentsAzureComputeSPCommitment {
       baseName: "utilization",
       type: "number",
       format: "double",
-    },
-    additionalProperties: {
-      baseName: "additionalProperties",
-      type: "{ [key: string]: any; }",
     },
   };
 

@@ -8186,6 +8186,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "productScope": {
+            "type": "CommitmentsProductScope",
+            "format": "",
+            },
         "start": {
             "type": "number",
             "format": "int64",
@@ -8213,6 +8217,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "productScope": {
+            "type": "CommitmentsProductScope",
+            "format": "",
+            },
         "start": {
             "type": "number",
             "format": "int64",
@@ -8234,6 +8242,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "product": {
             "type": "string",
+            "format": "",
+            },
+        "productScope": {
+            "type": "CommitmentsProductScope",
             "format": "",
             },
         "start": {
@@ -8259,6 +8271,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "productScope": {
+            "type": "CommitmentsProductScope",
+            "format": "",
+            },
         "start": {
             "type": "number",
             "format": "int64",
@@ -8280,6 +8296,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "product": {
             "type": "string",
+            "format": "",
+            },
+        "productScope": {
+            "type": "CommitmentsProductScope",
             "format": "",
             },
         "start": {
@@ -8305,6 +8325,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "productScope": {
+            "type": "CommitmentsProductScope",
+            "format": "",
+            },
         "start": {
             "type": "number",
             "format": "int64",
@@ -8326,6 +8350,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "product": {
             "type": "string",
+            "format": "",
+            },
+        "productScope": {
+            "type": "CommitmentsProductScope",
             "format": "",
             },
         "start": {
@@ -8353,6 +8381,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "product": {
             "type": "string",
+            "format": "",
+            },
+        "productScope": {
+            "type": "CommitmentsProductScope",
             "format": "",
             },
         "start": {

@@ -42,6 +42,7 @@ import { CommitmentsCoverageScalarResponse } from "../models/CommitmentsCoverage
 import { CommitmentsCoverageTimeseriesResponse } from "../models/CommitmentsCoverageTimeseriesResponse";
 import { CommitmentsListResponse } from "../models/CommitmentsListResponse";
 import { CommitmentsOnDemandHotspotsScalarResponse } from "../models/CommitmentsOnDemandHotspotsScalarResponse";
+import { CommitmentsProductScope } from "../models/CommitmentsProductScope";
 import { CommitmentsProvider } from "../models/CommitmentsProvider";
 import { CommitmentsSavingsScalarResponse } from "../models/CommitmentsSavingsScalarResponse";
 import { CommitmentsSavingsTimeseriesResponse } from "../models/CommitmentsSavingsTimeseriesResponse";
@@ -971,9 +972,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsCommitmentList(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     commitmentType?: CommitmentsCommitmentType,
     _options?: Configuration
@@ -990,11 +992,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsCommitmentList");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsCommitmentList");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1034,6 +1031,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
       requestContext.setQueryParam(
         "product",
         ObjectSerializer.serialize(product, "string", ""),
+        ""
+      );
+    }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
         ""
       );
     }
@@ -1082,9 +1086,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsCoverageScalar(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1100,11 +1105,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsCoverageScalar");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsCoverageScalar");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1147,6 +1147,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
+        ""
+      );
+    }
     if (start !== undefined) {
       requestContext.setQueryParam(
         "start",
@@ -1181,9 +1188,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsCoverageTimeseries(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1199,11 +1207,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsCoverageTimeseries");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsCoverageTimeseries");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1246,6 +1249,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
+        ""
+      );
+    }
     if (start !== undefined) {
       requestContext.setQueryParam(
         "start",
@@ -1280,9 +1290,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsOnDemandHotspotsScalar(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1303,14 +1314,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     if (provider === null || provider === undefined) {
       throw new RequiredError(
         "provider",
-        "getCommitmentsOnDemandHotspotsScalar"
-      );
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError(
-        "product",
         "getCommitmentsOnDemandHotspotsScalar"
       );
     }
@@ -1357,6 +1360,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
+        ""
+      );
+    }
     if (start !== undefined) {
       requestContext.setQueryParam(
         "start",
@@ -1391,9 +1401,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsSavingsScalar(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1409,11 +1420,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsSavingsScalar");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsSavingsScalar");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1456,6 +1462,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
+        ""
+      );
+    }
     if (start !== undefined) {
       requestContext.setQueryParam(
         "start",
@@ -1490,9 +1503,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsSavingsTimeseries(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -1508,11 +1522,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsSavingsTimeseries");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsSavingsTimeseries");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1555,6 +1564,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         ""
       );
     }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
+        ""
+      );
+    }
     if (start !== undefined) {
       requestContext.setQueryParam(
         "start",
@@ -1589,9 +1605,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsUtilizationScalar(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     commitmentType?: CommitmentsCommitmentType,
     _options?: Configuration
@@ -1608,11 +1625,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
     // verify required parameter 'provider' is not null or undefined
     if (provider === null || provider === undefined) {
       throw new RequiredError("provider", "getCommitmentsUtilizationScalar");
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsUtilizationScalar");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1652,6 +1664,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
       requestContext.setQueryParam(
         "product",
         ObjectSerializer.serialize(product, "string", ""),
+        ""
+      );
+    }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
         ""
       );
     }
@@ -1700,9 +1719,10 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
 
   public async getCommitmentsUtilizationTimeseries(
     provider: CommitmentsProvider,
-    product: string,
     start: Int64Input,
     end: Int64Input,
+    product?: string,
+    productScope?: CommitmentsProductScope,
     filterBy?: string,
     commitmentType?: CommitmentsCommitmentType,
     _options?: Configuration
@@ -1724,11 +1744,6 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
         "provider",
         "getCommitmentsUtilizationTimeseries"
       );
-    }
-
-    // verify required parameter 'product' is not null or undefined
-    if (product === null || product === undefined) {
-      throw new RequiredError("product", "getCommitmentsUtilizationTimeseries");
     }
 
     // verify required parameter 'start' is not null or undefined
@@ -1770,6 +1785,13 @@ export class CloudCostManagementApiRequestFactory extends BaseAPIRequestFactory 
       requestContext.setQueryParam(
         "product",
         ObjectSerializer.serialize(product, "string", ""),
+        ""
+      );
+    }
+    if (productScope !== undefined) {
+      requestContext.setQueryParam(
+        "productScope",
+        ObjectSerializer.serialize(productScope, "CommitmentsProductScope", ""),
         ""
       );
     }
@@ -11105,11 +11127,6 @@ export interface CloudCostManagementApiGetCommitmentsCommitmentListRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11120,12 +11137,26 @@ export interface CloudCostManagementApiGetCommitmentsCommitmentListRequest {
    */
   end: Int64Input;
   /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
+  /**
    * Optional filter expression to narrow down results.
    * @type string
    */
   filterBy?: string;
   /**
-   * Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+   * Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+   * plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+   * discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
    * @type CommitmentsCommitmentType
    */
   commitmentType?: CommitmentsCommitmentType;
@@ -11138,11 +11169,6 @@ export interface CloudCostManagementApiGetCommitmentsCoverageScalarRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11152,6 +11178,18 @@ export interface CloudCostManagementApiGetCommitmentsCoverageScalarRequest {
    * @type Int64Input
    */
   end: Int64Input;
+  /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
   /**
    * Optional filter expression to narrow down results.
    * @type string
@@ -11166,11 +11204,6 @@ export interface CloudCostManagementApiGetCommitmentsCoverageTimeseriesRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11180,6 +11213,18 @@ export interface CloudCostManagementApiGetCommitmentsCoverageTimeseriesRequest {
    * @type Int64Input
    */
   end: Int64Input;
+  /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
   /**
    * Optional filter expression to narrow down results.
    * @type string
@@ -11194,11 +11239,6 @@ export interface CloudCostManagementApiGetCommitmentsOnDemandHotspotsScalarReque
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11208,6 +11248,18 @@ export interface CloudCostManagementApiGetCommitmentsOnDemandHotspotsScalarReque
    * @type Int64Input
    */
   end: Int64Input;
+  /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
   /**
    * Optional filter expression to narrow down results.
    * @type string
@@ -11222,11 +11274,6 @@ export interface CloudCostManagementApiGetCommitmentsSavingsScalarRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11236,6 +11283,18 @@ export interface CloudCostManagementApiGetCommitmentsSavingsScalarRequest {
    * @type Int64Input
    */
   end: Int64Input;
+  /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
   /**
    * Optional filter expression to narrow down results.
    * @type string
@@ -11250,11 +11309,6 @@ export interface CloudCostManagementApiGetCommitmentsSavingsTimeseriesRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11264,6 +11318,18 @@ export interface CloudCostManagementApiGetCommitmentsSavingsTimeseriesRequest {
    * @type Int64Input
    */
   end: Int64Input;
+  /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
   /**
    * Optional filter expression to narrow down results.
    * @type string
@@ -11278,11 +11344,6 @@ export interface CloudCostManagementApiGetCommitmentsUtilizationScalarRequest {
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11293,12 +11354,26 @@ export interface CloudCostManagementApiGetCommitmentsUtilizationScalarRequest {
    */
   end: Int64Input;
   /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
+  /**
    * Optional filter expression to narrow down results.
    * @type string
    */
   filterBy?: string;
   /**
-   * Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+   * Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+   * plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+   * discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
    * @type CommitmentsCommitmentType
    */
   commitmentType?: CommitmentsCommitmentType;
@@ -11311,11 +11386,6 @@ export interface CloudCostManagementApiGetCommitmentsUtilizationTimeseriesReques
    */
   provider: CommitmentsProvider;
   /**
-   * Cloud product identifier (for example, ec2, rds, virtualmachines).
-   * @type string
-   */
-  product: string;
-  /**
    * Start of the query time range in Unix milliseconds.
    * @type Int64Input
    */
@@ -11326,12 +11396,26 @@ export interface CloudCostManagementApiGetCommitmentsUtilizationTimeseriesReques
    */
   end: Int64Input;
   /**
+   * Cloud product identifier (for example, `ec2`, `rds`, `virtualmachines`). Required for `aws`, and for `azure`
+   * when `productScope` is `single`, except when `commitmentType` is `ppp`. Omit it for `gcp`.
+   * @type string
+   */
+  product?: string;
+  /**
+   * Whether an Azure request covers a single product or all products. When set to `all`, `product` is ignored.
+   * Defaults to `single`.
+   * @type CommitmentsProductScope
+   */
+  productScope?: CommitmentsProductScope;
+  /**
    * Optional filter expression to narrow down results.
    * @type string
    */
   filterBy?: string;
   /**
-   * Type of commitment to query. ri for Reserved Instances, sp for Savings Plans. Defaults to ri.
+   * Type of commitment to query: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase
+   * plans (commitments list only, when enabled for your organization), or `flex-cud` for GCP Flex committed use
+   * discounts. Defaults to `flex-cud` for `gcp`, and to `ri` otherwise.
    * @type CommitmentsCommitmentType
    */
   commitmentType?: CommitmentsCommitmentType;
@@ -12356,7 +12440,7 @@ export class CloudCostManagementApi {
   }
 
   /**
-   * Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+   * Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
    * @param param The request object
    */
   public getCommitmentsCommitmentList(
@@ -12366,9 +12450,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsCommitmentList(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         param.commitmentType,
         options
@@ -12395,9 +12480,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsCoverageScalar(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         options
       );
@@ -12423,9 +12509,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsCoverageTimeseries(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         options
       );
@@ -12451,9 +12538,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsOnDemandHotspotsScalar(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         options
       );
@@ -12479,9 +12567,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsSavingsScalar(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         options
       );
@@ -12507,9 +12596,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsSavingsTimeseries(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         options
       );
@@ -12535,9 +12625,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsUtilizationScalar(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         param.commitmentType,
         options
@@ -12564,9 +12655,10 @@ export class CloudCostManagementApi {
     const requestContextPromise =
       this.requestFactory.getCommitmentsUtilizationTimeseries(
         param.provider,
-        param.product,
         param.start,
         param.end,
+        param.product,
+        param.productScope,
         param.filterBy,
         param.commitmentType,
         options
