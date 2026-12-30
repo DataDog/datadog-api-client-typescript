@@ -331,8 +331,10 @@ export {
   BitsSecurityAnalystApiCreateSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiCreateSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiCreateSecurityAgentSkillRequest,
+  BitsSecurityAnalystApiDeleteSecurityAgentIntegrationConnectionRequest,
   BitsSecurityAnalystApiDeleteSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiDeleteSecurityAgentSkillRequest,
+  BitsSecurityAnalystApiGetSecurityAgentIntegrationConnectionRequest,
   BitsSecurityAnalystApiGetSecurityAgentInvestigationRequest,
   BitsSecurityAnalystApiGetSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiGetSecurityAgentSkillRequest,
@@ -341,6 +343,7 @@ export {
   BitsSecurityAnalystApiListSecurityAgentSkillsRequest,
   BitsSecurityAnalystApiRemoveSecurityAgentOutreachPolicyDomainRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentIntegrationConnectionRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest,
@@ -11034,6 +11037,12 @@ export { SecurityAgentGlobalKnowledgeType } from "./models/SecurityAgentGlobalKn
 export { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./models/SecurityAgentGlobalKnowledgeUpdateAttributes";
 export { SecurityAgentGlobalKnowledgeUpdateData } from "./models/SecurityAgentGlobalKnowledgeUpdateData";
 export { SecurityAgentGlobalKnowledgeUpdateRequest } from "./models/SecurityAgentGlobalKnowledgeUpdateRequest";
+export { SecurityAgentIntegrationConnectionAttributes } from "./models/SecurityAgentIntegrationConnectionAttributes";
+export { SecurityAgentIntegrationConnectionData } from "./models/SecurityAgentIntegrationConnectionData";
+export { SecurityAgentIntegrationConnectionListResponse } from "./models/SecurityAgentIntegrationConnectionListResponse";
+export { SecurityAgentIntegrationConnectionResponse } from "./models/SecurityAgentIntegrationConnectionResponse";
+export { SecurityAgentIntegrationConnectionType } from "./models/SecurityAgentIntegrationConnectionType";
+export { SecurityAgentIntegrationConnectionUpdateRequest } from "./models/SecurityAgentIntegrationConnectionUpdateRequest";
 export { SecurityAgentInvestigationAttributes } from "./models/SecurityAgentInvestigationAttributes";
 export { SecurityAgentInvestigationContextKnowledge } from "./models/SecurityAgentInvestigationContextKnowledge";
 export { SecurityAgentInvestigationCount } from "./models/SecurityAgentInvestigationCount";

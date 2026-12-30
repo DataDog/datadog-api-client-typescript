@@ -6429,6 +6429,11 @@ import { SecurityAgentGlobalKnowledgeResponse } from "./SecurityAgentGlobalKnowl
 import { SecurityAgentGlobalKnowledgeUpdateAttributes } from "./SecurityAgentGlobalKnowledgeUpdateAttributes";
 import { SecurityAgentGlobalKnowledgeUpdateData } from "./SecurityAgentGlobalKnowledgeUpdateData";
 import { SecurityAgentGlobalKnowledgeUpdateRequest } from "./SecurityAgentGlobalKnowledgeUpdateRequest";
+import { SecurityAgentIntegrationConnectionAttributes } from "./SecurityAgentIntegrationConnectionAttributes";
+import { SecurityAgentIntegrationConnectionData } from "./SecurityAgentIntegrationConnectionData";
+import { SecurityAgentIntegrationConnectionListResponse } from "./SecurityAgentIntegrationConnectionListResponse";
+import { SecurityAgentIntegrationConnectionResponse } from "./SecurityAgentIntegrationConnectionResponse";
+import { SecurityAgentIntegrationConnectionUpdateRequest } from "./SecurityAgentIntegrationConnectionUpdateRequest";
 import { SecurityAgentInvestigationAttributes } from "./SecurityAgentInvestigationAttributes";
 import { SecurityAgentInvestigationContextKnowledge } from "./SecurityAgentInvestigationContextKnowledge";
 import { SecurityAgentInvestigationCount } from "./SecurityAgentInvestigationCount";
@@ -12085,6 +12090,7 @@ const enumsMap: { [key: string]: any[] } = {
   SecureEmbedUpdateResponseType: ["secure_embed_update_response"],
   SecureEmbedViewingPreferencesTheme: ["system", "light", "dark"],
   SecurityAgentGlobalKnowledgeType: ["global_knowledge"],
+  SecurityAgentIntegrationConnectionType: ["integration_connections"],
   SecurityAgentInvestigationCountField: [
     "verdict",
     "rule_type",
@@ -21332,6 +21338,16 @@ const typeMap: { [index: string]: any } = {
     SecurityAgentGlobalKnowledgeUpdateData,
   SecurityAgentGlobalKnowledgeUpdateRequest:
     SecurityAgentGlobalKnowledgeUpdateRequest,
+  SecurityAgentIntegrationConnectionAttributes:
+    SecurityAgentIntegrationConnectionAttributes,
+  SecurityAgentIntegrationConnectionData:
+    SecurityAgentIntegrationConnectionData,
+  SecurityAgentIntegrationConnectionListResponse:
+    SecurityAgentIntegrationConnectionListResponse,
+  SecurityAgentIntegrationConnectionResponse:
+    SecurityAgentIntegrationConnectionResponse,
+  SecurityAgentIntegrationConnectionUpdateRequest:
+    SecurityAgentIntegrationConnectionUpdateRequest,
   SecurityAgentInvestigationAttributes: SecurityAgentInvestigationAttributes,
   SecurityAgentInvestigationContextKnowledge:
     SecurityAgentInvestigationContextKnowledge,

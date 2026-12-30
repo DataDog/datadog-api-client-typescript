@@ -21541,6 +21541,34 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "SecurityAgentGlobalKnowledgeResponse",
     },
+    "v2.ListSecurityAgentIntegrationConnections": {
+        "operationResponseType": "SecurityAgentIntegrationConnectionListResponse",
+    },
+    "v2.GetSecurityAgentIntegrationConnection": {
+        "source": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentIntegrationConnectionResponse",
+    },
+    "v2.UpdateSecurityAgentIntegrationConnection": {
+        "source": {
+            "type": "string",
+            "format": "",
+            },
+        "body": {
+            "type": "SecurityAgentIntegrationConnectionUpdateRequest",
+            "format": "",
+            },
+        "operationResponseType": "SecurityAgentIntegrationConnectionResponse",
+    },
+    "v2.DeleteSecurityAgentIntegrationConnection": {
+        "source": {
+            "type": "string",
+            "format": "",
+            },
+        "operationResponseType": "{}",
+    },
     "v2.ListSecurityAgentInvestigations": {
         "filterSignalId": {
             "type": "string",
