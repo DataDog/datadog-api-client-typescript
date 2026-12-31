@@ -7898,6 +7898,9 @@ import { UpdateAppsDatastoreRequestDataAttributes } from "./UpdateAppsDatastoreR
 import { UpdateCampaignRequest } from "./UpdateCampaignRequest";
 import { UpdateCampaignRequestAttributes } from "./UpdateCampaignRequestAttributes";
 import { UpdateCampaignRequestData } from "./UpdateCampaignRequestData";
+import { UpdateCatalogEntityRequest } from "./UpdateCatalogEntityRequest";
+import { UpdateCatalogEntityRequestMetadata } from "./UpdateCatalogEntityRequestMetadata";
+import { UpdateCatalogEntityResponse } from "./UpdateCatalogEntityResponse";
 import { UpdateConnectionRequest } from "./UpdateConnectionRequest";
 import { UpdateConnectionRequestData } from "./UpdateConnectionRequestData";
 import { UpdateConnectionRequestDataAttributes } from "./UpdateConnectionRequestDataAttributes";
@@ -23365,6 +23368,9 @@ const typeMap: { [index: string]: any } = {
   UpdateCampaignRequest: UpdateCampaignRequest,
   UpdateCampaignRequestAttributes: UpdateCampaignRequestAttributes,
   UpdateCampaignRequestData: UpdateCampaignRequestData,
+  UpdateCatalogEntityRequest: UpdateCatalogEntityRequest,
+  UpdateCatalogEntityRequestMetadata: UpdateCatalogEntityRequestMetadata,
+  UpdateCatalogEntityResponse: UpdateCatalogEntityResponse,
   UpdateConnectionRequest: UpdateConnectionRequest,
   UpdateConnectionRequestData: UpdateConnectionRequestData,
   UpdateConnectionRequestDataAttributes: UpdateConnectionRequestDataAttributes,
