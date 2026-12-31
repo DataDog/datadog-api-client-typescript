@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { CreateMaintenanceRequestData } from "./CreateMaintenanceRequestData";
+import { MaintenanceRequestMeta } from "./MaintenanceRequestMeta";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
@@ -15,6 +16,10 @@ export class CreateMaintenanceRequest {
    * The data object for creating a maintenance.
    */
   "data"?: CreateMaintenanceRequestData;
+  /**
+   * The supported metadata for a maintenance request.
+   */
+  "meta"?: MaintenanceRequestMeta;
 
   /**
    * A container for additional, undeclared properties.
@@ -35,6 +40,10 @@ export class CreateMaintenanceRequest {
     data: {
       baseName: "data",
       type: "CreateMaintenanceRequestData",
+    },
+    meta: {
+      baseName: "meta",
+      type: "MaintenanceRequestMeta",
     },
     additionalProperties: {
       baseName: "additionalProperties",
