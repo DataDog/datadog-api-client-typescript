@@ -10926,6 +10926,17 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "ExperimentsUpdateMetricSQLModelV2Response",
     },
+    "v2.ListMetricSQLModelPropertyValues": {
+        "metricSqlModelId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "propertyId": {
+            "type": "string",
+            "format": "uuid",
+            },
+        "operationResponseType": "ExperimentsMetricSQLModelPropertyValueV2DTOArray",
+    },
     "v2.ListMetrics": {
         "include": {
             "type": "Array<string>",

@@ -59,9 +59,20 @@ export class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
    */
   "subMetricPropertyName"?: string;
   /**
+   * Read-only. The `pipeline_column_suffix` of the metric SQL model property for this breakout. The breakout's
+   * warehouse column is `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Absent on rows
+   * without a breakout.
+   */
+  "subMetricPropertySuffix"?: string;
+  /**
    * Property value represented by this split metric result.
    */
   "subMetricPropertyValue"?: string;
+  /**
+   * Read-only. The `pipeline_column_suffix` of the property value for this breakout. Absent on rows without a
+   * breakout.
+   */
+  "subMetricValueSuffix"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -127,8 +138,16 @@ export class ExperimentsVariantResultsV2DTODataAttributesMetricsItems {
       baseName: "sub_metric_property_name",
       type: "string",
     },
+    subMetricPropertySuffix: {
+      baseName: "sub_metric_property_suffix",
+      type: "string",
+    },
     subMetricPropertyValue: {
       baseName: "sub_metric_property_value",
+      type: "string",
+    },
+    subMetricValueSuffix: {
+      baseName: "sub_metric_value_suffix",
       type: "string",
     },
     additionalProperties: {

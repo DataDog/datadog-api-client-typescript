@@ -62,6 +62,7 @@ import { ExperimentsHoldoutV2MutationResponse } from "../models/ExperimentsHoldo
 import { ExperimentsHoldoutVariantResultsV2DTOArray } from "../models/ExperimentsHoldoutVariantResultsV2DTOArray";
 import { ExperimentsMetricCollectionV2DTO } from "../models/ExperimentsMetricCollectionV2DTO";
 import { ExperimentsMetricCollectionV2DTOArray } from "../models/ExperimentsMetricCollectionV2DTOArray";
+import { ExperimentsMetricSQLModelPropertyValueV2DTOArray } from "../models/ExperimentsMetricSQLModelPropertyValueV2DTOArray";
 import { ExperimentsMetricSQLModelV2DTO } from "../models/ExperimentsMetricSQLModelV2DTO";
 import { ExperimentsMetricSQLModelV2DTOArray } from "../models/ExperimentsMetricSQLModelV2DTOArray";
 import { ExperimentsMetricV2DTO } from "../models/ExperimentsMetricV2DTO";
@@ -3015,6 +3016,57 @@ export class ExperimentsApiRequestFactory extends BaseAPIRequestFactory {
         ObjectSerializer.serialize(sort, "string", ""),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listMetricSQLModelPropertyValues(
+    metricSqlModelId: string,
+    propertyId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    // verify required parameter 'metricSqlModelId' is not null or undefined
+    if (metricSqlModelId === null || metricSqlModelId === undefined) {
+      throw new RequiredError(
+        "metricSqlModelId",
+        "listMetricSQLModelPropertyValues"
+      );
+    }
+
+    // verify required parameter 'propertyId' is not null or undefined
+    if (propertyId === null || propertyId === undefined) {
+      throw new RequiredError("propertyId", "listMetricSQLModelPropertyValues");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/experiments/metric-sql-models/{metric_sql_model_id}/properties/{property_id}/values"
+        .replace(
+          "{metric_sql_model_id}",
+          encodeURIComponent(String(metricSqlModelId))
+        )
+        .replace("{property_id}", encodeURIComponent(String(propertyId)));
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ExperimentsApi.listMetricSQLModelPropertyValues")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -8784,6 +8836,89 @@ export class ExperimentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listMetricSQLModelPropertyValues
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listMetricSQLModelPropertyValues(
+    response: ResponseContext
+  ): Promise<ExperimentsMetricSQLModelPropertyValueV2DTOArray> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: ExperimentsMetricSQLModelPropertyValueV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsMetricSQLModelPropertyValueV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsMetricSQLModelPropertyValueV2DTOArray;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: ExperimentsMetricSQLModelPropertyValueV2DTOArray =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "ExperimentsMetricSQLModelPropertyValueV2DTOArray",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as ExperimentsMetricSQLModelPropertyValueV2DTOArray;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listMetricSQLModels
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -11752,6 +11887,19 @@ export interface ExperimentsApiListMetricsRequest {
   sort?: string;
 }
 
+export interface ExperimentsApiListMetricSQLModelPropertyValuesRequest {
+  /**
+   * The UUID of the metric SQL model.
+   * @type string
+   */
+  metricSqlModelId: string;
+  /**
+   * The UUID of a property of the metric SQL model.
+   * @type string
+   */
+  propertyId: string;
+}
+
 export interface ExperimentsApiListMetricSQLModelsRequest {
   /**
    * Optional fields to include. Repeat this parameter to request several fields. `counts` adds metric_count
@@ -13390,6 +13538,31 @@ export class ExperimentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listMetrics(responseContext);
+        });
+    });
+  }
+
+  /**
+   * List the known values of a metric SQL model property, most common first. Each value includes the `pipeline_column_suffix` that names its property breakout column in the warehouse: `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Values come from the last value discovery for the property.
+   * @param param The request object
+   */
+  public listMetricSQLModelPropertyValues(
+    param: ExperimentsApiListMetricSQLModelPropertyValuesRequest,
+    options?: Configuration
+  ): Promise<ExperimentsMetricSQLModelPropertyValueV2DTOArray> {
+    const requestContextPromise =
+      this.requestFactory.listMetricSQLModelPropertyValues(
+        param.metricSqlModelId,
+        param.propertyId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listMetricSQLModelPropertyValues(
+            responseContext
+          );
         });
     });
   }
