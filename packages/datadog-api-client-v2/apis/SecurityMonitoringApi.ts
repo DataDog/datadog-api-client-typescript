@@ -94,6 +94,9 @@ import { ListSecurityFindingsResponse } from "../models/ListSecurityFindingsResp
 import { ListVulnerabilitiesResponse } from "../models/ListVulnerabilitiesResponse";
 import { ListVulnerableAssetsResponse } from "../models/ListVulnerableAssetsResponse";
 import { MatchingSignalsResponse } from "../models/MatchingSignalsResponse";
+import { MutedIndicatorsListResponse } from "../models/MutedIndicatorsListResponse";
+import { MutedIndicatorSortField } from "../models/MutedIndicatorSortField";
+import { MutedIndicatorSortOrder } from "../models/MutedIndicatorSortOrder";
 import { MuteFindingsRequest } from "../models/MuteFindingsRequest";
 import { MuteFindingsResponse } from "../models/MuteFindingsResponse";
 import { MuteRuleCreateRequest } from "../models/MuteRuleCreateRequest";
@@ -7956,6 +7959,83 @@ export class SecurityMonitoringApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listMutedIndicators(
+    limit?: number,
+    offset?: number,
+    query?: string,
+    sort?: MutedIndicatorSortField,
+    order?: MutedIndicatorSortOrder,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listMutedIndicators'");
+    if (!_config.unstableOperations["v2.listMutedIndicators"]) {
+      throw new Error("Unstable operation 'listMutedIndicators' is disabled");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/security/siem/muted-indicators";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.SecurityMonitoringApi.listMutedIndicators")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (limit !== undefined) {
+      requestContext.setQueryParam(
+        "limit",
+        ObjectSerializer.serialize(limit, "number", "int32"),
+        ""
+      );
+    }
+    if (offset !== undefined) {
+      requestContext.setQueryParam(
+        "offset",
+        ObjectSerializer.serialize(offset, "number", "int32"),
+        ""
+      );
+    }
+    if (query !== undefined) {
+      requestContext.setQueryParam(
+        "query",
+        ObjectSerializer.serialize(query, "string", ""),
+        ""
+      );
+    }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "MutedIndicatorSortField", ""),
+        ""
+      );
+    }
+    if (order !== undefined) {
+      requestContext.setQueryParam(
+        "order",
+        ObjectSerializer.serialize(order, "MutedIndicatorSortOrder", ""),
+        ""
+      );
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -25554,6 +25634,104 @@ export class SecurityMonitoringApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listMutedIndicators
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listMutedIndicators(
+    response: ResponseContext
+  ): Promise<MutedIndicatorsListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: MutedIndicatorsListResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "MutedIndicatorsListResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as MutedIndicatorsListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: MutedIndicatorsListResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "MutedIndicatorsListResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as MutedIndicatorsListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listSampleLogGenerationSubscriptions
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -33886,6 +34064,37 @@ export interface SecurityMonitoringApiListMultipleRulesetsRequest {
   body: GetMultipleRulesetsRequest;
 }
 
+export interface SecurityMonitoringApiListMutedIndicatorsRequest {
+  /**
+   * Number of results per page. Values outside 1 to 500 fall back to the default.
+   * @type number
+   */
+  limit?: number;
+  /**
+   * Pagination offset.
+   * @type number
+   */
+  offset?: number;
+  /**
+   * Search query supporting the facets `indicator`, `indicator_type`, `source`, `reason`, and `scope`
+   * (`global` or `org`), with wildcards. Bare terms match against the indicator. `scope:all` is not a
+   * valid filter and matches nothing; use `scope:global AND scope:org` for indicators muted both
+   * globally and by the organization.
+   * @type string
+   */
+  query?: string;
+  /**
+   * Field to sort by. When omitted, results are ordered by global popularity rank, then indicator.
+   * @type MutedIndicatorSortField
+   */
+  sort?: MutedIndicatorSortField;
+  /**
+   * Sort direction.
+   * @type MutedIndicatorSortOrder
+   */
+  order?: MutedIndicatorSortOrder;
+}
+
 export interface SecurityMonitoringApiListSampleLogGenerationSubscriptionsRequest {
   /**
    * Filter the subscriptions by status. Use `active` to return only currently active
@@ -38824,6 +39033,33 @@ export class SecurityMonitoringApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.listMultipleRulesets(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Get the known-good indicators that are muted for the organization, combining
+   * the global known-good list maintained by Datadog with indicators muted by the
+   * organization. Each indicator appears once.
+   * @param param The request object
+   */
+  public listMutedIndicators(
+    param: SecurityMonitoringApiListMutedIndicatorsRequest = {},
+    options?: Configuration
+  ): Promise<MutedIndicatorsListResponse> {
+    const requestContextPromise = this.requestFactory.listMutedIndicators(
+      param.limit,
+      param.offset,
+      param.query,
+      param.sort,
+      param.order,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listMutedIndicators(responseContext);
         });
     });
   }

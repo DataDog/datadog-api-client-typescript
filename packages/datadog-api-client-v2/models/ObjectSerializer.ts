@@ -4729,6 +4729,11 @@ import { MuteRuleReorderResponse } from "./MuteRuleReorderResponse";
 import { MuteRuleResponse } from "./MuteRuleResponse";
 import { MuteRuleUpdateRequest } from "./MuteRuleUpdateRequest";
 import { MuteRulesResponse } from "./MuteRulesResponse";
+import { MutedIndicatorAttributes } from "./MutedIndicatorAttributes";
+import { MutedIndicatorData } from "./MutedIndicatorData";
+import { MutedIndicatorsListMeta } from "./MutedIndicatorsListMeta";
+import { MutedIndicatorsListResponse } from "./MutedIndicatorsListResponse";
+import { MutedIndicatorsTotals } from "./MutedIndicatorsTotals";
 import { NDKSourcemapAttributes } from "./NDKSourcemapAttributes";
 import { NDKSourcemapData } from "./NDKSourcemapData";
 import { NebiusCloudCostCollectionIntegrationDataflowRequest } from "./NebiusCloudCostCollectionIntegrationDataflowRequest";
@@ -10832,6 +10837,10 @@ const enumsMap: { [key: string]: any[] } = {
     "risk_accepted",
   ],
   MuteRuleType: ["mute_rules"],
+  MutedIndicatorScope: ["all", "global", "org"],
+  MutedIndicatorSortField: ["indicator", "indicator_type", "source", "reason"],
+  MutedIndicatorSortOrder: ["asc", "desc"],
+  MutedIndicatorType: ["muted-indicator"],
   NDKSourcemapMapKind: ["ndk"],
   NebiusCloudIntegrationAccountServiceAccountAuthType: [
     "nebius_service_account",
@@ -19090,6 +19099,11 @@ const typeMap: { [index: string]: any } = {
   MuteRuleResponse: MuteRuleResponse,
   MuteRuleUpdateRequest: MuteRuleUpdateRequest,
   MuteRulesResponse: MuteRulesResponse,
+  MutedIndicatorAttributes: MutedIndicatorAttributes,
+  MutedIndicatorData: MutedIndicatorData,
+  MutedIndicatorsListMeta: MutedIndicatorsListMeta,
+  MutedIndicatorsListResponse: MutedIndicatorsListResponse,
+  MutedIndicatorsTotals: MutedIndicatorsTotals,
   NDKSourcemapAttributes: NDKSourcemapAttributes,
   NDKSourcemapData: NDKSourcemapData,
   NebiusCloudCostCollectionIntegrationDataflowRequest:

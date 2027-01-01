@@ -6207,6 +6207,29 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             },
         "operationResponseType": "IoCTriageWriteResponse",
     },
+    "v2.ListMutedIndicators": {
+        "limit": {
+            "type": "number",
+            "format": "int32",
+            },
+        "offset": {
+            "type": "number",
+            "format": "int32",
+            },
+        "query": {
+            "type": "string",
+            "format": "",
+            },
+        "sort": {
+            "type": "MutedIndicatorSortField",
+            "format": "",
+            },
+        "order": {
+            "type": "MutedIndicatorSortOrder",
+            "format": "",
+            },
+        "operationResponseType": "MutedIndicatorsListResponse",
+    },
     "v2.GetSignalNotificationRules": {
         "operationResponseType": "NotificationRulesListResponse",
     },
