@@ -4,6 +4,7 @@
  * Copyright 2020-Present Datadog, Inc.
  */
 import { FleetDeploymentOperation } from "./FleetDeploymentOperation";
+import { FleetDeploymentPackageUpgradeV2DryRunResult } from "./FleetDeploymentPackageUpgradeV2DryRunResult";
 
 import { AttributeTypeMap, Int64 } from "../../datadog-api-client-common/util";
 
@@ -20,6 +21,12 @@ export class FleetDeploymentV2Attributes {
    * Absent for package deployments, which have no configuration file operations.
    */
   "configOperations"?: Array<FleetDeploymentOperation>;
+  /**
+   * Validation result of a package upgrade deployment dry run. Populated only when
+   * `dry_run` is `true` on `POST /api/v2/fleet/deployments/upgrade`; absent on real
+   * deployments and list responses.
+   */
+  "dryRun"?: FleetDeploymentPackageUpgradeV2DryRunResult;
   /**
    * Duration of the deployment in seconds, computed as `finished_at - started_at`.
    * Zero if the deployment has not finished.
@@ -95,6 +102,10 @@ export class FleetDeploymentV2Attributes {
     configOperations: {
       baseName: "config_operations",
       type: "Array<FleetDeploymentOperation>",
+    },
+    dryRun: {
+      baseName: "dry_run",
+      type: "FleetDeploymentPackageUpgradeV2DryRunResult",
     },
     durationSeconds: {
       baseName: "duration_seconds",

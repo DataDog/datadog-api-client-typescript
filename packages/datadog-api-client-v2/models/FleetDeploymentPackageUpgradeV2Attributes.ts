@@ -12,6 +12,13 @@ import { AttributeTypeMap } from "../../datadog-api-client-common/util";
  */
 export class FleetDeploymentPackageUpgradeV2Attributes {
   /**
+   * Set to `true` to validate the target packages and versions against the catalog
+   * and resolve target hosts without creating or starting a deployment. At runtime,
+   * dry-run requests return HTTP 200 with `data.id` set to `"dry-run"` and the
+   * validation result in `data.attributes.dry_run`.
+   */
+  "dryRun"?: boolean;
+  /**
    * Query used to filter and select target hosts for the deployment. Uses the Datadog query syntax.
    */
   "filterQuery": string;
@@ -36,6 +43,10 @@ export class FleetDeploymentPackageUpgradeV2Attributes {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    dryRun: {
+      baseName: "dry_run",
+      type: "boolean",
+    },
     filterQuery: {
       baseName: "filter_query",
       type: "string",
