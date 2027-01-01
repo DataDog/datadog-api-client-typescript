@@ -1453,6 +1453,10 @@ import { CreateDegradationTemplateRequestData } from "./CreateDegradationTemplat
 import { CreateDegradationTemplateRequestDataAttributes } from "./CreateDegradationTemplateRequestDataAttributes";
 import { CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems } from "./CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems";
 import { CreateDegradationTemplateRequestDataAttributesUpdatesItems } from "./CreateDegradationTemplateRequestDataAttributesUpdatesItems";
+import { CreateDeploymentGateEvaluationFeedbackData } from "./CreateDeploymentGateEvaluationFeedbackData";
+import { CreateDeploymentGateEvaluationFeedbackRequest } from "./CreateDeploymentGateEvaluationFeedbackRequest";
+import { CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes } from "./CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes";
+import { CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes } from "./CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes";
 import { CreateDeploymentGateParams } from "./CreateDeploymentGateParams";
 import { CreateDeploymentGateParamsData } from "./CreateDeploymentGateParamsData";
 import { CreateDeploymentGateParamsDataAttributes } from "./CreateDeploymentGateParamsDataAttributes";
@@ -1988,9 +1992,16 @@ import { Deployment } from "./Deployment";
 import { DeploymentAttributes } from "./DeploymentAttributes";
 import { DeploymentGateEvaluationAttributes } from "./DeploymentGateEvaluationAttributes";
 import { DeploymentGateEvaluationData } from "./DeploymentGateEvaluationData";
+import { DeploymentGateEvaluationFeedbackListResponse } from "./DeploymentGateEvaluationFeedbackListResponse";
 import { DeploymentGateEvaluationListMeta } from "./DeploymentGateEvaluationListMeta";
 import { DeploymentGateEvaluationPage } from "./DeploymentGateEvaluationPage";
 import { DeploymentGateEvaluationsResponse } from "./DeploymentGateEvaluationsResponse";
+import { DeploymentGateFeedbackAttributes } from "./DeploymentGateFeedbackAttributes";
+import { DeploymentGateFeedbackData } from "./DeploymentGateFeedbackData";
+import { DeploymentGateFeedbackListMeta } from "./DeploymentGateFeedbackListMeta";
+import { DeploymentGateFeedbackListResponse } from "./DeploymentGateFeedbackListResponse";
+import { DeploymentGateFeedbackPage } from "./DeploymentGateFeedbackPage";
+import { DeploymentGateFeedbackResponse } from "./DeploymentGateFeedbackResponse";
 import { DeploymentGateResponse } from "./DeploymentGateResponse";
 import { DeploymentGateResponseData } from "./DeploymentGateResponseData";
 import { DeploymentGateResponseDataAttributes } from "./DeploymentGateResponseDataAttributes";
@@ -7904,6 +7915,9 @@ import { UpdateConnectionRequestDataAttributes } from "./UpdateConnectionRequest
 import { UpdateConnectionRequestDataAttributesFieldsToUpdateItems } from "./UpdateConnectionRequestDataAttributesFieldsToUpdateItems";
 import { UpdateCustomFrameworkRequest } from "./UpdateCustomFrameworkRequest";
 import { UpdateCustomFrameworkResponse } from "./UpdateCustomFrameworkResponse";
+import { UpdateDeploymentGateEvaluationFeedbackAttributes } from "./UpdateDeploymentGateEvaluationFeedbackAttributes";
+import { UpdateDeploymentGateEvaluationFeedbackData } from "./UpdateDeploymentGateEvaluationFeedbackData";
+import { UpdateDeploymentGateEvaluationFeedbackRequest } from "./UpdateDeploymentGateEvaluationFeedbackRequest";
 import { UpdateDeploymentGateParams } from "./UpdateDeploymentGateParams";
 import { UpdateDeploymentGateParamsData } from "./UpdateDeploymentGateParamsData";
 import { UpdateDeploymentGateParamsDataAttributes } from "./UpdateDeploymentGateParamsDataAttributes";
@@ -9300,6 +9314,16 @@ const enumsMap: { [key: string]: any[] } = {
   DemVariantType: ["variants"],
   DeploymentGateDataType: ["deployment_gate"],
   DeploymentGateEvaluationDataType: ["deployment_gate_evaluation"],
+  DeploymentGateEvaluationFeedbackRequestDataType: ["gate_evaluation_feedback"],
+  DeploymentGateFeedbackDataType: ["deployment_gate_feedback"],
+  DeploymentGateFeedbackLegacyValue: ["accurate", "false_positive"],
+  DeploymentGateFeedbackNotificationKind: [
+    "blocking",
+    "dry_run",
+    "shadow",
+    "dry_run_rule_failure",
+  ],
+  DeploymentGateFeedbackVerdict: ["correct", "incorrect"],
   DeploymentGateRuleEvaluationDataType: ["deployment_gate_rule_evaluation"],
   DeploymentGateRuleEvaluationType: [
     "monitor",
@@ -15037,6 +15061,14 @@ const typeMap: { [index: string]: any } = {
     CreateDegradationTemplateRequestDataAttributesComponentsAffectedItems,
   CreateDegradationTemplateRequestDataAttributesUpdatesItems:
     CreateDegradationTemplateRequestDataAttributesUpdatesItems,
+  CreateDeploymentGateEvaluationFeedbackData:
+    CreateDeploymentGateEvaluationFeedbackData,
+  CreateDeploymentGateEvaluationFeedbackRequest:
+    CreateDeploymentGateEvaluationFeedbackRequest,
+  CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes:
+    CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes,
+  CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes:
+    CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes,
   CreateDeploymentGateParams: CreateDeploymentGateParams,
   CreateDeploymentGateParamsData: CreateDeploymentGateParamsData,
   CreateDeploymentGateParamsDataAttributes:
@@ -15706,9 +15738,17 @@ const typeMap: { [index: string]: any } = {
   DeploymentAttributes: DeploymentAttributes,
   DeploymentGateEvaluationAttributes: DeploymentGateEvaluationAttributes,
   DeploymentGateEvaluationData: DeploymentGateEvaluationData,
+  DeploymentGateEvaluationFeedbackListResponse:
+    DeploymentGateEvaluationFeedbackListResponse,
   DeploymentGateEvaluationListMeta: DeploymentGateEvaluationListMeta,
   DeploymentGateEvaluationPage: DeploymentGateEvaluationPage,
   DeploymentGateEvaluationsResponse: DeploymentGateEvaluationsResponse,
+  DeploymentGateFeedbackAttributes: DeploymentGateFeedbackAttributes,
+  DeploymentGateFeedbackData: DeploymentGateFeedbackData,
+  DeploymentGateFeedbackListMeta: DeploymentGateFeedbackListMeta,
+  DeploymentGateFeedbackListResponse: DeploymentGateFeedbackListResponse,
+  DeploymentGateFeedbackPage: DeploymentGateFeedbackPage,
+  DeploymentGateFeedbackResponse: DeploymentGateFeedbackResponse,
   DeploymentGateResponse: DeploymentGateResponse,
   DeploymentGateResponseData: DeploymentGateResponseData,
   DeploymentGateResponseDataAttributes: DeploymentGateResponseDataAttributes,
@@ -23372,6 +23412,12 @@ const typeMap: { [index: string]: any } = {
     UpdateConnectionRequestDataAttributesFieldsToUpdateItems,
   UpdateCustomFrameworkRequest: UpdateCustomFrameworkRequest,
   UpdateCustomFrameworkResponse: UpdateCustomFrameworkResponse,
+  UpdateDeploymentGateEvaluationFeedbackAttributes:
+    UpdateDeploymentGateEvaluationFeedbackAttributes,
+  UpdateDeploymentGateEvaluationFeedbackData:
+    UpdateDeploymentGateEvaluationFeedbackData,
+  UpdateDeploymentGateEvaluationFeedbackRequest:
+    UpdateDeploymentGateEvaluationFeedbackRequest,
   UpdateDeploymentGateParams: UpdateDeploymentGateParams,
   UpdateDeploymentGateParamsData: UpdateDeploymentGateParamsData,
   UpdateDeploymentGateParamsDataAttributes:
@@ -23980,6 +24026,10 @@ const oneOfMap: { [index: string]: string[] } = {
   ],
   CoreWeaveCloudIntegrationAccountAuthenticationUpdate: [
     "CoreWeaveCloudIntegrationAccountAPITokenAuthUpdate",
+  ],
+  CreateDeploymentGateEvaluationFeedbackAttributes: [
+    "CreateDeploymentGateEvaluationFeedbackWithVerdictAttributes",
+    "CreateDeploymentGateEvaluationFeedbackWithLegacyAttributes",
   ],
   CreateNotificationChannelConfig: [
     "CreatePhoneNotificationChannelConfig",

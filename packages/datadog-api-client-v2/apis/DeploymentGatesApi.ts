@@ -18,10 +18,15 @@ import { ApiException } from "../../datadog-api-client-common/exception";
 import { Int64Input } from "../../datadog-api-client-common/util";
 
 import { APIErrorResponse } from "../models/APIErrorResponse";
+import { CreateDeploymentGateEvaluationFeedbackRequest } from "../models/CreateDeploymentGateEvaluationFeedbackRequest";
 import { CreateDeploymentGateParams } from "../models/CreateDeploymentGateParams";
 import { CreateDeploymentRuleParams } from "../models/CreateDeploymentRuleParams";
 import { DeploymentGateEvaluationData } from "../models/DeploymentGateEvaluationData";
+import { DeploymentGateEvaluationFeedbackListResponse } from "../models/DeploymentGateEvaluationFeedbackListResponse";
 import { DeploymentGateEvaluationsResponse } from "../models/DeploymentGateEvaluationsResponse";
+import { DeploymentGateFeedbackData } from "../models/DeploymentGateFeedbackData";
+import { DeploymentGateFeedbackListResponse } from "../models/DeploymentGateFeedbackListResponse";
+import { DeploymentGateFeedbackResponse } from "../models/DeploymentGateFeedbackResponse";
 import { DeploymentGateResponse } from "../models/DeploymentGateResponse";
 import { DeploymentGateRuleEvaluationData } from "../models/DeploymentGateRuleEvaluationData";
 import { DeploymentGateRuleEvaluationsResponse } from "../models/DeploymentGateRuleEvaluationsResponse";
@@ -38,6 +43,7 @@ import { HTTPCDGatesNotFoundResponse } from "../models/HTTPCDGatesNotFoundRespon
 import { HTTPCDRulesNotFoundResponse } from "../models/HTTPCDRulesNotFoundResponse";
 import { HTTPCIAppErrors } from "../models/HTTPCIAppErrors";
 import { JSONAPIErrorResponse } from "../models/JSONAPIErrorResponse";
+import { UpdateDeploymentGateEvaluationFeedbackRequest } from "../models/UpdateDeploymentGateEvaluationFeedbackRequest";
 import { UpdateDeploymentGateParams } from "../models/UpdateDeploymentGateParams";
 import { UpdateDeploymentRuleParams } from "../models/UpdateDeploymentRuleParams";
 
@@ -75,6 +81,79 @@ export class DeploymentGatesApiRequestFactory extends BaseAPIRequestFactory {
     requestContext.setHeaderParam("Content-Type", contentType);
     const serializedBody = ObjectSerializer.stringify(
       ObjectSerializer.serialize(body, "CreateDeploymentGateParams", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createDeploymentGateEvaluationFeedback(
+    id: string,
+    body: CreateDeploymentGateEvaluationFeedbackRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'createDeploymentGateEvaluationFeedback'"
+    );
+    if (
+      !_config.unstableOperations["v2.createDeploymentGateEvaluationFeedback"]
+    ) {
+      throw new Error(
+        "Unstable operation 'createDeploymentGateEvaluationFeedback' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "createDeploymentGateEvaluationFeedback");
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createDeploymentGateEvaluationFeedback");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/deployment_gates/evaluations/{id}/feedback".replace(
+        "{id}",
+        encodeURIComponent(String(id))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.DeploymentGatesApi.createDeploymentGateEvaluationFeedback")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "CreateDeploymentGateEvaluationFeedbackRequest",
+        ""
+      ),
       contentType,
       this.configuration.preserveLargeIntegers
     );
@@ -391,6 +470,57 @@ export class DeploymentGatesApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async listDeploymentGateEvaluationFeedback(
+    id: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'listDeploymentGateEvaluationFeedback'"
+    );
+    if (
+      !_config.unstableOperations["v2.listDeploymentGateEvaluationFeedback"]
+    ) {
+      throw new Error(
+        "Unstable operation 'listDeploymentGateEvaluationFeedback' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "listDeploymentGateEvaluationFeedback");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/deployment_gates/evaluations/{id}/feedback".replace(
+        "{id}",
+        encodeURIComponent(String(id))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.DeploymentGatesApi.listDeploymentGateEvaluationFeedback")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listDeploymentGateEvaluations(
     filterFrom?: Date,
     filterTo?: Date,
@@ -498,6 +628,70 @@ export class DeploymentGatesApiRequestFactory extends BaseAPIRequestFactory {
         "multi"
       );
     }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
+    if (pageCursor !== undefined) {
+      requestContext.setQueryParam(
+        "page[cursor]",
+        ObjectSerializer.serialize(pageCursor, "string", ""),
+        ""
+      );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async listDeploymentGateFeedback(
+    id: string,
+    pageSize?: Int64Input,
+    pageCursor?: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'listDeploymentGateFeedback'");
+    if (!_config.unstableOperations["v2.listDeploymentGateFeedback"]) {
+      throw new Error(
+        "Unstable operation 'listDeploymentGateFeedback' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "listDeploymentGateFeedback");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/deployment_gates/{id}/feedback".replace(
+      "{id}",
+      encodeURIComponent(String(id))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.DeploymentGatesApi.listDeploymentGateFeedback")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
     if (pageSize !== undefined) {
       requestContext.setQueryParam(
         "page[size]",
@@ -884,6 +1078,87 @@ export class DeploymentGatesApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async updateDeploymentGateEvaluationFeedback(
+    id: string,
+    feedbackId: string,
+    body: UpdateDeploymentGateEvaluationFeedbackRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'updateDeploymentGateEvaluationFeedback'"
+    );
+    if (
+      !_config.unstableOperations["v2.updateDeploymentGateEvaluationFeedback"]
+    ) {
+      throw new Error(
+        "Unstable operation 'updateDeploymentGateEvaluationFeedback' is disabled"
+      );
+    }
+
+    // verify required parameter 'id' is not null or undefined
+    if (id === null || id === undefined) {
+      throw new RequiredError("id", "updateDeploymentGateEvaluationFeedback");
+    }
+
+    // verify required parameter 'feedbackId' is not null or undefined
+    if (feedbackId === null || feedbackId === undefined) {
+      throw new RequiredError(
+        "feedbackId",
+        "updateDeploymentGateEvaluationFeedback"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "updateDeploymentGateEvaluationFeedback");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/deployment_gates/evaluations/{id}/feedback/{feedback_id}"
+        .replace("{id}", encodeURIComponent(String(id)))
+        .replace("{feedback_id}", encodeURIComponent(String(feedbackId)));
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.DeploymentGatesApi.updateDeploymentGateEvaluationFeedback")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(
+        body,
+        "UpdateDeploymentGateEvaluationFeedbackRequest",
+        ""
+      ),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async updateDeploymentRule(
     gateId: string,
     id: string,
@@ -1091,6 +1366,109 @@ export class DeploymentGatesApiResponseProcessor {
         "",
         this.configuration?.preserveLargeIntegers
       ) as DeploymentGateResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to createDeploymentGateEvaluationFeedback
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createDeploymentGateEvaluationFeedback(
+    response: ResponseContext
+  ): Promise<DeploymentGateFeedbackResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: DeploymentGateFeedbackResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "DeploymentGateFeedbackResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as DeploymentGateFeedbackResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 409 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: DeploymentGateFeedbackResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "DeploymentGateFeedbackResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as DeploymentGateFeedbackResponse;
       return body;
     }
 
@@ -2222,6 +2600,106 @@ export class DeploymentGatesApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to listDeploymentGateEvaluationFeedback
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listDeploymentGateEvaluationFeedback(
+    response: ResponseContext
+  ): Promise<DeploymentGateEvaluationFeedbackListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: DeploymentGateEvaluationFeedbackListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "DeploymentGateEvaluationFeedbackListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as DeploymentGateEvaluationFeedbackListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: DeploymentGateEvaluationFeedbackListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "DeploymentGateEvaluationFeedbackListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as DeploymentGateEvaluationFeedbackListResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listDeploymentGateEvaluations
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2308,6 +2786,106 @@ export class DeploymentGatesApiResponseProcessor {
           "",
           this.configuration?.preserveLargeIntegers
         ) as DeploymentGateEvaluationsResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to listDeploymentGateFeedback
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async listDeploymentGateFeedback(
+    response: ResponseContext
+  ): Promise<DeploymentGateFeedbackListResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: DeploymentGateFeedbackListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "DeploymentGateFeedbackListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as DeploymentGateFeedbackListResponse;
+      return body;
+    }
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401 || response.httpStatusCode === 403) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: DeploymentGateFeedbackListResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "DeploymentGateFeedbackListResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as DeploymentGateFeedbackListResponse;
       return body;
     }
 
@@ -2917,6 +3495,109 @@ export class DeploymentGatesApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to updateDeploymentGateEvaluationFeedback
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async updateDeploymentGateEvaluationFeedback(
+    response: ResponseContext
+  ): Promise<DeploymentGateFeedbackResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: DeploymentGateFeedbackResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "DeploymentGateFeedbackResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as DeploymentGateFeedbackResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+    if (response.httpStatusCode === 401) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: DeploymentGateFeedbackResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "DeploymentGateFeedbackResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as DeploymentGateFeedbackResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateDeploymentRule
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -3094,6 +3775,18 @@ export interface DeploymentGatesApiCreateDeploymentGateRequest {
   body: CreateDeploymentGateParams;
 }
 
+export interface DeploymentGatesApiCreateDeploymentGateEvaluationFeedbackRequest {
+  /**
+   * Deployment gate evaluation UUID.
+   * @type string
+   */
+  id: string;
+  /**
+   * @type CreateDeploymentGateEvaluationFeedbackRequest
+   */
+  body: CreateDeploymentGateEvaluationFeedbackRequest;
+}
+
 export interface DeploymentGatesApiCreateDeploymentRuleRequest {
   /**
    * The ID of the deployment gate.
@@ -3164,6 +3857,14 @@ export interface DeploymentGatesApiGetDeploymentRuleRequest {
   id: string;
 }
 
+export interface DeploymentGatesApiListDeploymentGateEvaluationFeedbackRequest {
+  /**
+   * Deployment gate evaluation UUID.
+   * @type string
+   */
+  id: string;
+}
+
 export interface DeploymentGatesApiListDeploymentGateEvaluationsRequest {
   /**
    * Inclusive evaluation start time. Defaults to 24 hours before the request. Together with `filter[to]`, the window may span no more than 30 days.
@@ -3222,6 +3923,24 @@ export interface DeploymentGatesApiListDeploymentGateEvaluationsRequest {
   pageSize?: Int64Input;
   /**
    * Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return 400.
+   * @type string
+   */
+  pageCursor?: string;
+}
+
+export interface DeploymentGatesApiListDeploymentGateFeedbackRequest {
+  /**
+   * Configured deployment gate UUID.
+   * @type string
+   */
+  id: string;
+  /**
+   * Maximum number of feedback records returned per page.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * Opaque cursor returned in `meta.page.next_cursor` by the previous page. Invalid cursors return `400 Bad Request`.
    * @type string
    */
   pageCursor?: string;
@@ -3368,6 +4087,23 @@ export interface DeploymentGatesApiUpdateDeploymentGateRequest {
   body: UpdateDeploymentGateParams;
 }
 
+export interface DeploymentGatesApiUpdateDeploymentGateEvaluationFeedbackRequest {
+  /**
+   * Deployment gate evaluation UUID.
+   * @type string
+   */
+  id: string;
+  /**
+   * Deployment gate feedback UUID to update.
+   * @type string
+   */
+  feedbackId: string;
+  /**
+   * @type UpdateDeploymentGateEvaluationFeedbackRequest
+   */
+  body: UpdateDeploymentGateEvaluationFeedbackRequest;
+}
+
 export interface DeploymentGatesApiUpdateDeploymentRuleRequest {
   /**
    * The ID of the deployment gate.
@@ -3422,6 +4158,36 @@ export class DeploymentGatesApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.createDeploymentGate(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Submit feedback (a verdict and an optional comment) on a finished deployment gate evaluation or one of its rule evaluations.
+   * Omit `rule_evaluation_id` for gate-level feedback. For per-rule feedback, provide the UUID of a rule evaluation that belongs to `{id}`.
+   *
+   * Feedback can be submitted only on passed or failed evaluations that are still within retention. Expired or missing evaluations return `404 Not Found`.
+   *
+   * Each user may submit at most one feedback record per target (gate evaluation or rule evaluation). If feedback already exists for that target, the endpoint returns `409 Conflict`. Use the feedback UUID in `errors[0].meta.existing_id` to update the existing record instead.
+   * @param param The request object
+   */
+  public createDeploymentGateEvaluationFeedback(
+    param: DeploymentGatesApiCreateDeploymentGateEvaluationFeedbackRequest,
+    options?: Configuration
+  ): Promise<DeploymentGateFeedbackResponse> {
+    const requestContextPromise =
+      this.requestFactory.createDeploymentGateEvaluationFeedback(
+        param.id,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createDeploymentGateEvaluationFeedback(
+            responseContext
+          );
         });
     });
   }
@@ -3581,6 +4347,31 @@ export class DeploymentGatesApi {
   }
 
   /**
+   * Returns all feedback records (both gate-level and per-rule) submitted for a specific deployment gate evaluation.
+   * Each record includes `is_own`, which indicates whether the authenticated user authored that feedback.
+   * @param param The request object
+   */
+  public listDeploymentGateEvaluationFeedback(
+    param: DeploymentGatesApiListDeploymentGateEvaluationFeedbackRequest,
+    options?: Configuration
+  ): Promise<DeploymentGateEvaluationFeedbackListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listDeploymentGateEvaluationFeedback(
+        param.id,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listDeploymentGateEvaluationFeedback(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
    * Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).
    * Results are ordered by start time, newest first.
    * In-progress state is near-real-time and mutable. Finished state is eventually consistent.
@@ -3654,6 +4445,88 @@ export class DeploymentGatesApi {
         await this.responseProcessor.listDeploymentGateEvaluations(
           responseContext
         );
+      const responseData = response.data;
+      if (responseData === undefined) {
+        break;
+      }
+      const results = responseData;
+      for (const item of results) {
+        yield item;
+      }
+      if (results.length === 0) {
+        break;
+      }
+      const cursorMeta = response.meta;
+      if (cursorMeta === undefined) {
+        break;
+      }
+      const cursorMetaPage = cursorMeta.page;
+      if (cursorMetaPage === undefined) {
+        break;
+      }
+      const cursorMetaPageNextCursor = cursorMetaPage.nextCursor;
+      if (cursorMetaPageNextCursor === undefined) {
+        break;
+      }
+
+      param.pageCursor = cursorMetaPageNextCursor;
+    }
+  }
+
+  /**
+   * Returns a cursor-paginated list of feedback records across evaluations for a configured deployment gate.
+   * Use `page[cursor]` and `page[size]` query parameters to paginate through results.
+   * @param param The request object
+   */
+  public listDeploymentGateFeedback(
+    param: DeploymentGatesApiListDeploymentGateFeedbackRequest,
+    options?: Configuration
+  ): Promise<DeploymentGateFeedbackListResponse> {
+    const requestContextPromise =
+      this.requestFactory.listDeploymentGateFeedback(
+        param.id,
+        param.pageSize,
+        param.pageCursor,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.listDeploymentGateFeedback(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Provide a paginated version of listDeploymentGateFeedback returning a generator with all the items.
+   */
+  public async *listDeploymentGateFeedbackWithPagination(
+    param: DeploymentGatesApiListDeploymentGateFeedbackRequest,
+    options?: Configuration
+  ): AsyncGenerator<DeploymentGateFeedbackData> {
+    let pageSize = 50;
+    if (param.pageSize !== undefined) {
+      pageSize = Number(param.pageSize);
+    }
+    param.pageSize = pageSize;
+    while (true) {
+      const requestContext =
+        await this.requestFactory.listDeploymentGateFeedback(
+          param.id,
+          param.pageSize,
+          param.pageCursor,
+          options
+        );
+      const responseContext = await this.configuration.httpApi.send(
+        requestContext
+      );
+
+      const response = await this.responseProcessor.listDeploymentGateFeedback(
+        responseContext
+      );
       const responseData = response.data;
       if (responseData === undefined) {
         break;
@@ -3869,6 +4742,35 @@ export class DeploymentGatesApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.updateDeploymentGate(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Update an existing deployment gate evaluation feedback record authored by the authenticated user.
+   * Provide at least one of `verdict` (or legacy `feedback`) or `comment`.
+   * Omitting `comment` (or passing `null`) preserves the existing comment; passing an empty string clears it.
+   * Returns `403 Forbidden` if the feedback was authored by a different user.
+   * @param param The request object
+   */
+  public updateDeploymentGateEvaluationFeedback(
+    param: DeploymentGatesApiUpdateDeploymentGateEvaluationFeedbackRequest,
+    options?: Configuration
+  ): Promise<DeploymentGateFeedbackResponse> {
+    const requestContextPromise =
+      this.requestFactory.updateDeploymentGateEvaluationFeedback(
+        param.id,
+        param.feedbackId,
+        param.body,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.updateDeploymentGateEvaluationFeedback(
+            responseContext
+          );
         });
     });
   }
