@@ -19,6 +19,15 @@ export class SpansListRequestAttributes {
    */
   "filter"?: SpansQueryFilter;
   /**
+   * Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+   * paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+   * Selecting a parent such as `error` or `http` returns its whole object.
+   * The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+   * `resource_name`, `status`, and timestamps are always returned.
+   * When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+   */
+  "includeFields"?: Array<string>;
+  /**
    * Global query options that are used during the query.
    * Note: You should only supply timezone or time offset but not both otherwise the query will fail.
    */
@@ -55,6 +64,10 @@ export class SpansListRequestAttributes {
     filter: {
       baseName: "filter",
       type: "SpansQueryFilter",
+    },
+    includeFields: {
+      baseName: "include_fields",
+      type: "Array<string>",
     },
     options: {
       baseName: "options",
