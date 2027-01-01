@@ -12641,6 +12641,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "HttpFile",
             "format": "binary",
             },
+        "utcOffset": {
+            "type": "string",
+            "format": "",
+            },
         "operationResponseType": "GpuBenchmarkRunResponse",
     },
     "v2.ListGPUBenchmarkSweeps": {

@@ -892,6 +892,7 @@ export class GPUBenchmarksApiRequestFactory extends BaseAPIRequestFactory {
   public async importGPUBenchmarkRun(
     benchmarkId: string,
     file?: HttpFile,
+    utcOffset?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -930,6 +931,10 @@ export class GPUBenchmarksApiRequestFactory extends BaseAPIRequestFactory {
     if (file !== undefined) {
       // TODO: replace .append with .set
       localVarFormParams.append("file", file.data, file.name);
+    }
+    if (utcOffset !== undefined) {
+      // TODO: replace .append with .set
+      localVarFormParams.append("utc_offset", utcOffset as any);
     }
     requestContext.setBody(localVarFormParams);
 
@@ -3858,6 +3863,12 @@ export interface GPUBenchmarksApiImportGPUBenchmarkRunRequest {
    * @type HttpFile
    */
   file?: HttpFile;
+  /**
+   * The UTC offset of the file's `start_time` and `end_time` when they have none, from `-12:00` to
+   * `+14:00`. Times with an offset keep it. Defaults to UTC.
+   * @type string
+   */
+  utcOffset?: string;
 }
 
 export interface GPUBenchmarksApiListGPUBenchmarkDatasetsRequest {
@@ -4392,9 +4403,13 @@ export class GPUBenchmarksApi {
    * imported run with a run that was not imported reports `source_changed`, because they were
    * measured from different networks.
    *
+   * AIPerf writes `start_time` and `end_time` in the time zone of the machine that ran it, without an
+   * offset. Send that time zone's offset, like `+02:00`, as the multipart field `utc_offset`, or the
+   * times are read as UTC.
+   *
    * The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-   * request, or ends in the future. An organization can import the same file only once: importing it
-   * again returns 409.
+   * request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+   * organization can import the same file only once: importing it again returns 409.
    * @param param The request object
    */
   public importGPUBenchmarkRun(
@@ -4404,6 +4419,7 @@ export class GPUBenchmarksApi {
     const requestContextPromise = this.requestFactory.importGPUBenchmarkRun(
       param.benchmarkId,
       param.file,
+      param.utcOffset,
       options
     );
     return requestContextPromise.then((requestContext) => {
