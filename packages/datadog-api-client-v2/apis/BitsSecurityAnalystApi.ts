@@ -855,6 +855,7 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
     filterAuthorUuid?: Array<string>,
     filterExpiresBefore?: Date,
     filterExpiresAfter?: Date,
+    filterLearnedByBits?: boolean,
     sort?: SecurityAgentSituationalKnowledgeSort,
     pageNumber?: Int64Input,
     pageSize?: Int64Input,
@@ -924,6 +925,13 @@ export class BitsSecurityAnalystApiRequestFactory extends BaseAPIRequestFactory 
       requestContext.setQueryParam(
         "filter[expires_after]",
         ObjectSerializer.serialize(filterExpiresAfter, "Date", "date-time"),
+        ""
+      );
+    }
+    if (filterLearnedByBits !== undefined) {
+      requestContext.setQueryParam(
+        "filter[learned_by_bits]",
+        ObjectSerializer.serialize(filterLearnedByBits, "boolean", ""),
         ""
       );
     }
@@ -3331,6 +3339,12 @@ export interface BitsSecurityAnalystApiListSecurityAgentSituationalKnowledgeRequ
    */
   filterExpiresAfter?: Date;
   /**
+   * When `true`, only return entries Bits Security Analyst learned, including ones a person has since edited.
+   * When `false`, only return entries from any other source. An empty value is read as no filter.
+   * @type boolean
+   */
+  filterLearnedByBits?: boolean;
+  /**
    * Sort field, prefixed with `-` for descending. `title` sorts by title, or by content for entries without a
    * title.
    * @type SecurityAgentSituationalKnowledgeSort
@@ -3809,6 +3823,7 @@ export class BitsSecurityAnalystApi {
         param.filterAuthorUuid,
         param.filterExpiresBefore,
         param.filterExpiresAfter,
+        param.filterLearnedByBits,
         param.sort,
         param.pageNumber,
         param.pageSize,
