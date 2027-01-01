@@ -126,6 +126,7 @@ export class APMTraceApiRequestFactory extends BaseAPIRequestFactory {
 
   public async getTraceByID(
     traceId: string,
+    timeHint?: number,
     includeFields?: Array<string>,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -160,6 +161,13 @@ export class APMTraceApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     // Query Params
+    if (timeHint !== undefined) {
+      requestContext.setQueryParam(
+        "time_hint",
+        ObjectSerializer.serialize(timeHint, "number", "int32"),
+        ""
+      );
+    }
     if (includeFields !== undefined) {
       requestContext.setQueryParam(
         "include_fields",
@@ -365,8 +373,9 @@ export interface APMTraceApiGetPrunedTraceByIDRequest {
    */
   expandSpanId?: Int64Input;
   /**
-   * Optional Unix time hint, in seconds, used to optimize the lookup of the trace
-   * in long-term storage.
+   * Optional Unix timestamp, in seconds, used to optimize trace lookup in long-term storage and
+   * to classify `404 Not Found` retention reasons. When provided, `time_hint` takes precedence
+   * over any timestamp embedded in a 128-bit trace ID.
    * @type number
    */
   timeHint?: number;
@@ -413,6 +422,13 @@ export interface APMTraceApiGetTraceByIDRequest {
    */
   traceId: string;
   /**
+   * Optional Unix timestamp, in seconds, used to optimize trace lookup in long-term storage and
+   * to classify `404 Not Found` retention reasons. When provided, `time_hint` takes precedence
+   * over any timestamp embedded in a 128-bit trace ID.
+   * @type number
+   */
+  timeHint?: number;
+  /**
    * Tag keys to keep in each span's `meta` and `metrics`, for example `http.status_code` or `error.message`.
    * Each value is matched against tag keys by exact name, with or without a leading `@`.
    * Passing `meta` or `metrics` doesn't return the whole map.
@@ -446,8 +462,20 @@ export class APMTraceApi {
    * Retrieve a pruned, hierarchical view of an APM trace by its trace ID.
    * The trace is summarized as a tree of spans rooted at the trace root and reduced in size
    * to keep rendering large traces in the UI practical.
-   * A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
-   * no trace with this ID is available, such as when the trace is outside the retention period.
+   * A `400 Bad Request` response means the trace ID is malformed.
+   * A `404 Not Found` response returns a JSON:API error object with `status` set to `"404"`,
+   * `title` set to `"Trace not found"`, and an explanatory message in `detail`. Both `code` and `meta.reason` contain one of the following values:
+   *
+   * - `expired`: The trace start time (from `time_hint` if provided, otherwise extracted from a
+   *   128-bit Datadog trace ID) is older than the 30-day live blob-store retention window. Includes
+   *   `meta.retention_days` (`30`) and `meta.retention_cutoff` (an RFC 3339 UTC timestamp).
+   * - `not_found_within_retention`: The derived trace start time falls on or after the 30-day
+   *   retention cutoff. Check your APM retention filters and sampling configuration.
+   * - `unknown`: No start time could be derived (for example, a 64-bit trace ID or a non-timestamp
+   *   W3C 128-bit trace ID without `time_hint`), the request targets a CloudPrem (BYOC) index
+   *   whose per-index retention is configurable, or the request explicitly targets an archive or
+   *   snapshot source (`event_platform_store_archive` or `husky_snapshot`).
+   *
    * This endpoint is rate limited to `200` requests per minute per organization.
    * @param param The request object
    */
@@ -478,8 +506,20 @@ export class APMTraceApi {
   /**
    * Retrieve a full APM trace by its trace ID, including every span in the trace.
    * Traces are returned from live storage when available and fall back to longer-term storage.
-   * A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
-   * no trace with this ID is available, such as when the trace is outside the retention period.
+   * A `400 Bad Request` response means the trace ID is malformed.
+   * A `404 Not Found` response returns a JSON:API error object with `status` set to `"404"`,
+   * `title` set to `"Trace not found"`, and an explanatory message in `detail`. Both `code` and `meta.reason` contain one of the following values:
+   *
+   * - `expired`: The trace start time (from `time_hint` if provided, otherwise extracted from a
+   *   128-bit Datadog trace ID) is older than the 30-day live blob-store retention window. Includes
+   *   `meta.retention_days` (`30`) and `meta.retention_cutoff` (an RFC 3339 UTC timestamp).
+   * - `not_found_within_retention`: The derived trace start time falls on or after the 30-day
+   *   retention cutoff. Check your APM retention filters and sampling configuration.
+   * - `unknown`: No start time could be derived (for example, a 64-bit trace ID or a non-timestamp
+   *   W3C 128-bit trace ID without `time_hint`), the request targets a CloudPrem (BYOC) index
+   *   whose per-index retention is configurable, or the request explicitly targets an archive or
+   *   snapshot source (`event_platform_store_archive` or `husky_snapshot`).
+   *
    * This endpoint is rate limited to `200` requests per minute per organization.
    * For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
    * @param param The request object
@@ -490,6 +530,7 @@ export class APMTraceApi {
   ): Promise<TraceResponse> {
     const requestContextPromise = this.requestFactory.getTraceByID(
       param.traceId,
+      param.timeHint,
       param.includeFields,
       options
     );

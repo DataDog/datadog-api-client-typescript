@@ -19289,6 +19289,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "string",
             "format": "",
             },
+        "timeHint": {
+            "type": "number",
+            "format": "int32",
+            },
         "includeFields": {
             "type": "Array<string>",
             "format": "",
