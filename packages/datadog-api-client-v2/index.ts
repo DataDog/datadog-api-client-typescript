@@ -343,6 +343,7 @@ export {
   BitsSecurityAnalystApiUpdateSecurityAgentGlobalKnowledgeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachModeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentOutreachPolicyRulesRequest,
+  BitsSecurityAnalystApiUpdateSecurityAgentSettingsRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentSituationalKnowledgeRequest,
   BitsSecurityAnalystApiUpdateSecurityAgentSkillRequest,
   BitsSecurityAnalystApi,
@@ -11074,6 +11075,7 @@ export { SecurityAgentInvestigationStepDetail } from "./models/SecurityAgentInve
 export { SecurityAgentInvestigationStepEntity } from "./models/SecurityAgentInvestigationStepEntity";
 export { SecurityAgentInvestigationType } from "./models/SecurityAgentInvestigationType";
 export { SecurityAgentInvestigationVerdict } from "./models/SecurityAgentInvestigationVerdict";
+export { SecurityAgentMinimumSeverity } from "./models/SecurityAgentMinimumSeverity";
 export { SecurityAgentOutreachDomainAddRequest } from "./models/SecurityAgentOutreachDomainAddRequest";
 export { SecurityAgentOutreachDomainAddRequestData } from "./models/SecurityAgentOutreachDomainAddRequestData";
 export { SecurityAgentOutreachDomainAddRequestDataAttributes } from "./models/SecurityAgentOutreachDomainAddRequestDataAttributes";
@@ -11094,6 +11096,13 @@ export { SecurityAgentOutreachRulesUpdateRequest } from "./models/SecurityAgentO
 export { SecurityAgentOutreachRulesUpdateRequestData } from "./models/SecurityAgentOutreachRulesUpdateRequestData";
 export { SecurityAgentOutreachRulesUpdateType } from "./models/SecurityAgentOutreachRulesUpdateType";
 export { SecurityAgentOutreachRuleUpdate } from "./models/SecurityAgentOutreachRuleUpdate";
+export { SecurityAgentSettingsAttributes } from "./models/SecurityAgentSettingsAttributes";
+export { SecurityAgentSettingsData } from "./models/SecurityAgentSettingsData";
+export { SecurityAgentSettingsResponse } from "./models/SecurityAgentSettingsResponse";
+export { SecurityAgentSettingsType } from "./models/SecurityAgentSettingsType";
+export { SecurityAgentSettingsUpdateAttributes } from "./models/SecurityAgentSettingsUpdateAttributes";
+export { SecurityAgentSettingsUpdateData } from "./models/SecurityAgentSettingsUpdateData";
+export { SecurityAgentSettingsUpdateRequest } from "./models/SecurityAgentSettingsUpdateRequest";
 export { SecurityAgentSituationalKnowledgeAttributes } from "./models/SecurityAgentSituationalKnowledgeAttributes";
 export { SecurityAgentSituationalKnowledgeCreateAttributes } from "./models/SecurityAgentSituationalKnowledgeCreateAttributes";
 export { SecurityAgentSituationalKnowledgeCreateData } from "./models/SecurityAgentSituationalKnowledgeCreateData";
