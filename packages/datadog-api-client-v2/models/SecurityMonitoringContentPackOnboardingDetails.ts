@@ -19,7 +19,7 @@ export class SecurityMonitoringContentPackOnboardingDetails {
   /**
    * Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
    */
-  "logsSeenFromAnyIndex": boolean;
+  "logsSeenFromAnyIndex": boolean | null;
   /**
    * Type for onboarding content pack details.
    */
