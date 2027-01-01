@@ -10,7 +10,10 @@ import {
   RequestContext,
   HttpMethod,
   ResponseContext,
+  HttpFile,
 } from "../../datadog-api-client-common/http/http";
+
+import FormData from "form-data";
 
 import { logger } from "../../../logger";
 import { ObjectSerializer } from "../models/ObjectSerializer";
@@ -3354,6 +3357,95 @@ export class IncidentsApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async importIncidentUserDefinedFieldValues(
+    fieldId: string,
+    columnName?: string,
+    columnIdx?: Int64Input,
+    replaceValues?: boolean,
+    file?: HttpFile,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn(
+      "Using unstable operation 'importIncidentUserDefinedFieldValues'"
+    );
+    if (
+      !_config.unstableOperations["v2.importIncidentUserDefinedFieldValues"]
+    ) {
+      throw new Error(
+        "Unstable operation 'importIncidentUserDefinedFieldValues' is disabled"
+      );
+    }
+
+    // verify required parameter 'fieldId' is not null or undefined
+    if (fieldId === null || fieldId === undefined) {
+      throw new RequiredError(
+        "fieldId",
+        "importIncidentUserDefinedFieldValues"
+      );
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/incidents/config/fields/{field_id}/values/import".replace(
+        "{field_id}",
+        encodeURIComponent(String(fieldId))
+      );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.IncidentsApi.importIncidentUserDefinedFieldValues")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Query Params
+    if (columnName !== undefined) {
+      requestContext.setQueryParam(
+        "column_name",
+        ObjectSerializer.serialize(columnName, "string", ""),
+        ""
+      );
+    }
+    if (columnIdx !== undefined) {
+      requestContext.setQueryParam(
+        "column_idx",
+        ObjectSerializer.serialize(columnIdx, "number", "int64"),
+        ""
+      );
+    }
+    if (replaceValues !== undefined) {
+      requestContext.setQueryParam(
+        "replace_values",
+        ObjectSerializer.serialize(replaceValues, "boolean", ""),
+        ""
+      );
+    }
+
+    // Form Params
+    const localVarFormParams = new FormData();
+    if (file !== undefined) {
+      // TODO: replace .append with .set
+      localVarFormParams.append("file", file.data, file.name);
+    }
+    requestContext.setBody(localVarFormParams);
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -11367,6 +11459,111 @@ export class IncidentsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to importIncidentUserDefinedFieldValues
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async importIncidentUserDefinedFieldValues(
+    response: ResponseContext
+  ): Promise<IncidentUserDefinedFieldResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 201) {
+      const body: IncidentUserDefinedFieldResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "IncidentUserDefinedFieldResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as IncidentUserDefinedFieldResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 401 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: IncidentUserDefinedFieldResponse =
+        ObjectSerializer.deserialize(
+          ObjectSerializer.parse(
+            await response.body.text(),
+            contentType,
+            this.configuration?.preserveLargeIntegers
+          ),
+          "IncidentUserDefinedFieldResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as IncidentUserDefinedFieldResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to linkPageToIncident
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -16050,6 +16247,34 @@ export interface IncidentsApiImportIncidentRequest {
   include?: Array<IncidentImportRelatedObject>;
 }
 
+export interface IncidentsApiImportIncidentUserDefinedFieldValuesRequest {
+  /**
+   * The ID of the incident user-defined field.
+   * @type string
+   */
+  fieldId: string;
+  /**
+   * The header of the column to read values from. Matching is case-insensitive and ignores surrounding whitespace. At least one of `column_name` and `column_idx` is required. If neither is provided, the request returns HTTP 400 Bad Request.
+   * @type string
+   */
+  columnName?: string;
+  /**
+   * The zero-based index of the column to read values from. Takes precedence over `column_name`.
+   * @type Int64Input
+   */
+  columnIdx?: Int64Input;
+  /**
+   * Whether to replace the field's existing valid values with the imported ones. When `false`, imported values are appended to the existing ones.
+   * @type boolean
+   */
+  replaceValues?: boolean;
+  /**
+   * A CSV file with a header row. Each distinct, non-empty value in the selected column becomes a valid value of the field. Required.
+   * @type HttpFile
+   */
+  file?: HttpFile;
+}
+
 export interface IncidentsApiLinkPageToIncidentRequest {
   /**
    * The UUID of the incident.
@@ -18036,6 +18261,34 @@ export class IncidentsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.importIncident(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Import valid values into an incident user-defined field from a column of a CSV file. Only dropdown, multiselect, and autocomplete fields accept imported values, and reserved fields cannot be changed. The import fails if it would leave the field with duplicate values. If the field's default value is not among the resulting values, the default value is cleared.
+   * @param param The request object
+   */
+  public importIncidentUserDefinedFieldValues(
+    param: IncidentsApiImportIncidentUserDefinedFieldValuesRequest,
+    options?: Configuration
+  ): Promise<IncidentUserDefinedFieldResponse> {
+    const requestContextPromise =
+      this.requestFactory.importIncidentUserDefinedFieldValues(
+        param.fieldId,
+        param.columnName,
+        param.columnIdx,
+        param.replaceValues,
+        param.file,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.importIncidentUserDefinedFieldValues(
+            responseContext
+          );
         });
     });
   }

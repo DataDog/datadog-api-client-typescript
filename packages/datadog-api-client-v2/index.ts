@@ -1232,6 +1232,7 @@ export {
   IncidentsApiGetIncidentUserDefinedRoleRequest,
   IncidentsApiGetOrgSettingsByIncidentTypeRequest,
   IncidentsApiImportIncidentRequest,
+  IncidentsApiImportIncidentUserDefinedFieldValuesRequest,
   IncidentsApiLinkPageToIncidentRequest,
   IncidentsApiListGlobalIncidentHandlesRequest,
   IncidentsApiListIncidentAttachmentsRequest,
