@@ -35,7 +35,7 @@ export class OnCallPageDataRelationships {
    */
   "links"?: OnCallPageLinksRelationship;
   /**
-   * The users responding to the Page.
+   * Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
    */
   "responders"?: OnCallPageRespondersRelationship;
   /**
