@@ -19293,6 +19293,10 @@ export const ScenariosModelMappings: {[key: string]: {[key: string]: any}} = {
             "type": "Array<string>",
             "format": "",
             },
+        "timeHint": {
+            "type": "number",
+            "format": "int32",
+            },
         "operationResponseType": "TraceResponse",
     },
     "v2.BatchRowsQuery": {
