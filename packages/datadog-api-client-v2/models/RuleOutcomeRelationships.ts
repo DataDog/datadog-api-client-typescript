@@ -3,18 +3,28 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { OutcomeRelationshipEntity } from "./OutcomeRelationshipEntity";
 import { RelationshipToOutcome } from "./RelationshipToOutcome";
+import { RelationshipToRuleData } from "./RelationshipToRuleData";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * The JSON:API relationship to a scorecard rule.
+ * The JSON:API relationships of an outcome.
  */
 export class RuleOutcomeRelationships {
+  /**
+   * The entity of the outcome. With `include=entity`, the entity is in `included`.
+   */
+  "entity"?: OutcomeRelationshipEntity;
   /**
    * The JSON:API relationship to a scorecard outcome.
    */
   "rule"?: RelationshipToOutcome;
+  /**
+   * Relationship data for a rule.
+   */
+  "scorecard"?: RelationshipToRuleData;
 
   /**
    * A container for additional, undeclared properties.
@@ -32,9 +42,17 @@ export class RuleOutcomeRelationships {
    * @ignore
    */
   static readonly attributeTypeMap: AttributeTypeMap = {
+    entity: {
+      baseName: "entity",
+      type: "OutcomeRelationshipEntity",
+    },
     rule: {
       baseName: "rule",
       type: "RelationshipToOutcome",
+    },
+    scorecard: {
+      baseName: "scorecard",
+      type: "RelationshipToRuleData",
     },
     additionalProperties: {
       baseName: "additionalProperties",

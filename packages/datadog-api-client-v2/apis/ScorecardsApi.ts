@@ -325,12 +325,76 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
     return requestContext;
   }
 
+  public async linkWorkflowToScorecardRule(
+    ruleId: string,
+    workflowId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'linkWorkflowToScorecardRule'");
+    if (!_config.unstableOperations["v2.linkWorkflowToScorecardRule"]) {
+      throw new Error(
+        "Unstable operation 'linkWorkflowToScorecardRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "linkWorkflowToScorecardRule");
+    }
+
+    // verify required parameter 'workflowId' is not null or undefined
+    if (workflowId === null || workflowId === undefined) {
+      throw new RequiredError("workflowId", "linkWorkflowToScorecardRule");
+    }
+
+    // Path Params
+    const localVarPath =
+      "/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}"
+        .replace("{rule_id}", encodeURIComponent(String(ruleId)))
+        .replace("{workflow_id}", encodeURIComponent(String(workflowId)));
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ScorecardsApi.linkWorkflowToScorecardRule")
+      .makeRequestContext(localVarPath, HttpMethod.PUT);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
   public async listScorecardCampaigns(
+    pageSize?: Int64Input,
     pageLimit?: Int64Input,
     pageOffset?: Int64Input,
     filterCampaignName?: string,
     filterCampaignStatus?: string,
     filterCampaignOwner?: string,
+    filterCampaignId?: string,
+    filterRuleId?: string,
+    filterRuleLevel?: string,
+    filterRuleName?: string,
+    filterRuleOwner?: string,
+    filterRuleScorecardId?: string,
+    filterRuleEnabled?: boolean,
+    filterRuleCustom?: boolean,
+    sort?: string,
+    include?: string,
+    includeMeta?: boolean,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -351,6 +415,13 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
     }
 
     // Query Params
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
     if (pageLimit !== undefined) {
       requestContext.setQueryParam(
         "page[limit]",
@@ -386,6 +457,83 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
         ""
       );
     }
+    if (filterCampaignId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[campaign][id]",
+        ObjectSerializer.serialize(filterCampaignId, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][id]",
+        ObjectSerializer.serialize(filterRuleId, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleLevel !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][level]",
+        ObjectSerializer.serialize(filterRuleLevel, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleName !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][name]",
+        ObjectSerializer.serialize(filterRuleName, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleOwner !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][owner]",
+        ObjectSerializer.serialize(filterRuleOwner, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleScorecardId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][scorecard_id]",
+        ObjectSerializer.serialize(filterRuleScorecardId, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleEnabled !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][enabled]",
+        ObjectSerializer.serialize(filterRuleEnabled, "boolean", ""),
+        ""
+      );
+    }
+    if (filterRuleCustom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][custom]",
+        ObjectSerializer.serialize(filterRuleCustom, "boolean", ""),
+        ""
+      );
+    }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "string", ""),
+        ""
+      );
+    }
+    if (include !== undefined) {
+      requestContext.setQueryParam(
+        "include",
+        ObjectSerializer.serialize(include, "string", ""),
+        ""
+      );
+    }
+    if (includeMeta !== undefined) {
+      requestContext.setQueryParam(
+        "include_meta",
+        ObjectSerializer.serialize(includeMeta, "boolean", ""),
+        ""
+      );
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -401,13 +549,23 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
     pageSize?: Int64Input,
     pageOffset?: Int64Input,
     include?: string,
+    sort?: string,
     fieldsOutcome?: string,
     fieldsRule?: string,
     filterOutcomeServiceName?: string,
     filterOutcomeState?: string,
     filterRuleEnabled?: boolean,
+    filterRuleIsEnabled?: boolean,
+    filterRuleIsCustom?: boolean,
     filterRuleId?: string,
     filterRuleName?: string,
+    filterRuleLevel?: string,
+    filterRuleOwner?: string,
+    filterRuleScorecardId?: string,
+    filterCampaignId?: string,
+    filterEntityReference?: string,
+    filterEntityQuery?: string,
+    filterEntityTags?: string,
     _options?: Configuration
   ): Promise<RequestContext> {
     const _config = _options || this.configuration;
@@ -449,6 +607,13 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
         ""
       );
     }
+    if (sort !== undefined) {
+      requestContext.setQueryParam(
+        "sort",
+        ObjectSerializer.serialize(sort, "string", ""),
+        ""
+      );
+    }
     if (fieldsOutcome !== undefined) {
       requestContext.setQueryParam(
         "fields[outcome]",
@@ -484,6 +649,20 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
         ""
       );
     }
+    if (filterRuleIsEnabled !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][is_enabled]",
+        ObjectSerializer.serialize(filterRuleIsEnabled, "boolean", ""),
+        ""
+      );
+    }
+    if (filterRuleIsCustom !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][is_custom]",
+        ObjectSerializer.serialize(filterRuleIsCustom, "boolean", ""),
+        ""
+      );
+    }
     if (filterRuleId !== undefined) {
       requestContext.setQueryParam(
         "filter[rule][id]",
@@ -495,6 +674,55 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
       requestContext.setQueryParam(
         "filter[rule][name]",
         ObjectSerializer.serialize(filterRuleName, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleLevel !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][level]",
+        ObjectSerializer.serialize(filterRuleLevel, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleOwner !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][owner]",
+        ObjectSerializer.serialize(filterRuleOwner, "string", ""),
+        ""
+      );
+    }
+    if (filterRuleScorecardId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][scorecard_id]",
+        ObjectSerializer.serialize(filterRuleScorecardId, "string", ""),
+        ""
+      );
+    }
+    if (filterCampaignId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[campaign][id]",
+        ObjectSerializer.serialize(filterCampaignId, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityReference !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][reference]",
+        ObjectSerializer.serialize(filterEntityReference, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][query]",
+        ObjectSerializer.serialize(filterEntityQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityTags !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][tags]",
+        ObjectSerializer.serialize(filterEntityTags, "string", ""),
         ""
       );
     }
@@ -701,8 +929,15 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
     filterRuleScorecardId?: string,
     filterRuleIsCustom?: boolean,
     filterRuleIsEnabled?: boolean,
+    filterRuleOwner?: string,
+    filterCampaignId?: string,
+    filterEntityReference?: string,
+    filterEntityQuery?: string,
+    filterEntityTags?: string,
+    fieldsScore?: string,
     sort?: string,
     pageOffset?: Int64Input,
+    pageSize?: Int64Input,
     pageLimit?: Int64Input,
     _options?: Configuration
   ): Promise<RequestContext> {
@@ -774,6 +1009,48 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
         ""
       );
     }
+    if (filterRuleOwner !== undefined) {
+      requestContext.setQueryParam(
+        "filter[rule][owner]",
+        ObjectSerializer.serialize(filterRuleOwner, "string", ""),
+        ""
+      );
+    }
+    if (filterCampaignId !== undefined) {
+      requestContext.setQueryParam(
+        "filter[campaign][id]",
+        ObjectSerializer.serialize(filterCampaignId, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityReference !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][reference]",
+        ObjectSerializer.serialize(filterEntityReference, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityQuery !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][query]",
+        ObjectSerializer.serialize(filterEntityQuery, "string", ""),
+        ""
+      );
+    }
+    if (filterEntityTags !== undefined) {
+      requestContext.setQueryParam(
+        "filter[entity][tags]",
+        ObjectSerializer.serialize(filterEntityTags, "string", ""),
+        ""
+      );
+    }
+    if (fieldsScore !== undefined) {
+      requestContext.setQueryParam(
+        "fields[score]",
+        ObjectSerializer.serialize(fieldsScore, "string", ""),
+        ""
+      );
+    }
     if (sort !== undefined) {
       requestContext.setQueryParam(
         "sort",
@@ -788,12 +1065,65 @@ export class ScorecardsApiRequestFactory extends BaseAPIRequestFactory {
         ""
       );
     }
+    if (pageSize !== undefined) {
+      requestContext.setQueryParam(
+        "page[size]",
+        ObjectSerializer.serialize(pageSize, "number", "int64"),
+        ""
+      );
+    }
     if (pageLimit !== undefined) {
       requestContext.setQueryParam(
         "page[limit]",
         ObjectSerializer.serialize(pageLimit, "number", "int64"),
         ""
       );
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async unlinkWorkflowFromScorecardRule(
+    ruleId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'unlinkWorkflowFromScorecardRule'");
+    if (!_config.unstableOperations["v2.unlinkWorkflowFromScorecardRule"]) {
+      throw new Error(
+        "Unstable operation 'unlinkWorkflowFromScorecardRule' is disabled"
+      );
+    }
+
+    // verify required parameter 'ruleId' is not null or undefined
+    if (ruleId === null || ruleId === undefined) {
+      throw new RequiredError("ruleId", "unlinkWorkflowFromScorecardRule");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/scorecard/rules/{rule_id}/workflow".replace(
+      "{rule_id}",
+      encodeURIComponent(String(ruleId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.ScorecardsApi.unlinkWorkflowFromScorecardRule")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
     }
 
     // Apply auth methods
@@ -1005,6 +1335,7 @@ export class ScorecardsApiResponseProcessor {
     if (
       response.httpStatusCode === 400 ||
       response.httpStatusCode === 403 ||
+      response.httpStatusCode === 409 ||
       response.httpStatusCode === 429
     ) {
       const bodyText = ObjectSerializer.parse(
@@ -1475,6 +1806,88 @@ export class ScorecardsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to linkWorkflowToScorecardRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async linkWorkflowToScorecardRule(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listScorecardCampaigns
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -1923,6 +2336,84 @@ export class ScorecardsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to unlinkWorkflowFromScorecardRule
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async unlinkWorkflowFromScorecardRule(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (response.httpStatusCode === 403 || response.httpStatusCode === 404) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: APIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "APIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as APIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<APIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<APIErrorResponse>(response.httpStatusCode, body);
+    }
+    if (response.httpStatusCode === 429) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to updateScorecardCampaign
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -2015,11 +2506,7 @@ export class ScorecardsApiResponseProcessor {
     if (response.httpStatusCode === 202) {
       return;
     }
-    if (
-      response.httpStatusCode === 400 ||
-      response.httpStatusCode === 403 ||
-      response.httpStatusCode === 409
-    ) {
+    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -2107,7 +2594,11 @@ export class ScorecardsApiResponseProcessor {
       ) as UpdateRuleResponse;
       return body;
     }
-    if (response.httpStatusCode === 400 || response.httpStatusCode === 403) {
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404
+    ) {
       const bodyText = ObjectSerializer.parse(
         await response.body.text(),
         contentType,
@@ -2227,20 +2718,38 @@ export interface ScorecardsApiGetScorecardCampaignRequest {
    */
   campaignId: string;
   /**
-   * Include related data (for example, scores).
+   * Set to `scores` to return the score of the campaign and of its rules in `included`. Other values return 400.
    * @type string
    */
   include?: string;
   /**
-   * Include metadata (entity and rule counts).
+   * Set to `true` to return the entity and rule counts of the campaign in its `meta`.
    * @type boolean
    */
   includeMeta?: boolean;
 }
 
+export interface ScorecardsApiLinkWorkflowToScorecardRuleRequest {
+  /**
+   * The ID of the rule.
+   * @type string
+   */
+  ruleId: string;
+  /**
+   * The ID of the workflow to link, a UUID.
+   * @type string
+   */
+  workflowId: string;
+}
+
 export interface ScorecardsApiListScorecardCampaignsRequest {
   /**
-   * Maximum number of campaigns to return.
+   * Maximum number of campaigns to return, up to 25. Larger values are lowered to 25.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * Deprecated. Maximum number of campaigns to return. Use `page[size]` instead.
    * @type Int64Input
    */
   pageLimit?: Int64Input;
@@ -2255,20 +2764,76 @@ export interface ScorecardsApiListScorecardCampaignsRequest {
    */
   filterCampaignName?: string;
   /**
-   * Filter campaigns by status.
+   * Filter campaigns by status, as a comma-separated list of `not_started`, `in_progress`, and `completed`. Other values return 400.
    * @type string
    */
   filterCampaignStatus?: string;
   /**
-   * Filter campaigns by owner UUID.
+   * Filter campaigns by owning team IDs, as a comma-separated list.
    * @type string
    */
   filterCampaignOwner?: string;
+  /**
+   * Filter campaigns by IDs, as a comma-separated list of UUIDs. Other values return 400.
+   * @type string
+   */
+  filterCampaignId?: string;
+  /**
+   * Return campaigns that contain one of these rules, as a comma-separated list of rule IDs.
+   * @type string
+   */
+  filterRuleId?: string;
+  /**
+   * Return campaigns that contain a rule of one of these levels, as a comma-separated list. Values that are not numbers return 400.
+   * @type string
+   */
+  filterRuleLevel?: string;
+  /**
+   * Return campaigns that contain a rule with this name.
+   * @type string
+   */
+  filterRuleName?: string;
+  /**
+   * Return campaigns that contain a rule owned by one of these team handles, as a comma-separated list.
+   * @type string
+   */
+  filterRuleOwner?: string;
+  /**
+   * Return campaigns that contain a rule of one of these scorecards, as a comma-separated list of scorecard IDs.
+   * @type string
+   */
+  filterRuleScorecardId?: string;
+  /**
+   * Return campaigns that contain an enabled (`true`) or disabled (`false`) rule.
+   * @type boolean
+   */
+  filterRuleEnabled?: boolean;
+  /**
+   * Return campaigns that contain a custom (`true`) or built-in (`false`) rule.
+   * @type boolean
+   */
+  filterRuleCustom?: boolean;
+  /**
+   * Comma-separated list of fields to sort by: `name`, `key`, `urgency`, `due_date`, `status`, `priority`, `created_at`, or `modified_at`.
+   * Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+   * @type string
+   */
+  sort?: string;
+  /**
+   * Set to `scores` to return the score of each campaign and of its rules in `included`. Other values return 400.
+   * @type string
+   */
+  include?: string;
+  /**
+   * Set to `true` to return the entity and rule counts of each campaign in its `meta`.
+   * @type boolean
+   */
+  includeMeta?: boolean;
 }
 
 export interface ScorecardsApiListScorecardOutcomesRequest {
   /**
-   * Number of items to return per page. The maximum allowed value is 100.
+   * Number of outcomes to return, up to 1000.
    * @type Int64Input
    */
   pageSize?: Int64Input;
@@ -2278,12 +2843,18 @@ export interface ScorecardsApiListScorecardOutcomesRequest {
    */
   pageOffset?: Int64Input;
   /**
-   * Include related rule details in the response.
+   * Comma-separated list of related resources to return in `included`: `rule`, `entity`, `scorecard`, and `execution_state` (with `rule`, the latest evaluation and indexing of each rule). Unknown values are ignored.
    * @type string
    */
   include?: string;
   /**
-   * Return only specified values in the outcome attributes.
+   * Comma-separated list of fields to sort by: `entity`, `entity.kind`, `entity.name`, `rule`, `rule.name`, `source`, `state`, `created_at`, `modified_at`, or `modified_by`.
+   * Prefix a field with `-` to sort in descending order. Unknown fields are ignored.
+   * @type string
+   */
+  sort?: string;
+  /**
+   * Deprecated. Return only specified values in the outcome attributes.
    * @type string
    */
   fieldsOutcome?: string;
@@ -2293,22 +2864,32 @@ export interface ScorecardsApiListScorecardOutcomesRequest {
    */
   fieldsRule?: string;
   /**
-   * Filter outcomes on a specific service name.
+   * Deprecated. Filter outcomes on a specific service name. Use `filter[entity][reference]=service:NAME` or `filter[entity][query]` instead.
    * @type string
    */
   filterOutcomeServiceName?: string;
   /**
-   * Filter outcomes by a specific state.
+   * Filter outcomes by state, as a comma-separated list of `pass`, `fail`, `skip`, and `n/a` (no data). Other values return 400.
    * @type string
    */
   filterOutcomeState?: string;
   /**
-   * Filter outcomes based on whether a rule is enabled or disabled.
+   * Deprecated. Filter outcomes based on whether a rule is enabled or disabled. Use `filter[rule][is_enabled]` instead.
    * @type boolean
    */
   filterRuleEnabled?: boolean;
   /**
-   * Filter outcomes based on rule ID.
+   * Filter outcomes on whether their rule is enabled (`true`) or disabled (`false`).
+   * @type boolean
+   */
+  filterRuleIsEnabled?: boolean;
+  /**
+   * Filter outcomes on whether their rule is a custom rule (`true`) or a built-in rule (`false`).
+   * @type boolean
+   */
+  filterRuleIsCustom?: boolean;
+  /**
+   * Filter outcomes on rule IDs, as a comma-separated list.
    * @type string
    */
   filterRuleId?: string;
@@ -2317,6 +2898,41 @@ export interface ScorecardsApiListScorecardOutcomesRequest {
    * @type string
    */
   filterRuleName?: string;
+  /**
+   * Filter outcomes on rule levels, as a comma-separated list.
+   * @type string
+   */
+  filterRuleLevel?: string;
+  /**
+   * Filter outcomes on the team handles that own their rule, as a comma-separated list.
+   * @type string
+   */
+  filterRuleOwner?: string;
+  /**
+   * Filter outcomes on the scorecards of their rule, as a comma-separated list of scorecard IDs.
+   * @type string
+   */
+  filterRuleScorecardId?: string;
+  /**
+   * Filter outcomes on the campaigns that contain their entity and rule, as a comma-separated list of campaign IDs.
+   * @type string
+   */
+  filterCampaignId?: string;
+  /**
+   * Filter outcomes on one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+   * @type string
+   */
+  filterEntityReference?: string;
+  /**
+   * Filter outcomes with an entity query, such as `kind:service AND team:my-team`. An invalid query returns 400.
+   * @type string
+   */
+  filterEntityQuery?: string;
+  /**
+   * Filter outcomes on entity tags, as a comma-separated list. An outcome matches when its entity has any of the tags.
+   * @type string
+   */
+  filterEntityTags?: string;
 }
 
 export interface ScorecardsApiListScorecardRulesRequest {
@@ -2331,12 +2947,18 @@ export interface ScorecardsApiListScorecardRulesRequest {
    */
   pageOffset?: Int64Input;
   /**
-   * Include related scorecard details in the response.
+   * Comma-separated list of related resources to return in `included`. Unknown values are ignored.
+   * - `scorecard`: the scorecard of each rule.
+   * - `policy_scope`: the entities each rule applies to.
+   * - `policy_scope_diagnostics`: the parts of a legacy `scope_query` that the policy scope cannot express.
+   * - `scope`: the legacy scope of each rule. Use `policy_scope` instead.
+   * - `template`: the default DDSQL query of built-in rules.
+   * - `execution_state`: the latest evaluation and indexing of each rule, to know when its outcomes are up to date.
    * @type string
    */
   include?: string;
   /**
-   * Filter the rules on a rule ID.
+   * Filter the rules on rule IDs, as a comma-separated list.
    * @type string
    */
   filterRuleId?: string;
@@ -2437,7 +3059,38 @@ export interface ScorecardsApiListScorecardScoresRequest {
    */
   filterRuleIsEnabled?: boolean;
   /**
-   * Sort scores by field. Use a hyphen prefix for descending order. Options: score, numerator, denominator, total_pass, total_fail, total_skip, total_no_data.
+   * Filter scores by the team handles that own the rules, comma-separated.
+   * @type string
+   */
+  filterRuleOwner?: string;
+  /**
+   * Filter scores to the entities and rules of these campaigns, as a comma-separated list of campaign IDs.
+   * @type string
+   */
+  filterCampaignId?: string;
+  /**
+   * Filter scores to one entity, as an entity reference such as `service:my-service`. An invalid reference returns 400.
+   * @type string
+   */
+  filterEntityReference?: string;
+  /**
+   * Filter scores with an entity query, such as `kind:service AND team:my-team`. Use it for entity tags, facets, negations, and wildcards. An invalid query returns 400.
+   * @type string
+   */
+  filterEntityQuery?: string;
+  /**
+   * Filter scores on entity tags, as a comma-separated list. An entity matches when it has any of the tags.
+   * @type string
+   */
+  filterEntityTags?: string;
+  /**
+   * Sparse fieldset for scores: return only these score attributes. `level` (with `by-entity`) adds the rule level, and `total_entities` (with `by-team`) adds the number of entities. Requesting both returns 400.
+   * @type string
+   */
+  fieldsScore?: string;
+  /**
+   * Comma-separated list of fields to sort by: `score`, `id`, `count` (the denominator), `total_fail`, or `entity_name` (with `by-entity` only).
+   * Prefix a field with `-` to sort in descending order. Other fields are ignored.
    * @type string
    */
   sort?: string;
@@ -2447,10 +3100,23 @@ export interface ScorecardsApiListScorecardScoresRequest {
    */
   pageOffset?: Int64Input;
   /**
-   * Number of scores to return. Max is 1000.
+   * Number of scores to return, up to 10,000. Larger values are lowered to 10,000.
+   * @type Int64Input
+   */
+  pageSize?: Int64Input;
+  /**
+   * Deprecated. Number of scores to return, up to 10,000. Use `page[size]` instead.
    * @type Int64Input
    */
   pageLimit?: Int64Input;
+}
+
+export interface ScorecardsApiUnlinkWorkflowFromScorecardRuleRequest {
+  /**
+   * The ID of the rule.
+   * @type string
+   */
+  ruleId: string;
 }
 
 export interface ScorecardsApiUpdateScorecardCampaignRequest {
@@ -2505,7 +3171,8 @@ export class ScorecardsApi {
   }
 
   /**
-   * Creates a new scorecard campaign.
+   * Creates a new scorecard campaign. A key already used in the organization returns 409.
+   * The response includes the campaign's `policy_scope` in `included` when the campaign has a scope.
    * @param param The request object
    */
   public createScorecardCampaign(
@@ -2549,7 +3216,10 @@ export class ScorecardsApi {
   }
 
   /**
-   * Creates a new rule.
+   * Creates a new rule. `enabled` defaults to `true` and `level` defaults to `3`.
+   * To create a rule evaluated by Datadog, send `policy_type: ddsql` with a DDSQL query in `policy_definition`; Datadog runs the query before saving the rule.
+   * To create a manual rule, omit both and post its outcomes with the outcomes API, or link a workflow that posts them.
+   * A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
    * @param param The request object
    */
   public createScorecardRule(
@@ -2570,7 +3240,7 @@ export class ScorecardsApi {
   }
 
   /**
-   * Deletes a single campaign by ID or key.
+   * Deletes a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
    * @param param The request object
    */
   public deleteScorecardCampaign(
@@ -2593,7 +3263,8 @@ export class ScorecardsApi {
   }
 
   /**
-   * Deletes a single rule.
+   * Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too, and the response is 200 with the deleted rule in `data`.
+   * Otherwise, the response is 204 with no body.
    * @param param The request object
    */
   public deleteScorecardRule(
@@ -2614,7 +3285,7 @@ export class ScorecardsApi {
   }
 
   /**
-   * Fetches a single campaign by ID or key.
+   * Fetches a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
    * @param param The request object
    */
   public getScorecardCampaign(
@@ -2637,7 +3308,33 @@ export class ScorecardsApi {
   }
 
   /**
-   * Fetches all scorecard campaigns.
+   * Links a workflow to a rule, replacing any workflow already linked. Linking does not run the workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's outcomes with the outcomes API.
+   * The link lets the Scorecards UI show the workflow and its runs on the rule. Datadog checks only that `workflow_id` is a UUID, not that the workflow exists.
+   * @param param The request object
+   */
+  public linkWorkflowToScorecardRule(
+    param: ScorecardsApiLinkWorkflowToScorecardRuleRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.linkWorkflowToScorecardRule(
+        param.ruleId,
+        param.workflowId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.linkWorkflowToScorecardRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a campaign is returned when it matches the campaign filters and contains at least one rule that matches the rule filters.
    * @param param The request object
    */
   public listScorecardCampaigns(
@@ -2645,11 +3342,23 @@ export class ScorecardsApi {
     options?: Configuration
   ): Promise<ListCampaignsResponse> {
     const requestContextPromise = this.requestFactory.listScorecardCampaigns(
+      param.pageSize,
       param.pageLimit,
       param.pageOffset,
       param.filterCampaignName,
       param.filterCampaignStatus,
       param.filterCampaignOwner,
+      param.filterCampaignId,
+      param.filterRuleId,
+      param.filterRuleLevel,
+      param.filterRuleName,
+      param.filterRuleOwner,
+      param.filterRuleScorecardId,
+      param.filterRuleEnabled,
+      param.filterRuleCustom,
+      param.sort,
+      param.include,
+      param.includeMeta,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -2662,7 +3371,9 @@ export class ScorecardsApi {
   }
 
   /**
-   * Fetches all rule outcomes.
+   * Fetches rule outcomes. The request must have at least one of these filters, or it returns 400: `filter[rule][id]`, `filter[rule][scorecard_id]`, `filter[rule][name]`, `filter[rule][level]`, `filter[rule][owner]`, `filter[rule][is_enabled]`, `filter[rule][is_custom]`, `filter[campaign][id]`, `filter[entity][tags]`, `filter[entity][query]`, `filter[entity][reference]`, or the deprecated `filter[outcome][service_name]`.
+   * To list the outcomes of every enabled rule, add `filter[rule][is_enabled]=true`.
+   * Outcomes written through the API show up after asynchronous processing, usually within a few minutes.
    * @param param The request object
    */
   public listScorecardOutcomes(
@@ -2673,13 +3384,23 @@ export class ScorecardsApi {
       param.pageSize,
       param.pageOffset,
       param.include,
+      param.sort,
       param.fieldsOutcome,
       param.fieldsRule,
       param.filterOutcomeServiceName,
       param.filterOutcomeState,
       param.filterRuleEnabled,
+      param.filterRuleIsEnabled,
+      param.filterRuleIsCustom,
       param.filterRuleId,
       param.filterRuleName,
+      param.filterRuleLevel,
+      param.filterRuleOwner,
+      param.filterRuleScorecardId,
+      param.filterCampaignId,
+      param.filterEntityReference,
+      param.filterEntityQuery,
+      param.filterEntityTags,
       options
     );
     return requestContextPromise.then((requestContext) => {
@@ -2698,7 +3419,7 @@ export class ScorecardsApi {
     param: ScorecardsApiListScorecardOutcomesRequest = {},
     options?: Configuration
   ): AsyncGenerator<OutcomesResponseDataItem> {
-    let pageSize = 10;
+    let pageSize = 1000;
     if (param.pageSize !== undefined) {
       pageSize = Number(param.pageSize);
     }
@@ -2708,13 +3429,23 @@ export class ScorecardsApi {
         param.pageSize,
         param.pageOffset,
         param.include,
+        param.sort,
         param.fieldsOutcome,
         param.fieldsRule,
         param.filterOutcomeServiceName,
         param.filterOutcomeState,
         param.filterRuleEnabled,
+        param.filterRuleIsEnabled,
+        param.filterRuleIsCustom,
         param.filterRuleId,
         param.filterRuleName,
+        param.filterRuleLevel,
+        param.filterRuleOwner,
+        param.filterRuleScorecardId,
+        param.filterCampaignId,
+        param.filterEntityReference,
+        param.filterEntityQuery,
+        param.filterEntityTags,
         options
       );
       const responseContext = await this.configuration.httpApi.send(
@@ -2866,8 +3597,15 @@ export class ScorecardsApi {
       param.filterRuleScorecardId,
       param.filterRuleIsCustom,
       param.filterRuleIsEnabled,
+      param.filterRuleOwner,
+      param.filterCampaignId,
+      param.filterEntityReference,
+      param.filterEntityQuery,
+      param.filterEntityTags,
+      param.fieldsScore,
       param.sort,
       param.pageOffset,
+      param.pageSize,
       param.pageLimit,
       options
     );
@@ -2881,7 +3619,33 @@ export class ScorecardsApi {
   }
 
   /**
-   * Updates an existing campaign.
+   * Removes the link between a rule and its workflow. The workflow itself is not changed and keeps running on its own trigger.
+   * Returns 204 also when no workflow is linked.
+   * @param param The request object
+   */
+  public unlinkWorkflowFromScorecardRule(
+    param: ScorecardsApiUnlinkWorkflowFromScorecardRuleRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise =
+      this.requestFactory.unlinkWorkflowFromScorecardRule(
+        param.ruleId,
+        options
+      );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.unlinkWorkflowFromScorecardRule(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Updates an existing campaign, selected by ID or key: a `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
+   * The update replaces the campaign; see the request attributes for the fields that are required or cleared. The ID and the key of a campaign cannot be changed.
    * @param param The request object
    */
   public updateScorecardCampaign(
@@ -2928,7 +3692,10 @@ export class ScorecardsApi {
   }
 
   /**
-   * Updates an existing rule.
+   * Updates an existing rule. The update replaces the rule: an omitted `description`, `owner`, or scope is cleared, and an omitted `enabled` becomes `true`.
+   * An omitted `level` is kept, and omitting both `policy_type` and `policy_definition` keeps the stored policy.
+   * For a rule defined in a Git repository, the policy and scope in the request are ignored.
+   * A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
    * @param param The request object
    */
   public updateScorecardRule(

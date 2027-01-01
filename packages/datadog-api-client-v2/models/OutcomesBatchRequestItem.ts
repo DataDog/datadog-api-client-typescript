@@ -20,7 +20,7 @@ export class OutcomesBatchRequestItem {
    */
   "ruleId": string;
   /**
-   * The unique name for a service in the catalog.
+   * The unique name for a service in the catalog. Deprecated with this endpoint; use `entity_reference` with `POST /api/v2/scorecard/outcomes` instead.
    */
   "serviceName": string;
   /**

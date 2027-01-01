@@ -14,6 +14,10 @@ export class ListRulesResponseLinks {
    * Link for the next set of rules.
    */
   "next"?: string;
+  /**
+   * Link for the previous set of rules. Omitted when the offset is lower than the page size.
+   */
+  "previous"?: string;
 
   /**
    * A container for additional, undeclared properties.
@@ -33,6 +37,10 @@ export class ListRulesResponseLinks {
   static readonly attributeTypeMap: AttributeTypeMap = {
     next: {
       baseName: "next",
+      type: "string",
+    },
+    previous: {
+      baseName: "previous",
       type: "string",
     },
     additionalProperties: {

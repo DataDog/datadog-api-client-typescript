@@ -3,13 +3,14 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { OutcomeIncludedRuleRelationships } from "./OutcomeIncludedRuleRelationships";
 import { OutcomesResponseIncludedRuleAttributes } from "./OutcomesResponseIncludedRuleAttributes";
 import { RuleType } from "./RuleType";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes of the included rule.
+ * The rule of an outcome, returned with `include=rule`.
  */
 export class OutcomesResponseIncludedItem {
   /**
@@ -19,11 +20,15 @@ export class OutcomesResponseIncludedItem {
   /**
    * The unique ID for a scorecard rule.
    */
-  "id"?: string;
+  "id": string;
+  /**
+   * Resources related to the included rule.
+   */
+  "relationships"?: OutcomeIncludedRuleRelationships;
   /**
    * The JSON:API type for scorecard rules.
    */
-  "type"?: RuleType;
+  "type": RuleType;
 
   /**
    * A container for additional, undeclared properties.
@@ -48,10 +53,16 @@ export class OutcomesResponseIncludedItem {
     id: {
       baseName: "id",
       type: "string",
+      required: true,
+    },
+    relationships: {
+      baseName: "relationships",
+      type: "OutcomeIncludedRuleRelationships",
     },
     type: {
       baseName: "type",
       type: "RuleType",
+      required: true,
     },
     additionalProperties: {
       baseName: "additionalProperties",

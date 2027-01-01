@@ -16,14 +16,25 @@ const apiInstance = new v2.ScorecardsApi(configuration);
 const params: v2.ScorecardsApiUpdateScorecardRuleRequest = {
   body: {
     data: {
-      attributes: {
-        enabled: true,
-        level: 2,
-        name: "Team Defined",
-        scopeQuery: "kind:service",
-        scorecardName: "Deployments automated via Deployment Trains",
-      },
       type: "rule",
+      attributes: {
+        name: "Team Defined",
+        enabled: true,
+        scorecardId: "q8MQxk8TCqrHnWkp",
+        scorecardName: "Deployments automated via Deployment Trains",
+        level: 2,
+        policyScope: {
+          scopes: [
+            {
+              kind: "service",
+              query: "team:my-team",
+            },
+          ],
+        },
+        policyType: "ddsql",
+        policyDefinition:
+          "SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE",
+      },
     },
   },
   ruleId: "rule_id",

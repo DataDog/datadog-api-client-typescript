@@ -3,12 +3,15 @@
  * This product includes software developed at Datadog (https://www.datadoghq.com/).
  * Copyright 2020-Present Datadog, Inc.
  */
+import { CampaignPriority } from "./CampaignPriority";
 import { CampaignStatus } from "./CampaignStatus";
+import { ScorecardPolicyScope } from "./ScorecardPolicyScope";
 
 import { AttributeTypeMap } from "../../datadog-api-client-common/util";
 
 /**
- * Attributes for creating a new campaign.
+ * Attributes for creating a new campaign. `status` defaults to `not_started`.
+ * The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
  */
 export class CreateCampaignRequestAttributes {
   /**
@@ -20,15 +23,15 @@ export class CreateCampaignRequestAttributes {
    */
   "dueDate"?: Date;
   /**
-   * Entity scope query to filter entities for this campaign.
+   * The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use `policy_scope` instead.
    */
   "entityScope"?: string;
   /**
-   * Guidance for the campaign.
+   * Guidance for the campaign, up to 20,000 characters.
    */
   "guidance"?: string;
   /**
-   * The unique key for the campaign.
+   * The unique key for the campaign. It cannot be changed later. A key already used in the organization returns 409.
    */
   "key": string;
   /**
@@ -36,9 +39,17 @@ export class CreateCampaignRequestAttributes {
    */
   "name": string;
   /**
-   * The UUID of the campaign owner.
+   * The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
    */
   "ownerId": string;
+  /**
+   * The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+   */
+  "policyScope"?: ScorecardPolicyScope;
+  /**
+   * The priority of the campaign.
+   */
+  "priority"?: CampaignPriority;
   /**
    * Array of rule IDs associated with this campaign.
    */
@@ -99,6 +110,14 @@ export class CreateCampaignRequestAttributes {
       baseName: "owner_id",
       type: "string",
       required: true,
+    },
+    policyScope: {
+      baseName: "policy_scope",
+      type: "ScorecardPolicyScope",
+    },
+    priority: {
+      baseName: "priority",
+      type: "CampaignPriority",
     },
     ruleIds: {
       baseName: "rule_ids",

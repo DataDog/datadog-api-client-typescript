@@ -16,19 +16,28 @@ const apiInstance = new v2.ScorecardsApi(configuration);
 const params: v2.ScorecardsApiUpdateScorecardCampaignRequest = {
   body: {
     data: {
-      attributes: {
-        description: "Campaign to improve security posture for Q1 2024.",
-        dueDate: new Date(2024, 3, 31, 23, 59, 59, 0),
-        entityScope: "kind:service AND team:platform",
-        guidance: "Please ensure all services pass the security requirements.",
-        key: "q1-security-2024",
-        name: "Q1 Security Campaign",
-        ownerId: "550e8400-e29b-41d4-a716-446655440000",
-        ruleIds: ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"],
-        startDate: new Date(2024, 1, 1, 0, 0, 0, 0),
-        status: "in_progress",
-      },
       type: "campaign",
+      attributes: {
+        name: "Q1 Security Campaign",
+        key: "q1-security-2024",
+        description: "Campaign to improve security posture for Q1 2024.",
+        guidance: "Please ensure all services pass the security requirements.",
+        ownerId: "550e8400-e29b-41d4-a716-446655440000",
+        entityScope: "kind:service AND team:platform",
+        policyScope: {
+          scopes: [
+            {
+              kind: "service",
+              query: "team:my-team",
+            },
+          ],
+        },
+        priority: "high",
+        status: "in_progress",
+        startDate: new Date(2024, 1, 1, 0, 0, 0, 0),
+        dueDate: new Date(2024, 3, 31, 23, 59, 59, 0),
+        ruleIds: ["q8MQxk8TCqrHnWkx", "r9NRyl9UDrsIoXly"],
+      },
     },
   },
   campaignId: "c10ODp0VCrrIpXmz",
