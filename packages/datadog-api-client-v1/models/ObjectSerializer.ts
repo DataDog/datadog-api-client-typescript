@@ -288,6 +288,7 @@ import { MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition } from "./Mo
 import { MonitorFormulaAndFunctionAggregateFilteredQueryDefinition } from "./MonitorFormulaAndFunctionAggregateFilteredQueryDefinition";
 import { MonitorFormulaAndFunctionAggregateQueryFilter } from "./MonitorFormulaAndFunctionAggregateQueryFilter";
 import { MonitorFormulaAndFunctionAggregateQueryJoinCondition } from "./MonitorFormulaAndFunctionAggregateQueryJoinCondition";
+import { MonitorFormulaAndFunctionApmMetricQueryDefinition } from "./MonitorFormulaAndFunctionApmMetricQueryDefinition";
 import { MonitorFormulaAndFunctionCostQueryDefinition } from "./MonitorFormulaAndFunctionCostQueryDefinition";
 import { MonitorFormulaAndFunctionDataJobsMonitorOptions } from "./MonitorFormulaAndFunctionDataJobsMonitorOptions";
 import { MonitorFormulaAndFunctionDataJobsQueryDefinition } from "./MonitorFormulaAndFunctionDataJobsQueryDefinition";
@@ -1258,6 +1259,36 @@ const enumsMap: { [key: string]: any[] } = {
     "aggregate_filtered_query",
   ],
   MonitorFormulaAndFunctionAggregateQueryJoinType: ["inner", "left"],
+  MonitorFormulaAndFunctionApmMetricDataSource: ["apm_metrics"],
+  MonitorFormulaAndFunctionApmMetricOperationMode: ["union", "primary"],
+  MonitorFormulaAndFunctionApmMetricSpanKind: [
+    "server",
+    "client",
+    "producer",
+    "consumer",
+    "internal",
+  ],
+  MonitorFormulaAndFunctionApmMetricStat: [
+    "error_rate",
+    "errors_per_second",
+    "hits_per_second",
+    "apdex",
+    "latency_avg",
+    "latency_p50",
+    "latency_p75",
+    "latency_p90",
+    "latency_p95",
+    "latency_p99",
+    "errors",
+    "hits",
+    "latency_max",
+    "latency_p999",
+    "latency_distribution",
+    "total_time",
+    "satisfied",
+    "tolerating",
+    "apdex_total",
+  ],
   MonitorFormulaAndFunctionCostAggregator: [
     "avg",
     "sum",
@@ -1374,6 +1405,7 @@ const enumsMap: { [key: string]: any[] } = {
     "network-path alert",
     "data-jobs alert",
     "llm-observability alert",
+    "apm-metric alert",
   ],
   MonthlyUsageAttributionSupportedMetrics: [
     "api_usage",
@@ -2452,6 +2484,8 @@ const typeMap: { [index: string]: any } = {
     MonitorFormulaAndFunctionAggregateQueryFilter,
   MonitorFormulaAndFunctionAggregateQueryJoinCondition:
     MonitorFormulaAndFunctionAggregateQueryJoinCondition,
+  MonitorFormulaAndFunctionApmMetricQueryDefinition:
+    MonitorFormulaAndFunctionApmMetricQueryDefinition,
   MonitorFormulaAndFunctionCostQueryDefinition:
     MonitorFormulaAndFunctionCostQueryDefinition,
   MonitorFormulaAndFunctionDataJobsMonitorOptions:
@@ -3083,6 +3117,7 @@ const oneOfMap: { [index: string]: string[] } = {
     "MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition",
     "MonitorFormulaAndFunctionAggregateFilteredQueryDefinition",
     "MonitorFormulaAndFunctionMetricQueryDefinition",
+    "MonitorFormulaAndFunctionApmMetricQueryDefinition",
   ],
   NotebookCellCreateRequestAttributes: [
     "NotebookMarkdownCellAttributes",
