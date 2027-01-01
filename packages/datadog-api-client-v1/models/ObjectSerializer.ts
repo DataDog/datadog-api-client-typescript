@@ -607,6 +607,8 @@ import { SyntheticsGlobalVariableTOTPParameters } from "./SyntheticsGlobalVariab
 import { SyntheticsGlobalVariableValue } from "./SyntheticsGlobalVariableValue";
 import { SyntheticsListGlobalVariablesResponse } from "./SyntheticsListGlobalVariablesResponse";
 import { SyntheticsListTestsResponse } from "./SyntheticsListTestsResponse";
+import { SyntheticsListTestsResponseMeta } from "./SyntheticsListTestsResponseMeta";
+import { SyntheticsListTestsResponsePagination } from "./SyntheticsListTestsResponsePagination";
 import { SyntheticsLocation } from "./SyntheticsLocation";
 import { SyntheticsLocations } from "./SyntheticsLocations";
 import { SyntheticsMobileStep } from "./SyntheticsMobileStep";
@@ -2818,6 +2820,8 @@ const typeMap: { [index: string]: any } = {
   SyntheticsGlobalVariableValue: SyntheticsGlobalVariableValue,
   SyntheticsListGlobalVariablesResponse: SyntheticsListGlobalVariablesResponse,
   SyntheticsListTestsResponse: SyntheticsListTestsResponse,
+  SyntheticsListTestsResponseMeta: SyntheticsListTestsResponseMeta,
+  SyntheticsListTestsResponsePagination: SyntheticsListTestsResponsePagination,
   SyntheticsLocation: SyntheticsLocation,
   SyntheticsLocations: SyntheticsLocations,
   SyntheticsMobileStep: SyntheticsMobileStep,

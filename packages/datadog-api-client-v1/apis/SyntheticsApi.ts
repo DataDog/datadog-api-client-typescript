@@ -5914,6 +5914,9 @@ export class SyntheticsApi {
    * `total` counts matches before pagination and per-test access filtering. The length of `tests` is the
    * number of entries returned on the requested page. Access filtering can leave a page short or empty even
    * when later pages contain tests.
+   *
+   * In paginated responses, `meta.pagination.next_number` gives the `page_number` for the next request,
+   * when available.
    * @param param The request object
    */
   public listTests(
