@@ -27,6 +27,8 @@ import { LogsAggregateResponse } from "../models/LogsAggregateResponse";
 import { LogsListRequest } from "../models/LogsListRequest";
 import { LogsListRequestPage } from "../models/LogsListRequestPage";
 import { LogsListResponse } from "../models/LogsListResponse";
+import { LogsPatternsQueryRequest } from "../models/LogsPatternsQueryRequest";
+import { LogsPatternsQueryResponse } from "../models/LogsPatternsQueryResponse";
 import { LogsSort } from "../models/LogsSort";
 import { LogsStorageTier } from "../models/LogsStorageTier";
 
@@ -68,6 +70,151 @@ export class LogsApiRequestFactory extends BaseAPIRequestFactory {
       this.configuration.preserveLargeIntegers
     );
     requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async createLogsPatternsQuery(
+    body: LogsPatternsQueryRequest,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'createLogsPatternsQuery'");
+    if (!_config.unstableOperations["v2.createLogsPatternsQuery"]) {
+      throw new Error(
+        "Unstable operation 'createLogsPatternsQuery' is disabled"
+      );
+    }
+
+    // verify required parameter 'body' is not null or undefined
+    if (body === null || body === undefined) {
+      throw new RequiredError("body", "createLogsPatternsQuery");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/logs/patterns";
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.LogsApi.createLogsPatternsQuery")
+      .makeRequestContext(localVarPath, HttpMethod.POST);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Body Params
+    const contentType = ObjectSerializer.getPreferredMediaType([
+      "application/json",
+    ]);
+    requestContext.setHeaderParam("Content-Type", contentType);
+    const serializedBody = ObjectSerializer.stringify(
+      ObjectSerializer.serialize(body, "LogsPatternsQueryRequest", ""),
+      contentType,
+      this.configuration.preserveLargeIntegers
+    );
+    requestContext.setBody(serializedBody);
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async deleteLogsPatternsQuery(
+    requestId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'deleteLogsPatternsQuery'");
+    if (!_config.unstableOperations["v2.deleteLogsPatternsQuery"]) {
+      throw new Error(
+        "Unstable operation 'deleteLogsPatternsQuery' is disabled"
+      );
+    }
+
+    // verify required parameter 'requestId' is not null or undefined
+    if (requestId === null || requestId === undefined) {
+      throw new RequiredError("requestId", "deleteLogsPatternsQuery");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/logs/patterns/{request_id}".replace(
+      "{request_id}",
+      encodeURIComponent(String(requestId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.LogsApi.deleteLogsPatternsQuery")
+      .makeRequestContext(localVarPath, HttpMethod.DELETE);
+    requestContext.setHeaderParam("Accept", "*/*");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
+
+    // Apply auth methods
+    applySecurityAuthentication(_config, requestContext, [
+      "apiKeyAuth",
+      "appKeyAuth",
+      "AuthZ",
+    ]);
+
+    return requestContext;
+  }
+
+  public async getLogsPatternsQuery(
+    requestId: string,
+    _options?: Configuration
+  ): Promise<RequestContext> {
+    const _config = _options || this.configuration;
+
+    logger.warn("Using unstable operation 'getLogsPatternsQuery'");
+    if (!_config.unstableOperations["v2.getLogsPatternsQuery"]) {
+      throw new Error("Unstable operation 'getLogsPatternsQuery' is disabled");
+    }
+
+    // verify required parameter 'requestId' is not null or undefined
+    if (requestId === null || requestId === undefined) {
+      throw new RequiredError("requestId", "getLogsPatternsQuery");
+    }
+
+    // Path Params
+    const localVarPath = "/api/v2/logs/patterns/{request_id}".replace(
+      "{request_id}",
+      encodeURIComponent(String(requestId))
+    );
+
+    // Make Request Context
+    const requestContext = _config
+      .getServer("v2.LogsApi.getLogsPatternsQuery")
+      .makeRequestContext(localVarPath, HttpMethod.GET);
+    requestContext.setHeaderParam("Accept", "application/json");
+    requestContext.setHttpConfig(_config.httpConfig);
+
+    // Set IaC header
+    if (_config.isIaC) {
+      requestContext.setHeaderParam("X-Datadog-Managed-By", "iac");
+    }
 
     // Apply auth methods
     applySecurityAuthentication(_config, requestContext, [
@@ -393,6 +540,225 @@ export class LogsApiResponseProcessor {
    * Unwraps the actual response sent by the server from the response context and deserializes the response content
    * to the expected objects
    *
+   * @params response Response returned by the server for a request to createLogsPatternsQuery
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async createLogsPatternsQuery(
+    response: ResponseContext
+  ): Promise<LogsPatternsQueryResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: LogsPatternsQueryResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "LogsPatternsQueryResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as LogsPatternsQueryResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 400 ||
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LogsPatternsQueryResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "LogsPatternsQueryResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as LogsPatternsQueryResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to deleteLogsPatternsQuery
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async deleteLogsPatternsQuery(
+    response: ResponseContext
+  ): Promise<void> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 204) {
+      return;
+    }
+    if (
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 410 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      return;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
+   * @params response Response returned by the server for a request to getLogsPatternsQuery
+   * @throws ApiException if the response code was not in [200, 299]
+   */
+  public async getLogsPatternsQuery(
+    response: ResponseContext
+  ): Promise<LogsPatternsQueryResponse> {
+    const contentType = ObjectSerializer.normalizeMediaType(
+      response.headers["content-type"]
+    );
+    if (response.httpStatusCode === 200) {
+      const body: LogsPatternsQueryResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "LogsPatternsQueryResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as LogsPatternsQueryResponse;
+      return body;
+    }
+    if (
+      response.httpStatusCode === 403 ||
+      response.httpStatusCode === 404 ||
+      response.httpStatusCode === 410 ||
+      response.httpStatusCode === 429
+    ) {
+      const bodyText = ObjectSerializer.parse(
+        await response.body.text(),
+        contentType,
+        this.configuration?.preserveLargeIntegers
+      );
+      let body: JSONAPIErrorResponse;
+      try {
+        body = ObjectSerializer.deserialize(
+          bodyText,
+          "JSONAPIErrorResponse",
+          "",
+          this.configuration?.preserveLargeIntegers
+        ) as JSONAPIErrorResponse;
+      } catch (error) {
+        logger.debug(`Got error deserializing error: ${error}`);
+        throw new ApiException<JSONAPIErrorResponse>(
+          response.httpStatusCode,
+          bodyText
+        );
+      }
+      throw new ApiException<JSONAPIErrorResponse>(
+        response.httpStatusCode,
+        body
+      );
+    }
+
+    // Work around for missing responses in specification, e.g. for petstore.yaml
+    if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+      const body: LogsPatternsQueryResponse = ObjectSerializer.deserialize(
+        ObjectSerializer.parse(
+          await response.body.text(),
+          contentType,
+          this.configuration?.preserveLargeIntegers
+        ),
+        "LogsPatternsQueryResponse",
+        "",
+        this.configuration?.preserveLargeIntegers
+      ) as LogsPatternsQueryResponse;
+      return body;
+    }
+
+    const body = (await response.body.text()) || "";
+    throw new ApiException<string>(
+      response.httpStatusCode,
+      'Unknown API Status Code!\nBody: "' + body + '"'
+    );
+  }
+
+  /**
+   * Unwraps the actual response sent by the server from the response context and deserializes the response content
+   * to the expected objects
+   *
    * @params response Response returned by the server for a request to listLogs
    * @throws ApiException if the response code was not in [200, 299]
    */
@@ -670,6 +1036,29 @@ export interface LogsApiAggregateLogsRequest {
   body: LogsAggregateRequest;
 }
 
+export interface LogsApiCreateLogsPatternsQueryRequest {
+  /**
+   * @type LogsPatternsQueryRequest
+   */
+  body: LogsPatternsQueryRequest;
+}
+
+export interface LogsApiDeleteLogsPatternsQueryRequest {
+  /**
+   * ID of the query, returned in `data.id` when the query is started.
+   * @type string
+   */
+  requestId: string;
+}
+
+export interface LogsApiGetLogsPatternsQueryRequest {
+  /**
+   * ID of the query, returned in `data.id` when the query is started.
+   * @type string
+   */
+  requestId: string;
+}
+
 export interface LogsApiListLogsRequest {
   /**
    * @type LogsListRequest
@@ -773,6 +1162,92 @@ export class LogsApi {
         .send(requestContext)
         .then((responseContext) => {
           return this.responseProcessor.aggregateLogs(responseContext);
+        });
+    });
+  }
+
+  /**
+   * Group the logs matching a query into patterns: log messages with their variable parts,
+   * such as IDs, numbers, or IP addresses, replaced by wildcards. Each pattern comes with its
+   * volume over time, sample logs, and a search query that matches its logs.
+   *
+   * When more logs match the query than `options.sample_size`, the patterns are computed on a
+   * sample. Set `options.scaled` to also get counts extrapolated to all matching logs.
+   *
+   * The query runs asynchronously:
+   *
+   * 1. This request starts the query and returns its first results.
+   * 2. If `data.attributes.status` is `running`, poll
+   *    [Get a logs patterns query](#get-a-logs-patterns-query) with `data.id` until the status
+   *    is `done` or `cancelled`. To stop the query early, use
+   *    [Cancel a logs patterns query](#cancel-a-logs-patterns-query).
+   * 3. When the status is `done`, the results are final.
+   * @param param The request object
+   */
+  public createLogsPatternsQuery(
+    param: LogsApiCreateLogsPatternsQueryRequest,
+    options?: Configuration
+  ): Promise<LogsPatternsQueryResponse> {
+    const requestContextPromise = this.requestFactory.createLogsPatternsQuery(
+      param.body,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.createLogsPatternsQuery(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Cancel a running logs patterns query started with
+   * [Start a logs patterns query](#start-a-logs-patterns-query). Returns `410` if the query
+   * has already expired.
+   * @param param The request object
+   */
+  public deleteLogsPatternsQuery(
+    param: LogsApiDeleteLogsPatternsQueryRequest,
+    options?: Configuration
+  ): Promise<void> {
+    const requestContextPromise = this.requestFactory.deleteLogsPatternsQuery(
+      param.requestId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.deleteLogsPatternsQuery(
+            responseContext
+          );
+        });
+    });
+  }
+
+  /**
+   * Get the status and the latest results of a logs patterns query started with
+   * [Start a logs patterns query](#start-a-logs-patterns-query). Poll it while
+   * `data.attributes.status` is `running`. After the query expires, this endpoint returns `410`.
+   * To get results again, start a new query.
+   * @param param The request object
+   */
+  public getLogsPatternsQuery(
+    param: LogsApiGetLogsPatternsQueryRequest,
+    options?: Configuration
+  ): Promise<LogsPatternsQueryResponse> {
+    const requestContextPromise = this.requestFactory.getLogsPatternsQuery(
+      param.requestId,
+      options
+    );
+    return requestContextPromise.then((requestContext) => {
+      return this.configuration.httpApi
+        .send(requestContext)
+        .then((responseContext) => {
+          return this.responseProcessor.getLogsPatternsQuery(responseContext);
         });
     });
   }

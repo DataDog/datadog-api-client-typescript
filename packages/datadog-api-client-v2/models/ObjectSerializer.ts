@@ -4372,6 +4372,20 @@ import { LogsMetricUpdateCompute } from "./LogsMetricUpdateCompute";
 import { LogsMetricUpdateData } from "./LogsMetricUpdateData";
 import { LogsMetricUpdateRequest } from "./LogsMetricUpdateRequest";
 import { LogsMetricsResponse } from "./LogsMetricsResponse";
+import { LogsPattern } from "./LogsPattern";
+import { LogsPatternCountEstimate } from "./LogsPatternCountEstimate";
+import { LogsPatternSample } from "./LogsPatternSample";
+import { LogsPatternTopIndex } from "./LogsPatternTopIndex";
+import { LogsPatternsQueryAttributes } from "./LogsPatternsQueryAttributes";
+import { LogsPatternsQueryData } from "./LogsPatternsQueryData";
+import { LogsPatternsQueryMeta } from "./LogsPatternsQueryMeta";
+import { LogsPatternsQueryOptions } from "./LogsPatternsQueryOptions";
+import { LogsPatternsQueryRequest } from "./LogsPatternsQueryRequest";
+import { LogsPatternsQueryRequestAttributes } from "./LogsPatternsQueryRequestAttributes";
+import { LogsPatternsQueryRequestData } from "./LogsPatternsQueryRequestData";
+import { LogsPatternsQueryResponse } from "./LogsPatternsQueryResponse";
+import { LogsPatternsQuerySampling } from "./LogsPatternsQuerySampling";
+import { LogsPatternsQueryTimeRange } from "./LogsPatternsQueryTimeRange";
 import { LogsQueryFilter } from "./LogsQueryFilter";
 import { LogsQueryOptions } from "./LogsQueryOptions";
 import { LogsResponseMetadata } from "./LogsResponseMetadata";
@@ -10665,6 +10679,9 @@ const enumsMap: { [key: string]: any[] } = {
   LogsMetricComputeAggregationType: ["count", "distribution"],
   LogsMetricResponseComputeAggregationType: ["count", "distribution"],
   LogsMetricType: ["logs_metrics"],
+  LogsPatternCountEstimateKind: ["exact", "approximate", "less_than"],
+  LogsPatternsQueryStatus: ["running", "done", "cancelled"],
+  LogsPatternsQueryType: ["logs_patterns_query"],
   LogsRestrictionQueriesType: ["logs_restriction_queries"],
   LogsSort: ["timestamp", "-timestamp"],
   LogsSortOrder: ["asc", "desc"],
@@ -18645,6 +18662,20 @@ const typeMap: { [index: string]: any } = {
   LogsMetricUpdateData: LogsMetricUpdateData,
   LogsMetricUpdateRequest: LogsMetricUpdateRequest,
   LogsMetricsResponse: LogsMetricsResponse,
+  LogsPattern: LogsPattern,
+  LogsPatternCountEstimate: LogsPatternCountEstimate,
+  LogsPatternSample: LogsPatternSample,
+  LogsPatternTopIndex: LogsPatternTopIndex,
+  LogsPatternsQueryAttributes: LogsPatternsQueryAttributes,
+  LogsPatternsQueryData: LogsPatternsQueryData,
+  LogsPatternsQueryMeta: LogsPatternsQueryMeta,
+  LogsPatternsQueryOptions: LogsPatternsQueryOptions,
+  LogsPatternsQueryRequest: LogsPatternsQueryRequest,
+  LogsPatternsQueryRequestAttributes: LogsPatternsQueryRequestAttributes,
+  LogsPatternsQueryRequestData: LogsPatternsQueryRequestData,
+  LogsPatternsQueryResponse: LogsPatternsQueryResponse,
+  LogsPatternsQuerySampling: LogsPatternsQuerySampling,
+  LogsPatternsQueryTimeRange: LogsPatternsQueryTimeRange,
   LogsQueryFilter: LogsQueryFilter,
   LogsQueryOptions: LogsQueryOptions,
   LogsResponseMetadata: LogsResponseMetadata,
