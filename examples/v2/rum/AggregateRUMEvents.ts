@@ -29,7 +29,7 @@ const params: v2.RUMApiAggregateRUMEventsRequest = {
     },
     groupBy: [
       {
-        facet: "@view.time_spent",
+        facet: "@view.name",
         limit: 10,
         total: false,
       },
