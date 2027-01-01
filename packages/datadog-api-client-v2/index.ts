@@ -2000,7 +2000,6 @@ export {
 
 export {
   SecurityMonitoringApiActivateContentPackRequest,
-  SecurityMonitoringApiActivateIntegrationRequest,
   SecurityMonitoringApiAttachCaseRequest,
   SecurityMonitoringApiAttachJiraIssueRequest,
   SecurityMonitoringApiAttachLinearIssueRequest,
@@ -2049,7 +2048,6 @@ export {
   SecurityMonitoringApiCreateStaticAnalysisServerAnalysisRequest,
   SecurityMonitoringApiCreateVulnerabilityNotificationRuleRequest,
   SecurityMonitoringApiDeactivateContentPackRequest,
-  SecurityMonitoringApiDeactivateIntegrationRequest,
   SecurityMonitoringApiDeleteCustomFrameworkRequest,
   SecurityMonitoringApiDeleteHistoricalJobRequest,
   SecurityMonitoringApiDeleteSampleLogGenerationSubscriptionRequest,
@@ -11344,10 +11342,6 @@ export { SecurityMonitoringFilterAction } from "./models/SecurityMonitoringFilte
 export { SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes } from "./models/SecurityMonitoringGoogleWorkspaceIntegrationConfigCreateAttributes";
 export { SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes } from "./models/SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes";
 export { SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes } from "./models/SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes";
-export { SecurityMonitoringIntegrationActivateAttributes } from "./models/SecurityMonitoringIntegrationActivateAttributes";
-export { SecurityMonitoringIntegrationActivateData } from "./models/SecurityMonitoringIntegrationActivateData";
-export { SecurityMonitoringIntegrationActivateRequest } from "./models/SecurityMonitoringIntegrationActivateRequest";
-export { SecurityMonitoringIntegrationActivateResourceType } from "./models/SecurityMonitoringIntegrationActivateResourceType";
 export { SecurityMonitoringIntegrationConfigAttributes } from "./models/SecurityMonitoringIntegrationConfigAttributes";
 export { SecurityMonitoringIntegrationConfigCreateAttributes } from "./models/SecurityMonitoringIntegrationConfigCreateAttributes";
 export { SecurityMonitoringIntegrationConfigCreateData } from "./models/SecurityMonitoringIntegrationConfigCreateData";
