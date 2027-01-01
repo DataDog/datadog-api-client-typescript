@@ -24,6 +24,8 @@ export class IssuesSearchRequestDataAttributes {
   "from": Int64;
   /**
    * The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+   * `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+   * issue's errors over the time range.
    */
   "orderBy"?: IssuesSearchRequestDataAttributesOrderBy;
   /**
