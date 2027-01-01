@@ -496,8 +496,6 @@ export function createConfiguration(
       "v2.updateDataset": false,
       "v2.addErrorTrackingIssueTeamOwner": false,
       "v2.getErrorTrackingIngestionSummary": false,
-      "v2.getErrorTrackingIssueImpactedAccounts": false,
-      "v2.getErrorTrackingIssueImpactedUsers": false,
       "v2.getIssueImpact": false,
       "v2.listErrorTrackingSkipReasons": false,
       "v2.removeErrorTrackingIssueTeamOwner": false,
