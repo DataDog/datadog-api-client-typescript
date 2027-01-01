@@ -13163,6 +13163,7 @@ const enumsMap: { [key: string]: any[] } = {
     "XContentTypeHeaderMissing",
     "XPathInjection",
     "Xss",
+    "",
   ],
   WASMSourcemapMapKind: ["wasm"],
   WatchDataType: ["rum_replay_watch"],
