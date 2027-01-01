@@ -1,0 +1,77 @@
+/**
+ * Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+ * This product includes software developed at Datadog (https://www.datadoghq.com/).
+ * Copyright 2020-Present Datadog, Inc.
+ */
+import { FreeTextWidgetDefinitionType } from "./FreeTextWidgetDefinitionType";
+import { WidgetTextAlign } from "./WidgetTextAlign";
+
+import { AttributeTypeMap } from "../../datadog-api-client-common/util";
+
+/**
+ * Free text is a widget that allows you to add headings to your dashboard. Commonly used to state the overall purpose of the dashboard.
+ */
+export class FreeTextWidgetDefinition {
+  /**
+   * Color.
+   */
+  "color"?: string;
+  /**
+   * Font size.
+   */
+  "fontSize"?: string;
+  /**
+   * Text.
+   */
+  "text": string;
+  /**
+   * Widget Text Align.
+   */
+  "textAlign"?: WidgetTextAlign;
+  /**
+   * Type discriminator.
+   */
+  "type": FreeTextWidgetDefinitionType;
+
+  /**
+   * @ignore
+   */
+  "_unparsed"?: boolean;
+
+  /**
+   * @ignore
+   */
+  static readonly attributeTypeMap: AttributeTypeMap = {
+    color: {
+      baseName: "color",
+      type: "string",
+    },
+    fontSize: {
+      baseName: "font_size",
+      type: "string",
+    },
+    text: {
+      baseName: "text",
+      type: "string",
+      required: true,
+    },
+    textAlign: {
+      baseName: "text_align",
+      type: "WidgetTextAlign",
+    },
+    type: {
+      baseName: "type",
+      type: "FreeTextWidgetDefinitionType",
+      required: true,
+    },
+  };
+
+  /**
+   * @ignore
+   */
+  static getAttributeTypeMap(): AttributeTypeMap {
+    return FreeTextWidgetDefinition.attributeTypeMap;
+  }
+
+  public constructor() {}
+}
