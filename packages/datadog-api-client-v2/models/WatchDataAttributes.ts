@@ -15,7 +15,7 @@ export class WatchDataAttributes {
    */
   "applicationId": string;
   /**
-   * Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+   * Data source type indicating the origin of the session data. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`.
    */
   "dataSource"?: string;
   /**
