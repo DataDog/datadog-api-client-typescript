@@ -18,6 +18,8 @@ export class QueryFormula {
   /**
    * Message for specifying limits to the number of values returned by a query.
    * This limit is only for scalar queries and has no effect on timeseries queries.
+   * There is no default limit: without one, every group is returned, which can be very large
+   * for a high-cardinality tag.
    */
   "limit"?: FormulaLimit;
 
